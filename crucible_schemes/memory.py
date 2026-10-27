@@ -11,6 +11,12 @@ from . import catalogue as c
 FIELDS=("time","mem_heap_B","mem_heap_extra_B","mem_stacks_B")
 
 
+def measurement_profile(name):
+    if name not in ("linux-massif-worker-v1", "linux-massif-worker-v2"):
+        raise ValueError("Unknown memory profile")
+    return c.read(c.ROOT/"profiles"/(name+".json"))
+
+
 def parse_massif(text):
     if len(text)>32_000_000:raise ValueError("Massif file exceeds inspection limit")
     snapshots=[];row=None;seen=set();unit=None
@@ -41,7 +47,7 @@ def parse_massif(text):
             "component_observed_maxima":{k:max(x[k] for x in snapshots) for k in FIELDS[1:]}}
 
 
-def collect(package_path,build_path,output,trials=2):
+def collect(package_path,build_path,output,trials=2,profile_id="linux-massif-worker-v1"):
     if platform.system()!="Linux":raise ValueError("This memory profile requires Linux with Valgrind")
     if type(trials) is not int or not 1<=trials<=20:raise ValueError("Memory trials must be 1..20")
     tool=shutil.which("valgrind")
@@ -51,7 +57,11 @@ def collect(package_path,build_path,output,trials=2):
     build=c.read(build_path);contract,native,receipts=kit_for_build(build)
     package=contract.load(package_path);receipts.build_record(build,package["package_id"],True)
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
-    profile=c.read(c.ROOT/"profiles/linux-massif-worker-v1.json")
+    profile=measurement_profile(profile_id)
+    def file_limit():
+        import resource
+        limit=profile["artifact_limit_bytes"]
+        resource.setrlimit(resource.RLIMIT_FSIZE,(limit,limit))
     rows=[]
     for config in package["configurations"]:
         for operation in contract.OPERATIONS:
@@ -62,12 +72,16 @@ def collect(package_path,build_path,output,trials=2):
                     name=f"{config['id']}-{operation}-{trial}.massif";path=out/name
                     command=[tool,*profile["options"],"--massif-out-file="+str(path),"--log-file=/dev/null",build["binary"],"rss",config["id"],operation]
                     try:
-                        result=subprocess.run(command,input=payload,capture_output=True,cwd=package["root"],env=native.ENV,timeout=180)
+                        result=subprocess.run(command,input=payload,capture_output=True,cwd=package["root"],env=native.ENV,timeout=180,
+                            preexec_fn=file_limit if "artifact_limit_bytes" in profile else None)
                         events,invalid=native.parse_output(result.stdout)
                         good=result.returncode==0 and not invalid and len(events)==1 and events[0]["status"]==0 and events[0]["lengths_valid"] and events[0]["agreement"] is not False
                         row.update({"status":"measured" if good else "error","exit_code":result.returncode,
                                     "numeric_outcome":events if not invalid else [],"command":command})
-                        if path.is_file():row.update({"artifact":name,"artifact_sha256":contract.file_hash(path),"summary":parse_massif(path.read_text())})
+                        if path.is_file():
+                            row.update({"artifact":name,"artifact_sha256":contract.file_hash(path),"artifact_bytes":path.stat().st_size})
+                            try:row["summary"]=parse_massif(path.read_text())
+                            except ValueError as error:row.update({"status":"error","inspection_error":str(error)})
                         else:row["status"]="error"
                     except subprocess.TimeoutExpired:row["status"]="timeout"
                     finally:del payload
@@ -87,7 +101,7 @@ def audit(path):
     path=Path(path);record=json_from(path)
     if record["format"]!="crucible-memory-run-v1":raise ValueError("Unsupported memory record")
     if c.digest({k:v for k,v in record.items() if k!="sha256"})!=record["sha256"]:raise ValueError("Memory payload hash mismatch")
-    if c.digest(record["profile"])!=record["profile_sha256"] or record["profile"]!=c.read(c.ROOT/"profiles/linux-massif-worker-v1.json"):raise ValueError("Memory profile mismatch")
+    if c.digest(record["profile"])!=record["profile_sha256"] or record["profile"]!=measurement_profile(record["profile"]["id"]):raise ValueError("Memory profile mismatch")
     if type(record["trials"]) is not int or not 1<=record["trials"]<=20:raise ValueError("Invalid memory sampling plan")
     if not record["configurations"] or len(set(record["configurations"]))!=len(record["configurations"]):raise ValueError("Invalid memory configuration list")
     sys.path.insert(0,str(c.ROOT/"evaluation"))
@@ -110,6 +124,13 @@ def audit(path):
         if "artifact" in row:
             from .evidence import bytes_from
             name=row["artifact"] if (path.parent/row["artifact"]).exists() else row["artifact"]+".gz"
-            file=c.local_file(path.parent,name);raw=bytes_from(file,32_000_000)
-            if hashlib.sha256(raw).hexdigest()!=row["artifact_sha256"] or parse_massif(raw.decode())!=row["summary"]:raise ValueError("Memory artifact/summary mismatch")
+            file=c.local_file(path.parent,name);raw=bytes_from(file,128_000_000 if "inspection_error" in row else 32_000_000)
+            if hashlib.sha256(raw).hexdigest()!=row["artifact_sha256"] or row.get("artifact_bytes",len(raw))!=len(raw):raise ValueError("Memory artifact identity mismatch")
+            if "inspection_error" in row:
+                if row["status"]!="error" or "summary" in row:raise ValueError("Unparsed memory cannot be a successful observation")
+                try:parse_massif(raw.decode())
+                except ValueError as error:
+                    if str(error)!=row["inspection_error"]:raise ValueError("Memory inspection error differs")
+                else:raise ValueError("A valid trace cannot be labeled unparsed")
+            elif parse_massif(raw.decode())!=row["summary"]:raise ValueError("Memory artifact/summary mismatch")
     return {"attempts":len(actual),"measured":sum(x["status"]=="measured" for x in record["attempts"]),"verification":"Offline consistency check; not independent reproduction"}

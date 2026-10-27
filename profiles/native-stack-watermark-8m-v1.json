@@ -1,0 +1,18 @@
+{
+  "ancestor_sha256": "799cd0fd30dfc65797c75089a1c7ea89525792029c9c1019cd8a81b2b1caad4f",
+  "ancestor_source": "evaluation/kemkit/runner.c",
+  "boundary": "Fresh honest fixture over an anonymous pipe; no saved private data; process RSS and instrumented timing are not used as native resource values",
+  "change": "Only the guarded stack capacity changes, from 1 MiB to 8 MiB",
+  "id": "native-stack-watermark-8m-v1",
+  "instrument_sha256": "06a3bf01f161b1d5dbf8ae94445a9b2f4141e45eaeba72b851bca450893ffa13",
+  "instrument_source": "instruments/stack8m/runner.c",
+  "limitations": [
+    "Reserved but unwritten stack and canary collisions can be missed",
+    "This is an observed stack watermark, not a worst-case proof or total RAM",
+    "The larger stack capacity changes the probe profile; original 1 MiB failures remain recorded"
+  ],
+  "quantity": "Maximum observed overwritten stack extent in a guarded 8 MiB probe thread",
+  "scope": "Complete serialized operation plus probe/thread frames; fixed context initialization and caller buffers live outside the probe stack",
+  "stack_capacity_bytes": 8388608,
+  "unit": "bytes"
+}
