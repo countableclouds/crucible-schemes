@@ -7,9 +7,10 @@ from . import catalogue as c
 from .materialize import prepare
 
 
-def run(definition, config, output, dependency, *, workers=5, warmups=25, trials=200, memory_trials=5):
-    sys.path.insert(0,str(c.ROOT/"evaluation"))
-    from kemkit import contract,native,receipts
+def run(definition, config, output, dependency, *, workers=5, warmups=3, trials=20, memory_trials=5,
+        profile="serialized-native-honest-v2"):
+    from .runners import kit
+    contract,native,receipts=kit(profile)
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
     prepared=prepare(definition,config,out/"package")
     dep=c.read(dependency)

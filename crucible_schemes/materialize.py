@@ -6,21 +6,9 @@ import sys
 from . import catalogue as c
 
 
-def prepare(definition, config, output):
+def native_parameters(definition, config):
     base = c.ROOT/f"schemes/{definition['scheme']}/constructions/{definition['release']}"
     backend = c.read(base/"backend.json")
-    if backend["status"] != "native-adapter":
-        raise ValueError(backend["reason"])
-    sizes = config["sizes"]
-    if any(type(sizes.get(x)) is not int for x in ("public_key", "private_key", "ciphertext", "shared_secret")):
-        raise ValueError("Complete all serialized encodings before native measurement")
-    if config["setup"].get("kind") not in ("none", "fixed-built-in") or config["setup"].get("delivery_bytes") != 0:
-        raise ValueError("Separate or unspecified setup requires an explicit protocol-native-v1 package")
-    if config.get("private_key_representation", "unspecified") == "unspecified":
-        raise ValueError("Define the serialized private-key representation before native measurement")
-    source = c.local_file(c.ROOT, backend["adapter"])
-    output = Path(output).resolve(); output.mkdir(parents=True, exist_ok=False)
-    shutil.copyfile(source, output/"adapter.c")
     parameters = {}
     if backend["kind"] == "oqs": parameters["algorithm"] = config["parameters"].get("parameter_set",backend.get("algorithm"))
     elif backend["kind"] == "dhkem-x25519":
@@ -33,6 +21,25 @@ def prepare(definition, config, output):
     elif backend["kind"] in ("native", "frodo-research", "module-research", "rsa-research", "dh-research", "code-research"):
         parameters = {k:v for k,v in config["parameters"].items() if type(v) in (int,str,bool)}
     else: raise ValueError("Unsupported materialization backend")
+    return parameters
+
+
+def prepare(definition, config, output):
+    base = c.ROOT/f"schemes/{definition['scheme']}/constructions/{definition['release']}"
+    backend = c.read(base/"backend.json")
+    if backend["status"] != "native-adapter":
+        raise ValueError(backend["reason"])
+    sizes = config["sizes"]
+    if any(type(sizes.get(x)) is not int for x in ("public_key", "private_key", "ciphertext", "shared_secret")):
+        raise ValueError("Complete all serialized encodings before native measurement")
+    if config["setup"].get("kind") not in ("none", "fixed-built-in") or config["setup"].get("delivery_bytes") != 0:
+        raise ValueError("Separate or unspecified setup requires an explicit protocol-native-v1 package")
+    if config.get("private_key_representation", "unspecified") == "unspecified":
+        raise ValueError("Define the serialized private-key representation before native measurement")
+    parameters = native_parameters(definition, config)
+    source = c.local_file(c.ROOT, backend["adapter"])
+    output = Path(output).resolve(); output.mkdir(parents=True, exist_ok=False)
+    shutil.copyfile(source, output/"adapter.c")
     spec = {"construction":definition["release"], "configuration":config["id"],
             "specification_sha256":definition["specification_sha256"], "parameters":config["parameters"],
             "private_key_representation":config["private_key_representation"],

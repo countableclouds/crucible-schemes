@@ -33,6 +33,18 @@ class MaterializationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "codecs differ"):
                 audit_package_binding(package, specification)
 
+    def test_unchanged_configuration_label_cannot_hide_other_native_parameters(self):
+        definition = c.construction("dhkem-x25519", "1")
+        row = definition["configurations"][0]
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "package"
+            prepare(definition, row, target)
+            from kemkit import contract
+            package = contract.load(target)
+            package["configurations"][0]["parameters"]["kem_id"] = 99
+            with self.assertRaisesRegex(ValueError, "Native parameters"):
+                audit_package_binding(package, c.read(target / "specification.txt"))
+
 
 if __name__ == "__main__":
     unittest.main()

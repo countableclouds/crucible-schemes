@@ -23,7 +23,8 @@ def main():
             else: s.add_argument("--output", type=Path, required=True)
             if name == "benchmark":
                 s.add_argument("--dependency",type=Path,required=True)
-                for key,value in (("workers",5),("warmups",25),("trials",200),("memory-trials",5)):
+                s.add_argument("--profile", choices=["serialized-native-honest-v1","serialized-native-honest-v2"], default="serialized-native-honest-v2")
+                for key,value in (("workers",5),("warmups",3),("trials",20),("memory-trials",5)):
                     s.add_argument("--"+key,type=int,default=value)
         if name == "stage-costs": s.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
@@ -53,7 +54,7 @@ def main():
                     result=prepare(d,config,a.output)
                 else:
                     from .benchmark import run
-                    result=run(d,config,a.output,a.dependency,workers=a.workers,warmups=a.warmups,trials=a.trials,memory_trials=a.memory_trials)
+                    result=run(d,config,a.output,a.dependency,workers=a.workers,warmups=a.warmups,trials=a.trials,memory_trials=a.memory_trials,profile=a.profile)
             else:
                 route = c.read(c.ROOT/f"schemes/{d['scheme']}/constructions/{d['release']}/stages.json")
                 result = {"route_sha256":c.digest(route), "construction":d["release"], "results":[c.costs(d, c.select(d, configuration=x["configuration"])) for x in route["stages"]]}

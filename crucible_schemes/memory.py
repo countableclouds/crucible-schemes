@@ -47,8 +47,9 @@ def collect(package_path,build_path,output,trials=2):
     tool=shutil.which("valgrind")
     if not tool:raise ValueError("Install Valgrind before selecting this profile")
     sys.path.insert(0,str(c.ROOT/"evaluation"))
-    from kemkit import contract,native,receipts
-    package=contract.load(package_path);build=c.read(build_path);receipts.build_record(build,package["package_id"],True)
+    from .runners import kit_for_build
+    build=c.read(build_path);contract,native,receipts=kit_for_build(build)
+    package=contract.load(package_path);receipts.build_record(build,package["package_id"],True)
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
     profile=c.read(c.ROOT/"profiles/linux-massif-worker-v1.json")
     rows=[]
@@ -90,7 +91,8 @@ def audit(path):
     if type(record["trials"]) is not int or not 1<=record["trials"]<=20:raise ValueError("Invalid memory sampling plan")
     if not record["configurations"] or len(set(record["configurations"]))!=len(record["configurations"]):raise ValueError("Invalid memory configuration list")
     sys.path.insert(0,str(c.ROOT/"evaluation"))
-    from kemkit import native,receipts
+    from .runners import kit_for_build
+    _,native,receipts=kit_for_build(record["build"])
     receipts.build_record(record["build"],record["package_id"],False)
     expected=[(config,op,n) for config in record["configurations"] for op in ("keygen","encapsulate","decapsulate") for n in range(record["trials"])]
     actual=[(x["configuration"],x["operation"],x["trial"]) for x in record["attempts"]]

@@ -48,6 +48,9 @@ def audit_package_binding(package, specification):
         raise ValueError("Three-operation package omits a separate setup boundary")
     if manifest["implementation"]["private_key_representation"] != selected["private_key_representation"]:
         raise ValueError("Private-key representation mismatch")
+    from .materialize import native_parameters
+    if c.canonical(package["configurations"][0]["parameters"]) != c.canonical(native_parameters(definition, selected)):
+        raise ValueError("Native parameters differ from the declared configuration")
     return selected
 
 
@@ -56,8 +59,8 @@ def audit_run(path,check_local_artifacts=False):
     if record["format"]!="crucible-benchmark-record-v1":raise ValueError("Unknown benchmark record")
     raw=bytes_from(path.parent/"receipt.json");receipt=json_from(path.parent/"receipt.json")
     if hashlib.sha256(raw).hexdigest()!=record["receipt_sha256"] or receipt["sha256"]!=record["payload_sha256"]:raise ValueError("Receipt identity mismatch")
-    sys.path.insert(0,str(c.ROOT/"evaluation"))
-    from kemkit import contract,receipts
+    from .runners import kit
+    contract,native,receipts=kit(receipt["profile"]["id"])
     summary=receipts.validate(receipt,check_local_artifacts)
     if summary!=record["summary"]:raise ValueError("Benchmark summary differs from raw receipt")
     if set(summary)!={record["configuration"]}:raise ValueError("Configuration identity mismatch")
@@ -66,6 +69,12 @@ def audit_run(path,check_local_artifacts=False):
     spec=c.read(path.parent/"package/specification.txt")
     if spec["configuration"]!=record["configuration"] or c.canonical(spec["parameters"])!=c.canonical(record["parameters"]):raise ValueError("Specification/configuration binding mismatch")
     selected=audit_package_binding(package,spec)
+    if hashlib.sha256(native.config_header(package).encode()).hexdigest() != receipt["build"]["config_table_sha256"]:
+        raise ValueError("Compiled parameter-table identity mismatch")
+    for dependency in receipt["build"]["dependency_evidence"]:
+        identity=dependency["record"].get("configuration")
+        if identity is not None and identity != selected["id"]:
+            raise ValueError("Dependency belongs to a different configuration")
     if (selected["id"]!=record["configuration"] or package["manifest"]["scheme"]["id"]!=record["scheme"]
             or package["manifest"]["scheme"]["revision"]!=record["release"]):raise ValueError("Construction specification mismatch")
     if check_local_artifacts and Path(receipt["build"]["binary"]).stat().st_size != record["executable_footprint"]["binary_file_bytes"]:
