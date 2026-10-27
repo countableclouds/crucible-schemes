@@ -1,0 +1,38 @@
+name: Reproduce Linux memory profile
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install memory instrument
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y valgrind cmake
+      - name: Retrieve hash-pinned public dependency
+        run: |
+          mkdir -p .local
+          curl --fail --location --retry 3 --output .local/liboqs.tar.gz https://codeload.github.com/open-quantum-safe/liboqs/tar.gz/5a1a854b0dc9f2141bdc771c555ee60c37950183
+          python3 scripts/build_liboqs.py --archive .local/liboqs.tar.gz --output .local/oqs
+      - name: Validate upstream known-answer vectors
+        run: python3 scripts/check_liboqs.py .local/oqs --output .local/library-kats.json
+      - name: Collect coherent heap and stack observations
+        run: python3 scripts/run_memory_pilot.py --dependency .local/oqs/artifact.json --output .local/memory-pilot
+      - name: Preserve evidence even when an attempt failed
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: linux-memory-pilot
+          path: |
+            .local/memory-pilot/**/memory/*
+            .local/memory-pilot/**/package/*
+            .local/memory-pilot/summary.json
+            .local/library-kats.json
+          if-no-files-found: warn
+          retention-days: 30

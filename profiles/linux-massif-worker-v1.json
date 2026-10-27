@@ -1,0 +1,17 @@
+{
+  "id": "linux-massif-worker-v1",
+  "quantity": "Observed peak of tracked heap payload plus estimated allocator overhead plus tracked stack, summed within the same snapshot",
+  "unit": "bytes",
+  "scope": "Complete lifetime of a fresh single-operation native worker, including library initialization, caller buffers, verification buffer, harness and cleanup",
+  "boundary": "The native rss worker receives an honest fixture through a private pipe; only numeric outcomes and Massif allocation records are saved",
+  "instrument": "Valgrind Massif; exact installed version and executable hash recorded",
+  "options": ["--tool=massif", "--stacks=yes", "--heap=yes", "--heap-admin=8", "--pages-as-heap=no", "--time-unit=B", "--peak-inaccuracy=0.0", "--detailed-freq=1", "--max-snapshots=1000"],
+  "limitations": [
+    "This is logical allocated memory, not physical resident RAM or a universal scheme requirement",
+    "Static data, code pages, direct mmap/custom allocations outside the tracked heap and retained allocator arenas are not fully covered",
+    "Allocator bookkeeping is estimated at eight bytes per live block; alignment is tracked by the instrument",
+    "Massif initializes main-stack accounting at zero; initial process stack is not fully counted",
+    "Recorded snapshots and deallocation-triggered peak tracking can miss a true peak; maximum observed is not a mathematical worst case",
+    "Instrumented execution time is never used as a native performance measurement"
+  ]
+}

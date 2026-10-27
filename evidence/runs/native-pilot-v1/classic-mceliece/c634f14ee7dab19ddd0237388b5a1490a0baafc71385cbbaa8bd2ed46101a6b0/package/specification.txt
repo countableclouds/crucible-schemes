@@ -1,0 +1,21 @@
+{
+  "configuration": "c634f14ee7dab19ddd0237388b5a1490a0baafc71385cbbaa8bd2ed46101a6b0",
+  "construction": "20221023-oqs016-v1",
+  "correctness": {
+    "claim": {
+      "argument": "The Goppa-code decoder corrects the prescribed fixed-weight honest error vector, and both parties apply the same specified hash transform.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "perfect",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "parameter_set": "Classic-McEliece-460896"
+  },
+  "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "67383a4ebe2954b85d65b2510736b25566aa9be572f219fde18d09e88feabece"
+}

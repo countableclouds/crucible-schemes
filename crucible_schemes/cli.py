@@ -10,27 +10,42 @@ def main():
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("validate")
     sub.add_parser("list")
-    for name in ("parameters", "costs", "stage-costs", "prepare"):
+    mem=sub.add_parser("memory");mem.add_argument("package");mem.add_argument("--build",required=True);mem.add_argument("--output",required=True);mem.add_argument("--trials",type=int,default=2)
+    aud=sub.add_parser("audit-memory");aud.add_argument("receipt")
+    for name in ("parameters", "costs", "stage-costs", "prepare", "benchmark"):
         s = sub.add_parser(name); s.add_argument("scheme"); s.add_argument("--release")
-        if name in ("costs", "prepare"):
+        if name in ("costs", "prepare", "benchmark"):
             g = s.add_mutually_exclusive_group(required=True)
             g.add_argument("--configuration"); g.add_argument("--parameters", type=Path)
             if name == "costs": s.add_argument("--exchanges", type=int, default=5)
             else: s.add_argument("--output", type=Path, required=True)
+            if name == "benchmark":
+                s.add_argument("--dependency",type=Path,required=True)
+                for key,value in (("workers",5),("warmups",25),("trials",200),("memory-trials",5)):
+                    s.add_argument("--"+key,type=int,default=value)
         if name == "stage-costs": s.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
     try:
         if a.command == "validate": result = c.validate_all()
         elif a.command == "list": result = c.read(c.ROOT/"catalogue.json")
+        elif a.command=="memory":
+            from .memory import collect
+            result=collect(a.package,a.build,a.output,a.trials)
+        elif a.command=="audit-memory":
+            from .memory import audit
+            result=audit(a.receipt)
         else:
             d = c.construction(a.scheme, a.release)
             if a.command == "parameters": result = [{k:x[k] for k in ("id", "alias", "parameters")} for x in d["configurations"]]
-            elif a.command in ("costs", "prepare"):
+            elif a.command in ("costs", "prepare", "benchmark"):
                 config=c.select(d, configuration=a.configuration, parameters=c.read(a.parameters) if a.parameters else None)
                 if a.command=="costs": result=c.costs(d,config,a.exchanges)
-                else:
+                elif a.command=="prepare":
                     from .materialize import prepare
                     result=prepare(d,config,a.output)
+                else:
+                    from .benchmark import run
+                    result=run(d,config,a.output,a.dependency,workers=a.workers,warmups=a.warmups,trials=a.trials,memory_trials=a.memory_trials)
             else:
                 route = c.read(c.ROOT/f"schemes/{d['scheme']}/constructions/{d['release']}/stages.json")
                 result = {"route_sha256":c.digest(route), "construction":d["release"], "results":[c.costs(d, c.select(d, configuration=x["configuration"])) for x in route["stages"]]}

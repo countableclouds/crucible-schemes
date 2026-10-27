@@ -25,3 +25,17 @@ Memory instrumentation can change timing. Collect performance in the normal
 build and memory in the instrumented build, connecting both to the same source
 and configuration while retaining separate build identities. Until coverage is
 complete, the working-RAM field remains missing and component views stay usable.
+
+The implemented `linux-massif-worker-v1` profile now measures heap and stack in
+the same execution. It reports the largest sum within a recorded snapshot, not
+the sum of independent component maxima. It includes the entire single-operation
+worker lifecycle. Use `python3 -m crucible_schemes memory PACKAGE --build BUILD
+--output NEW_DIRECTORY`, then `audit-memory NEW_DIRECTORY/memory.json`.
+
+This closes an instrumentation gap but does not manufacture an all-memory scalar:
+Massif's stack starts at zero, allocator overhead is partly estimated, static
+storage and direct mappings are not fully included, and observed peaks are not
+worst-case proofs. The profile file carries these limits into every receipt.
+Physical process RSS and executable footprint remain separate measurements.
+The manual documents these distinctions and snapshot limitations:
+https://valgrind.org/docs/manual/ms-manual.html

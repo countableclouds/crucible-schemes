@@ -1,0 +1,66 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"The published concatenated-code decoder can fail on rare honest error patterns. The service observes one honest agreement check without conditioning the challenge distribution on success.\", \"evidence_status\": \"Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.\", \"failure_bound\": \"Dated 2025-08-22 Table 5 claims <2^-128 / <2^-192 / <2^-256 for HQC-1/-3/-5. These are historical analytical claims, not revalidated guarantees; later specification revisions change the parameters and failure analysis.\", \"implementation_checks\": \"Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.\", \"kind\": \"statistical\", \"scope\": \"Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "0009b0d653d81e17da2973e9309a7f5a2b207dacba1c5d4749cdf05880180943",
+      "label": "hqc-20250822-oqs016-v1-hqc-5",
+      "parameters": {
+        "algorithm": "HQC-5"
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 14421,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 7333,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 7237,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Complete serialized pinned liboqs 0.16.0 operation",
+    "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "algorithm": {
+      "type": "string",
+      "values": [
+        "HQC-5"
+      ]
+    }
+  },
+  "scheme": {
+    "id": "hqc",
+    "name": "hqc / 20250822-oqs016-v1",
+    "revision": "20250822-oqs016-v1",
+    "specification": "specification.txt"
+  }
+}

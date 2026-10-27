@@ -1,0 +1,732 @@
+{
+  "adapter_checks": [
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "outcome": {
+        "exit_code": 0,
+        "status": "complete",
+        "wall_seconds": 0.002116458024829626
+      },
+      "result": {
+        "event": "adapter-check",
+        "status": 3
+      },
+      "trust": "adapter-reported"
+    }
+  ],
+  "build": {
+    "architecture": "arm64",
+    "binary": "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build/kem-runner",
+    "binary_sha256": "8aa466c9899a8aa649adef13edaa29706f8e45f56afa6f677b867b8f2f8c0402",
+    "commands": [
+      [
+        "cc",
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-MMD",
+        "-MF",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build/source-0.d",
+        "-MT",
+        "object",
+        "-I",
+        "/Users/aksharramkumar/git/crucible-schemes/evaluation/kemkit",
+        "-I",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build",
+        "-I",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-package",
+        "-I",
+        "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include",
+        "-c",
+        "/Users/aksharramkumar/git/crucible-schemes/evaluation/kemkit/runner.c",
+        "-o",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build/source-0.o"
+      ],
+      [
+        "cc",
+        "-std=c11",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-MMD",
+        "-MF",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build/source-1.d",
+        "-MT",
+        "object",
+        "-I",
+        "/Users/aksharramkumar/git/crucible-schemes/evaluation/kemkit",
+        "-I",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build",
+        "-I",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-package",
+        "-I",
+        "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include",
+        "-c",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-package/adapter.c",
+        "-o",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build/source-1.o"
+      ],
+      [
+        "cc",
+        "-pthread",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build/source-0.o",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build/source-1.o",
+        "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/lib/liboqs.a",
+        "-o",
+        "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build/kem-runner"
+      ]
+    ],
+    "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "compiler_dependencies": {
+      "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-build/config_table.h": "54d8344eb2bdf3f7c8d3becd3a403c124efa4f764e5d767fb18320b89f594ade",
+      "/Users/aksharramkumar/git/crucible-schemes/.local/frodo640-package/adapter.c": "3016e252fe6e06953b20ca64f2bb557a43bbbda48dac1f7f745894a2b4ae3618",
+      "/Users/aksharramkumar/git/crucible-schemes/evaluation/kemkit/ce_kem.h": "7dcf514c1aefdbdc20cba8eddf203c8ba7e757e0a408af0fa05f301d7009c6ac",
+      "/Users/aksharramkumar/git/crucible-schemes/evaluation/kemkit/runner.c": "799cd0fd30dfc65797c75089a1c7ea89525792029c9c1019cd8a81b2b1caad4f",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/aes_ops.h": "d956af1540dd44db8450a4d1e2e81c2130bc96539f749deb61daf3a23afb94b0",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/common.h": "b6340af7d9a36c2be20b8c300a20ea39b7abfe95e6fa67129fbe1a59b2cc4027",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/kem.h": "9ad7af3e2ea7375d86b19f30d38575898295d34aab9be73441b110a6701d3b2a",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/kem_ml_kem.h": "f817b1342868d07d8b43a7c22ed282708b5af38943cc9becd2bd00ab7230a1fb",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/oqs.h": "e30ddec1ebde02891ab9a25d567f0ffca4b9e07ee8b89ab44bb27737b4f10a8a",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/oqsconfig.h": "f985296e3903df0c4b9796c770321afef4c197b80a28017308c56442e844e050",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/rand.h": "e38e720b1680d51f6f87b9a2985b97e1530b476cc5f9c68dc62e4d7682915457",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/sha2_ops.h": "1ae19feb318f6ade47ef8558299484798cbf413fca29cc164a26162dcce3d78b",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/sha3_ops.h": "f59ea832f559630c381d8fb0f2243b7f435f66c6539e9af3a828bf53f67d5e53",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/sha3x4_ops.h": "407af0a256131cb7875bd04e25897b9205ff9c2ff20968814abfde9aff909655",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/sig.h": "9d0117a246f97f79e3d76c5d6527a2a560c65addb8b82cd3712687db7717b8b9",
+      "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include/oqs/sig_stfl.h": "910977e30eb84f5935d6e12cdc54cf57ec041d75fd5b8aca528682d4030bfe6c"
+    },
+    "config_table_sha256": "54d8344eb2bdf3f7c8d3becd3a403c124efa4f764e5d767fb18320b89f594ade",
+    "dependency_evidence": [
+      {
+        "file_sha256": "519730c7a6ce784b30f7f58316f219d066979ab46e0a88be94eea17bdee66d23",
+        "record": {
+          "allocator_import_audit": "not-applicable",
+          "architecture": "arm64",
+          "binary_sha256": "1ac03c4ed195738ae0819ca460b4411b68db26d401d096d6db4acad82a76abbb",
+          "build_id": "e36e502441449ddd34fabbeb092e0ae4d38683cb9bfd077b569e510cf3485d36",
+          "builder_sha256": "b7c808873f1e609f9fdc84516be8213f8d79828162104904818c01c5f4f3ef20",
+          "cmake_options": [
+            "-DBUILD_SHARED_LIBS=OFF",
+            "-DOQS_USE_OPENSSL=OFF",
+            "-DOQS_BUILD_ONLY_LIB=OFF",
+            "-DOQS_DIST_BUILD=OFF",
+            "-DOQS_OPT_TARGET=generic",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+            "-DCMAKE_C_FLAGS_RELEASE=-O3 -DNDEBUG",
+            "-DOQS_MINIMAL_BUILD=KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024"
+          ],
+          "compile_commands_sha256": "8e535400f78ea4d52f35b5c9eb2c70bf439a24660213824f1bffb7c6ea992a87",
+          "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+          "config_sha256": "f985296e3903df0c4b9796c770321afef4c197b80a28017308c56442e844e050",
+          "driver_command": [
+            "cc",
+            "-std=c11",
+            "-O3",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pthread",
+            "-I",
+            "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/include",
+            "/Users/aksharramkumar/git/towards-new-crypto/prototypes/evaluation/native_driver.c",
+            "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/lib/liboqs.a",
+            "-o",
+            "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/drivers/e36e502441449ddd34fabbeb092e0ae4d38683cb9bfd077b569e510cf3485d36/evaluation-driver"
+          ],
+          "driver_sha256": "91a538da5e084e15d4fdb5fe4325fb0092fc6e0717efe8ed99e7e3d80b873461",
+          "format": "crucible-native-evaluation-build-draft-1",
+          "kind": "native",
+          "library_sha256": "3f23f4778ac54c52fdef2b026d81c63a07422228db38d0f42e9a476ffaec6f64",
+          "sdk_version": "13.3",
+          "self_test": {
+            "event": "self-test",
+            "heap_peak_delta": 192,
+            "stack_control_bytes": 112,
+            "stack_probe_bytes": 16504
+          },
+          "source_archive_sha256": "83c6e6cff490638312e1e20ed5de593fb5d7bfab162235f6238f519d6a1feafb",
+          "source_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+          "system": "Darwin",
+          "upstream_kats": {
+            "ML-KEM-1024": "f580d851e5fb27e6876e5e203fa18be4cdbfd49e05d48fec3d3992c8f43a13e6",
+            "ML-KEM-512": "c70041a761e01cd6426fa60e9fd6a4412c2be817386c8d0f3334898082512782",
+            "ML-KEM-768": "5352539586b6c3df58be6158a6250aeff402bd73060b0a3de68850ac074c17c3"
+          }
+        },
+        "verification": "Supplied provenance record matches linked library hash; not independent build attestation"
+      }
+    ],
+    "format": "crucible-kem-build-draft-1",
+    "kit_sources": [
+      {
+        "path": "__init__.py",
+        "sha256": "e54bb7545c2f580bacc1aee33c70de34f27b4e835b04f70e00e96c5826fc98e8"
+      },
+      {
+        "path": "contract.py",
+        "sha256": "3476a195d43cddf0c1873dd0a7517a319db514f7287fc2472945a818021f570f"
+      },
+      {
+        "path": "native.py",
+        "sha256": "b8422cb08c45d5cde42748e2736b0b155016cf464b682f8b3376790d1f35064f"
+      },
+      {
+        "path": "observations.py",
+        "sha256": "65fdff73c08ec482d2a2d57b9d5ffe00081ec8a9d272783f0907327b6067d874"
+      },
+      {
+        "path": "receipts.py",
+        "sha256": "d85ef6d655495cd96c13ca527e7f48ecfa58f75ae5c6b93029f6d799460f2fb4"
+      },
+      {
+        "path": "report.py",
+        "sha256": "a0c1ac4d6554ffae7c4a21c4a7c0fc01201bd3f57f353e48108dbaaa3a04d18b"
+      },
+      {
+        "path": "scaffold.py",
+        "sha256": "412973c2f846d14b05ed066f80372ead64882984e8d61dd7243e24deb09d41cf"
+      },
+      {
+        "path": "runner.c",
+        "sha256": "799cd0fd30dfc65797c75089a1c7ea89525792029c9c1019cd8a81b2b1caad4f"
+      },
+      {
+        "path": "ce_kem.h",
+        "sha256": "7dcf514c1aefdbdc20cba8eddf203c8ba7e757e0a408af0fa05f301d7009c6ac"
+      },
+      {
+        "path": "profile.json",
+        "sha256": "7b8ffff5bd2de3ddf4dba483f3580fc941e5397413533b1cdaa45515c2967039"
+      }
+    ],
+    "libraries": [
+      {
+        "path": "/Users/aksharramkumar/git/towards-new-crypto/.local/evaluation-native/libraries/789d2b903f737a2e4504fee088d128eb241a21b10ee9ebf8d9f194aee935e462/lib/liboqs.a",
+        "sha256": "3f23f4778ac54c52fdef2b026d81c63a07422228db38d0f42e9a476ffaec6f64"
+      }
+    ],
+    "os": "Darwin",
+    "package_id": "a35b3a1aa974b6f1588bb7ab06e91ec6db7aa80b3205e92943b49ed5e183588a",
+    "probe_check": {
+      "event": "probe-check",
+      "stack_control_bytes": 80,
+      "stack_probe_bytes": 16504
+    },
+    "sdk": "13.3",
+    "sha256": "4b10b4c25ce8f4a7ee6218a3496fef93b9bdc47b6e9a0f8bc5ddf34d8ce194fb"
+  },
+  "environment": {
+    "architecture": "arm64",
+    "background_load": "not isolated",
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "cpu": "unavailable",
+    "cpu_affinity": "not pinned",
+    "frequency_control": "OS managed; not fixed",
+    "hardware": {},
+    "identified": false,
+    "os": "Darwin",
+    "os_release": "25.5.0",
+    "threads": 1
+  },
+  "finished_at": "2026-10-27T02:26:27.368544+00:00",
+  "fixture_attempts": [
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "operation": "keygen",
+      "outcome": {
+        "exit_code": 70,
+        "status": "error",
+        "wall_seconds": 0.0016493750736117363
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "operation": "keygen",
+      "outcome": {
+        "exit_code": 70,
+        "status": "error",
+        "wall_seconds": 0.00188362505286932
+      },
+      "trial": 1
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "operation": "encapsulate",
+      "outcome": {
+        "exit_code": 70,
+        "status": "error",
+        "wall_seconds": 0.0018952909158542752
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "operation": "encapsulate",
+      "outcome": {
+        "exit_code": 70,
+        "status": "error",
+        "wall_seconds": 0.001994917052797973
+      },
+      "trial": 1
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "operation": "decapsulate",
+      "outcome": {
+        "exit_code": 70,
+        "status": "error",
+        "wall_seconds": 0.0018552499823272228
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "operation": "decapsulate",
+      "outcome": {
+        "exit_code": 70,
+        "status": "error",
+        "wall_seconds": 0.0020200000144541264
+      },
+      "trial": 1
+    }
+  ],
+  "format": "crucible-kem-run-draft-1",
+  "memory_attempts": [
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss-baseline",
+      "operation": "keygen",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss",
+      "operation": "keygen",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "stack",
+      "operation": "keygen",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss-baseline",
+      "operation": "keygen",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 1
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss",
+      "operation": "keygen",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 1
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "stack",
+      "operation": "keygen",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 1
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss-baseline",
+      "operation": "encapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss",
+      "operation": "encapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "stack",
+      "operation": "encapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss-baseline",
+      "operation": "encapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 1
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss",
+      "operation": "encapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 1
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "stack",
+      "operation": "encapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 1
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss-baseline",
+      "operation": "decapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss",
+      "operation": "decapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "stack",
+      "operation": "decapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss-baseline",
+      "operation": "decapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 1
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "rss",
+      "operation": "decapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 1
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "method": "stack",
+      "operation": "decapsulate",
+      "outcome": {
+        "exit_code": null,
+        "status": "not-run",
+        "wall_seconds": 0.0
+      },
+      "trial": 1
+    }
+  ],
+  "package": {
+    "configurations": [
+      {
+        "id": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+        "label": "frodokem-salted-oqs016-v1-frodokem-640-shake",
+        "lengths": {
+          "ciphertext": {
+            "capacity": 9752,
+            "exact": 9752,
+            "kind": "fixed",
+            "maximum": 9752,
+            "minimum": 9752
+          },
+          "private_key": {
+            "capacity": 19888,
+            "exact": 19888,
+            "kind": "fixed",
+            "maximum": 19888,
+            "minimum": 19888
+          },
+          "public_key": {
+            "capacity": 9616,
+            "exact": 9616,
+            "kind": "fixed",
+            "maximum": 9616,
+            "minimum": 9616
+          },
+          "shared_secret": {
+            "capacity": 16,
+            "exact": 16,
+            "kind": "fixed",
+            "maximum": 16,
+            "minimum": 16
+          }
+        },
+        "parameters": {
+          "algorithm": "FrodoKEM-640-SHAKE"
+        },
+        "parameters_sha256": "b9bf028402bfde7a64b9409a60bacbb900c847850d671152bac1ff6d7e5b34d0",
+        "runnable_lengths": true
+      }
+    ],
+    "inventory": [
+      {
+        "bytes": 2247,
+        "path": "adapter.c",
+        "sha256": "3016e252fe6e06953b20ca64f2bb557a43bbbda48dac1f7f745894a2b4ae3618"
+      },
+      {
+        "bytes": 2864,
+        "path": "scheme.json",
+        "sha256": "c17db79e996f8b6b75688a4e1d59bc94852060c0bad4ff35a6023b49f31f4a8a"
+      },
+      {
+        "bytes": 1560,
+        "path": "specification.txt",
+        "sha256": "6a9b860e3d290854263671fa4fed1c4d60818ace766736b7faca8e4ccefc7836"
+      }
+    ],
+    "manifest": {
+      "claims": {
+        "assumptions": "See exact construction specification and its scoped claims",
+        "correctness": "{\"claim\": {\"argument\": \"Honest agreement depends on the sampled error staying within the reconciliation bounds. Salt changes the multi-ciphertext construction; it does not make correctness perfect.\", \"evidence_status\": \"Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.\", \"failure_bound\": \"Published estimates for dimensions 640/976/1344: approximately 2^-138.7 / 2^-199.6 / 2^-252.5; analytical estimates, not empirically measured here.\", \"implementation_checks\": \"Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.\", \"kind\": \"statistical\", \"scope\": \"Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+        "security": "Not assessed by this resource pipeline",
+        "side_channels": "Not independently assessed by this runner"
+      },
+      "configurations": [
+        {
+          "id": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+          "label": "frodokem-salted-oqs016-v1-frodokem-640-shake",
+          "parameters": {
+            "algorithm": "FrodoKEM-640-SHAKE"
+          }
+        }
+      ],
+      "encodings": {
+        "ciphertext": {
+          "bytes": 9752,
+          "kind": "fixed"
+        },
+        "private_key": {
+          "bytes": 19888,
+          "kind": "fixed"
+        },
+        "public_key": {
+          "bytes": 9616,
+          "kind": "fixed"
+        },
+        "shared_secret": {
+          "bytes": 16,
+          "kind": "fixed"
+        }
+      },
+      "evidence": {
+        "analysis": [],
+        "known_answer_tests": []
+      },
+      "format": "crucible-kem-package-draft-1",
+      "implementation": {
+        "adapter": "adapter.c",
+        "label": "Complete serialized pinned liboqs 0.16.0 operation",
+        "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+        "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+        "setup": {
+          "artifacts": [],
+          "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+          "kind": "none"
+        },
+        "sources": []
+      },
+      "parameter_domain": {
+        "algorithm": {
+          "type": "string",
+          "values": [
+            "FrodoKEM-640-SHAKE"
+          ]
+        }
+      },
+      "scheme": {
+        "id": "frodokem",
+        "name": "frodokem / salted-oqs016-v1",
+        "revision": "salted-oqs016-v1",
+        "specification": "specification.txt"
+      }
+    },
+    "manifest_source": "{\n  \"claims\": {\n    \"assumptions\": \"See exact construction specification and its scoped claims\",\n    \"correctness\": \"{\\\"claim\\\": {\\\"argument\\\": \\\"Honest agreement depends on the sampled error staying within the reconciliation bounds. Salt changes the multi-ciphertext construction; it does not make correctness perfect.\\\", \\\"evidence_status\\\": \\\"Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.\\\", \\\"failure_bound\\\": \\\"Published estimates for dimensions 640/976/1344: approximately 2^-138.7 / 2^-199.6 / 2^-252.5; analytical estimates, not empirically measured here.\\\", \\\"implementation_checks\\\": \\\"Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.\\\", \\\"kind\\\": \\\"statistical\\\", \\\"scope\\\": \\\"Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound.\\\"}, \\\"status\\\": \\\"imported-claim-not-new-verification\\\"}\",\n    \"security\": \"Not assessed by this resource pipeline\",\n    \"side_channels\": \"Not independently assessed by this runner\"\n  },\n  \"configurations\": [\n    {\n      \"id\": \"e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55\",\n      \"label\": \"frodokem-salted-oqs016-v1-frodokem-640-shake\",\n      \"parameters\": {\n        \"algorithm\": \"FrodoKEM-640-SHAKE\"\n      }\n    }\n  ],\n  \"encodings\": {\n    \"ciphertext\": {\n      \"bytes\": 9752,\n      \"kind\": \"fixed\"\n    },\n    \"private_key\": {\n      \"bytes\": 19888,\n      \"kind\": \"fixed\"\n    },\n    \"public_key\": {\n      \"bytes\": 9616,\n      \"kind\": \"fixed\"\n    },\n    \"shared_secret\": {\n      \"bytes\": 16,\n      \"kind\": \"fixed\"\n    }\n  },\n  \"evidence\": {\n    \"analysis\": [],\n    \"known_answer_tests\": []\n  },\n  \"format\": \"crucible-kem-package-draft-1\",\n  \"implementation\": {\n    \"adapter\": \"adapter.c\",\n    \"label\": \"Complete serialized pinned liboqs 0.16.0 operation\",\n    \"private_key_representation\": \"Pinned liboqs 0.16.0 complete serialized decapsulation key\",\n    \"randomness\": \"Native cryptographic RNG; complete generation inside each timed operation\",\n    \"setup\": {\n      \"artifacts\": [],\n      \"description\": \"Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.\",\n      \"kind\": \"none\"\n    },\n    \"sources\": []\n  },\n  \"parameter_domain\": {\n    \"algorithm\": {\n      \"type\": \"string\",\n      \"values\": [\n        \"FrodoKEM-640-SHAKE\"\n      ]\n    }\n  },\n  \"scheme\": {\n    \"id\": \"frodokem\",\n    \"name\": \"frodokem / salted-oqs016-v1\",\n    \"revision\": \"salted-oqs016-v1\",\n    \"specification\": \"specification.txt\"\n  }\n}\n",
+    "native_supported": true,
+    "package_id": "a35b3a1aa974b6f1588bb7ab06e91ec6db7aa80b3205e92943b49ed5e183588a",
+    "setup_artifacts": []
+  },
+  "profile": {
+    "clock": "CLOCK_MONOTONIC_RAW; clock resolution and minimum positive clock-pair interval retained, no subtraction",
+    "compatibility": "Compare only matched profile, environment, sampling, workload and encoding semantics. Source/build identity remains explicit.",
+    "failures": "All planned calls retain outcomes. Dependent calls after failure are not-run. No complete-series number from successful-only samples.",
+    "format": "crucible-evaluation-profile-draft-1",
+    "id": "serialized-native-honest-v1",
+    "implementation": "Single-thread native adapter with serialized public/private/ciphertext inputs and byte outputs",
+    "limits": {
+      "core_dumps": "disabled",
+      "per_buffer_bytes": 67108864,
+      "worker_timeout_seconds": 30
+    },
+    "memory": {
+      "fixture": "Constructed in another worker, transferred only through anonymous pipes, never persisted",
+      "heap": "Not supplied by this generic collector; library-specific probes are separate evidence",
+      "process_rss": "Uninstrumented fresh-worker lifetime RSS high-water mark through one operation, including initialization and declared I/O capacities",
+      "rss_baseline": "Matching fresh worker and inputs without the operation, reported alongside, never subtracted",
+      "stack": "Guarded 1 MiB thread stack; deepest overwritten canary byte after the operation, including runtime/probe frames; misses reserved unwritten space and canary collisions",
+      "total_working_ram": "Not supplied; neither RSS nor stack is substituted for total algorithm working RAM"
+    },
+    "not_timed": [
+      "process creation",
+      "ce_open library/global initialization",
+      "runner I/O buffer allocation",
+      "post-call lengths and honest-agreement checks"
+    ],
+    "platforms": [
+      "Darwin",
+      "Linux"
+    ],
+    "sampling_defaults": {
+      "measured_trials_per_worker": 200,
+      "memory_trials": 5,
+      "warmups_per_worker": 25,
+      "workers": 5
+    },
+    "state": "No prepared per-key object may survive a call; fixed public setup/library caches must be declared",
+    "statistics": "Arithmetic mean, median, inclusive sample quartiles and sample min/max; not confidence intervals or tail guarantees",
+    "timed": [
+      "complete adapter operation",
+      "sampling and RNG calls",
+      "validation and import",
+      "KDFs",
+      "internal allocations",
+      "serialization",
+      "temporary per-operation state cleanup"
+    ],
+    "trust": "Local execution, not a sandbox for hostile submissions, host attestation, side-channel review, NIST platform compliance or security certification",
+    "workload": "Fresh key per trial, followed by one honest encapsulation and decapsulation; first exchange and warmups retained separately"
+  },
+  "profile_sha256": "7b8ffff5bd2de3ddf4dba483f3580fc941e5397413533b1cdaa45515c2967039",
+  "sampling": {
+    "memory_trials": 2,
+    "trials": 3,
+    "warmups": 1,
+    "workers": 2
+  },
+  "sha256": "43510512431e7f8df5b6751a526478e99d67bfd96102ec71ed1d204f209fd845",
+  "started_at": "2026-10-27T02:26:27.347018+00:00",
+  "timing_attempts": [
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "outcome": {
+        "exit_code": 70,
+        "output_error": "Invalid or incomplete numeric event stream; unrecognized output not retained",
+        "status": "error",
+        "wall_seconds": 0.0020353340078145266
+      },
+      "run": 0
+    },
+    {
+      "configuration": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "events": [],
+      "outcome": {
+        "exit_code": 70,
+        "output_error": "Invalid or incomplete numeric event stream; unrecognized output not retained",
+        "status": "error",
+        "wall_seconds": 0.0018522500758990645
+      },
+      "run": 1
+    }
+  ]
+}

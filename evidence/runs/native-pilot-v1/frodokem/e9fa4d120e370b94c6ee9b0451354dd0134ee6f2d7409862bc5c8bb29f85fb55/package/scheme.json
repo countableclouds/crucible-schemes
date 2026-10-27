@@ -1,0 +1,66 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"Honest agreement depends on the sampled error staying within the reconciliation bounds. Salt changes the multi-ciphertext construction; it does not make correctness perfect.\", \"evidence_status\": \"Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.\", \"failure_bound\": \"Published estimates for dimensions 640/976/1344: approximately 2^-138.7 / 2^-199.6 / 2^-252.5; analytical estimates, not empirically measured here.\", \"implementation_checks\": \"Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.\", \"kind\": \"statistical\", \"scope\": \"Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "label": "frodokem-salted-oqs016-v1-frodokem-640-shake",
+      "parameters": {
+        "algorithm": "FrodoKEM-640-SHAKE"
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 9752,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 19888,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 9616,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 16,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Complete serialized pinned liboqs 0.16.0 operation",
+    "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "algorithm": {
+      "type": "string",
+      "values": [
+        "FrodoKEM-640-SHAKE"
+      ]
+    }
+  },
+  "scheme": {
+    "id": "frodokem",
+    "name": "frodokem / salted-oqs016-v1",
+    "revision": "salted-oqs016-v1",
+    "specification": "specification.txt"
+  }
+}

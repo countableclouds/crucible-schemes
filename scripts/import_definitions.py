@@ -46,7 +46,10 @@ def main():
                 sizes = {name: enc.get(name+"_bytes") for name in ("public_key", "ciphertext", "shared_secret")}
                 sizes["private_key"] = None
                 codec = "Private-key serialization not specified by this imported manifest"
-                if scheme == "frodokem" and version == "anchor-research-v3":
+                if scheme == "teaching-dh-kem":
+                    sizes["private_key"] = (int(params["exponent_upper_bound"],16).bit_length()+7)//8
+                    codec = "Evaluation codec v1: x in [1,M] as ceil(bit_length(M)/8) big-endian bytes; the configuration is supplied separately"
+                elif scheme == "frodokem" and version == "anchor-research-v3":
                     sizes["private_key"] = 48 + 31*params["n"]; codec = "Existing serialized fallback || pk || S (uint16le) || H(pk)"
                 elif scheme == "ml-kem" and version == "compressed-research-v4":
                     sizes["private_key"] = 3*params["n"]*params["rank"] + 96; codec = "Existing serialized PKE secret || pk || H(pk) || fallback"

@@ -1,0 +1,27 @@
+name: Validate packages and evidence
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate declarations and parameter identities
+        run: python3 -m crucible_schemes validate
+      - name: Test shared package logic
+        run: python3 -m unittest discover -s tests -q
+      - name: Test frozen runner with plumbing fixtures
+        working-directory: evaluation
+        run: python3 -m unittest test_kit test_protocol -q
+      - name: Audit preserved numeric receipts without running scheme code
+        run: |
+          python3 evaluation/kit.py audit evaluation/evidence/kit-mlkem-apple-m5-v1.json
+          python3 evaluation/kit.py audit evaluation/evidence/kit-dhkem-apple-m5-v1.json
+          python3 evaluation/protocol.py audit evaluation/evidence/protocol-mlkem-apple-m5-v1.json
+          python3 evaluation/protocol.py audit evaluation/evidence/protocol-dhkem-apple-m5-v1.json
