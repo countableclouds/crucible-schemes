@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit evidence and export parameter-indexed resource records for the website."""
 from collections import defaultdict
+from copy import deepcopy
 from functools import lru_cache
 import hashlib
 import json
@@ -40,6 +41,20 @@ def portable(value):
     return value
 
 
+def comparison_environment(environment):
+    """A sampled clock speed is an observation, not a different machine policy.
+
+    Keep CPU identity, architecture, OS, affinity and frequency-control policy.
+    The untouched environment remains in every raw receipt; snapshots are also
+    exposed separately in the graph projection.
+    """
+    profile=deepcopy(environment)
+    observed={}
+    if "cpu MHz" in profile.get("hardware",{}):
+        observed["cpu_mhz_snapshot"]=profile["hardware"].pop("cpu MHz")
+    return profile,observed
+
+
 def build(output, *, selections=None, evidence_root=None, link_root=None, metadata=None):
     """Read-only audit and projection for a catalogue or one evaluation bundle.
 
@@ -76,7 +91,8 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
             "implementations":[c.digest(s) for s in snapshots.values()]}
     for path in sorted((evidence_root/"runs").rglob("record.json")):
         check=audit_run(path);record=c.read(path);receipt=json_from(path.parent/"receipt.json")
-        ref=str(path.relative_to(link_root));comparison={"method":receipt["profile"],"environment":receipt["environment"],"sampling":receipt["sampling"],"compiler":receipt["build"]["compiler"]}
+        environment,observed= comparison_environment(receipt["environment"])
+        ref=str(path.relative_to(link_root));comparison={"method":receipt["profile"],"environment":environment,"sampling":receipt["sampling"],"compiler":receipt["build"]["compiler"]}
         context=platform_context(path.parent,evidence_root,link_root)
         if context is not None:comparison["platform_context"]=context
         contract,native,_=kit(receipt["profile"]["id"])
@@ -96,6 +112,7 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
             "memory_components":record["summary"][record["configuration"]]["memory"],"executable_footprint":record["executable_footprint"],
             "verification":record["verification"],"conformance":record["conformance"]})
         runs.append({"path":ref,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),**check})
+        if observed:timings[record["configuration"]][-1]["environment_observations"]=observed
     paths=list(evidence_root.rglob("memory.json"))+list(evidence_root.rglob("memory.json.gz"))
     for path in sorted(paths):
         audit_memory(path);record=json_from(path)
@@ -110,21 +127,25 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
             by_op={op:{"planned":record["trials"],"measured":sum(x["status"]=="measured" for x in rows if x["operation"]==op),
                        "max_observed_bytes":max((x["summary"]["observed_peak_bytes"] for x in rows if x["operation"]==op and x["status"]=="measured"),default=None)} for op in ("keygen","encapsulate","decapsulate")}
             context=platform_context(path.parent,evidence_root,link_root)
-            comparison={"profile":record["profile"],"environment":record["environment"],"instrument":record["instrument"],"compiler":record["build"]["compiler"],"trials":record["trials"],"platform_context":context}
-            memory[config].append({"record":str(path.relative_to(link_root)),"profile":record["profile"],"environment":record["environment"],
+            environment,observed=comparison_environment(record["environment"])
+            comparison={"profile":record["profile"],"environment":environment,"instrument":record["instrument"],"compiler":record["build"]["compiler"],"trials":record["trials"],"platform_context":context}
+            memory[config].append({"record":str(path.relative_to(link_root)),"profile":record["profile"],"environment":environment,
                 "instrument":record["instrument"],"comparison_profile":c.digest(comparison),"platform_context":context,
                 "compiler":record["build"]["compiler"],"trials":record["trials"],"operations":by_op,
                 "implementation":implementation,"build_sha256":record["build"]["sha256"],"package_id":record["package_id"]})
+            if observed:memory[config][-1]["environment_observations"]=observed
     for path in sorted(list(evidence_root.rglob("stack.json"))+list(evidence_root.rglob("stack.json.gz"))):
         checked=audit_stack(path);record=json_from(path)
         package=contract.load(path.parent.parent/"package")
         implementation=implementation_of(package,c.construction(package["manifest"]["scheme"]["id"],package["manifest"]["scheme"]["revision"]))
         context=platform_context(path.parent,evidence_root,link_root)
-        comparison={"profile":record["profile"],"environment":record["environment"],"trials":record["trials"],"compiler":record["build"]["base_build"]["compiler"],"platform_context":context}
-        stacks[record["configurations"][0]].append({"record":str(path.relative_to(link_root)),"profile":record["profile"],"environment":record["environment"],
+        environment,observed=comparison_environment(record["environment"])
+        comparison={"profile":record["profile"],"environment":environment,"trials":record["trials"],"compiler":record["build"]["base_build"]["compiler"],"platform_context":context}
+        stacks[record["configurations"][0]].append({"record":str(path.relative_to(link_root)),"profile":record["profile"],"environment":environment,
             "comparison_profile":c.digest(comparison),"operations":checked["operations"],"trials":record["trials"],
             "compiler":record["build"]["base_build"]["compiler"],"platform_context":context,
             "implementation":implementation,"build_sha256":record["build"]["base_build"]["sha256"],"package_id":record["package_id"]})
+        if observed:stacks[record["configurations"][0]][-1]["environment_observations"]=observed
     rows=[];table=[]
     for item in coverage:
         selection=by_construction[item["scheme"],item["release"]];d=selection["definition"];observed=0;mem=0;mem_attempted=0;standard=0;rss=0;stack_count=0
@@ -143,6 +164,7 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
         table.append({**item,"native_configurations_measured":observed,"standard_native_configurations_measured":standard,
             "rss_configurations_measured":rss,"wide_stack_configurations_measured":stack_count,"massif_configurations_attempted":mem_attempted,"massif_configurations_measured":mem})
     export={"format":"crucible-resource-catalogue-v1","integer_encoding":"Integers beyond 2^53-1 are objects with type=integer and exact decimal text",
+        "comparison_profile_policy":"recorded-environment-v2: instantaneous cpu MHz is retained as an observation; CPU identity and frequency-control policy remain in the comparison identity",
         "coverage":table,"configurations":rows,"native_runs":runs,"implementations":implementations,"implementation_catalogue":implementation_catalogue,
         "limitations":["Timing records retain their exact sampling and host conditions; a common method does not imply equal security or optimization effort",
                        "Correctness entries are scoped claims, not inferred from benchmarking","Memory quantities retain distinct scopes; total working RAM is not fabricated",

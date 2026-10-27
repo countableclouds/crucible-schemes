@@ -31,6 +31,9 @@ def render(resources, output):
                              "compiler": item["compiler"], "platform_context": item["platform_context"]}
             result["stack"].append({key: item[key] for key in ("comparison_profile", "record", "operations", "implementation", "build_sha256", "package_id")})
         rows.append(result)
+        for source,target in (("native_evidence","native"),("memory_evidence","memory"),("stack_evidence","stack")):
+            for original,projected in zip(row.get(source,[]),result[target]):
+                if "environment_observations" in original:projected["environment_observations"]=original["environment_observations"]
     routes = data.get("routes")
     if routes is None:
         routes=[]

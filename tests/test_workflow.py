@@ -113,6 +113,19 @@ class WorkflowTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"evaluate-protocol"):
                 self.run_fixture()
 
+    def test_clock_snapshot_does_not_split_a_shared_machine_policy(self):
+        from crucible_schemes.projection import comparison_environment
+        first={"hardware":{"model name":"Example CPU","cpu MHz":"1800.0"},"frequency_control":"OS managed; not fixed","architecture":"x86_64"}
+        second=copy.deepcopy(first);second["hardware"]["cpu MHz"]="3200.0"
+        a,observed=comparison_environment(first);b,_=comparison_environment(second)
+        self.assertEqual(c.digest(a),c.digest(b))
+        self.assertEqual(observed["cpu_mhz_snapshot"],"1800.0")
+        self.assertEqual(first["hardware"]["cpu MHz"],"1800.0")
+        second["frequency_control"]="Fixed 3200 MHz"
+        self.assertNotEqual(c.digest(a),c.digest(comparison_environment(second)[0]))
+        second=copy.deepcopy(first);second["hardware"]["model name"]="Different CPU"
+        self.assertNotEqual(c.digest(a),c.digest(comparison_environment(second)[0]))
+
 
 class ProtocolWorkflowTests(unittest.TestCase):
     def test_variable_lengths_setup_failures_and_read_only_regeneration(self):

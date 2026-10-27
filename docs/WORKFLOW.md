@@ -59,6 +59,12 @@ memory trials per operation. Complete native KeyGen, Encaps and Decaps operation
 are timed; Python orchestration is outside those intervals. Initialization and
 first-call observations remain separate. See [MEASUREMENT-PROFILES.md](MEASUREMENT-PROFILES.md).
 
+Comparison profiles retain CPU identity, architecture, operating system, compiler,
+affinity, frequency-control policy and sampling. An instantaneous Linux `cpu MHz`
+reading is retained separately as an observation, so normal clock variation under
+the same policy does not split every configuration into a different graph. This
+does not turn an OS-managed host into a fixed-frequency measurement environment.
+
 Memory selection is explicit:
 
 | Option | Collection |
