@@ -2,6 +2,7 @@
 """Audit evidence and export parameter-indexed resource records for the website."""
 import argparse
 from collections import defaultdict
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -11,6 +12,24 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from crucible_schemes import catalogue as c
 from crucible_schemes.evidence import audit_run,audit_package_binding,json_from
 from crucible_schemes.memory import audit as audit_memory
+from crucible_schemes.stack import audit as audit_stack
+
+
+@lru_cache(maxsize=None)
+def platform_context(directory):
+    """Preserve separately declared physical-host context without calling it attested."""
+    for parent in (directory, *directory.parents):
+        if not parent.is_relative_to(ROOT / "evidence"):
+            break
+        path = parent / "platform.json"
+        if path.is_file():
+            declaration = c.read(path)
+            if declaration.get("format") != "crucible-platform-context-v1":
+                raise ValueError("Unknown platform context format")
+            return {"record": str(path.relative_to(ROOT)),
+                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    "declaration": declaration}
+    return None
 
 
 def portable(value):
@@ -23,14 +42,26 @@ def portable(value):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--output",type=Path,required=True);a=p.parse_args()
-    a.output.mkdir(parents=True,exist_ok=False);coverage=c.validate_all();timings=defaultdict(list);memory=defaultdict(list)
+    a.output.mkdir(parents=True,exist_ok=False);coverage=c.validate_all();timings=defaultdict(list);memory=defaultdict(list);stacks=defaultdict(list)
     runs=[]
     for path in sorted((ROOT/"evidence/runs").rglob("record.json")):
         check=audit_run(path);record=c.read(path);receipt=json_from(path.parent/"receipt.json")
         ref=str(path.relative_to(ROOT));comparison={"method":receipt["profile"],"environment":receipt["environment"],"sampling":receipt["sampling"],"compiler":receipt["build"]["compiler"]}
+        context=platform_context(path.parent)
+        if context is not None:comparison["platform_context"]=context
+        from crucible_schemes.runners import kit
+        _,native,_=kit(receipt["profile"]["id"])
+        first={}
+        for op in ("keygen","encapsulate","decapsulate"):
+            events=[e for a in receipt["timing_attempts"] for e in a["events"] if e.get("phase")=="first-call" and e.get("operation")==op]
+            good=len(events)==receipt["sampling"]["workers"] and all(e["status"]==0 and e["lengths_valid"] and e["agreement"] is not False for e in events)
+            first[op]={"complete":good,"duration_ns":native.stats([e["duration_ns"] for e in events]) if good else None}
         timings[record["configuration"]].append({"record":ref,"status":check["status"],"comparison_profile":c.digest(comparison),
             "platform_identified":receipt["environment"]["identified"],"profile":comparison,
             "computation":record["summary"][record["configuration"]]["computation"],
+            "first_call":first,
+            "initialization_ns":[a["events"][0]["duration_ns"] for a in receipt["timing_attempts"] if a["events"] and a["events"][0]["event"]=="setup"],
+            "clock_observations":[e for a in receipt["timing_attempts"] for e in a["events"] if e["event"]=="clock"],
             "memory_components":record["summary"][record["configuration"]]["memory"],"executable_footprint":record["executable_footprint"],
             "verification":record["verification"],"conformance":record["conformance"]})
         runs.append({"path":ref,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),**check})
@@ -47,25 +78,46 @@ def main():
             rows=[x for x in record["attempts"] if x["configuration"]==config]
             by_op={op:{"planned":record["trials"],"measured":sum(x["status"]=="measured" for x in rows if x["operation"]==op),
                        "max_observed_bytes":max((x["summary"]["observed_peak_bytes"] for x in rows if x["operation"]==op and x["status"]=="measured"),default=None)} for op in ("keygen","encapsulate","decapsulate")}
-            memory[config].append({"record":str(path.relative_to(ROOT)),"profile":record["profile"],"environment":record["environment"],"operations":by_op})
+            context=platform_context(path.parent)
+            comparison={"profile":record["profile"],"environment":record["environment"],"instrument":record["instrument"],"compiler":record["build"]["compiler"],"trials":record["trials"],"platform_context":context}
+            memory[config].append({"record":str(path.relative_to(ROOT)),"profile":record["profile"],"environment":record["environment"],
+                "instrument":record["instrument"],"comparison_profile":c.digest(comparison),"platform_context":context,
+                "compiler":record["build"]["compiler"],"trials":record["trials"],"operations":by_op})
+    for path in sorted(list((ROOT/"evidence").rglob("stack.json"))+list((ROOT/"evidence").rglob("stack.json.gz"))):
+        checked=audit_stack(path);record=json_from(path)
+        context=platform_context(path.parent)
+        comparison={"profile":record["profile"],"environment":record["environment"],"trials":record["trials"],"compiler":record["build"]["base_build"]["compiler"],"platform_context":context}
+        stacks[record["configurations"][0]].append({"record":str(path.relative_to(ROOT)),"profile":record["profile"],"environment":record["environment"],
+            "comparison_profile":c.digest(comparison),"operations":checked["operations"],"trials":record["trials"],
+            "compiler":record["build"]["base_build"]["compiler"],"platform_context":context})
     rows=[];table=[]
     for item in coverage:
-        d=c.construction(item["scheme"],item["release"]);observed=0;mem=0
+        d=c.construction(item["scheme"],item["release"]);observed=0;mem=0;mem_attempted=0;standard=0;rss=0;stack_count=0
         for config in d["configurations"]:
             point=c.costs(d,config);point["native_evidence"]=timings.get(config["id"],[]);point["memory_evidence"]=memory.get(config["id"],[])
+            point["stack_evidence"]=stacks.get(config["id"],[])
             point["definition"]=f"schemes/{d['scheme']}/constructions/{d['release']}/definition.json"
-            observed+=any(x["status"]=="measured" for x in point["native_evidence"]);mem+=bool(point["memory_evidence"]);rows.append(point)
-        table.append({**item,"native_configurations_measured":observed,"massif_configurations_measured":mem})
+            observed+=any(x["status"]=="measured" for x in point["native_evidence"])
+            standard+=any(x["status"]=="measured" and x["platform_identified"] and x["profile"]["method"]["id"]=="serialized-native-honest-v2"
+                and x["profile"]["sampling"]=={"workers":5,"warmups":3,"trials":20,"memory_trials":5} for x in point["native_evidence"])
+            rss+=any(all(x["memory_components"][op+":rss"]["complete"] for op in ("keygen","encapsulate","decapsulate")) for x in point["native_evidence"])
+            mem_attempted+=bool(point["memory_evidence"])
+            mem+=any(all(o["measured"]==o["planned"] for o in x["operations"].values()) for x in point["memory_evidence"])
+            stack_count+=any(all(o["measured"]==o["planned"] for o in x["operations"].values()) for x in point["stack_evidence"])
+            rows.append(point)
+        table.append({**item,"native_configurations_measured":observed,"standard_native_configurations_measured":standard,
+            "rss_configurations_measured":rss,"wide_stack_configurations_measured":stack_count,"massif_configurations_attempted":mem_attempted,"massif_configurations_measured":mem})
     export={"format":"crucible-resource-catalogue-v1","integer_encoding":"Integers beyond 2^53-1 are objects with type=integer and exact decimal text",
         "coverage":table,"configurations":rows,"native_runs":runs,
-        "limitations":["Local timing pilots use small samples and uncontrolled hosts; no equal-security comparison is implied",
+        "limitations":["Timing records retain their exact sampling and host conditions; a common method does not imply equal security or optimization effort",
                        "Correctness entries are scoped claims, not inferred from benchmarking","Memory quantities retain distinct scopes; total working RAM is not fabricated"]}
     (a.output/"resources.json").write_text(json.dumps(portable(export),indent=2,sort_keys=True)+"\n")
     lines=["# Coverage of the current packages","","Automatically derived from audited records. Counts refer to exact parameter configurations.","",
-           "| Scheme | Construction | Configurations | Native pilots | Heap + stack profile |","|---|---|---:|---:|---:|"]
-    lines += [f"| {x['scheme']} | {x['release']} | {x['configurations']} | {x['native_configurations_measured']} | {x['massif_configurations_measured']} |" for x in table]
+           "| Scheme | Construction | Configurations | Native observed | Standard v2 plan | Process RSS | 8 MiB stack probe | Complete heap + stack |","|---|---|---:|---:|---:|---:|---:|---:|"]
+    lines += [f"| {x['scheme']} | {x['release']} | {x['configurations']} | {x['native_configurations_measured']} | {x['standard_native_configurations_measured']} | {x['rss_configurations_measured']} | {x['wide_stack_configurations_measured']} | {x['massif_configurations_measured']} |" for x in table]
     lines += ["","Communication is declared for all configurations. Native measurements cross-check actual serialized lengths for the measured implementations. Complete private-key encodings are also specified, including research RSA certificates and EC context tags; private keys are storage, not transmitted messages.","",
               "Native pilots: two workers, one warmup and three measured sequences per worker, plus separate memory attempts. These establish pipeline coverage; they are not controlled performance rankings.","",
+              "The standard v2 plan uses five workers, three warmups, twenty measured sequences per worker (100 per operation), and five separate native memory trials. Platform conditions remain part of each comparison. Failed or incomplete instrumented attempts are retained and do not count as complete heap + stack coverage.","",
               "Heap + stack results use the separately identified Linux Massif profile. Static storage, mappings, allocator effects and snapshot limits prevent labeling this an exact total-RAM requirement. Whole-process RSS and stack-watermark observations remain available in native receipts.","",
               "Correctness claims and their assumptions are preserved. No numerical security estimate or negligible correctness-failure bound is inferred from these runs."]
     (a.output/"COVERAGE.md").write_text("\n".join(lines)+"\n")

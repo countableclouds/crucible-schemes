@@ -5,10 +5,17 @@ import unittest
 
 from crucible_schemes import catalogue as c
 from crucible_schemes.evidence import audit_package_binding
-from crucible_schemes.materialize import prepare
+from crucible_schemes.materialize import prepare, native_parameters
 
 
 class MaterializationTests(unittest.TestCase):
+    def test_structured_parameters_are_not_silently_dropped(self):
+        definition = c.construction("teaching-dh-kem", "7")
+        row = copy.deepcopy(definition["configurations"][0])
+        row["parameters"]["extra_structure"] = [1,2,3]
+        with self.assertRaisesRegex(ValueError, "Structured native parameters"):
+            native_parameters(definition, row)
+
     def test_separate_setup_cannot_disappear_into_ordinary_kem_profile(self):
         definition = c.construction("dhkem-x25519", "1")
         row = copy.deepcopy(definition["configurations"][0])

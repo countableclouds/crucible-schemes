@@ -75,6 +75,11 @@ def audit_run(path,check_local_artifacts=False):
         identity=dependency["record"].get("configuration")
         if identity is not None and identity != selected["id"]:
             raise ValueError("Dependency belongs to a different configuration")
+        if identity is not None and c.canonical(dependency["record"]["parameters"]) != c.canonical(selected["parameters"]):
+            raise ValueError("Compiled dependency parameters differ from the construction")
+    backend=c.read(c.ROOT/f"schemes/{record['scheme']}/constructions/{record['release']}/backend.json")
+    if backend.get("compiled_parameters") and not any(x["record"].get("configuration")==selected["id"] for x in receipt["build"]["dependency_evidence"]):
+        raise ValueError("Compiled parameters lack a configuration-bound dependency")
     if (selected["id"]!=record["configuration"] or package["manifest"]["scheme"]["id"]!=record["scheme"]
             or package["manifest"]["scheme"]["revision"]!=record["release"]):raise ValueError("Construction specification mismatch")
     if check_local_artifacts and Path(receipt["build"]["binary"]).stat().st_size != record["executable_footprint"]["binary_file_bytes"]:

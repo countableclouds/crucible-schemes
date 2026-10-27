@@ -1,0 +1,66 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"The Goppa-code decoder corrects the prescribed fixed-weight honest error vector, and both parties apply the same specified hash transform.\", \"evidence_status\": \"Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.\", \"failure_bound\": \"0\", \"implementation_checks\": \"Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.\", \"kind\": \"perfect\", \"scope\": \"Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "1240217429af919a7963a3114d081ecbfdc594201f9c59d99e8c1f681f587104",
+      "label": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-8192128",
+      "parameters": {
+        "algorithm": "Classic-McEliece-8192128"
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 208,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 14120,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 1357824,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Complete serialized pinned liboqs 0.16.0 operation",
+    "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "algorithm": {
+      "type": "string",
+      "values": [
+        "Classic-McEliece-8192128"
+      ]
+    }
+  },
+  "scheme": {
+    "id": "classic-mceliece",
+    "name": "classic-mceliece / 20221023-oqs016-v1",
+    "revision": "20221023-oqs016-v1",
+    "specification": "specification.txt"
+  }
+}

@@ -5,25 +5,29 @@
 - Separate packages for all eight current families, exact construction identities,
   declared domains, configuration hashes and independent stage routes.
 - Primitive communication accounting for all 395 current configurations, including
-  fresh delivery, cached recipient keys and reuse. Native pilots cross-check
-  complete object lengths for 395 configurations.
+  fresh delivery, cached recipient keys and reuse. Native operations cross-check
+  complete object lengths for every configuration.
 - Pinned dependency builders, native adapters, numeric receipts, read-only audits
   and whole-executable footprint records. Every published reference configuration
-  and every research tuple has a pilot.
+  and every research tuple has a complete standard measurement run: 100 timed
+  observations per operation, totaling 118,500 operation observations.
 - Fifteen pinned liboqs known-answer checks; deterministic differential checks for
   all DH, Frodo, custom EC, reduced-degree ML-KEM, sntrup and RSA research tuples. Honest exchanges in the remaining
   pilots are useful smoke evidence but do not replace independent conformance.
-- Separate stack-watermark and process-RSS measurements, plus a reproducible Linux
-  Massif profile for coherent heap-and-stack observations. Five configurations
-  have two attempts for each of the three operations.
-- A new-scheme scaffold and audited resource projection for the website, with
-  exact large integers and explicit missing values.
+- Separate stack-watermark and process-RSS measurements for all 395 configurations,
+  plus coherent tracked heap-and-stack observations. Five RSS and companion stack
+  trials and two Massif trials per operation completed for every configuration.
+  Earlier instrument failures remain visible alongside the wider stack probe.
+- A new-scheme scaffold, audited resource projection and self-contained four-view
+  dashboard, with exact large integers, explicit missing values and strict
+  platform/profile selection. CI regenerates the exported data and dashboard.
 - Two archived proposals, two attack packages and one narrowly scoped local
   attack reproduction with public instances and a separate verifier.
 
 ## Native coverage complete
 
-All 395 configurations now have native pilots. RSA and EC private object encodings
+All 395 configurations now have the full reference resource plan on the documented
+Linux ARM VM, in addition to the earlier macOS pilots. RSA and EC private object encodings
 are specified in [PRIVATE-KEY-ENCODINGS.md](PRIVATE-KEY-ENCODINGS.md), with the
 complete import and validation cost inside each operation. HQC/McEliece adapters
 reuse preserved parameter substitutions; further independent conformance checking
@@ -31,17 +35,20 @@ remains valuable.
 
 ## Work needed for mature comparisons
 
-1. Choose controlled deployment profiles and run the full sample plans on stable
-   machines. Keep portable and optimized builds distinct. Current pilots use only
-   six measured sequences per operation and uncontrolled hosts.
-2. Extend memory coverage to all selected configurations and add a constrained
-   target profile with complete accounting if an actual RAM-fit bound is required.
-   Massif, process RSS, stack and executable size remain different quantities.
+1. Add controlled deployment profiles on stable physical machines and other
+   architectures. The complete local matrix uses a shared, OS-managed host and a
+   dedicated VM; its full sample plan does not make it an isolated benchmark.
+   Keep portable and optimized builds distinct and assess optimization effort.
+2. Add a constrained target profile with complete accounting if an actual RAM-fit
+   bound is required. Current memory coverage is complete for the named
+   instruments, but Massif, RSS, stack and executable size remain different quantities.
 3. Connect the frozen explicit-setup and variable-length protocol interfaces to
    the new catalogue/export path. The automatic wrapper currently accepts fixed
    encodings and no separately delivered setup; it rejects other cases.
-4. Connect reviewed projections to the website's four views. Keep measurement
-   workers separate from web requests and ordinary contribution checks.
+4. Visually review the standalone dashboard in an accessible browser and connect
+   the reviewed projection to the live website's four views. Dashboard arithmetic
+   and evidence selection are tested; browser visual review is still pending.
+   Keep measurement workers separate from web requests and ordinary contribution checks.
 5. Add an isolated submission service and independently controlled checkers before
    running arbitrary attack submissions. The local example runs trusted code.
 6. Commission independent cryptanalytic, correctness and side-channel review.

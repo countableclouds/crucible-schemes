@@ -1,0 +1,17 @@
+{"attempts": 6, "configuration": "944e514b7cfe9db2385566da5a0bbf382e10ca8be7b71e4326da71d378383432", "measured": 6, "release": "7", "scheme": "teaching-dh-kem", "verification": "Offline consistency check; not independent reproduction"}
+{"attempts": 6, "configuration": "b67bd069e4a7d5a5550d4625f8b29f84c7826767b0eb79bc182573715cc47aea", "measured": 6, "release": "7", "scheme": "teaching-dh-kem", "verification": "Offline consistency check; not independent reproduction"}
+{"attempts": 6, "configuration": "8416500e74fd280af433497334e570723d6701e147ad7e7f74e6654c4734d833", "measured": 6, "release": "7", "scheme": "teaching-dh-kem", "verification": "Offline consistency check; not independent reproduction"}
+{"attempts": 6, "configuration": "95a45ad232b7bd4c226d25960605158afd11b2568e2f911121c1cec6d41283d6", "measured": 6, "release": "7", "scheme": "teaching-dh-kem", "verification": "Offline consistency check; not independent reproduction"}
+Traceback (most recent call last):
+  File "/tmp/crucible-schemes/scripts/run_resource_matrix.py", line 102, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/crucible-schemes/scripts/run_resource_matrix.py", line 85, in main
+    result = memory.collect(folder / "package", folder / "build/build.json", target, trials=plan["massif_trials"])
+  File "/tmp/crucible-schemes/crucible_schemes/memory.py", line 70, in collect
+    if path.is_file():row.update({"artifact":name,"artifact_sha256":contract.file_hash(path),"summary":parse_massif(path.read_text())})
+                                                                                                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/crucible-schemes/crucible_schemes/memory.py", line 15, in parse_massif
+    if len(text)>32_000_000:raise ValueError("Massif file exceeds inspection limit")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Massif file exceeds inspection limit

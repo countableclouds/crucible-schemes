@@ -1,0 +1,94 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"For every admitted p,q,g and honest x,r, (g^x)^r=g^(xr)=(g^r)^x modulo p. Both parties hash identical profile, parameters, public key, ciphertext and fixed-width shared element. Exact prime certificates and generator checks establish prime order q; nonzero x,r pass subgroup/nonidentity checks.\", \"assumptions\": \"Exact modular arithmetic, valid recursively proved primes, prime-order generator, and identical deterministic encodings/SHA-256. Collision resistance is not needed for agreement.\", \"evidence_status\": \"Local reference argument and executable tests; independent review pending.\", \"failure_bound\": \"0\", \"implementation_checks\": \"tests/test_classical_frontier.py verifies all certificates, parameter/estimate mapping, honest round trips, input rejection and independent public-input recovery. This is not a test-run attestation.\", \"kind\": \"perfect\", \"scope\": \"Every registered tier 1..50 and all honest x,r, under exact arithmetic and deterministic encoding/hashing. This is an algebraic agreement claim, not executable certification or confidentiality.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "fe2beb1a8890171fe78f60f9201aebb7f3ed1c6d66a0b13645c2209fe38efc11",
+      "label": "dh-v7-tier-19",
+      "parameters": {
+        "exponent_upper_bound": "1ffffffffffffffffffffffffffffffffff",
+        "g": "08892f90845019ecf18e0e2541712d9ec931d3dcb95f155acd08d792a5715eac04f79fdd376ca536ac2145895df5bcb1fc",
+        "p": "11028edf9a2183aa544d9153adf33bd347b2a9397ad532665380a17bd35033140134a705b9b59eb9c38fcceabb1e5dc4a9",
+        "q": "000000000000000000000000000000000000000000000000081b302bace916e9b18bb627bed1908d00139171b5c1dbf1ab",
+        "transcript_profile": "dh-v7-tier-19"
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 49,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 18,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 49,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Native DH v7 with exact transcript KDF and uniform interval; research implementation",
+    "private_key_representation": "Evaluation codec v1: x in [1,M] as ceil(bit_length(M)/8) big-endian bytes; the configuration is supplied separately",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "exponent_upper_bound": {
+      "type": "string",
+      "values": [
+        "1ffffffffffffffffffffffffffffffffff"
+      ]
+    },
+    "g": {
+      "type": "string",
+      "values": [
+        "08892f90845019ecf18e0e2541712d9ec931d3dcb95f155acd08d792a5715eac04f79fdd376ca536ac2145895df5bcb1fc"
+      ]
+    },
+    "p": {
+      "type": "string",
+      "values": [
+        "11028edf9a2183aa544d9153adf33bd347b2a9397ad532665380a17bd35033140134a705b9b59eb9c38fcceabb1e5dc4a9"
+      ]
+    },
+    "q": {
+      "type": "string",
+      "values": [
+        "000000000000000000000000000000000000000000000000081b302bace916e9b18bb627bed1908d00139171b5c1dbf1ab"
+      ]
+    },
+    "transcript_profile": {
+      "type": "string",
+      "values": [
+        "dh-v7-tier-19"
+      ]
+    }
+  },
+  "scheme": {
+    "id": "teaching-dh-kem",
+    "name": "teaching-dh-kem / 7",
+    "revision": "7",
+    "specification": "specification.txt"
+  }
+}

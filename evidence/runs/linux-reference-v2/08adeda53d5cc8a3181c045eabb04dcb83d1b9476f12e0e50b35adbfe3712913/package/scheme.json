@@ -1,0 +1,122 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"Exact ECPP/Lucas proofs establish prime p and q. A nonidentity G with qG=O and uniqueness in Hasse's interval proves the entire curve has order q. For all honest nonzero x,r, r(xG)=x(rG); canonical encodings and deterministic transcript hashing therefore agree.\", \"assumptions\": \"Faithful integer/group arithmetic and deterministic hash implementation; confidentiality is separate.\", \"evidence_status\": \"Machine-checked public certificates and independent Sage arithmetic tests; independent implementation audit pending.\", \"failure_bound\": \"0\", \"implementation_checks\": \"tests/test_classical_frontier.py; scripts/check_ec_parameters.py; pinned public parameter certificate closure.\", \"kind\": \"perfect\", \"scope\": \"Every registered research curve and all honestly sampled nonzero scalars under exact arithmetic/encoding; malformed inputs excluded.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "08adeda53d5cc8a3181c045eabb04dcb83d1b9476f12e0e50b35adbfe3712913",
+      "label": "ec-compressed-v2-tier-20",
+      "parameters": {
+        "a": 1539337867571602281789821099051260,
+        "b": 421866385306985446483628634238646,
+        "curve_code": 20,
+        "domain_parameters": "{\"a\":1539337867571602281789821099051260,\"b\":421866385306985446483628634238646,\"g\":[0,34211321161089669187154781983193],\"p\":1539337867571602281789821099051263,\"q\":1539337867571602266282618351150631}",
+        "g_x": 0,
+        "g_y": 34211321161089669187154781983193,
+        "p": 1539337867571602281789821099051263,
+        "q": 1539337867571602266282618351150631,
+        "transcript_profile": "ec-compressed-v2-tier-20"
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 15,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 15,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 15,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Native exact custom-curve KEM; fixed public parameter proofs checked by separate conformance; no side-channel audit claim",
+    "private_key_representation": "Evaluation codec ec-scalar-context-v1: one-byte frozen curve code 1..50 followed by scalar x in [1,q-1] as ceil(bit_length(q-1)/8) big-endian bytes; reject a curve-code mismatch",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "a": {
+      "type": "integer",
+      "values": [
+        1539337867571602281789821099051260
+      ]
+    },
+    "b": {
+      "type": "integer",
+      "values": [
+        421866385306985446483628634238646
+      ]
+    },
+    "curve_code": {
+      "type": "integer",
+      "values": [
+        20
+      ]
+    },
+    "domain_parameters": {
+      "type": "string",
+      "values": [
+        "{\"a\":1539337867571602281789821099051260,\"b\":421866385306985446483628634238646,\"g\":[0,34211321161089669187154781983193],\"p\":1539337867571602281789821099051263,\"q\":1539337867571602266282618351150631}"
+      ]
+    },
+    "g_x": {
+      "type": "integer",
+      "values": [
+        0
+      ]
+    },
+    "g_y": {
+      "type": "integer",
+      "values": [
+        34211321161089669187154781983193
+      ]
+    },
+    "p": {
+      "type": "integer",
+      "values": [
+        1539337867571602281789821099051263
+      ]
+    },
+    "q": {
+      "type": "integer",
+      "values": [
+        1539337867571602266282618351150631
+      ]
+    },
+    "transcript_profile": {
+      "type": "string",
+      "values": [
+        "ec-compressed-v2-tier-20"
+      ]
+    }
+  },
+  "scheme": {
+    "id": "dhkem-x25519",
+    "name": "dhkem-x25519 / curve-compressed-v2",
+    "revision": "curve-compressed-v2",
+    "specification": "specification.txt"
+  }
+}

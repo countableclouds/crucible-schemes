@@ -1,0 +1,94 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"For every admitted p,q,g and honest x,r, (g^x)^r=g^(xr)=(g^r)^x modulo p. Both parties hash identical profile, parameters, public key, ciphertext and fixed-width shared element. Exact prime certificates and generator checks establish prime order q; nonzero x,r pass subgroup/nonidentity checks.\", \"assumptions\": \"Exact modular arithmetic, valid recursively proved primes, prime-order generator, and identical deterministic encodings/SHA-256. Collision resistance is not needed for agreement.\", \"evidence_status\": \"Local reference argument and executable tests; independent review pending.\", \"failure_bound\": \"0\", \"implementation_checks\": \"tests/test_classical_frontier.py verifies all certificates, parameter/estimate mapping, honest round trips, input rejection and independent public-input recovery. This is not a test-run attestation.\", \"kind\": \"perfect\", \"scope\": \"Every registered tier 1..50 and all honest x,r, under exact arithmetic and deterministic encoding/hashing. This is an algebraic agreement claim, not executable certification or confidentiality.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "597ffb5cbb0d3b83cf6211de0029ff4e69e4ba490ff40cfb2fea81e7a20de52b",
+      "label": "dh-v7-tier-47",
+      "parameters": {
+        "exponent_upper_bound": "3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "g": "07ae65ebbb9a585a6473c6e156f54b652367641111f4dbb99afc3858dc045d47dd147eb90429797fd7f6330db8db522a2476566ec79c9670dfe9e7aa9f1daf579c0ef5ddb5839bec0a5fcce45e8e45c881d64059cebd1a65279bd4e534da931f852a1070210b2a172f06592170e6d744bbfc50592e787a3502827f832abe1bd5b59c64052ec3acddb2fac12e9b7b0bb9d0832446fccd35ba17559ab3ddf13c28453f7d744f5996b4c9a9d381066e55b0880e1710948eb444237dbcd47d1b4d041b3a1ecedc03354f95e2863f4e25d422182c10084545f6d808f94d2e7b38ae8a5de126f18ec5173881d03ef8e33a9eed20fb7285966f49fbaa5220f30c4290dcdc0740e2afb9de7181f08fe8e9a0cd08b4a905333cc04bd5f509921981af8a2db81550ee071061b9d8b16df3398112eb27fb3431fb94365d6de5e50c1a972b5fc468711c70c6797c2e375063f156",
+        "p": "2a1cdfeb4d95ec298474954f90e804944eac08fe7d9b734e614036d799fd49063da51312509170f4e60ee34639582319ec48950093bc28339ceb6b0a3842bd6a60e0924c38bcf6715b4bb457842936b1cd9e462c9472e569344710de6da1e191d2d76608d26092db89ec114b79dbf6d17e265e31e02ac1a394790eb4498cf871df479dda5e6ade38f37d1d036c0ccf33f6a1010a61a5e974e335d4c6eddd11f34a4d481b18bb6527be3d547569c40ff6c814995d2c438034e9de11e834f96b94d78621b4a0854b6b52325d5b057fdf07a89c5b6764ad784f8e82b4dfce3e7898f15689b207e27e1ca73725a8b1d4692b9a7b541ec2de2742590aa4e24ca37c0cc469d2b2e8c91c09114ca0185d86fc8c6ea0e68b25631fbdfdae84ae76f513698e348a0b708b4bfcccd9818deb5cdeb8fd4a5e28b57689d17813b996e0ac10809c0641be564b9149a1579bea9605",
+        "q": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000cf259dc9ddb2b86fff3bb1218da98c3da850aa382552921c98e0c020e000dd28147bb1ad602a4ff711141c08833c8ee4b4e68714c49543bbd99e92711def2558681a297d8b7c6e668ef4ffa55d81e1e74133576c109b9920c0b7f1583a22c381f50cc95ea57cf4c18eace488fa682ad7d189e9b90e24d9147af3c18ad25603d0aa400ccb7e504092e47789b6f6d5548f177339c1f6dcd488edbb5b446b8ff929c4a76b1da932f9",
+        "transcript_profile": "dh-v7-tier-47"
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 334,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 35,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 334,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Native DH v7 with exact transcript KDF and uniform interval; research implementation",
+    "private_key_representation": "Evaluation codec v1: x in [1,M] as ceil(bit_length(M)/8) big-endian bytes; the configuration is supplied separately",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "exponent_upper_bound": {
+      "type": "string",
+      "values": [
+        "3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      ]
+    },
+    "g": {
+      "type": "string",
+      "values": [
+        "07ae65ebbb9a585a6473c6e156f54b652367641111f4dbb99afc3858dc045d47dd147eb90429797fd7f6330db8db522a2476566ec79c9670dfe9e7aa9f1daf579c0ef5ddb5839bec0a5fcce45e8e45c881d64059cebd1a65279bd4e534da931f852a1070210b2a172f06592170e6d744bbfc50592e787a3502827f832abe1bd5b59c64052ec3acddb2fac12e9b7b0bb9d0832446fccd35ba17559ab3ddf13c28453f7d744f5996b4c9a9d381066e55b0880e1710948eb444237dbcd47d1b4d041b3a1ecedc03354f95e2863f4e25d422182c10084545f6d808f94d2e7b38ae8a5de126f18ec5173881d03ef8e33a9eed20fb7285966f49fbaa5220f30c4290dcdc0740e2afb9de7181f08fe8e9a0cd08b4a905333cc04bd5f509921981af8a2db81550ee071061b9d8b16df3398112eb27fb3431fb94365d6de5e50c1a972b5fc468711c70c6797c2e375063f156"
+      ]
+    },
+    "p": {
+      "type": "string",
+      "values": [
+        "2a1cdfeb4d95ec298474954f90e804944eac08fe7d9b734e614036d799fd49063da51312509170f4e60ee34639582319ec48950093bc28339ceb6b0a3842bd6a60e0924c38bcf6715b4bb457842936b1cd9e462c9472e569344710de6da1e191d2d76608d26092db89ec114b79dbf6d17e265e31e02ac1a394790eb4498cf871df479dda5e6ade38f37d1d036c0ccf33f6a1010a61a5e974e335d4c6eddd11f34a4d481b18bb6527be3d547569c40ff6c814995d2c438034e9de11e834f96b94d78621b4a0854b6b52325d5b057fdf07a89c5b6764ad784f8e82b4dfce3e7898f15689b207e27e1ca73725a8b1d4692b9a7b541ec2de2742590aa4e24ca37c0cc469d2b2e8c91c09114ca0185d86fc8c6ea0e68b25631fbdfdae84ae76f513698e348a0b708b4bfcccd9818deb5cdeb8fd4a5e28b57689d17813b996e0ac10809c0641be564b9149a1579bea9605"
+      ]
+    },
+    "q": {
+      "type": "string",
+      "values": [
+        "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000cf259dc9ddb2b86fff3bb1218da98c3da850aa382552921c98e0c020e000dd28147bb1ad602a4ff711141c08833c8ee4b4e68714c49543bbd99e92711def2558681a297d8b7c6e668ef4ffa55d81e1e74133576c109b9920c0b7f1583a22c381f50cc95ea57cf4c18eace488fa682ad7d189e9b90e24d9147af3c18ad25603d0aa400ccb7e504092e47789b6f6d5548f177339c1f6dcd488edbb5b446b8ff929c4a76b1da932f9"
+      ]
+    },
+    "transcript_profile": {
+      "type": "string",
+      "values": [
+        "dh-v7-tier-47"
+      ]
+    }
+  },
+  "scheme": {
+    "id": "teaching-dh-kem",
+    "name": "teaching-dh-kem / 7",
+    "revision": "7",
+    "specification": "specification.txt"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"For every admitted p,q,g and honest x,r, (g^x)^r=g^(xr)=(g^r)^x modulo p. Both parties hash identical profile, parameters, public key, ciphertext and fixed-width shared element. Exact prime certificates and generator checks establish prime order q; nonzero x,r pass subgroup/nonidentity checks.\", \"assumptions\": \"Exact modular arithmetic, valid recursively proved primes, prime-order generator, and identical deterministic encodings/SHA-256. Collision resistance is not needed for agreement.\", \"evidence_status\": \"Local reference argument and executable tests; independent review pending.\", \"failure_bound\": \"0\", \"implementation_checks\": \"tests/test_classical_frontier.py verifies all certificates, parameter/estimate mapping, honest round trips, input rejection and independent public-input recovery. This is not a test-run attestation.\", \"kind\": \"perfect\", \"scope\": \"Every registered tier 1..50 and all honest x,r, under exact arithmetic and deterministic encoding/hashing. This is an algebraic agreement claim, not executable certification or confidentiality.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "f0dc7afcb4e2fccbff93489c6b59897211ee13afb2a1a04f47c0ebcdbc5dcc32",
+      "label": "dh-v7-tier-40",
+      "parameters": {
+        "exponent_upper_bound": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "g": "0a773e88c350b8a70c90585019ec1e698bf704a20180ab55eb6182d2ef4bccccc4860e42ba6b590f3647077c63fb9875e4866d910804d37637482ad6c4b8639402fb6ab732c68543d7c16c8c3aece0a8492b73187ddb670469fcaa315b0910677c4fb80f65b5b2b6b23aafa29e05c636be65ee4a3096dd01f76561ed62ec7368ae134d3b8407787009bacf3c97b300e56e728a985dc3720a3ca52797c368938ead223fc250dcf768c899b374cb1078835452415ec35b61fcd4f1c1eeae7e3af61aea965849ea67e14462a0b4ff6b98ff5bb17dfecd29a0b0f4b5a0c6f4ea78ed6dfd1fa21e8dd8d9fb",
+        "p": "11591531f530452f5451ceabb261abbcccbc1b46a793256c0121082fd604ebabba6e79a8bc16def2bc8edba9bc2ae5c7f7e56d955224fcd26c7023f80e91aa88c126436762118eca623c4bb715e6c16017e69e6aa8b6c03c935f5ecb100ab81a221f774a0a2c5d6a2ccfd0eee0a72bca40fba10b97cb0bf5512e69dfa2ad8b0483481b82270e8014341ff2d70ceb12d1cd5e39630e042a7ac9f54962bd426eb42b415bdc81194da5e1a1c071bf5c44c16261308d87e069a9a6630e7cafde791a7977cf7a50d0e91e8355c252749c1d1185564968c99f7d7fcbaf203d95192766250f4b3ad325474d3f",
+        "q": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d69693328c5ef47e06a0ef50303bd325c534d6ebf91c5737bd91bcecbf55fd73825a15042c79cbd486afc636891e9fddf53d98483337dd82d5edb10da228f5cd3151d2159dd1a03e9ed5a8256376c4255f9cc2e38d1722153afbcb1b90586bd8eedc67079b3893a9cea6f46219cdb62b293775333",
+        "transcript_profile": "dh-v7-tier-40"
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 233,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 30,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 233,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Native DH v7 with exact transcript KDF and uniform interval; research implementation",
+    "private_key_representation": "Evaluation codec v1: x in [1,M] as ceil(bit_length(M)/8) big-endian bytes; the configuration is supplied separately",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "exponent_upper_bound": {
+      "type": "string",
+      "values": [
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      ]
+    },
+    "g": {
+      "type": "string",
+      "values": [
+        "0a773e88c350b8a70c90585019ec1e698bf704a20180ab55eb6182d2ef4bccccc4860e42ba6b590f3647077c63fb9875e4866d910804d37637482ad6c4b8639402fb6ab732c68543d7c16c8c3aece0a8492b73187ddb670469fcaa315b0910677c4fb80f65b5b2b6b23aafa29e05c636be65ee4a3096dd01f76561ed62ec7368ae134d3b8407787009bacf3c97b300e56e728a985dc3720a3ca52797c368938ead223fc250dcf768c899b374cb1078835452415ec35b61fcd4f1c1eeae7e3af61aea965849ea67e14462a0b4ff6b98ff5bb17dfecd29a0b0f4b5a0c6f4ea78ed6dfd1fa21e8dd8d9fb"
+      ]
+    },
+    "p": {
+      "type": "string",
+      "values": [
+        "11591531f530452f5451ceabb261abbcccbc1b46a793256c0121082fd604ebabba6e79a8bc16def2bc8edba9bc2ae5c7f7e56d955224fcd26c7023f80e91aa88c126436762118eca623c4bb715e6c16017e69e6aa8b6c03c935f5ecb100ab81a221f774a0a2c5d6a2ccfd0eee0a72bca40fba10b97cb0bf5512e69dfa2ad8b0483481b82270e8014341ff2d70ceb12d1cd5e39630e042a7ac9f54962bd426eb42b415bdc81194da5e1a1c071bf5c44c16261308d87e069a9a6630e7cafde791a7977cf7a50d0e91e8355c252749c1d1185564968c99f7d7fcbaf203d95192766250f4b3ad325474d3f"
+      ]
+    },
+    "q": {
+      "type": "string",
+      "values": [
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d69693328c5ef47e06a0ef50303bd325c534d6ebf91c5737bd91bcecbf55fd73825a15042c79cbd486afc636891e9fddf53d98483337dd82d5edb10da228f5cd3151d2159dd1a03e9ed5a8256376c4255f9cc2e38d1722153afbcb1b90586bd8eedc67079b3893a9cea6f46219cdb62b293775333"
+      ]
+    },
+    "transcript_profile": {
+      "type": "string",
+      "values": [
+        "dh-v7-tier-40"
+      ]
+    }
+  },
+  "scheme": {
+    "id": "teaching-dh-kem",
+    "name": "teaching-dh-kem / 7",
+    "revision": "7",
+    "specification": "specification.txt"
+  }
+}

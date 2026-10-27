@@ -12,6 +12,9 @@ def main():
     sub.add_parser("list")
     init=sub.add_parser("init");init.add_argument("id");init.add_argument("--name",required=True)
     mem=sub.add_parser("memory");mem.add_argument("package");mem.add_argument("--build",required=True);mem.add_argument("--output",required=True);mem.add_argument("--trials",type=int,default=2)
+    mem.add_argument("--profile",choices=["linux-massif-worker-v1","linux-massif-worker-v2"],default="linux-massif-worker-v2")
+    stk=sub.add_parser("stack");stk.add_argument("package");stk.add_argument("--build",required=True);stk.add_argument("--output",required=True);stk.add_argument("--trials",type=int,default=5)
+    aud=sub.add_parser("audit-stack");aud.add_argument("receipt");aud.add_argument("--package")
     aud=sub.add_parser("audit-memory");aud.add_argument("receipt")
     aud=sub.add_parser("audit-run");aud.add_argument("record");aud.add_argument("--check-local-artifacts",action="store_true")
     for name in ("parameters", "costs", "stage-costs", "prepare", "benchmark"):
@@ -36,7 +39,13 @@ def main():
             result=create(a.id,a.name)
         elif a.command=="memory":
             from .memory import collect
+            result=collect(a.package,a.build,a.output,a.trials,profile_id=a.profile)
+        elif a.command=="stack":
+            from .stack import collect
             result=collect(a.package,a.build,a.output,a.trials)
+        elif a.command=="audit-stack":
+            from .stack import audit
+            result=audit(a.receipt,package_path=a.package)
         elif a.command=="audit-memory":
             from .memory import audit
             result=audit(a.receipt)

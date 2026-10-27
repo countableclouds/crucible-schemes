@@ -1,0 +1,30 @@
+minimumLimaVersion: 2.2.0
+vmType: vz
+arch: aarch64
+os: Linux
+images:
+- location: https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-arm64.qcow2
+  arch: aarch64
+  digest: sha512:321adcf21b6d2941e09e96f333af0c8f35b0865904834a4eb8149cfd2286b902d4868494ddfc863052a3267886533796aa3e21db24a243c0fc56a49c753471be
+cpus: 2
+memory: 4GiB
+disk: 15GiB
+mounts: []
+containerd:
+  system: false
+  user: false
+ssh:
+  loadDotSSHPubKeys: false
+  forwardAgent: false
+  overVsock: true
+portForwards:
+- guestIP: 0.0.0.0
+  guestIPMustBeZero: false
+  guestPortRange: [1, 65535]
+  proto: any
+  ignore: true
+propagateProxyEnv: false
+hostResolver:
+  enabled: false
+  ipv6: false
+upgradePackages: false

@@ -19,7 +19,18 @@ def native_parameters(definition, config):
             "domain_parameters":c.canonical({k:config["parameters"][k] for k in ("p","a","b","q","g")}).decode(),
             "curve_code":int(config["parameters"]["transcript_profile"].rsplit("-",1)[1])})
     elif backend["kind"] in ("native", "frodo-research", "module-research", "rsa-research", "dh-research", "code-research"):
-        parameters = {k:v for k,v in config["parameters"].items() if type(v) in (int,str,bool)}
+        encoding = backend.get("parameter_encoding", "scalar-v1")
+        if encoding == "canonical-json-v1":
+            parameters = {"construction_parameters":c.canonical(config["parameters"]).decode()}
+        elif encoding == "scalar-v1":
+            compiled = backend.get("compiled_parameters", [])
+            if not isinstance(compiled,list) or any(type(k) is not str or k not in config["parameters"] for k in compiled) or len(set(compiled)) != len(compiled):
+                raise ValueError("Invalid compiled parameter declaration")
+            if any(type(v) not in (int,str,bool) and k not in compiled for k,v in config["parameters"].items()):
+                raise ValueError("Structured native parameters require explicit canonical-json-v1 encoding")
+            parameters = {k:v for k,v in config["parameters"].items() if k not in compiled}
+        else:
+            raise ValueError("Unknown native parameter encoding")
     else: raise ValueError("Unsupported materialization backend")
     return parameters
 

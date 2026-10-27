@@ -1,0 +1,26 @@
+{
+  "configuration": "fe2beb1a8890171fe78f60f9201aebb7f3ed1c6d66a0b13645c2209fe38efc11",
+  "construction": "7",
+  "correctness": {
+    "claim": {
+      "argument": "For every admitted p,q,g and honest x,r, (g^x)^r=g^(xr)=(g^r)^x modulo p. Both parties hash identical profile, parameters, public key, ciphertext and fixed-width shared element. Exact prime certificates and generator checks establish prime order q; nonzero x,r pass subgroup/nonidentity checks.",
+      "assumptions": "Exact modular arithmetic, valid recursively proved primes, prime-order generator, and identical deterministic encodings/SHA-256. Collision resistance is not needed for agreement.",
+      "evidence_status": "Local reference argument and executable tests; independent review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_classical_frontier.py verifies all certificates, parameter/estimate mapping, honest round trips, input rejection and independent public-input recovery. This is not a test-run attestation.",
+      "kind": "perfect",
+      "scope": "Every registered tier 1..50 and all honest x,r, under exact arithmetic and deterministic encoding/hashing. This is an algebraic agreement claim, not executable certification or confidentiality."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "exponent_upper_bound": "1ffffffffffffffffffffffffffffffffff",
+    "g": "08892f90845019ecf18e0e2541712d9ec931d3dcb95f155acd08d792a5715eac04f79fdd376ca536ac2145895df5bcb1fc",
+    "p": "11028edf9a2183aa544d9153adf33bd347b2a9397ad532665380a17bd35033140134a705b9b59eb9c38fcceabb1e5dc4a9",
+    "q": "000000000000000000000000000000000000000000000000081b302bace916e9b18bb627bed1908d00139171b5c1dbf1ab",
+    "transcript_profile": "dh-v7-tier-19"
+  },
+  "private_key_representation": "Evaluation codec v1: x in [1,M] as ceil(bit_length(M)/8) big-endian bytes; the configuration is supplied separately",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "075c9049de9b160c52e4903aa21c7a3dc4c6b4b75bcf10b6407ca6fccce38ff3"
+}

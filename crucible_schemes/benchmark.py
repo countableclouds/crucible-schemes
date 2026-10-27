@@ -15,6 +15,9 @@ def run(definition, config, output, dependency, *, workers=5, warmups=3, trials=
     prepared=prepare(definition,config,out/"package")
     dep=c.read(dependency)
     if "configuration" in dep and dep["configuration"]!=config["id"]:raise ValueError("Dependency compiled for a different configuration")
+    backend=c.read(c.ROOT/f"schemes/{definition['scheme']}/constructions/{definition['release']}/backend.json")
+    if backend.get("compiled_parameters") and (dep.get("configuration")!=config["id"] or c.canonical(dep.get("parameters"))!=c.canonical(config["parameters"])):
+        raise ValueError("Compiled parameters require a dependency bound to the exact tuple")
     library=Path(dep.get("library", ""))
     includes=[Path(x) for x in dep.get("includes",[dep.get("include", "")])]
     if not library.is_file() or not includes or any(not x.is_dir() for x in includes):raise ValueError("Dependency record must provide existing library and include paths")

@@ -43,6 +43,13 @@ CPU identifiers, and uses this explicit default plan:
 - Five separate fresh-input memory trials per operation for RSS, baseline and stack.
 - Two additional trials per operation for the separate Linux Massif profile.
 
+The complete matrix also uses five trials per operation with the separately
+versioned 8 MiB stack probe. This accommodates the largest current McEliece stack
+requirements while preserving failures from the original 1 MiB instrument.
+Massif v2 bounds attribution-tree detail and trace-file size; its coherent numeric
+snapshot quantity remains explicit. See [MEMORY.md](MEMORY.md) for instrument
+limits and why these quantities must not be collapsed into one total-RAM number.
+
 This is a reproducible sampling policy, not a precision guarantee. Quantiles are
 descriptive sample statistics, not confidence intervals or tail guarantees.
 Preserve per-worker medians and the full sample stream so noise is inspectable.
@@ -64,6 +71,9 @@ not a controlled bare-metal ranking. The VM configuration, OS, compiler, library
 builds, actual CPU identifiers, affinity and instrument version accompany the run.
 Portable reference ports and optimized dependencies are identified separately;
 equal optimization effort is not implied by a common compiler flag.
+The archived `platform.json` supplies additional physical-host and guest-software
+context, captured after collection. Its hash is included in comparison identities;
+it is a recorded declaration, not independently attested machine identity.
 
 A comparison must match workload, profile, environment, sampling and encoding
 semantics, then inspect implementation choices. An absent observation is missing,

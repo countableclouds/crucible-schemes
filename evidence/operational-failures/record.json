@@ -1,0 +1,55 @@
+{
+  "failures": [
+    {
+      "configuration": "597ffb5cbb0d3b83cf6211de0029ff4e69e4ba490ff40cfb2fea81e7a20de52b",
+      "inventory": [
+        {
+          "bytes": 259,
+          "path": "build/source-0.d",
+          "sha256": "c09fcbdcbc88b3d2703e6eec31ffc3ed01adecc0278352151eb855b42f5097d0"
+        },
+        {
+          "bytes": 24512,
+          "path": "build/source-0.o",
+          "sha256": "f10ae24fb016758594569e9adcd2940f1b9c82110e8f19f81197a1190a89248c"
+        },
+        {
+          "bytes": 2495,
+          "path": "build/source-1.d",
+          "sha256": "2c82af24539bd3f848482a05a785f93d9a1cad3ef6f5e8dd6255b458907f27a3"
+        },
+        {
+          "bytes": 10008,
+          "path": "build/source-1.o",
+          "sha256": "742205a90c7c5fa797d0fa8917249ac3322bcd2c3795d4afb7782cccb532e95a"
+        }
+      ],
+      "phase": "stack build",
+      "reason": "Linker reported no space left on device in the original RAM-backed temporary workspace; no measurement record was created"
+    },
+    {
+      "configuration": "fe0337993d8cb987d01363f0bd81c63c4553d2e1e7a9b1627ad769b22db6ca00",
+      "inventory": [
+        {
+          "bytes": 34929577,
+          "path": "fe0337993d8cb987d01363f0bd81c63c4553d2e1e7a9b1627ad769b22db6ca00-encapsulate-0.massif.gz",
+          "sha256": "57519672a171da8073bac47460eb65c9e49cd8311a35b47dfba9d6ba788d38fc"
+        },
+        {
+          "bytes": 18683324,
+          "path": "fe0337993d8cb987d01363f0bd81c63c4553d2e1e7a9b1627ad769b22db6ca00-keygen-0.massif.gz",
+          "sha256": "23baad4b314c08db378a6f0eca3beaf0efdd76d56b927aec6e7592e934728a22"
+        },
+        {
+          "bytes": 18683324,
+          "path": "fe0337993d8cb987d01363f0bd81c63c4553d2e1e7a9b1627ad769b22db6ca00-keygen-1.massif.gz",
+          "sha256": "01bd800230fdb9eba67af1e9a02be63db21e25af20383a583dec6bc4dab6565e"
+        }
+      ],
+      "phase": "Massif v1 collection",
+      "reason": "Allocation trace exceeded the 32 MB inspection limit. The collector stopped before saving its numeric run record; these traces are diagnostic artifacts, not accepted resource observations"
+    }
+  ],
+  "format": "crucible-operational-failures-v1",
+  "remediation": "All native timing was already complete. Workspace moved to disk with original paths preserved by a symlink; a separate bounded-detail Massif v2 profile was added. Completed runs remain unchanged."
+}

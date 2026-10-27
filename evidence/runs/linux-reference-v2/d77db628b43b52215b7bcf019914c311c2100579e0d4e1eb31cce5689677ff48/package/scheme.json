@@ -1,0 +1,115 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"For each of 64 coordinates, Z=Edoubleprime+sum(Sprime*E-Eprime*S). Exact rational Chernoff bound at r=1071/1024, followed by a 64-coordinate union bound; decoding can fail only if |Z|>=4096. Every n<=640 is covered by the conservative n=640 certificate; the same 2^-133 acceptance envelope is held fixed. Actual per-profile failure bounds may differ within this envelope.\", \"assumptions\": \"Independent finite-CDF noise in the standard ideal-XOF model and faithful arithmetic/encoding. Actual SHAKE is computational, not a literal source of independent infinite randomness.\", \"evidence_status\": \"Byte-conformant native anchor; exact integer correctness certificate; no independent cryptographic audit.\", \"failure_bound\": \"At most 2^-133 for every profile (conservative common bound; per-profile calculation in evidence).\", \"implementation_checks\": \"Native salted Frodo640 conformance at anchor, sampler enumeration, rounding boundaries, negative ciphertexts and all-tier round trips.\", \"kind\": \"statistical\", \"scope\": \"Honest generation under ideal SHAKE expansion; mathematical agreement, not implementation safety or confidentiality.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "d77db628b43b52215b7bcf019914c311c2100579e0d4e1eb31cce5689677ff48",
+      "label": "frodo-lwe-v3-tier-59",
+      "parameters": {
+        "extracted_bits": 2,
+        "message_bytes": 16,
+        "message_entropy_bits": 128,
+        "n": 472,
+        "nbar": 8,
+        "q": 32768,
+        "salt_bytes": 32,
+        "seed_SE_bytes": 32
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 7232,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 14680,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 7096,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 16,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Portable native salted Frodo with exact research dimension and private-key hash validation; conformance evidence is separate",
+    "private_key_representation": "Existing serialized fallback || pk || S (uint16le) || H(pk)",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "extracted_bits": {
+      "type": "integer",
+      "values": [
+        2
+      ]
+    },
+    "message_bytes": {
+      "type": "integer",
+      "values": [
+        16
+      ]
+    },
+    "message_entropy_bits": {
+      "type": "integer",
+      "values": [
+        128
+      ]
+    },
+    "n": {
+      "type": "integer",
+      "values": [
+        472
+      ]
+    },
+    "nbar": {
+      "type": "integer",
+      "values": [
+        8
+      ]
+    },
+    "q": {
+      "type": "integer",
+      "values": [
+        32768
+      ]
+    },
+    "salt_bytes": {
+      "type": "integer",
+      "values": [
+        32
+      ]
+    },
+    "seed_SE_bytes": {
+      "type": "integer",
+      "values": [
+        32
+      ]
+    }
+  },
+  "scheme": {
+    "id": "frodokem",
+    "name": "frodokem / anchor-research-v3",
+    "revision": "anchor-research-v3",
+    "specification": "specification.txt"
+  }
+}

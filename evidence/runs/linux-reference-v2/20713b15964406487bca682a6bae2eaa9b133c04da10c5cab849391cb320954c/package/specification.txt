@@ -1,0 +1,30 @@
+{
+  "configuration": "20713b15964406487bca682a6bae2eaa9b133c04da10c5cab849391cb320954c",
+  "construction": "curve-compressed-v2",
+  "correctness": {
+    "claim": {
+      "argument": "Exact ECPP/Lucas proofs establish prime p and q. A nonidentity G with qG=O and uniqueness in Hasse's interval proves the entire curve has order q. For all honest nonzero x,r, r(xG)=x(rG); canonical encodings and deterministic transcript hashing therefore agree.",
+      "assumptions": "Faithful integer/group arithmetic and deterministic hash implementation; confidentiality is separate.",
+      "evidence_status": "Machine-checked public certificates and independent Sage arithmetic tests; independent implementation audit pending.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_classical_frontier.py; scripts/check_ec_parameters.py; pinned public parameter certificate closure.",
+      "kind": "perfect",
+      "scope": "Every registered research curve and all honestly sampled nonzero scalars under exact arithmetic/encoding; malformed inputs excluded."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "a": 31151953327947092648628611413464944,
+    "b": 17224109717985960392437818280204860,
+    "g": [
+      1,
+      10552057780059011485197499973149648
+    ],
+    "p": 31151953327947092648628611413464947,
+    "q": 31151953327947092443883283718068907,
+    "transcript_profile": "ec-compressed-v2-tier-21"
+  },
+  "private_key_representation": "Evaluation codec ec-scalar-context-v1: one-byte frozen curve code 1..50 followed by scalar x in [1,q-1] as ceil(bit_length(q-1)/8) big-endian bytes; reject a curve-code mismatch",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "fa42dd6342f30e6c84f41b5b7d46da416ef911b021f4ec724e62d27b731a54b5"
+}

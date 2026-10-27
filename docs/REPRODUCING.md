@@ -12,11 +12,13 @@ a standalone wheel is not the distribution format.
 python3 -m crucible_schemes validate
 python3 -m unittest discover -s tests -q
 python3 scripts/audit_research.py
-python3 scripts/export_resources.py --output .local/rebuilt-resources
+python3 scripts/build_reports.py --output .local/rebuilt-resources
 ```
 
-The export audits every current native receipt and memory trace before writing
-`resources.json` and `COVERAGE.md`. It does not execute scheme or attack code.
+The report build audits every current native receipt and memory trace before
+writing `resources.json`, `COVERAGE.md`, `dashboard.html` and `manifest.json`.
+It does not execute scheme or attack code. `export_resources.py` is also available
+when only the audited data and coverage table are needed.
 Record hashes establish consistency and identity; an offline audit cannot prove
 that a claimed experiment occurred. Independent reproduction is a separate status.
 
@@ -43,8 +45,8 @@ python3 -m crucible_schemes audit-run .local/mlkem512/record.json \
 
 The builder rejects an archive with the wrong SHA-256. It selects portable
 reference builds and records compiler, flags and source inventory. The default
-measurement plan is five workers, 25 warmup sequences, 200 measured sequences per
-worker and five memory attempts. Saved coverage pilots explicitly use the smaller
+measurement plan is five workers, three warmup sequences, twenty measured sequences
+per worker and five memory attempts per operation. Saved coverage pilots explicitly use the smaller
 plan `--workers 2 --warmups 1 --trials 3 --memory-trials 2`.
 
 All three complete serialized operations are timed inside C. Python process
@@ -124,12 +126,38 @@ Published reference timings are never substituted for research constructions.
 
 ## Linux memory
 
+For the complete catalogue, the matrix script first collects the standard v2
+native plan (100 measured exchanges per configuration), then measures the same
+binaries with Massif in a separate phase:
+
+```sh
+taskset -c 0 python3 scripts/run_resource_matrix.py --phase native \
+  --openssl .local/openssl/artifact.json --oqs .local/oqs/artifact.json \
+  --sntrup .local/sntrup-research/artifact.json \
+  --dependencies .local/matrix-dependencies --output .local/resource-matrix
+taskset -c 0 python3 scripts/run_massif_matrix.py .local/resource-matrix
+taskset -c 0 python3 scripts/run_stack_matrix.py .local/resource-matrix
+```
+
+Choose an allowed CPU on your host instead of assuming CPU 0 exists. Each
+worker inherits that affinity. Use a new output directory for a new experiment.
+`--resume` audits completed records and skips them, including failed attempts;
+it does not replace them with successful retries. A crashed partial output needs
+inspection and a separately identified rerun. `--scheme` selects one family for
+a smaller matrix. The script builds configuration-specific dependencies as needed.
+The v2 Massif profile limits allocation-tree detail while retaining up to 1,000
+numeric snapshots and peak tracking. The original `--phase memory` path remains
+available to reproduce v1, whose detailed traces can exceed the inspection limit.
+
 Install Valgrind on Linux, then run a native build there before collecting memory:
 
 ```sh
 python3 -m crucible_schemes memory .local/mlkem512/package \
   --build .local/mlkem512/build/build.json --output .local/mlkem512/memory
 python3 -m crucible_schemes audit-memory .local/mlkem512/memory/memory.json
+python3 -m crucible_schemes stack .local/mlkem512/package \
+  --build .local/mlkem512/build/build.json --output .local/mlkem512/stack8m
+python3 -m crucible_schemes audit-stack .local/mlkem512/stack8m/stack.json
 ```
 
 The manually dispatched GitHub workflow performs this on five published
@@ -141,3 +169,11 @@ Every output directory must be new. A rerun creates a new record; it does not
 overwrite earlier evidence. The repository retains the early failed Frodo pilot
 at `evidence/frodo640-native-pilot-v1.json` and two initial research pilots without
 full CPU identification. Later successful/identified runs coexist with them.
+
+The complete Linux reference matrix is archived in `evidence/runs/linux-reference-v2`.
+Its `platform.json` retains supplementary physical-host, VM and guest-software
+context, explicitly captured after collection. Comparison identities include this
+declaration; it is not independent hardware attestation. Each original receipt
+retains its own observed environment and exact build. The two infrastructure
+interruptions and their remediation are documented in `evidence/operational-failures`;
+neither replaced an unsuccessful timing observation with a successful one.

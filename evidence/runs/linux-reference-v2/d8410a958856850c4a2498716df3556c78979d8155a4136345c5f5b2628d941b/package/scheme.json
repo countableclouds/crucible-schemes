@@ -1,0 +1,66 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"Spec section 2.3.1 and Theorem4: prime p,q, 2p>=3w, q>=16w+1 and irreducible x^p-x-1 modulo q bound core coefficients so honest inversion is exact. The KEM's matching encoding/confirmation/hash layer then agrees.\", \"assumptions\": \"Faithful arithmetic, sampling, encodings and native implementation of the published sntrup761 profile. This is not a confidentiality proof or a claim about arbitrary reduced parameters.\", \"evidence_status\": \"Original submission KAT decapsulation, upstream conventional checks and local boundaries; no independent implementation audit or complete TIMECOP run claimed.\", \"failure_bound\": \"0\", \"implementation_checks\": \"tests/test_sntrup.py and docs/implementation-dhkem-sntrup.txt; each issued instance receives one honest agreement self-check.\", \"kind\": \"perfect\", \"scope\": \"Only published sntrup761 with its prescribed samplers and successful key generation. Worker resource aborts and invalid ciphertext implicit rejection are separate events.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "d8410a958856850c4a2498716df3556c78979d8155a4136345c5f5b2628d941b",
+      "label": "sntrup-v1-761",
+      "parameters": {
+        "algorithm": "sntrup761"
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 1039,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 1763,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 1158,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Complete serialized sntrup761 via pinned liboqs 0.16.0",
+    "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "algorithm": {
+      "type": "string",
+      "values": [
+        "sntrup761"
+      ]
+    }
+  },
+  "scheme": {
+    "id": "sntrup",
+    "name": "sntrup / 1",
+    "revision": "1",
+    "specification": "specification.txt"
+  }
+}

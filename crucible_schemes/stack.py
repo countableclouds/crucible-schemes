@@ -72,10 +72,10 @@ def collect(package_path, build_path, output, trials=5):
               "configurations": [x["id"] for x in package["configurations"]], "attempts": rows}
     record["sha256"] = c.digest(record)
     (out / "stack.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
-    return audit(out / "stack.json")
+    return audit(out / "stack.json", package_path=package_path)
 
 
-def audit(path):
+def audit(path, package_path=None):
     path = Path(path); record = json_from(path)
     if record["format"] != "crucible-stack-run-v1" or c.digest({k:v for k,v in record.items() if k != "sha256"}) != record["sha256"]:
         raise ValueError("Stack record identity mismatch")
@@ -92,9 +92,10 @@ def audit(path):
     receipts.build_record(base, record["package_id"], False)
     if record["environment"]["os"]!=base["os"] or record["environment"]["architecture"]!=base["architecture"]:
         raise ValueError("Stack build and run platforms differ")
-    package = contract.load(path.parent.parent / "package")
+    package_path=Path(package_path) if package_path is not None else path.parent.parent/"package"
+    package = contract.load(package_path)
     from .evidence import audit_package_binding
-    selected = audit_package_binding(package, c.read(path.parent.parent / "package/specification.txt"))
+    selected = audit_package_binding(package, c.read(package_path/"specification.txt"))
     if package["package_id"] != record["package_id"] or record["configurations"] != [selected["id"]]:
         raise ValueError("Stack configuration binding mismatch")
     build = record["build"]; probe = build["probe_check"]

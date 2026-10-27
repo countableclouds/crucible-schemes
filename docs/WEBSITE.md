@@ -4,9 +4,29 @@
 a human-readable coverage table. It leaves the original evidence intact. The
 current website is not yet wired to this projection.
 
+The self-contained [resource dashboard](../reports/dashboard.html) implements
+the four entries with construction/configuration selectors, complete communication
+accounting, separate warm/first-call runtime, process memory, stack, heap + stack,
+executable storage, exact values and evidence links. It makes no network requests
+until the reader opens a source link. Generate it with:
+
+```sh
+python3 scripts/render_resource_dashboard.py --resources reports/resources.json \
+  --output NEW_DASHBOARD.html
+```
+
+Every graph uses a single selected comparison profile. Records with the same
+profile remain selectable in archived path order; the viewer never selects the
+fastest run. Failed or missing measurements are gaps. Timing whiskers are sample
+quartiles. Communication reuse uses exact integer arithmetic; quantities outside
+JavaScript's exactly representable coordinate range remain in the exact table
+and are not plotted. Display routes come from the scheme's stage file and retain
+their own identity separately from parameters and measurements.
+
 The current generated snapshot is [reports/resources.json](../reports/resources.json).
 Its manifest records its hash and generator identity. CI regenerates it and
-compares exact bytes, so stale projections fail validation.
+compares exact bytes, so stale projections fail validation. Rebuild all four
+artifacts together with `python3 scripts/build_reports.py --output NEW_DIRECTORY`.
 
 The four main entries can remain navigable while exposing several views:
 
@@ -47,7 +67,7 @@ for reuse. Certificates, framing, authentication, negotiation and application da
 belong to an embedding-protocol profile. Full declared setup delivery is included
 when present in a resource declaration; execution of such profiles requires the
 explicit protocol path. Actual returned lengths cross-check fixed declarations in
-native pilots. Variable-size constructions will need distributions/bounds and
+native measurements. Variable-size constructions will need distributions/bounds and
 their corresponding protocol evidence, rather than one fabricated exact length.
 
 Only the resource records' numeric summaries are recomputed by the offline audit.

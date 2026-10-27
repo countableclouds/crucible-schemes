@@ -22,11 +22,24 @@ bound and no security claim. The placeholder domain must be replaced.
    `backend.json`. Identify the adapter path, any helper sources, dependency
    builder and implementation label. Structured constants may be compiled into a
    configuration-bound dependency; they must remain in its source inventory.
+   Scalar parameters use `parameter_encoding: "scalar-v1"` (the default).
+   For nested arrays or objects, select `"canonical-json-v1"`; the complete exact
+   parameter tuple is passed as the `construction_parameters` UTF-8 string.
+   The adapter must parse its declared schema without losing integer precision.
+   Unhandled structured values are rejected rather than silently omitted.
+   Alternatively, list fields in `compiled_parameters` when their values are
+   embedded in a configuration-specific dependency. Its provenance must bind
+   the complete exact tuple. Frodo's pinned CDF table uses this explicit path.
 5. Check exact bytes with published KATs or a separate reference, including input
    validation and rejection. Round trips alone can miss the same error in both
    parties. Keep conformance records distinct from correctness-failure claims.
 6. Run the selected measurement profiles and retain sources, hashes, all planned
    outcomes and raw numeric receipts. Export reviewed evidence for the website.
+
+The default benchmark profile is now `serialized-native-honest-v2`: five workers,
+three warmups, twenty measured exchanges per worker and five memory trials. See
+[measurement profiles](MEASUREMENT-PROFILES.md) for boundaries and interpretation.
+The original v1 runner remains available for reproduction of older records.
 
 The automatic package generator presently handles fixed object lengths and
 `setup.kind` equal to `none` or `fixed-built-in`, with zero setup delivery. It

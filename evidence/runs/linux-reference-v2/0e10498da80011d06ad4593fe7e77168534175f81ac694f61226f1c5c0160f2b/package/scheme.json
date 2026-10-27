@@ -1,0 +1,129 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"Exact rational evaluation of the 2026 HQC Model 1 improved RM bound, RS tail, deterministic-tie coupling correction and native sampler-density factor. The per-profile arithmetic certificate proves the stated bound inside the model; its conservativity for actual correlated ring products is a conjectural premise.\", \"assumptions\": \"Model 1 is a surrogate with independent Bernoulli error coordinates at the exact one-coordinate marginal. Actual ring products have correlations and fixed parity; we conjecture the complete adjusted model bound conservatively bounds the actual decoder failure for this tuple. IdealXOF sampling/seed expansion and faithful 2025 native arithmetic, decoding and encodings are also required. This bridge is not proved for reduced tuples.\", \"evidence_status\": \"Conditional exact arithmetic; not an unconditional proof or empirical verification of a 2^-128 event rate\", \"failure_bound\": \"<=2^-128 under the declared conditional model\", \"failure_bound_exponent\": 128, \"implementation_checks\": \"Unconditioned honest checks, native boundary fixtures and exact published-endpoint conformance; see docs/hqc-model-v3.txt\", \"kind\": \"statistical\", \"model_bound_exponent\": 154, \"model_id\": \"hqc-20261012-model1-ties-bias-v1\", \"model_log2_bound_display\": -154.72805471065658, \"policy_id\": \"crucible-honest-agreement-128-v1\", \"scope\": \"Average honest Encaps/Decaps disagreement over uniform messages and keys for this exact tuple, conditional on the stated model and faithful implementation. Resource aborts and implementation faults are separate.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "0e10498da80011d06ad4593fe7e77168534175f81ac694f61226f1c5c0160f2b",
+      "label": "hqc-modeled-research-v3-tier-36",
+      "parameters": {
+        "code_length": 8192,
+        "encryption_weight": 41,
+        "error_weight": 41,
+        "n": 8219,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 8,
+        "rs_dimension": 16,
+        "rs_length": 32,
+        "secret_weight": 36
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 2068,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 1140,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 1060,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Exact parameter-specialized native research construction",
+    "private_key_representation": "Native HQC-1-derived serialized decapsulation key",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "code_length": {
+      "type": "integer",
+      "values": [
+        8192
+      ]
+    },
+    "encryption_weight": {
+      "type": "integer",
+      "values": [
+        41
+      ]
+    },
+    "error_weight": {
+      "type": "integer",
+      "values": [
+        41
+      ]
+    },
+    "n": {
+      "type": "integer",
+      "values": [
+        8219
+      ]
+    },
+    "rm_length": {
+      "type": "integer",
+      "values": [
+        256
+      ]
+    },
+    "rm_repetitions": {
+      "type": "integer",
+      "values": [
+        2
+      ]
+    },
+    "rs_delta": {
+      "type": "integer",
+      "values": [
+        8
+      ]
+    },
+    "rs_dimension": {
+      "type": "integer",
+      "values": [
+        16
+      ]
+    },
+    "rs_length": {
+      "type": "integer",
+      "values": [
+        32
+      ]
+    },
+    "secret_weight": {
+      "type": "integer",
+      "values": [
+        36
+      ]
+    }
+  },
+  "scheme": {
+    "id": "hqc",
+    "name": "hqc / modeled-research-v3",
+    "revision": "modeled-research-v3",
+    "specification": "specification.txt"
+  }
+}

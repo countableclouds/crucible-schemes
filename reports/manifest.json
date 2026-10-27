@@ -1,9 +1,19 @@
 {
   "artifact": "resources.json",
+  "build_script_sha256": "582cc8a6c8a3aea1b400cdbefefe1c1ce18c4b8f5213a069192e77a664aa0e79",
+  "coverage_sha256": "9efe3047feaa1d8e9461606125fba727c02e037abbb83acdd03491fd224ea0e1",
+  "dashboard": {
+    "artifact": "dashboard.html",
+    "generator": "scripts/render_resource_dashboard.py",
+    "generator_sha256": "afc863c78307e01f2d78eb1d2d276017da37789f466064b2a50580b742a3477e",
+    "sha256": "74d060ce7c3d1e0c036ec7275181bc5f248ae2275effab0bba8fad038899c5c5",
+    "template": "website/resource-dashboard.html",
+    "template_sha256": "70e0b8df9149f651ca61ce05bba36a5431a56435908bf8e61da6db975bba87ac"
+  },
   "format": "crucible-resource-export-v1",
   "generator": "scripts/export_resources.py",
-  "generator_sha256": "54695fb2b55649c03a05c36a1f1638ced25e3e760bef45aa8b8586079ae8cbce",
-  "regeneration": "python3 scripts/export_resources.py --output NEW_DIRECTORY",
-  "scope": "Audited primitive resources; local pilots with separate evidence scopes",
-  "sha256": "0cf041f93593656292ccd4f6323d4b963ad71663acba4bf80c28eba69ca012fc"
+  "generator_sha256": "c77031e7b097a16f6dee7dcbcd566ef2d31a9c3c9a798bd1e668e4d79011a704",
+  "regeneration": "python3 scripts/build_reports.py --output NEW_DIRECTORY",
+  "scope": "Audited primitive resources; all current configurations on the named reference platform, with separate historical and instrument profiles",
+  "sha256": "e4b0787ff6479a7552b217ad32e2680c1ad8942d51fbce122bf869ef6a057196"
 }

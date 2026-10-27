@@ -10,10 +10,20 @@ identified by its exact parameters and construction; a stage is only a reference
 to that configuration. Reordering stages does not change scientific identities.
 
 The current catalogue contains 14 construction releases and 395 configurations.
-Communication is declared for every configuration; 395 have native timing pilots,
-including all 16 published reference configurations. Five published configurations
-also have Linux heap-and-stack observations. These are small coverage pilots, not
-controlled performance rankings. See the generated [coverage table](docs/COVERAGE.md).
+Every configuration has complete encoding declarations, native serialized-length
+checks, 100 timed observations per operation, five fresh-process memory trials,
+five companion stack trials and two tracked heap-and-stack trials per operation.
+That includes all 16 published reference configurations and all 379 research
+configurations. The full matrix uses a documented local Linux ARM virtual machine;
+these are reference measurements, not controlled bare-metal performance rankings.
+Earlier pilots and failed instrumentation attempts remain archived. See the
+generated [coverage table](docs/COVERAGE.md) and [measurement profiles](docs/MEASUREMENT-PROFILES.md).
+
+Open [the self-contained dashboard](reports/dashboard.html) from a local checkout
+to explore the four views. Runtime and memory share the Computation view, with
+separate quantities and machine profiles. Exact values, parameter identities and
+source evidence accompany the graphs. The resource and dashboard exports are
+recomputed and checked in CI.
 
 The earlier Nonlinear Boundary Actions and Compact Transfer Actions proposals are
 retained in [research/proposals](research/proposals/README.md). Two attack packages
@@ -32,7 +42,7 @@ python3 -m crucible_schemes costs ml-kem --release fips203-oqs016-v1 \
   --configuration ml-kem-fips203-oqs016-v1-ml-kem-512
 python3 -m crucible_schemes stage-costs frodokem --output .local/frodo-costs.json
 python3 -m unittest discover -s tests -q
-python3 scripts/export_resources.py --output .local/resources
+python3 scripts/build_reports.py --output .local/resources
 ```
 
 `costs --parameters parameters.json` accepts an exact parameter tuple independently

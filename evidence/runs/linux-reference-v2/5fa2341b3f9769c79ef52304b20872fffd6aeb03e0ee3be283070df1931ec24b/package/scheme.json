@@ -1,0 +1,150 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"All six configurations meet the common target in the explicitly stated independent-noise/uniform-u-rounding model. Degrees8/16 have deterministic zero disagreement; degrees32/64 additionally have conservative compression bounds2^-367/2^-193 without the uniform-rounding assumption. Degrees128/256 require the additional heuristic u-rounding model for the stated target.\", \"assumptions\": \"Faithful arithmetic/encoding/transform; ideal independent expanded CBD noise. For degrees128/256, u-compression errors additionally follow the independent uniform-input rounding law, independent of relevant secrets/errors. This is an explicit heuristic model, not a theorem about actual seeded SHA3/SHAKE executions. v-compression uses its deterministic104 bound, without an independence assumption.\", \"evidence\": \"docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py\", \"evidence_class\": \"heuristic-model-analytical-bound\", \"evidence_status\": \"Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.\", \"failure_bound\": \"2^-128\", \"failure_bound_exponent\": 128, \"implementation_checks\": \"tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.\", \"kind\": \"statistical\", \"per_profile_failure_bound\": \"2^-128\", \"policy_id\": \"crucible-honest-agreement-128-v1\", \"scope\": \"Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "5fa2341b3f9769c79ef52304b20872fffd6aeb03e0ee3be283070df1931ec24b",
+      "label": "module-lwe-v4-tier-6",
+      "parameters": {
+        "compression": "FIPS203 nearest-integer coefficient quantization",
+        "du": 10,
+        "dv": 4,
+        "eta1": 3,
+        "eta2": 2,
+        "flattened_dimension": 512,
+        "generic_message_search_bits": 256,
+        "hash_domains": "FIPS203 unmodified",
+        "message_bits": 256,
+        "message_bytes": 32,
+        "n": 256,
+        "q": "3329",
+        "rank": 2
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 768,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 1632,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 800,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Portable C reference port of the exact compressed module-LWE research algorithms; conformance and side-channel evidence are separate",
+    "private_key_representation": "Existing serialized PKE secret || pk || H(pk) || fallback",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "compression": {
+      "type": "string",
+      "values": [
+        "FIPS203 nearest-integer coefficient quantization"
+      ]
+    },
+    "du": {
+      "type": "integer",
+      "values": [
+        10
+      ]
+    },
+    "dv": {
+      "type": "integer",
+      "values": [
+        4
+      ]
+    },
+    "eta1": {
+      "type": "integer",
+      "values": [
+        3
+      ]
+    },
+    "eta2": {
+      "type": "integer",
+      "values": [
+        2
+      ]
+    },
+    "flattened_dimension": {
+      "type": "integer",
+      "values": [
+        512
+      ]
+    },
+    "generic_message_search_bits": {
+      "type": "integer",
+      "values": [
+        256
+      ]
+    },
+    "hash_domains": {
+      "type": "string",
+      "values": [
+        "FIPS203 unmodified"
+      ]
+    },
+    "message_bits": {
+      "type": "integer",
+      "values": [
+        256
+      ]
+    },
+    "message_bytes": {
+      "type": "integer",
+      "values": [
+        32
+      ]
+    },
+    "n": {
+      "type": "integer",
+      "values": [
+        256
+      ]
+    },
+    "q": {
+      "type": "string",
+      "values": [
+        "3329"
+      ]
+    },
+    "rank": {
+      "type": "integer",
+      "values": [
+        2
+      ]
+    }
+  },
+  "scheme": {
+    "id": "ml-kem",
+    "name": "ml-kem / compressed-research-v4",
+    "revision": "compressed-research-v4",
+    "specification": "specification.txt"
+  }
+}

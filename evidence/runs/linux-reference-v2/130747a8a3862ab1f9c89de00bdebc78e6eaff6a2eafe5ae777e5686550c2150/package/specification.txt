@@ -1,0 +1,44 @@
+{
+  "configuration": "130747a8a3862ab1f9c89de00bdebc78e6eaff6a2eafe5ae777e5686550c2150",
+  "construction": "anchor-research-v3",
+  "correctness": {
+    "claim": {
+      "argument": "Every error coordinate has absolute value at most 2*n*12^2+12=2316<4096, so all 64 message coordinates decode exactly for every possible noise sample.",
+      "assumptions": "Independent finite-CDF noise in the standard ideal-XOF model and faithful arithmetic/encoding. Actual SHAKE is computational, not a literal source of independent infinite randomness.",
+      "evidence_status": "Byte-conformant native anchor; exact integer correctness certificate; no independent cryptographic audit.",
+      "failure_bound": "0",
+      "implementation_checks": "Native salted Frodo640 conformance at anchor, sampler enumeration, rounding boundaries, negative ciphertexts and all-tier round trips.",
+      "kind": "perfect",
+      "scope": "Honest generation under ideal SHAKE expansion; mathematical agreement, not implementation safety or confidentiality."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "CDF": [
+      4643,
+      13363,
+      20579,
+      25843,
+      29227,
+      31145,
+      32103,
+      32525,
+      32689,
+      32745,
+      32762,
+      32766,
+      32767
+    ],
+    "extracted_bits": 2,
+    "message_bytes": 16,
+    "message_entropy_bits": 128,
+    "n": 8,
+    "nbar": 8,
+    "q": 32768,
+    "salt_bytes": 32,
+    "seed_SE_bytes": 32
+  },
+  "private_key_representation": "Existing serialized fallback || pk || S (uint16le) || H(pk)",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "406ee0397917d81c5d8f01560f14b908e98504f9d40adcc714fe45a93f88dbea"
+}
