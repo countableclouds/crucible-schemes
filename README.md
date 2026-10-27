@@ -35,6 +35,11 @@ and a graph renderer. Existing ML-KEM and RFC9180 DHKEM receipts are retained wi
 their original identities. The source snapshot in `upstream/` contains the current
 research implementations and their local dependencies, with file hashes.
 
+The frozen kit is tested with Clang on macOS and Linux. Its strict-warning GCC
+build currently rejects compact formatting in the archived C sources; Linux CI
+selects Clang explicitly and receipts identify the actual compiler. Fixing that
+archive would require a new producer revision, not rewriting old evidence.
+
 See [the implementation plan](docs/ROADMAP.md), [the contract](docs/CONTRACT.md),
 [memory methodology](docs/MEMORY.md) and [research records](research/README.md).
 Do not infer coverage from the presence of a package: measured, declared, claimed

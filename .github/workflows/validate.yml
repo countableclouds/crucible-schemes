@@ -14,6 +14,8 @@ jobs:
           persist-credentials: false
       - name: Validate declarations and parameter identities
         run: python3 -m crucible_schemes validate
+      - name: Select the Clang execution profile used by the frozen kit
+        run: sudo update-alternatives --install /usr/bin/cc cc "$(command -v clang)" 100
       - name: Test shared package logic
         run: python3 -m unittest discover -s tests -q
       - name: Test frozen runner with plumbing fixtures
