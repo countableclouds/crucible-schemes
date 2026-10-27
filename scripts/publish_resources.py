@@ -46,7 +46,7 @@ def upload(path, origin):
         except urllib.error.URLError:
             if attempt == 2:
                 raise RuntimeError("Publication transfer failed; retry the same archived publication") from None
-        time.sleep(2 ** attempt)
+        time.sleep(10 * (attempt + 1))
 
 
 def main():

@@ -78,7 +78,7 @@ object storage without changing the projection or binding contract. GitHub's
 
 ## One-time activation
 
-The website integration adds migration `0024`, the data endpoint, the bounded OIDC
+The website integration adds migration `0026`, the data endpoint, the bounded OIDC
 upload endpoint and the chart client. Deploy that application build and migrate
 its database using the existing deployment procedure first. Set
 `CRUCIBLE_RESOURCE_PUBLISHING=true` on that application. Read access uses the

@@ -18,6 +18,10 @@ REGISTRY = "crucible-website-bindings-v1"
 PROFILE_FIELDS = ("parameters", "parameter_bits", "distribution", "algorithms", "encoding", "kdf")
 REPOSITORY = "countableclouds/crucible-schemes"
 REPOSITORY_ID = "1435154180"
+SHARED_PREFIXES = ("crucible_schemes/", "evaluation/kemkit/", "evaluation/protocolkit/", "instruments/", "website/")
+SHARED_FILES = {".github/workflows/publish-resources.yml", "scripts/evaluate_on_ci.py", "scripts/publish_resources.py",
+                "scripts/build_openssl.py", "scripts/build_liboqs.py", "scripts/check_liboqs.py",
+                "scripts/build_frodo_research.py", "scripts/build_code_research.py", "scripts/build_sntrup_research.py"}
 
 
 def registry(root=c.ROOT):
@@ -68,10 +72,11 @@ def resolve(entry):
 
 def inputs():
     """Changes to code, measurement policy or dependency recipes require new runs."""
-    paths = [p for folder in ("crucible_schemes", "evaluation/kemkit", "evaluation/protocolkit", "scripts", "website")
+    paths = [p for folder in SHARED_PREFIXES
              for p in (c.ROOT / folder).rglob("*") if p.is_file()
              and p.suffix in {".py", ".c", ".h", ".json", ".html"}
              and "__pycache__" not in p.parts]
+    paths.extend(c.ROOT / name for name in SHARED_FILES)
     return [{"path": p.relative_to(c.ROOT).as_posix(), "sha256": workflow.sha(p)} for p in sorted(paths)]
 
 
@@ -100,7 +105,7 @@ def changed_jobs(base=None, only=None):
         raise ValueError("Invalid comparison commit")
     # Inspect old data through git, not by running old repository code.
     names = subprocess.check_output(["git", "diff", "--name-only", base, "HEAD"], cwd=c.ROOT, text=True).splitlines()
-    relevant = [n for n in names if n.startswith(("publication/", "schemes/", "crucible_schemes/", "scripts/", "evaluation/kemkit/", "evaluation/protocolkit/", "website/", ".github/workflows/publish-resources.yml"))
+    relevant = [n for n in names if (n.startswith(("publication/", "schemes/", "implementations/", "evaluation/examples/", *SHARED_PREFIXES)) or n in SHARED_FILES)
                 and not n.endswith(".md")]
     if not relevant:
         return []
@@ -109,11 +114,13 @@ def changed_jobs(base=None, only=None):
     except (subprocess.CalledProcessError, KeyError):
         return current
     old = {(x["website_scheme"], x["website_version"]): x for x in previous}
-    shared = any(not n.startswith(("schemes/", "publication/registry.json")) for n in relevant)
+    shared = any(n.startswith(SHARED_PREFIXES) or n in SHARED_FILES for n in relevant)
     selected = []
     for entry, job in zip(registry(), current):
         folder = f"schemes/{entry['scheme']}/constructions/{entry['release']}/"
-        if shared or entry != old.get((entry["website_scheme"], entry["website_version"])) or any(n.startswith(folder) for n in relevant):
+        snapshot = implementations.select(c.construction(entry["scheme"], entry["release"]), entry["implementation"])
+        sources = {x["path"] for x in snapshot["source_inventory"]}
+        if shared or entry != old.get((entry["website_scheme"], entry["website_version"])) or any(n.startswith(folder) or n in sources for n in relevant):
             selected.append(job)
     return selected
 

@@ -1,5 +1,6 @@
 """The main website binding must be complete, explicit and reproducible."""
 from copy import deepcopy
+import json
 import unittest
 from unittest.mock import patch
 from crucible_schemes import publication as p
@@ -30,6 +31,16 @@ class PublicationTests(unittest.TestCase):
         with patch.object(p.subprocess, 'check_output', return_value='docs/WORKFLOW.md\n'):
             self.assertEqual(p.changed_jobs('a' * 40), [])
         with self.assertRaisesRegex(ValueError, 'Invalid comparison commit'): p.changed_jobs('--bad-ref')
+
+    def test_direct_adapter_and_instrument_changes_trigger_the_right_bindings(self):
+        old = json.dumps({'bindings': p.registry()}).encode()
+        with patch.object(p.subprocess, 'check_output', side_effect=['implementations/dh_research_adapter.c\n', old]):
+            self.assertEqual([x['key'] for x in p.changed_jobs('a' * 40)], ['teaching-dh-kem@7'])
+        with patch.object(p.subprocess, 'check_output', side_effect=['instruments/stack8m/runner.c\n', old]):
+            self.assertEqual(len(p.changed_jobs('a' * 40)), 14)
+        for name in ('schemes/teaching-dh-kem/constructions/7/README.md', 'scripts/reproduce_hqc_attack.py'):
+            with patch.object(p.subprocess, 'check_output', return_value=name + '\n'):
+                self.assertEqual(p.changed_jobs('a' * 40), [])
 
 
 if __name__ == '__main__': unittest.main()

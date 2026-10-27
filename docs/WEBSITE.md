@@ -2,7 +2,9 @@
 
 `scripts/export_resources.py` produces an audited `resources.json` projection and
 a human-readable coverage table. It leaves the original evidence intact. The
-current website is not yet wired to this projection.
+website integration consumes reviewed publications through the workflow in
+[PUBLICATION.md](PUBLICATION.md). Its one-time migration and activation are
+separate from generating a local dashboard.
 
 The self-contained [resource dashboard](../reports/dashboard.html) implements
 the four entries with construction/configuration selectors, complete communication
