@@ -18,6 +18,8 @@ REGISTRY = "crucible-website-bindings-v1"
 PROFILE_FIELDS = ("parameters", "parameter_bits", "distribution", "algorithms", "encoding", "kdf")
 REPOSITORY = "countableclouds/crucible-schemes"
 REPOSITORY_ID = "1435154180"
+MAX_UPLOAD = 128 * 1024 * 1024
+MAX_EXPANDED = 192 * 1024 * 1024
 SHARED_PREFIXES = ("crucible_schemes/", "evaluation/kemkit/", "evaluation/protocolkit/", "instruments/", "website/")
 SHARED_FILES = {".github/workflows/publish-resources.yml", "scripts/evaluate_on_ci.py", "scripts/publish_resources.py",
                 "scripts/build_openssl.py", "scripts/build_liboqs.py", "scripts/check_liboqs.py",
@@ -125,6 +127,16 @@ def changed_jobs(base=None, only=None):
     return selected
 
 
+def check_archive_limits(path):
+    """Match the receiver's bounded publication envelope before requesting OIDC."""
+    if not 0 < Path(path).stat().st_size <= MAX_UPLOAD:
+        raise ValueError("Publication exceeds the website's 128 MiB compressed limit")
+    with zipfile.ZipFile(path) as archive:
+        members = archive.infolist()
+        if not 0 < len(members) <= 15000 or sum(row.file_size for row in members) > MAX_EXPANDED:
+            raise ValueError("Publication exceeds the website's 192 MiB expanded or 15000-file limit")
+
+
 def package(bundle, output, *, key, commit, run_id, run_attempt, audit=True):
     entries = [x for x in registry() if x["website_scheme"] + "@" + x["website_version"] == key]
     if len(entries) != 1:
@@ -165,4 +177,5 @@ def package(bundle, output, *, key, commit, run_id, run_attempt, audit=True):
             add("publication.json", c.canonical(publication))
             for name in ["manifest.json", *[x["path"] for x in manifest["files"]]]:
                 add("bundle/" + name, c.local_file(source, name).read_bytes())
+        check_archive_limits(output)
     return {"artifact": str(output), "sha256": workflow.sha(output), "binding": key}

@@ -20,9 +20,8 @@ def upload(path, origin):
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or parsed.path or parsed.query or parsed.fragment:
         raise ValueError("Publication destination must be an HTTPS origin without a trailing slash")
     endpoint = origin + "/api/resource-publications"
+    publication.check_archive_limits(path)
     raw = path.read_bytes()
-    if len(raw) > 64 * 1024 * 1024:
-        raise ValueError("Publication exceeds the website's 64 MiB compressed limit")
     # Never follow redirects while presenting a workflow credential.
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *args, **kwargs):

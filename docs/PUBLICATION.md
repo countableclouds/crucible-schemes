@@ -70,8 +70,11 @@ notifications on the website. Removing a binding stops future automatic updates;
 it does not erase an earlier publication. Roll back by selecting an earlier
 implementation in a new reviewed commit and measuring it again.
 
-The initial limits are 64 MiB compressed and 128 MiB expanded per construction
-publication. Retained publications are not automatically deleted. Monitor database
+The initial limits are 128 MiB compressed and 192 MiB expanded per construction
+publication. Packaging and upload preflight enforce both limits before requesting
+credentials or transferring data. These limits allow for evidence from long stage
+routes; they are not a promise that every future route fits in one publication.
+Retained publications are not automatically deleted. Monitor database
 and backup growth; large evidence archives can later move to content-addressed
 object storage without changing the projection or binding contract. GitHub's
 30-day artifact retention is supplemental, not the website's evidence store.
