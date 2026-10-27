@@ -1,0 +1,31 @@
+{
+  "configuration": "945c6cef779b51b458709315bc7642cce8f51516c5a445daaf145a4a7694a6ae",
+  "construction": "7",
+  "correctness": {
+    "claim": {
+      "argument": "For every admitted p,q,g and honest x,r, (g^x)^r=g^(xr)=(g^r)^x modulo p. Both parties hash identical profile, parameters, public key, ciphertext and fixed-width shared element. Exact prime certificates and generator checks establish prime order q; nonzero x,r pass subgroup/nonidentity checks.",
+      "assumptions": "Exact modular arithmetic, valid recursively proved primes, prime-order generator, and identical deterministic encodings/SHA-256. Collision resistance is not needed for agreement.",
+      "evidence_status": "Local reference argument and executable tests; independent review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_classical_frontier.py verifies all certificates, parameter/estimate mapping, honest round trips, input rejection and independent public-input recovery. This is not a test-run attestation.",
+      "kind": "perfect",
+      "scope": "Every registered tier 1..50 and all honest x,r, under exact arithmetic and deterministic encoding/hashing. This is an algebraic agreement claim, not executable certification or confidentiality."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "implementation": {
+    "id": "montgomery-context-v1",
+    "manifest": "implementation.json",
+    "sha256": "924b7fdc657a4895ab446a6f12d178a23206b0bdf61bc97ea6c0c51a7e4ec559"
+  },
+  "parameters": {
+    "exponent_upper_bound": "3fffffffffffffffffffffffffffffffffffffffff",
+    "g": "27c0992b1c0c27b589076ef4d96a88469cf696864c7c5c90d1163fda334f5ff7281a4084b89b0b6c40a99e4699604535d725d008913b8a840bd3d1338ca5c6ff8ef4f289adc6e52af7e9ff8839c386e27b5b87d0ad",
+    "p": "3600346e854b2640b17d5002534cb58db0ea466d7d932916ed82981b8e24c2bfc0cf40dd26d67610408f7f3aecebc7ed257326e2b2ac45dbb5d20ded84c91eb5a29100f24d2903396a5c8cdec5760e9ebed7f672e7",
+    "q": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000803f5233bc4df69303a313bf6e72850774dfca71f474eeadde4ca028503d4fd29bb7c6dcf75b4c4d2acfb",
+    "transcript_profile": "dh-v7-tier-25"
+  },
+  "private_key_representation": "Evaluation codec v1: x in [1,M] as ceil(bit_length(M)/8) big-endian bytes; the configuration is supplied separately",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "075c9049de9b160c52e4903aa21c7a3dc4c6b4b75bcf10b6407ca6fccce38ff3"
+}

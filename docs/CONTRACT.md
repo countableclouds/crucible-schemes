@@ -11,6 +11,13 @@ implementation build, measurement profile, evidence receipt, and correctness or
 security assessment. Cost evidence is indexed by configuration + build + profile,
 never only by a stage number. A claim can be revised without overwriting a run.
 
+Implementations are selectable, independently versioned descriptors. Each measured
+package archives the descriptor it used. Changing a construction's default
+implementation cannot change historical evidence. Pairwise resource comparison
+uses explicit records under matching measurement profiles, with security and
+correctness eligibility established or assumed separately. Side-channel
+resistance is outside the current baseline. See [COMPARISON.md](COMPARISON.md).
+
 The parameter domain is either explicit tuples or typed fields with bounded
 integer constraints. Enumerated domains are appropriate to named standardized
 sets and fixed certified group tables. A broader parameter family can use a

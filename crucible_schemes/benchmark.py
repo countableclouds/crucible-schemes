@@ -8,14 +8,14 @@ from .materialize import prepare
 
 
 def run(definition, config, output, dependency, *, workers=5, warmups=3, trials=20, memory_trials=5,
-        profile="serialized-native-honest-v2"):
+        profile="serialized-native-honest-v2", implementation=None):
     from .runners import kit
     contract,native,receipts=kit(profile)
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
-    prepared=prepare(definition,config,out/"package")
+    prepared=prepare(definition,config,out/"package",implementation=implementation)
     dep=c.read(dependency)
     if "configuration" in dep and dep["configuration"]!=config["id"]:raise ValueError("Dependency compiled for a different configuration")
-    backend=c.read(c.ROOT/f"schemes/{definition['scheme']}/constructions/{definition['release']}/backend.json")
+    backend=c.read(out/"package/implementation.json")["backend"]
     if backend.get("compiled_parameters") and (dep.get("configuration")!=config["id"] or c.canonical(dep.get("parameters"))!=c.canonical(config["parameters"])):
         raise ValueError("Compiled parameters require a dependency bound to the exact tuple")
     library=Path(dep.get("library", ""))
@@ -33,7 +33,7 @@ def run(definition, config, output, dependency, *, workers=5, warmups=3, trials=
     command=["size",build["binary"]]
     footprint=subprocess.run(command,capture_output=True,text=True)
     record={"format":"crucible-benchmark-record-v1","scheme":definition["scheme"],"release":definition["release"],
-        "configuration":config["id"],"parameters":config["parameters"],"package_id":prepared["package_id"],
+        "configuration":config["id"],"parameters":config["parameters"],"package_id":prepared["package_id"],"implementation":prepared["implementation"],
         "receipt_sha256":contract.file_hash(out/"receipt.json"),"payload_sha256":receipt["sha256"],
         "status":"measured" if all_complete else "incomplete", "verification":"local-run; not independent reproduction",
         "conformance":"Adapter hook and honest exchanges in receipt; independent vectors are separate evidence",

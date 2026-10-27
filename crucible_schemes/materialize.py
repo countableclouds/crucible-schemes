@@ -6,9 +6,10 @@ import sys
 from . import catalogue as c
 
 
-def native_parameters(definition, config):
-    base = c.ROOT/f"schemes/{definition['scheme']}/constructions/{definition['release']}"
-    backend = c.read(base/"backend.json")
+def native_parameters(definition, config, backend=None):
+    if backend is None:
+        from .implementations import select
+        backend = select(definition, configuration=config["id"])["backend"]
     parameters = {}
     if backend["kind"] == "oqs": parameters["algorithm"] = config["parameters"].get("parameter_set",backend.get("algorithm"))
     elif backend["kind"] == "dhkem-x25519":
@@ -35,9 +36,11 @@ def native_parameters(definition, config):
     return parameters
 
 
-def prepare(definition, config, output):
-    base = c.ROOT/f"schemes/{definition['scheme']}/constructions/{definition['release']}"
-    backend = c.read(base/"backend.json")
+def prepare(definition, config, output, implementation=None, root=None):
+    from .implementations import select
+    root = root or c.ROOT
+    snapshot = select(definition, implementation, configuration=config["id"], root=root)
+    backend = snapshot["backend"]
     if backend["status"] != "native-adapter":
         raise ValueError(backend["reason"])
     sizes = config["sizes"]
@@ -47,16 +50,18 @@ def prepare(definition, config, output):
         raise ValueError("Separate or unspecified setup requires an explicit protocol-native-v1 package")
     if config.get("private_key_representation", "unspecified") == "unspecified":
         raise ValueError("Define the serialized private-key representation before native measurement")
-    parameters = native_parameters(definition, config)
-    source = c.local_file(c.ROOT, backend["adapter"])
+    parameters = native_parameters(definition, config, backend)
+    source = c.local_file(root, backend["adapter"])
     output = Path(output).resolve(); output.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(source, output/"adapter.c")
     spec = {"construction":definition["release"], "configuration":config["id"],
             "specification_sha256":definition["specification_sha256"], "parameters":config["parameters"],
             "private_key_representation":config["private_key_representation"],
             "source": "Archived upstream specification in this repository; full construction identity is bound here",
-            "correctness":config["correctness"]}
+            "correctness":config["correctness"],
+            "implementation":{"id":snapshot["id"],"sha256":c.digest(snapshot),"manifest":"implementation.json"}}
     (output/"specification.txt").write_text(json.dumps(spec, indent=2, sort_keys=True)+"\n")
+    (output/"implementation.json").write_text(json.dumps(snapshot, indent=2, sort_keys=True)+"\n")
     manifest = {"format":"crucible-kem-package-draft-1",
         "scheme":{"id":definition["scheme"], "name":definition["scheme"]+" / "+definition["release"],
                   "revision":definition["release"], "specification":"specification.txt"},
@@ -67,11 +72,11 @@ def prepare(definition, config, output):
             "private_key_representation":config["private_key_representation"], "randomness":"Native cryptographic RNG; complete generation inside each timed operation",
             "setup":{"kind":"none","artifacts":[],"description":config["setup"]["description"]}},
         "claims":{"security":"Not assessed by this resource pipeline", "correctness":json.dumps(config["correctness"],sort_keys=True),
-            "assumptions":"See exact construction specification and its scoped claims", "side_channels":"Not independently assessed by this runner"},
-        "evidence":{"known_answer_tests":[],"analysis":[]}}
+            "assumptions":"See exact construction specification and its scoped claims", "side_channels":"Side-channel resistance is outside this evaluation baseline"},
+        "evidence":{"known_answer_tests":[],"analysis":["implementation.json"]}}
     # Preserve required helper source files as part of the generated package inventory.
     for name in backend.get("sources",[]):
-        src = c.local_file(c.ROOT,name); target=output/src.name
+        src = c.local_file(root,name); target=output/src.name
         if target.exists(): raise ValueError("Duplicate helper basename")
         shutil.copyfile(src,target); manifest["implementation"]["sources"].append(src.name)
     (output/"scheme.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
@@ -81,4 +86,5 @@ def prepare(definition, config, output):
     package=contract.load(output)
     (output/"protocol.json").write_text(json.dumps(starter.kem_protocol(package),indent=2)+"\n")
     model.load(output)
-    return {"configuration":config["id"],"package_id":package["package_id"],"output":str(output),"dependency":backend["dependency"]}
+    return {"configuration":config["id"],"package_id":package["package_id"],"output":str(output),"dependency":backend["dependency"],
+            "implementation":{"id":snapshot["id"],"sha256":c.digest(snapshot)}}

@@ -27,10 +27,14 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--dependency",type=Path,required=True);p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--implementation")
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
     dep=c.read(a.dependency)
     if sha(dep["library"])!=dep["library_sha256"]:raise SystemExit("Dependency hash mismatch")
-    source=ROOT/"implementations/dh_research_adapter.c";binary=a.output/"dh-check.dylib"
+    from crucible_schemes.implementations import select
+    d=c.construction("teaching-dh-kem")
+    implementation=select(d,a.implementation)
+    source=c.local_file(ROOT,implementation["backend"]["adapter"]);binary=a.output/"dh-check.dylib"
     command=["cc","-std=c11","-O2","-Wall","-Wextra","-Werror","-fPIC", "-dynamiclib" if platform.system()=="Darwin" else "-shared",
              "-I",str(ROOT/"evaluation/kemkit"),*[y for x in dep.get("includes",[dep["include"]]) for y in ("-I",x)],str(source),dep["library"],"-o",str(binary)]
     subprocess.run(command,check=True)
@@ -39,7 +43,7 @@ def main():
     lib.dh_keygen_fixed.argtypes=[C.c_void_p,Input,C.POINTER(Buffer),C.POINTER(Buffer)]
     lib.dh_encapsulate_fixed.argtypes=[C.c_void_p,Input,Input,C.POINTER(Buffer),C.POINTER(Buffer)]
     lib.ce_decapsulate.argtypes=[C.c_void_p,Input,Input,C.POINTER(Buffer)]
-    d=c.construction("teaching-dh-kem");results=[]
+    results=[]
     for config in d["configurations"]:
         ps=(Parameter*len(config["parameters"]))(*[Parameter(k.encode(),b"string",str(v).encode()) for k,v in sorted(config["parameters"].items())])
         sizes=config["sizes"];native=Config(config["id"].encode(),ps,len(ps),(C.c_size_t*4)(*[sizes[k] for k in ("public_key","private_key","ciphertext","shared_secret")]))
@@ -61,6 +65,7 @@ def main():
             results.append({"configuration":config["id"],"alias":config["alias"],"status":"passed","fixed_cases":2,"invalid_input_cases":4})
         finally:lib.ce_close(state)
     record={"format":"crucible-differential-conformance-v1","construction":"teaching-dh-kem/7","adapter_sha256":sha(source),
+            "implementation":{"id":implementation["id"],"sha256":c.digest(implementation)},
             "reference_sha256":sha(ref.__file__),"checker_sha256":sha(__file__),"binary_sha256":sha(binary),"library_sha256":dep["library_sha256"],
             "command":command,"results":results,"scope":"Two deterministic boundary cases per configuration plus rejection checks; not exhaustive implementation correctness or a side-channel audit"}
     (a.output/"record.json").write_text(json.dumps(record,indent=2,sort_keys=True)+"\n")

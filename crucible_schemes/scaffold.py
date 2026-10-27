@@ -24,6 +24,7 @@ def create(identifier,name,root=c.ROOT):
     write(folder/"definition.json",definition)
     write(folder/"stages.json",{"format":"crucible-route-v1","id":"default","description":"Select configurations after defining the parameter domain","stages":[]})
     write(folder/"backend.json",{"status":"pending-native-adapter","reason":"Implement and check the KEM before enabling native evaluation"})
+    write(folder/"implementations.json",{"format":"crucible-implementation-registry-v1","default":None,"implementations":[]})
     write(base/"package.json",{"format":"crucible-scheme-family-v1","id":identifier,"name":name,"current_research":"draft-1",
         "constructions":[{"id":"draft-1","kind":"research","configuration_count":0}],"attacks":[],"research_runs":[]})
     catalogue=root/"catalogue.json"

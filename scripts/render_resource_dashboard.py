@@ -24,18 +24,18 @@ def main():
         for item in row["native_evidence"]:
             key = item["comparison_profile"]
             profiles[key] = {"kind": "native", **item["profile"], "identified": item["platform_identified"]}
-            result["native"].append({key: item[key] for key in ("comparison_profile", "record", "status", "computation", "memory_components", "executable_footprint", "first_call", "initialization_ns", "clock_observations")})
+            result["native"].append({key: item[key] for key in ("comparison_profile", "record", "status", "computation", "memory_components", "executable_footprint", "first_call", "initialization_ns", "clock_observations", "implementation", "build_sha256", "package_id")})
         for item in row["memory_evidence"]:
             key = item["comparison_profile"]
             profiles[key] = {"kind": "memory", "method": item["profile"], "environment": item["environment"], "instrument": item["instrument"],
                              "compiler": item["compiler"], "trials": item["trials"], "platform_context": item["platform_context"]}
-            result["memory"].append({key: item[key] for key in ("comparison_profile", "record", "operations")})
+            result["memory"].append({key: item[key] for key in ("comparison_profile", "record", "operations", "implementation", "build_sha256", "package_id")})
         for item in row.get("stack_evidence", []):
             key = item["comparison_profile"]
             profiles[key] = {"kind": "stack", "method": item["profile"], "environment": item["environment"],
                              "instrument": {"version": "Native 8 MiB stack probe"}, "trials": item["trials"],
                              "compiler": item["compiler"], "platform_context": item["platform_context"]}
-            result["stack"].append({key: item[key] for key in ("comparison_profile", "record", "operations")})
+            result["stack"].append({key: item[key] for key in ("comparison_profile", "record", "operations", "implementation", "build_sha256", "package_id")})
         rows.append(result)
     routes = []
     for item in data["coverage"]:
@@ -43,7 +43,8 @@ def main():
         route = c.read(path)
         routes.append({"scheme": item["scheme"], "release": item["release"], "sha256": c.digest(route), "stages": route["stages"]})
     bundle = {"format": "crucible-dashboard-v1", "resource_sha256": hashlib.sha256(args.resources.read_bytes()).hexdigest(),
-              "profiles": profiles, "coverage": data["coverage"], "configurations": rows, "routes": routes}
+              "profiles": profiles, "coverage": data["coverage"], "configurations": rows, "routes": routes,
+              "implementations": data["implementations"], "implementation_catalogue": data["implementation_catalogue"]}
     payload = json.dumps(bundle, separators=(",", ":"), ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     template = (ROOT / "website/resource-dashboard.html").read_text()
     args.output.parent.mkdir(parents=True, exist_ok=True)

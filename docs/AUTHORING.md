@@ -36,6 +36,14 @@ bound and no security claim. The placeholder domain must be replaced.
 6. Run the selected measurement profiles and retain sources, hashes, all planned
    outcomes and raw numeric receipts. Export reviewed evidence for the website.
 
+Register each implementation with `register-implementation SCHEME --release RELEASE
+--id REVISION --backend BACKEND.json`. Select it using `prepare` or `benchmark`
+with `--implementation REVISION`. Several implementations may coexist under the
+same construction; their descriptors and source identities remain separate from
+parameters and stages. New packages have an empty implementation registry until
+code is supplied. See [COMPARISON.md](COMPARISON.md) for the full iteration and
+comparison contract. Side-channel resistance is outside this evaluation baseline.
+
 The default benchmark profile is now `serialized-native-honest-v2`: five workers,
 three warmups, twenty measured exchanges per worker and five memory trials. See
 [measurement profiles](MEASUREMENT-PROFILES.md) for boundaries and interpretation.

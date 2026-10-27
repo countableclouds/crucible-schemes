@@ -23,6 +23,14 @@ JavaScript's exactly representable coordinate range remain in the exact table
 and are not plotted. Display routes come from the scheme's stage file and retain
 their own identity separately from parameters and measurements.
 
+An implementation selector filters all native and instrumented views. The pairwise
+comparison panel pins exact candidate records across constructions, compares
+selected metrics and reports observed dominance, tradeoffs, ties, incomplete
+evidence or incompatible measurement profiles. It does not silently choose an
+implementation's best run or borrow another implementation's missing result.
+Security and correctness eligibility are external conditions; side-channel
+resistance is outside this baseline. [COMPARISON.md](COMPARISON.md) defines the rule.
+
 The current generated snapshot is [reports/resources.json](../reports/resources.json).
 Its manifest records its hash and generator identity. CI regenerates it and
 compares exact bytes, so stale projections fail validation. Rebuild all four

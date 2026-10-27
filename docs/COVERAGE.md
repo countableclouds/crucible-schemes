@@ -1,6 +1,6 @@
 # Coverage of the current packages
 
-Automatically derived from audited records. Counts refer to exact parameter configurations.
+Automatically derived from audited records. Counts refer to exact parameter configurations with at least one qualifying implementation record; they do not assert coverage for every registered implementation. Select an implementation and profile in the dashboard to see its actual coverage.
 
 | Scheme | Construction | Configurations | Native observed | Standard v2 plan | Process RSS | 8 MiB stack probe | Complete heap + stack |
 |---|---|---:|---:|---:|---:|---:|---:|

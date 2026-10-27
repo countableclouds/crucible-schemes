@@ -11,6 +11,12 @@ def main():
     sub.add_parser("validate")
     sub.add_parser("list")
     init=sub.add_parser("init");init.add_argument("id");init.add_argument("--name",required=True)
+    impl=sub.add_parser("implementations");impl.add_argument("scheme");impl.add_argument("--release")
+    reg=sub.add_parser("register-implementation");reg.add_argument("scheme");reg.add_argument("--release");reg.add_argument("--id",required=True)
+    reg.add_argument("--backend",type=Path,required=True);reg.add_argument("--make-default",action="store_true")
+    cmp=sub.add_parser("compare");cmp.add_argument("--resources",type=Path,default=c.ROOT/"reports/resources.json")
+    cmp.add_argument("--left-record",required=True);cmp.add_argument("--right-record",required=True)
+    cmp.add_argument("--metrics",nargs="+");cmp.add_argument("--assumption")
     mem=sub.add_parser("memory");mem.add_argument("package");mem.add_argument("--build",required=True);mem.add_argument("--output",required=True);mem.add_argument("--trials",type=int,default=2)
     mem.add_argument("--profile",choices=["linux-massif-worker-v1","linux-massif-worker-v2"],default="linux-massif-worker-v2")
     stk=sub.add_parser("stack");stk.add_argument("package");stk.add_argument("--build",required=True);stk.add_argument("--output",required=True);stk.add_argument("--trials",type=int,default=5)
@@ -23,7 +29,9 @@ def main():
             g = s.add_mutually_exclusive_group(required=True)
             g.add_argument("--configuration"); g.add_argument("--parameters", type=Path)
             if name == "costs": s.add_argument("--exchanges", type=int, default=5)
-            else: s.add_argument("--output", type=Path, required=True)
+            else:
+                s.add_argument("--output", type=Path, required=True)
+                s.add_argument("--implementation")
             if name == "benchmark":
                 s.add_argument("--dependency",type=Path,required=True)
                 s.add_argument("--profile", choices=["serialized-native-honest-v1","serialized-native-honest-v2"], default="serialized-native-honest-v2")
@@ -37,6 +45,21 @@ def main():
         elif a.command == "init":
             from .scaffold import create
             result=create(a.id,a.name)
+        elif a.command=="implementations":
+            from .implementations import registry
+            index,snapshots=registry(c.construction(a.scheme,a.release),check_sources=False)
+            result={"default":index["default"],"implementations":[{"id":s["id"],"sha256":c.digest(s),"label":s["backend"]["label"],"configurations":s["configurations"]} for s in snapshots.values()]}
+        elif a.command=="register-implementation":
+            from .implementations import register
+            result=register(c.construction(a.scheme,a.release),a.id,c.read(a.backend),make_default=a.make_default)
+        elif a.command=="compare":
+            import hashlib
+            from .comparison import compare,DEFAULT_METRICS
+            def reference(value):
+                path=Path(value)
+                return str(path.relative_to(c.ROOT)) if path.is_absolute() else value
+            result=compare(c.read(a.resources,limit=128_000_000),reference(a.left_record),reference(a.right_record),a.metrics or DEFAULT_METRICS,a.assumption)
+            result["resource_sha256"]=hashlib.sha256(a.resources.read_bytes()).hexdigest()
         elif a.command=="memory":
             from .memory import collect
             result=collect(a.package,a.build,a.output,a.trials,profile_id=a.profile)
@@ -60,10 +83,10 @@ def main():
                 if a.command=="costs": result=c.costs(d,config,a.exchanges)
                 elif a.command=="prepare":
                     from .materialize import prepare
-                    result=prepare(d,config,a.output)
+                    result=prepare(d,config,a.output,implementation=a.implementation)
                 else:
                     from .benchmark import run
-                    result=run(d,config,a.output,a.dependency,workers=a.workers,warmups=a.warmups,trials=a.trials,memory_trials=a.memory_trials,profile=a.profile)
+                    result=run(d,config,a.output,a.dependency,workers=a.workers,warmups=a.warmups,trials=a.trials,memory_trials=a.memory_trials,profile=a.profile,implementation=a.implementation)
             else:
                 route = c.read(c.ROOT/f"schemes/{d['scheme']}/constructions/{d['release']}/stages.json")
                 result = {"route_sha256":c.digest(route), "construction":d["release"], "results":[c.costs(d, c.select(d, configuration=x["configuration"])) for x in route["stages"]]}

@@ -13,6 +13,8 @@ from crucible_schemes import catalogue as c
 from crucible_schemes.evidence import audit_run,audit_package_binding,json_from
 from crucible_schemes.memory import audit as audit_memory
 from crucible_schemes.stack import audit as audit_stack
+from crucible_schemes.implementations import archived as archived_implementation,registry
+from crucible_schemes.runners import kit
 
 
 @lru_cache(maxsize=None)
@@ -43,14 +45,25 @@ def portable(value):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--output",type=Path,required=True);a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=False);coverage=c.validate_all();timings=defaultdict(list);memory=defaultdict(list);stacks=defaultdict(list)
-    runs=[]
+    contract,_,_=kit("serialized-native-honest-v2")
+    runs=[];implementations={};implementation_catalogue={}
+    def implementation_of(package,definition):
+        snapshot=archived_implementation(package,c.read(package["root"]/"specification.txt"),definition)
+        key=c.digest(snapshot);implementations[key]=snapshot
+        return {"id":snapshot["id"],"sha256":key}
+    for item in coverage:
+        definition=c.construction(item["scheme"],item["release"])
+        index,snapshots=registry(definition)
+        for snapshot in snapshots.values():implementations[c.digest(snapshot)]=snapshot
+        implementation_catalogue[item["scheme"]+"/"+item["release"]]={"default":c.digest(snapshots[index["default"]]) if index["default"] else None,
+            "implementations":[c.digest(s) for s in snapshots.values()]}
     for path in sorted((ROOT/"evidence/runs").rglob("record.json")):
         check=audit_run(path);record=c.read(path);receipt=json_from(path.parent/"receipt.json")
         ref=str(path.relative_to(ROOT));comparison={"method":receipt["profile"],"environment":receipt["environment"],"sampling":receipt["sampling"],"compiler":receipt["build"]["compiler"]}
         context=platform_context(path.parent)
         if context is not None:comparison["platform_context"]=context
-        from crucible_schemes.runners import kit
-        _,native,_=kit(receipt["profile"]["id"])
+        contract,native,_=kit(receipt["profile"]["id"])
+        implementation=implementation_of(contract.load(path.parent/"package"),c.construction(record["scheme"],record["release"]))
         first={}
         for op in ("keygen","encapsulate","decapsulate"):
             events=[e for a in receipt["timing_attempts"] for e in a["events"] if e.get("phase")=="first-call" and e.get("operation")==op]
@@ -58,6 +71,7 @@ def main():
             first[op]={"complete":good,"duration_ns":native.stats([e["duration_ns"] for e in events]) if good else None}
         timings[record["configuration"]].append({"record":ref,"status":check["status"],"comparison_profile":c.digest(comparison),
             "platform_identified":receipt["environment"]["identified"],"profile":comparison,
+            "implementation":implementation,"build_sha256":receipt["build"]["sha256"],"package_id":record["package_id"],
             "computation":record["summary"][record["configuration"]]["computation"],
             "first_call":first,
             "initialization_ns":[a["events"][0]["duration_ns"] for a in receipt["timing_attempts"] if a["events"] and a["events"][0]["event"]=="setup"],
@@ -68,10 +82,10 @@ def main():
     paths=list((ROOT/"evidence").rglob("memory.json"))+list((ROOT/"evidence").rglob("memory.json.gz"))
     for path in sorted(paths):
         audit_memory(path);record=json_from(path)
-        from kemkit import contract
         package_path=path.parent.parent/"package"
         package=contract.load(package_path)
         selected=audit_package_binding(package,c.read(package_path/"specification.txt"))
+        implementation=implementation_of(package,c.construction(package["manifest"]["scheme"]["id"],package["manifest"]["scheme"]["revision"]))
         if package["package_id"]!=record["package_id"] or record["configurations"]!=[selected["id"]]:
             raise ValueError("Memory trace does not match its archived package")
         for config in record["configurations"]:
@@ -82,14 +96,18 @@ def main():
             comparison={"profile":record["profile"],"environment":record["environment"],"instrument":record["instrument"],"compiler":record["build"]["compiler"],"trials":record["trials"],"platform_context":context}
             memory[config].append({"record":str(path.relative_to(ROOT)),"profile":record["profile"],"environment":record["environment"],
                 "instrument":record["instrument"],"comparison_profile":c.digest(comparison),"platform_context":context,
-                "compiler":record["build"]["compiler"],"trials":record["trials"],"operations":by_op})
+                "compiler":record["build"]["compiler"],"trials":record["trials"],"operations":by_op,
+                "implementation":implementation,"build_sha256":record["build"]["sha256"],"package_id":record["package_id"]})
     for path in sorted(list((ROOT/"evidence").rglob("stack.json"))+list((ROOT/"evidence").rglob("stack.json.gz"))):
         checked=audit_stack(path);record=json_from(path)
+        package=contract.load(path.parent.parent/"package")
+        implementation=implementation_of(package,c.construction(package["manifest"]["scheme"]["id"],package["manifest"]["scheme"]["revision"]))
         context=platform_context(path.parent)
         comparison={"profile":record["profile"],"environment":record["environment"],"trials":record["trials"],"compiler":record["build"]["base_build"]["compiler"],"platform_context":context}
         stacks[record["configurations"][0]].append({"record":str(path.relative_to(ROOT)),"profile":record["profile"],"environment":record["environment"],
             "comparison_profile":c.digest(comparison),"operations":checked["operations"],"trials":record["trials"],
-            "compiler":record["build"]["base_build"]["compiler"],"platform_context":context})
+            "compiler":record["build"]["base_build"]["compiler"],"platform_context":context,
+            "implementation":implementation,"build_sha256":record["build"]["base_build"]["sha256"],"package_id":record["package_id"]})
     rows=[];table=[]
     for item in coverage:
         d=c.construction(item["scheme"],item["release"]);observed=0;mem=0;mem_attempted=0;standard=0;rss=0;stack_count=0
@@ -108,11 +126,12 @@ def main():
         table.append({**item,"native_configurations_measured":observed,"standard_native_configurations_measured":standard,
             "rss_configurations_measured":rss,"wide_stack_configurations_measured":stack_count,"massif_configurations_attempted":mem_attempted,"massif_configurations_measured":mem})
     export={"format":"crucible-resource-catalogue-v1","integer_encoding":"Integers beyond 2^53-1 are objects with type=integer and exact decimal text",
-        "coverage":table,"configurations":rows,"native_runs":runs,
+        "coverage":table,"configurations":rows,"native_runs":runs,"implementations":implementations,"implementation_catalogue":implementation_catalogue,
         "limitations":["Timing records retain their exact sampling and host conditions; a common method does not imply equal security or optimization effort",
-                       "Correctness entries are scoped claims, not inferred from benchmarking","Memory quantities retain distinct scopes; total working RAM is not fabricated"]}
+                       "Correctness entries are scoped claims, not inferred from benchmarking","Memory quantities retain distinct scopes; total working RAM is not fabricated",
+                       "Side-channel resistance is outside this evaluation baseline"]}
     (a.output/"resources.json").write_text(json.dumps(portable(export),indent=2,sort_keys=True)+"\n")
-    lines=["# Coverage of the current packages","","Automatically derived from audited records. Counts refer to exact parameter configurations.","",
+    lines=["# Coverage of the current packages","","Automatically derived from audited records. Counts refer to exact parameter configurations with at least one qualifying implementation record; they do not assert coverage for every registered implementation. Select an implementation and profile in the dashboard to see its actual coverage.","",
            "| Scheme | Construction | Configurations | Native observed | Standard v2 plan | Process RSS | 8 MiB stack probe | Complete heap + stack |","|---|---|---:|---:|---:|---:|---:|---:|"]
     lines += [f"| {x['scheme']} | {x['release']} | {x['configurations']} | {x['native_configurations_measured']} | {x['standard_native_configurations_measured']} | {x['rss_configurations_measured']} | {x['wide_stack_configurations_measured']} | {x['massif_configurations_measured']} |" for x in table]
     lines += ["","Communication is declared for all configurations. Native measurements cross-check actual serialized lengths for the measured implementations. Complete private-key encodings are also specified, including research RSA certificates and EC context tags; private keys are storage, not transmitted messages.","",

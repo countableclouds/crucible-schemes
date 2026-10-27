@@ -1,0 +1,112 @@
+{
+  "backends": {
+    "classic-mceliece/20221023-oqs016-v1": {
+      "adapter": "implementations/oqs_adapter.c",
+      "dependency": "liboqs 0.16.0 commit 5a1a854b0dc9f2141bdc771c555ee60c37950183; build and library hashes required",
+      "kind": "oqs",
+      "label": "Complete serialized pinned liboqs 0.16.0 operation",
+      "status": "native-adapter"
+    },
+    "classic-mceliece/length-research-v1": {
+      "adapter": "implementations/code_research_adapter.c",
+      "dependency": "Build the selected tuple with scripts/build_code_research.py against pinned liboqs source; separate conformance evidence required",
+      "kind": "code-research",
+      "label": "Exact parameter-specialized native research construction",
+      "status": "native-adapter"
+    },
+    "dhkem-x25519/1": {
+      "adapter": "evaluation/examples/dhkem/adapter.c",
+      "dependency": "Pinned OpenSSL 3.6.3 static libcrypto",
+      "kind": "dhkem-x25519",
+      "label": "Complete native RFC9180 DHKEM X25519 HKDF-SHA256",
+      "status": "native-adapter"
+    },
+    "dhkem-x25519/curve-compressed-v2": {
+      "adapter": "implementations/ec_research_adapter.c",
+      "dependency": "Pinned OpenSSL libcrypto built by scripts/build_openssl.py",
+      "kind": "ec-research",
+      "label": "Native exact custom-curve KEM; fixed public parameter proofs checked by separate conformance; no side-channel audit claim",
+      "source_module": "crucible.ec_compressed",
+      "status": "native-adapter"
+    },
+    "frodokem/anchor-research-v3": {
+      "adapter": "implementations/frodo_research_adapter.c",
+      "compiled_parameters": [
+        "CDF"
+      ],
+      "dependency": "One exact tuple built by scripts/build_frodo_research.py from pinned liboqs portable source",
+      "kind": "frodo-research",
+      "label": "Portable native salted Frodo with exact research dimension and private-key hash validation; conformance evidence is separate",
+      "source_module": "crucible.lattice_frodo_v3",
+      "status": "native-adapter"
+    },
+    "frodokem/salted-oqs016-v1": {
+      "adapter": "implementations/oqs_adapter.c",
+      "dependency": "liboqs 0.16.0 commit 5a1a854b0dc9f2141bdc771c555ee60c37950183; build and library hashes required",
+      "kind": "oqs",
+      "label": "Complete serialized pinned liboqs 0.16.0 operation",
+      "status": "native-adapter"
+    },
+    "hqc/20250822-oqs016-v1": {
+      "adapter": "implementations/oqs_adapter.c",
+      "dependency": "liboqs 0.16.0 commit 5a1a854b0dc9f2141bdc771c555ee60c37950183; build and library hashes required",
+      "kind": "oqs",
+      "label": "Complete serialized pinned liboqs 0.16.0 operation",
+      "status": "native-adapter"
+    },
+    "hqc/modeled-research-v3": {
+      "adapter": "implementations/code_research_adapter.c",
+      "dependency": "Build the selected tuple with scripts/build_code_research.py against pinned liboqs source; separate conformance evidence required",
+      "kind": "code-research",
+      "label": "Exact parameter-specialized native research construction",
+      "status": "native-adapter"
+    },
+    "ml-kem/compressed-research-v4": {
+      "adapter": "implementations/module_research_adapter.c",
+      "dependency": "Pinned OpenSSL libcrypto built by scripts/build_openssl.py",
+      "kind": "module-research",
+      "label": "Portable C reference port of the exact compressed module-LWE research algorithms; conformance and side-channel evidence are separate",
+      "source_module": "crucible.lattice_module_v4",
+      "status": "native-adapter"
+    },
+    "ml-kem/fips203-oqs016-v1": {
+      "adapter": "implementations/oqs_adapter.c",
+      "dependency": "liboqs 0.16.0 commit 5a1a854b0dc9f2141bdc771c555ee60c37950183; build and library hashes required",
+      "kind": "oqs",
+      "label": "Complete serialized pinned liboqs 0.16.0 operation",
+      "status": "native-adapter"
+    },
+    "rsa-kem/4": {
+      "adapter": "implementations/rsa_research_adapter.c",
+      "dependency": "Pinned OpenSSL 3.6.3 libcrypto artifact",
+      "kind": "rsa-research",
+      "label": "RSA research release 4 native reference port; bounded certified-prime generation and full certificate validation",
+      "status": "native-adapter"
+    },
+    "sntrup/1": {
+      "adapter": "implementations/oqs_adapter.c",
+      "algorithm": "sntrup761",
+      "dependency": "liboqs 0.16.0 source and single KAT pinned; distinct implementation from legacy libntruprime",
+      "kind": "oqs",
+      "label": "Complete serialized sntrup761 via pinned liboqs 0.16.0",
+      "status": "native-adapter"
+    },
+    "sntrup/3": {
+      "adapter": "implementations/sntrup_research_adapter.c",
+      "dependency": "Pinned NTRU Prime 2020 source and OpenSSL via scripts/build_sntrup_research.py",
+      "kind": "native",
+      "label": "Exact archived sntrup research core and uniform samplers; common native operation interface",
+      "source_module": "crucible.ntru_frontier",
+      "status": "native-adapter"
+    },
+    "teaching-dh-kem/7": {
+      "adapter": "implementations/dh_research_adapter.c",
+      "dependency": "Pinned OpenSSL 3.6.3 static libcrypto; fixed-group certificates checked by reference admission",
+      "kind": "dh-research",
+      "label": "Native DH v7 with exact transcript KDF and uniform interval; research implementation",
+      "status": "native-adapter"
+    }
+  },
+  "format": "crucible-legacy-backends-v1",
+  "source_commit": "7d1ad3dfff4b09b56fc32aeb10709cc4b3627bd3"
+}

@@ -10,7 +10,7 @@ identified by its exact parameters and construction; a stage is only a reference
 to that configuration. Reordering stages does not change scientific identities.
 
 The current catalogue contains 14 construction releases and 395 configurations.
-Every configuration has complete encoding declarations, native serialized-length
+Every configuration has a reference implementation with complete encoding declarations, native serialized-length
 checks, 100 timed observations per operation, five fresh-process memory trials,
 five companion stack trials and two tracked heap-and-stack trials per operation.
 That includes all 16 published reference configurations and all 379 research
@@ -24,6 +24,16 @@ to explore the four views. Runtime and memory share the Computation view, with
 separate quantities and machine profiles. Exact values, parameter identities and
 source evidence accompany the graphs. The resource and dashboard exports are
 recomputed and checked in CI.
+
+Implementations can now be selected independently of the construction and its
+parameters. The dashboard can pin two configurations or implementations and
+compare their selected resource metrics, showing dominance, tradeoffs or missing
+evidence. Historical records retain their own implementation snapshot. See
+[the iteration and comparison contract](docs/COMPARISON.md). Side-channel
+resistance is outside this evaluation baseline.
+The alternative DH implementation has conformance checks at all 50 configurations
+and standard resource measurements at three; its remaining measurements are shown
+as missing, independently of the reference implementation's coverage.
 
 The earlier Nonlinear Boundary Actions and Compact Transfer Actions proposals are
 retained in [research/proposals](research/proposals/README.md). Two attack packages

@@ -21,6 +21,13 @@
 - A new-scheme scaffold, audited resource projection and self-contained four-view
   dashboard, with exact large integers, explicit missing values and strict
   platform/profile selection. CI regenerates the exported data and dashboard.
+- Independently selectable implementation revisions, archived source identities
+  and pairwise comparisons of selected resource metrics. A second DH implementation
+  passed conformance at all 50 configurations and has standard measurements at
+  three, alongside new reference measurements. Missing evidence never falls back
+  to another implementation. Side-channel resistance is outside this baseline.
+- Browser review of the standalone dashboard, including implementation switching,
+  pinned comparisons, metric selection and absent measurements.
 - Two archived proposals, two attack packages and one narrowly scoped local
   attack reproduction with public instances and a separate verifier.
 
@@ -45,9 +52,8 @@ remains valuable.
 3. Connect the frozen explicit-setup and variable-length protocol interfaces to
    the new catalogue/export path. The automatic wrapper currently accepts fixed
    encodings and no separately delivered setup; it rejects other cases.
-4. Visually review the standalone dashboard in an accessible browser and connect
-   the reviewed projection to the live website's four views. Dashboard arithmetic
-   and evidence selection are tested; browser visual review is still pending.
+4. Connect the reviewed projection to the live website's four views. Dashboard
+   arithmetic, evidence selection and the implementation-comparison flow are tested.
    Keep measurement workers separate from web requests and ordinary contribution checks.
 5. Add an isolated submission service and independently controlled checkers before
    running arbitrary attack submissions. The local example runs trusted code.

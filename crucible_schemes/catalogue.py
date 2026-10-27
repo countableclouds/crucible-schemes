@@ -194,6 +194,8 @@ def validate_all(root=ROOT):
         f = family(entry["id"], root)
         for release in f["constructions"]:
             d = construction(f["id"], release["id"], root)
+            from .implementations import registry
+            registry(d, root)
             seen = set()
             for config in d["configurations"]:
                 row = select(d, parameters=config["parameters"])

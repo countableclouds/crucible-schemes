@@ -95,6 +95,13 @@ python3 -m crucible_schemes benchmark teaching-dh-kem --configuration dh-v7-tier
   --dependency .local/openssl/artifact.json --output .local/dh-small
 ```
 
+Use `implementations teaching-dh-kem --release 7` to inspect registered revisions.
+Add `--implementation montgomery-context-v1` to both `check_dh_native.py` and
+`benchmark` to reproduce the alternative implementation, using new output paths.
+The selected descriptor and sources are archived inside each measured package;
+changing the default implementation cannot reinterpret earlier receipts. See
+[the comparison contract](COMPARISON.md) for registration and pairwise comparisons.
+
 For RFC9180 use `benchmark dhkem-x25519 --release 1 --configuration
 dhkem-x25519-v1-rfc9180` with the same dependency. RSA, custom EC and module
 research ports also use this OpenSSL artifact. Check them before benchmarking:

@@ -48,8 +48,10 @@ def audit_package_binding(package, specification):
         raise ValueError("Three-operation package omits a separate setup boundary")
     if manifest["implementation"]["private_key_representation"] != selected["private_key_representation"]:
         raise ValueError("Private-key representation mismatch")
+    from .implementations import archived
+    implementation = archived(package, specification, definition)
     from .materialize import native_parameters
-    if c.canonical(package["configurations"][0]["parameters"]) != c.canonical(native_parameters(definition, selected)):
+    if c.canonical(package["configurations"][0]["parameters"]) != c.canonical(native_parameters(definition, selected, implementation["backend"])):
         raise ValueError("Native parameters differ from the declared configuration")
     return selected
 
@@ -77,7 +79,12 @@ def audit_run(path,check_local_artifacts=False):
             raise ValueError("Dependency belongs to a different configuration")
         if identity is not None and c.canonical(dependency["record"]["parameters"]) != c.canonical(selected["parameters"]):
             raise ValueError("Compiled dependency parameters differ from the construction")
-    backend=c.read(c.ROOT/f"schemes/{record['scheme']}/constructions/{record['release']}/backend.json")
+    from .implementations import archived
+    implementation=archived(package,spec,c.construction(record['scheme'],record['release']))
+    identity={"id":implementation["id"],"sha256":c.digest(implementation)}
+    if "implementation" in record and record["implementation"]!=identity:
+        raise ValueError("Benchmark implementation identity mismatch")
+    backend=implementation["backend"]
     if backend.get("compiled_parameters") and not any(x["record"].get("configuration")==selected["id"] for x in receipt["build"]["dependency_evidence"]):
         raise ValueError("Compiled parameters lack a configuration-bound dependency")
     if (selected["id"]!=record["configuration"] or package["manifest"]["scheme"]["id"]!=record["scheme"]
@@ -86,4 +93,4 @@ def audit_run(path,check_local_artifacts=False):
         raise ValueError("Executable footprint differs from retained binary")
     complete=all(y["complete"] for x in summary.values() for y in x["computation"].values())
     if record["status"]!=("measured" if complete else "incomplete"):raise ValueError("Incorrect completeness label")
-    return {"configuration":record["configuration"],"status":record["status"],"verification":"Offline consistency check; not independent reproduction"}
+    return {"configuration":record["configuration"],"implementation":identity,"status":record["status"],"verification":"Offline consistency check; not independent reproduction"}
