@@ -14,9 +14,9 @@ peak resident memory. Neither is all algorithm working RAM. Do not subtract an
 unrelated process baseline or add independently measured maxima and label the
 result an exact simultaneous peak.
 
-The next portable instrument should track allocations and stack activity in the
-same execution, or use a fixed-memory target whose measured footprint has a
-complete accounting. Sampled tools must state sampling limits. A conservative
+An instrument should track allocations and stack activity in the same execution,
+or use a fixed-memory target whose measured footprint has complete accounting.
+Sampled tools must state sampling limits. A conservative
 sum of separately observed peaks can be useful only when labeled as a bound for
 the observed executions, with complete component coverage; it is not a proven
 worst-case bound over all randomness and inputs.
@@ -39,3 +39,9 @@ worst-case proofs. The profile file carries these limits into every receipt.
 Physical process RSS and executable footprint remain separate measurements.
 The manual documents these distinctions and snapshot limitations:
 https://valgrind.org/docs/manual/ms-manual.html
+
+The saved Linux pilot covers ML-KEM-512, FrodoKEM-640-SHAKE, HQC-1, sntrup761 and
+Classic McEliece 348864, with two attempts per operation: 30 successful attempts.
+It was run on the GitHub-hosted runner identified in
+`evidence/linux-memory-pilot-v1/github-run.json`. This is a repeatable instrument
+profile, not a controlled comparison machine or coverage of every parameter set.

@@ -1,0 +1,153 @@
+Nonlinear Boundary Actions (experimental) / 0.1-research
+
+Local draft; not submitted.
+
+Unvalidated research candidate using two commuting families of nonlinear polynomial permutations on unordered samples of boundary data. Its contribution is an explicit sampler and exact honest agreement using pointwise evaluation and canonical set encoding, without publishing expanded secret words or canonical equations for a whole variety. Closest comparisons are polynomial-map key exchange (Ustimenko/Wroblewska), TTM hidden polynomial composition (Moh), and the general semigroup-action framework. A new hardness assumption, security improvement, and post-quantum security are not established. This draft requests early research feedback only; it is not ready for activation. Three toy profiles have 40/40 recorded honest agreements, with public parameters of about 54 KB, 532 KB, and 8.13 MB in the measured samples. All implementation and evidence artifacts remain local and hash-pinned.
+
+algorithms.setup
+
+Input a supported profile selector tau from parameters.mapping. Work in F_p with canonical residues 0..p-1; z=(x_0,...,x_(n-1),y_0,...,y_(n-1)). Define E_i^+(t): x_i <- x_i+t*y_i^3 and E_i^-(t): y_i <- y_i+t*x_i^3, leaving other coordinates fixed. The inverse uses -t. Sample two independent lists Q and P of 2n linear symplectic shears each, with orientation bit u uniform in {0,1}, v uniform in F_p^n and t uniform in F_p for each layer. An upper layer adds t*v*(v^T*y) to x; a lower layer adds t*v*(v^T*x) to y. Apply layers in list order. Sample F uniformly among nonzero homogeneous cubics in n variables as specified in distribution. Let C_F(x,y)=(x+grad F(y),y), with inverse (x-grad F(y),y), and phi=P o C_F o Q.
+
+For i=0,...,n-1 publish coefficient expansions G_(2i)(t,z)=phi o E_i^-(t) o phi^-1(z), and G_(2i+1)(t,z)=phi o E_i^+(t) o phi^-1(z). Each coordinate polynomial has z-degree <=12 and t-degree <=2. Alice's generator indices are 0..2*floor(n/2)-1; Bob's are the remaining indices up to 2n-1. All cross-party generators commute by their disjoint pre-conjugation coordinate supports. P,Q,F are setup witnesses, not public parameters or inputs to Encaps/Decaps. The Python prototype makes no secure-erasure guarantee.
+
+Form S0 from M distinct uniformly sampled x in F_p^n, with y=grad F0(x), where F0(x)=(1/2)*sum_i x_i^2+sum_(i=0)^(n-2) x_i^2*x_(i+1)^2. Equivalently y_i=x_i+2*x_i*sum_(j adjacent to i in the path) x_j^2. Sort the resulting distinct 2n-tuples. Output theta={p,n,word_length:L,point_count:M,base:S0,maps:[G_0,...,G_(2n-1)]}, with the encoding below.
+
+Setup is performed by the receiver within KeyGen; no outside trusted setup is assumed. CLI inputs must select the exact listed tuple. All field arithmetic and symbolic composition are exact. Rejection of an all-zero F or duplicate x is specified sampling, not a hidden retry of a failing KEM instance. The prototype compares compiled maps to its setup witness at ten sampled (z,t) pairs per generator and checks inverse/identity behavior; any assertion failure aborts instead of resampling. These checks are implementation evidence, not mathematical validation of arbitrary supplied maps. Memory/time limits and validation of hostile public parameters are not implemented: this draft's supported domain is honestly generated theta. That input-safety gap blocks executable admission.
+
+algorithms.keygen
+
+On selector tau, call Setup to obtain fresh theta, and compute h=SHA256(theta_wire). Sample a word a of L independent (j,t) pairs: j is uniform over Alice's published generator indices and t uniform in F_p, including zero. Starting from S0, apply G_j(t,.) pointwise for each pair in sample order, obtaining SA; sort SA and encode as SA_wire. Return public key (theta_wire,SA_wire), and secret state (a,theta,SA_wire,h). The two public-key components are separate typed values in this research API, as described in encoding.public_key.
+
+Neither the receiver's setup witness nor the factors of a composed word are published. The runtime secret is just the sampled word plus public context; phi is not needed for Decaps. The implementation asserts cardinality preservation and does not redraw a word when an assertion fails. Fresh KeyGen draws new setup randomness, base samples, and a; accidental equality is allowed. There is no assertion of uniform sampling over the generated permutation groups. The exact mathematical sampler uses independent uniform choices. The supplied executable evidence uses seeded Python random.Random exclusively for reproducibility and is not a deployable cryptographic random source.
+
+algorithms.encapsulate
+
+Input an honestly generated (theta_wire,SA_wire), with the profile known. Restore theta and recompute h=SHA256(theta_wire). The prototype takes restored theta and h as separate arguments; its public reloader is only an evidence reloader, not a validator for adversarial parameter JSON. Arbitrary/malicious theta is outside the specified supported domain, with no claim of bounded or safe behavior; a complete public-parameter parser/resource policy is still required before integration. No proof of well-formed setup is supplied.
+
+Given valid theta, explicitly reject SA_wire unless it has exactly 2nMw bytes, all fixed-width integers are <p, and its M points are strictly increasing lexicographically (therefore distinct). The prototype raises ValueError for those point-encoding errors. No orbit-membership test is performed. Sample Bob's word b as L independent uniform (generator index from Bob's family, t in F_p) pairs. Apply b pointwise to S0 and SA. Let SB=b(S0), Z=b(SA), ct=Encode(SB). Return (ct,K), where K=SHAKE256(domain || h || SA_wire || ct || Encode(Z),32), and domain is the ASCII string crucible-nonlinear-candidate-v1 followed by one zero byte.
+
+Evaluate only the published generator coefficient lists and b; no setup witness, Alice word, or expanded whole-word map is required. Sort sets before encoding. Do not reject identity words, apparent weak instances, or particular output values. The only conditioning is the explicitly stated setup sampler. An internal arithmetic/cardinality assertion or resource failure aborts the run and is not silently replaced with a new ciphertext.
+
+algorithms.decapsulate
+
+Input trusted secret state (a,theta,SA_wire,h) returned by KeyGen and ct. Decode ct using theta. Return explicit failure bottom on wrong byte length, field element >=p, duplicate points, or noncanonical ordering. The prototype represents bottom as Python None, not a replacement key; it does not use implicit rejection. Otherwise obtain SB, apply Alice's word a pointwise in stored order, sort Z'=a(SB), and return SHAKE256(domain || h || SA_wire || ct || Encode(Z'),32), with the exact domain from encoding.shared_secret.
+
+Correctly encoded M-element point sets are accepted without proving membership in Bob's honest orbit. The trusted stored context determines theta and h; the ciphertext cannot replace them. Malformed secret state and hostile setup objects are unsupported. Programming errors, failed internal assertions, and resource exhaustion abort and are outside the abstract agreement theorem; they are not counted as successful decapsulations or repaired by resampling. No external services, code loading, database state, or rejection-key secret is involved. No IND-CCA property is claimed for this behavior.
+
+parameters.tier_meaning
+
+Selectors 1, 2 and 3 identify the three demonstrated mathematical parameter profiles, not increasing security levels, security bits, or a calibrated challenge ladder. Internal n counts coordinate pairs, so ambient dimension is 2n; it is distinct from the Crucible selector tau. These profiles are for research review only and are not registered or admitted challenges.
+
+parameters.supported_tiers
+
+{"kind": "list", "values": [1, 2, 3]}
+
+parameters.mapping
+
+tau=1 -> n=2, p=7, L=4, M=8; research label NBA-demo-1. tau=2 -> n=2, p=101, L=8, M=16; NBA-demo-2. tau=3 -> n=3, p=7, L=4, M=16; NBA-demo-3. Every tuple uses the same Setup, cubic elementary permutations, quadratic phi and phi^-1, encoding and 32-byte KDF. No interpolation, extrapolation or additional tuples are specified by this submission.
+
+For all three profiles w=1 byte per field element, so SA_wire and ct are respectively 32, 64, and 96 bytes. theta is freshly generated and its coefficient count/JSON length can vary across keys. The recorded samples have theta lengths 54,185 / 531,713 / 8,128,897 bytes and coefficient counts 3,368 / 31,350 / 406,232. Sum of the two public-key component lengths is 54,217 / 531,777 / 8,128,993 bytes for those samples, excluding any outer transport framing. These are observations, not fixed-size bounds for all keys. A loose algebraic bound is 3*binomial(2n+12,12) monomials per output coordinate, with 4n^2 output coordinates over all public maps. This is not an implemented allocation limit.
+
+Evidence seeds are 20261015, 20261016, and 20261017 respectively. They label deterministic reproduction runs only, not protocol randomness or a fixed public setup. All are deliberately tiny mathematical examples; none is a reduced profile of a proven secure parent scheme. The small point messages do not remove the cost of transmitting theta at key establishment.
+
+parameters.distribution
+
+Mathematical distribution: independent uniform choices in finite sets. For each of Q,P generate 2n ordered shear layers; each layer has an independent fair orientation bit, n independent uniform field coordinates for v, and uniform scalar t, allowing all zero values. This is a product-of-shears distribution, not a uniform symplectic-group element. The prototype samples Q first, then P.
+
+Enumerate all multisets i<=j<=k from {0,...,n-1}; independently sample the coefficient of y_i*y_j*y_k uniformly in F_p. Reject the entire coefficient vector only if it is zero, repeating to obtain a uniform nonzero homogeneous cubic F. Sample candidate x tuples with independent uniform field coordinates; discard duplicates until there are M distinct tuples. The accepted unordered x-set is uniform among M-element subsets of F_p^n. Attach the deterministic gradient y from Setup. For each private word step, sample the index uniformly from that party's 2*floor(n/2) or 2*(n-floor(n/2)) indices, and the scalar uniformly from F_p. Steps and the two words are independent under the mathematical distribution. Repetitions, zero scalars, and identity outcomes are retained.
+
+The executable transcript generator run(seed,n,p,L,M,trials) uses one Python 3.14.6 random.Random(seed) stream: Q, P, F, ten validation points/scalars per compiled generator, the base-set draws, Alice's word, then successive Bob words. Validation draws precede base sampling in that deterministic transcript. This is the exact evidence reproduction order, not a claim of independent cryptographic bits from random.Random. Actual use would require a separately specified cryptographic RNG with unbiased finite-set sampling and conformance evidence; that replacement is not claimed implemented here. Setup rejection terminates almost surely in the ideal model. No distribution is conditioned on security heuristics or successful agreement, and no failing honest instance is silently discarded.
+
+parameters.reuse
+
+Fresh theta and Alice word for each mathematical KeyGen. A receiver may reuse that pk/sk for multiple Encaps calls; each Encaps independently samples a fresh Bob word. theta, its identifier, base set and all generator polynomials are public and reused with that receiver's key. The factorization witness is never given to the sender; runtime sk retains the Alice word and public context only. Copies may remain in Python memory, since secure erasure is not implemented. Precomputation on theta and repeated-instance observations are permitted in any future security assessment, not excluded by assumption.
+
+The evidence has one receiver key per profile and 16/16/8 encapsulations under those three keys. Cross-account or global sharing of theta is not specified or justified. No Crucible issuance policy, account/round reuse, secret retirement policy, native adapter, or challenge-size envelope is implemented. Those must be explicitly reviewed before activation. Published deterministic seeds are only for example reproduction; they must never be used as secret entropy.
+
+encoding.public_key
+
+Research API public key is the ordered pair (theta_wire,SA_wire), kept as two separately delimited byte strings; their raw concatenation is not defined as a self-delimiting wire format. theta_wire is ASCII JSON with keys base,maps,n,p,point_count,word_length, sorted keys, separators (',',':'), no whitespace and decimal integers. base is the lexicographically sorted list of M distinct 2n-coordinate tuples. maps is a list of 2n generators ordered G_0,G_1,... as in Setup; each generator is a list of 2n coordinate polynomials. Each polynomial is an ascending lexicographic list of [exponent_vector,coefficient] pairs, omitting zero coefficients. The exponent vector has 2n+1 nonnegative integer entries ordered x_0,...,x_(n-1),y_0,...,y_(n-1),t; coefficient is its canonical nonzero residue mod p. No reduction modulo X^p-X is applied to the formal polynomial representation.
+
+SA_wire=Encode(SA): sort the M distinct points, write coordinates x then y in that order, each as w=ceil(bit_length(p)/8) big-endian bytes. Its exact length is 2nMw. Parameter identifier h=SHA256(theta_wire) is recomputed/trusted with the public context. The prototype API passes restored theta, SA_wire and h separately. An outer network envelope and robust hostile-theta validation remain unspecified implementation work, rather than an invented conformance claim. Evidence files use structured JSON with public_parameters and lowercase hexadecimal strings in example.pk/example.ct; these presentation fields are not additional KDF inputs. No setup witnesses or private words are in theta_wire.
+
+encoding.ciphertext
+
+ct is exactly Encode(SB), an unpadded 2nMw-byte string: 32/64/96 bytes for selectors 1/2/3. Decode by fixed widths from trusted theta; require exactly M strictly lexicographically increasing 2n-tuples and each integer <p. Explicitly reject any other length, noncanonical integer, duplicate or unsorted point list. No extra nonce, tag, scalar, seed, word or parameter identifier is transmitted in ct. JSON evidence represents these bytes as lowercase hex; the raw bytes, not hex text, enter the KDF. Orbit membership is not validated.
+
+encoding.shared_secret
+
+Z is the sorted common point set and Encode(Z) has exactly 2nMw bytes. K=SHAKE256(b'crucible-nonlinear-candidate-v1\x00' || h || SA_wire || ct || Encode(Z), 32), where \x00 denotes one zero byte after the ASCII domain, h is exactly 32 raw bytes of SHA256(theta_wire), and || is byte concatenation. The three following strings all have the fixed per-profile length 2nMw, so this KDF framing is unambiguous given theta. K is exactly 32 bytes. Evidence prints its lowercase 64-character hex encoding. The fixed output length is not a 256-bit security claim. Hashing the common image does not itself establish pseudorandomness or an IND-CPA reduction. No implicit rejection key is derived on invalid ct.
+
+encoding.shared_secret_bytes
+
+32
+
+correctness.kind
+
+perfect
+
+correctness.failure_bound
+
+0
+
+correctness.argument
+
+This is an abstract mathematical proof of honest agreement, not a machine-checked proof of the Python implementation. Every linear shear is invertible by subtracting its update. C_F is invertible because y is unchanged; subtract grad F(y) to invert. Each E_i^+ or E_i^- is invertible by replacing t with -t, regardless of whether the cube function on F_p is bijective. Thus phi and every compiled G are polynomial permutations and preserve distinct-point cardinality. Before conjugation, Alice and Bob generators affect disjoint coordinate pairs, so each cross-party pair commutes. A common conjugation preserves that identity; it extends to arbitrary sampled words a and b, including identity/repeated factors.
+
+For S_A=a(S0) and S_B=b(S0), Decaps' point set is a(S_B)=a(b(S0))=b(a(S0))=b(S_A), exactly the Encaps set. Canonical sorting and fixed-width encoding give identical bytes. Both parties use the same h, SA_wire and ct, so their deterministic SHAKE256 calls return identical 32-byte keys. There is no inverse response-matrix chart, error correction, approximate arithmetic, or reconciliation event. Nonzero-F/duplicate-x rejection is part of Setup and does not condition on agreement. Consequently Pr[Decaps(sk,ct) != K]=0 for honest, successfully executed abstract algorithms in the scope below. No empirical frequency is used to infer this zero bound.
+
+correctness.scope
+
+Applies to the three exact tuples in parameters.mapping, for honestly generated theta, matching pk/sk and ct output by honest Encaps, under the fully stated sampling distribution and exact finite-field arithmetic. Assumes correct polynomial expansion, permutation evaluation, sorting, integer encoding, SHA-256/SHAKE256 implementations and context binding. The algebraic identity holds for every allowed random choice; rejection sampling is almost-surely terminating in the ideal model. This bound excludes operational failures (memory/time exhaustion, interpreter/recursion errors, disabled assertions, corrupted state), malformed/malicious public setup and ciphertexts outside honest Encaps. There is no finite-runtime availability bound. The prototype has no complete untrusted-parameter parser, outside transport framing, constant-time claim, or production cryptographic RNG. The mathematical bound is not a certification that this incomplete implementation is suitable for admission or deployment.
+
+correctness.evidence
+
+Local source snapshot: source/kem_discovery_nonlinear.py, SHA-256 232e01baba6d971e6db861fa4e996d2cc762852350c2c6b8592efaa4071793b2; standard library only. Archived records report Python 3.14.6. Artifact manifest evidence-manifest.json pins that file, the research note and three JSON records. Existing recorded runs: seeds 20261015/20261016/20261017 at selectors 1/2/3, one public key each, 16/16/8 honest encapsulations, all 40 agreed. Also 140 generator expansion/inverse/identity trial triples, 12 encoding rejection checks, and serialized public-parameter reloads before agreement. Assertions were enabled; failures were not filtered. Records: evidence/nonlinear-results.json (includes full example public maps), evidence/nonlinear-101-results.json and evidence/nonlinear-n3-results.json (summaries plus parameter digests/transcripts). During proposal preparation, selector 1 was reproduced under Python 3.11.14: the entire record matched after excluding interpreter-version metadata and timings, as recorded in verification-result.json. This is reproduction, not an additional independent sample. The seeds allow full reconstruction of omitted maps. These toy experiments are not a security estimate or exhaustive code verification.
+
+From this workspace: python3 source/kem_discovery_nonlinear.py --trials 16 --output /tmp/nba-demo-1.json; python3 source/kem_discovery_nonlinear.py --seed 20261016 --p 101 --length 8 --points 16 --trials 16 --summary-only --output /tmp/nba-demo-2.json; python3 source/kem_discovery_nonlinear.py --seed 20261017 --n 3 --length 4 --points 16 --trials 8 --summary-only --output /tmp/nba-demo-3.json. Do not use -O. A witness is used only for compiler checks, never by Encaps or Decaps. No attack routines were run on this revision. No reviewed HTTPS source location is available, so implementation is null; these local attachments are not automatically uploaded by the proposal CLI. Independent artifact review and a trusted adapter remain absent.
+
+security.notion
+
+No security notion is claimed satisfied. The intended initial target for future study would be IND-CPA key indistinguishability: given an honest pk and ct, distinguish its derived 32-byte key from an independent uniform string. Computing the entire common point set is a separate search objective. No IND-CCA claim, transformation or proof is supplied.
+
+security.model
+
+An eventual IND-CPA observer sees full theta, the public image sample SA, honest SB in ct, and a challenge key, with no Decaps oracle. Public Encaps can be run freely; precomputation on theta and repeated encapsulations are not excluded. No classical or quantum hardness bound, oracle-model reduction, resource calibration, security parameter mapping or multi-user theorem is supplied. SHA-256/SHAKE256 are concrete functions here; a random-oracle theorem is not asserted. Quantum resistance is unknown. The seeded experiment is not a security game.
+
+security.claim
+
+This is a retained research proposal with no established computational security, post-quantum security, novelty theorem, bit-strength estimate or recommended secure parameter set. The three tiny profiles demonstrate correctness and cost only. The noncryptographic reproducibility RNG, unspecified hostile-parameter behavior, absent runtime caps/outer envelope and lack of adapter review prevent deployment or activation as-is. The largest recorded theta is 8,128,897 bytes at n=3; its small 96-byte ciphertext does not offset that receiver public-key cost. Changing compression, sparse potentials or sharing setup may alter size and/or distribution and has not been validated as a security improvement.
+
+Closest prior designs: Maze/Monico/Rosenthal supply the generic action/common-image framework; Moh's TTM supplies hidden polynomial-composition ideas; Ustimenko/Wroblewska exchange bounded-degree polynomial iterates. This candidate's concrete difference is two conjugated nonlinear families with a prescribed random-word distribution acting on a finite unordered sample, transmitting the sample images and evaluating secret words pointwise. It avoids whole-word polynomial expansion and normalization of the entire boundary variety. It does not claim a new agreement identity. A translation from published full polynomial iterates to sample images, and from those exponent samplers to this word sampler, has not been proved; nor has a distribution-preserving equivalence to TTM or an established assumption been ruled out. The most defensible description is an exploratory variant in polynomial-action research.
+
+The evidence supplied for this candidate covers construction, honest correctness, encoding checks and literature comparison only. No cryptanalysis of this candidate is provided, and absence of an observed correctness failure is not evidence of computational security. Potential merit for Crucible is an inspectable sampler, correctness argument and public-data/cost comparison for future research. It has not passed a security review.
+
+security.assumptions
+
+Candidate search hypothesis, NOT established: sample theta and independent words a,b according to the stated distributions and give theta,SA=a(S0),SB=b(S0); computing Encode(ab(S0)) should be hard for an explicitly chosen asymptotic family. No such supported hardness family is yet selected: the listed profiles are toys. The source of possible asymmetry is compact private word evaluation versus recovering a common image from published maps and two image samples; that asymmetry has not been substantiated as a computational gap.
+
+A secure KEM would additionally need a justified indistinguishability/entropy statement for the derived key and a precise hash/KDF model or reduction. Search hardness alone is insufficient; recovering a word or setup conjugator is not required by the security game. Hidden coordinate factors, high formal degree, unrelated worst-case algebraic problems and noncommutativity do not establish average-case or quantum hardness. No reduction to or separation from multivariate polynomial equivalence/decomposition, standard group-action assumptions, lattice/code assumptions or discrete logarithms is claimed. Distribution-preserving comparison remains open. Parameter generation must be honest and a security implementation would need unbiased cryptographic randomness; the delivered evidence source is explicitly only a deterministic mathematics prototype.
+
+implementation
+
+null: source snapshot is local; no HTTPS artifact URL supplied.
+
+references
+
+Maze, Monico, Rosenthal: Public Key Cryptography based on Semigroup Actions
+https://arxiv.org/abs/cs/0501017
+
+T. Moh: A New Public Key System With Signature And Master Key Functions (1998)
+https://web.stanford.edu/class/ee380/9899fall/lect04X.html
+
+Ustimenko, Wroblewska: On the key exchange with nonlinear polynomial maps of stable degree
+https://arxiv.org/abs/1304.2920
+
+Lam, Pylyavskyy: Electrical networks and Lie theory
+https://arxiv.org/abs/1103.3475
+
+Jekel: Layering boundary graphs and networks
+https://arxiv.org/abs/1601.00247
+
+Johnson: Circular Planar Resistor Networks with Nonlinear and Signed Conductors
+https://arxiv.org/abs/1203.4045

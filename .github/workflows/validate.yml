@@ -18,6 +18,8 @@ jobs:
         run: sudo update-alternatives --install /usr/bin/cc cc "$(command -v clang)" 100
       - name: Test shared package logic
         run: python3 -m unittest discover -s tests -q
+      - name: Audit preserved proposals and research artifacts without executing them
+        run: python3 scripts/audit_research.py
       - name: Test frozen runner with plumbing fixtures
         working-directory: evaluation
         run: python3 -m unittest test_kit test_protocol -q
@@ -27,3 +29,8 @@ jobs:
           python3 evaluation/kit.py audit evaluation/evidence/kit-dhkem-apple-m5-v1.json
           python3 evaluation/protocol.py audit evaluation/evidence/protocol-mlkem-apple-m5-v1.json
           python3 evaluation/protocol.py audit evaluation/evidence/protocol-dhkem-apple-m5-v1.json
+      - name: Audit current resource records and generate website projection
+        run: |
+          python3 scripts/export_resources.py --output .local/ci-resources
+          cmp .local/ci-resources/resources.json reports/resources.json
+          cmp .local/ci-resources/COVERAGE.md docs/COVERAGE.md

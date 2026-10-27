@@ -37,9 +37,11 @@ class CatalogueTests(unittest.TestCase):
              "parameter_domain":{"kind":"constrained", "fields":{"n":{"type":"integer", "minimum":8, "maximum":1024}},
                  "constraints":[{"operator":"eq", "arguments":[{"mod":[{"param":"n"},8]},0]}]},
              "configurations":[], "size_formulas":{"public_key":{"mul":[2,{"param":"n"}]},"ciphertext":8,"private_key":16,"shared_secret":32},
-             "setup":{"kind":"none", "delivery_bytes":0}}
+             "setup":{"kind":"none", "delivery_bytes":0},
+             "private_key_representation":"Complete 16-byte fixture encoding"}
         x = c.select(d, parameters={"n":24})
         self.assertEqual(x["sizes"]["public_key"], 48)
+        self.assertEqual(x["private_key_representation"],d["private_key_representation"])
         self.assertEqual(c.costs(d,x)["communication"]["fresh_exchange_bytes"],56)
         with self.assertRaises(ValueError): c.select(d, parameters={"n":25})
         with self.assertRaises(ValueError): c.select(d, parameters={"n":True})

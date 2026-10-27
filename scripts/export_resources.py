@@ -9,7 +9,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from crucible_schemes import catalogue as c
-from crucible_schemes.evidence import audit_run,json_from
+from crucible_schemes.evidence import audit_run,audit_package_binding,json_from
 from crucible_schemes.memory import audit as audit_memory
 
 
@@ -37,6 +37,12 @@ def main():
     paths=list((ROOT/"evidence").rglob("memory.json"))+list((ROOT/"evidence").rglob("memory.json.gz"))
     for path in sorted(paths):
         audit_memory(path);record=json_from(path)
+        from kemkit import contract
+        package_path=path.parent.parent/"package"
+        package=contract.load(package_path)
+        selected=audit_package_binding(package,c.read(package_path/"specification.txt"))
+        if package["package_id"]!=record["package_id"] or record["configurations"]!=[selected["id"]]:
+            raise ValueError("Memory trace does not match its archived package")
         for config in record["configurations"]:
             rows=[x for x in record["attempts"] if x["configuration"]==config]
             by_op={op:{"planned":record["trials"],"measured":sum(x["status"]=="measured" for x in rows if x["operation"]==op),
@@ -46,9 +52,9 @@ def main():
     for item in coverage:
         d=c.construction(item["scheme"],item["release"]);observed=0;mem=0
         for config in d["configurations"]:
-            point=c.costs(d,config);point["native_evidence"]=timings[config["id"]];point["memory_evidence"]=memory[config["id"]]
+            point=c.costs(d,config);point["native_evidence"]=timings.get(config["id"],[]);point["memory_evidence"]=memory.get(config["id"],[])
             point["definition"]=f"schemes/{d['scheme']}/constructions/{d['release']}/definition.json"
-            observed+=any(x["status"]=="measured" for x in timings[config["id"]]);mem+=bool(memory[config["id"]]);rows.append(point)
+            observed+=any(x["status"]=="measured" for x in point["native_evidence"]);mem+=bool(point["memory_evidence"]);rows.append(point)
         table.append({**item,"native_configurations_measured":observed,"massif_configurations_measured":mem})
     export={"format":"crucible-resource-catalogue-v1","integer_encoding":"Integers beyond 2^53-1 are objects with type=integer and exact decimal text",
         "coverage":table,"configurations":rows,"native_runs":runs,
@@ -58,7 +64,7 @@ def main():
     lines=["# Coverage of the current packages","","Automatically derived from audited records. Counts refer to exact parameter configurations.","",
            "| Scheme | Construction | Configurations | Native pilots | Heap + stack profile |","|---|---|---:|---:|---:|"]
     lines += [f"| {x['scheme']} | {x['release']} | {x['configurations']} | {x['native_configurations_measured']} | {x['massif_configurations_measured']} |" for x in table]
-    lines += ["","Communication is declared for all configurations. Native measurements cross-check actual serialized lengths for the measured implementations. RSA private-key serialization remains unspecified.","",
+    lines += ["","Communication is declared for all configurations. Native measurements cross-check actual serialized lengths for the measured implementations. RSA and the compressed-curve research family still need specified private-key serializations.","",
               "Native pilots: two workers, one warmup and three measured sequences per worker, plus separate memory attempts. These establish pipeline coverage; they are not controlled performance rankings.","",
               "Heap + stack results use the separately identified Linux Massif profile. Static storage, mappings, allocator effects and snapshot limits prevent labeling this an exact total-RAM requirement. Whole-process RSS and stack-watermark observations remain available in native receipts.","",
               "Correctness claims and their assumptions are preserved. No numerical security estimate or negligible correctness-failure bound is inferred from these runs."]

@@ -1,0 +1,24 @@
+{
+  "configuration": "db7e73604bde582c9eac1c27f2461100fd0483450ed14b06e646a8a5fbb5793d",
+  "construction": "1",
+  "correctness": {
+    "claim": {
+      "argument": "For honestly generated X25519 keys, both DH operations agree. Both sides use identical enc||pkR and RFC labeled HKDF, hence identical 32-byte KEM shared secrets.",
+      "assumptions": "Correct X25519 arithmetic, RFC encodings and deterministic SHA-256/HMAC. Confidentiality assumptions are separate.",
+      "evidence_status": "RFC vector and local conformance tests; independent implementation audit not claimed.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_dhkem_x25519.py: all pinned unauthenticated RFC vectors, malformed/low-order inputs, freshness and target preservation.",
+      "kind": "perfect",
+      "scope": "The fixed published profile and honest successful generation, assuming faithful primitive and encoding implementation; malformed inputs are outside honest correctness."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "curve": "X25519",
+    "kdf": "HKDF-SHA256",
+    "kem_id": "0x0020"
+  },
+  "private_key_representation": "RFC9180 X25519 scalar bytes",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "64279fe49119ff437e505b7ccf4e06d8ed573ae1ed8d124d5202ebad98d37025"
+}

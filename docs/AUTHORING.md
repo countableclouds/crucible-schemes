@@ -1,0 +1,53 @@
+# Add a scheme
+
+Start with `python3 -m crucible_schemes init my-kem --name "My KEM"`. The result
+is explicitly unimplemented: unknown byte lengths, no stages, no correctness
+bound and no security claim. The placeholder domain must be replaced.
+
+1. Specify exact Setup, KeyGen, Encaps and Decaps algorithms, distributions,
+   full byte encodings, validation and rejection. Include the full serialized
+   private key, even when a seed or a prepared representation is also useful.
+   Pin the specification hash in `definition.json`.
+2. Define an enumerated tuple domain or constrained typed fields. The constraint
+   language has bounded integer arithmetic, comparisons and no executable code.
+   Domain membership is a declaration; give the mathematical reason the tuples
+   are meaningful. Set `private_key_representation`, `setup`, byte formulas and
+   scoped correctness claims. Use `null` for unknown sizes.
+3. Select points for the website in `stages.json`. Configuration hashes bind the
+   construction and exact parameters; the position in this route is not part of
+   the hash. `costs --parameters tuple.json` also evaluates an admitted tuple
+   absent from the route. Adding it to a route should not change its identity.
+4. Implement the native byte interface in `evaluation/kemkit/ce_kem.h`. A fixed
+   encoding implementation with no separate setup can use a `native` backend in
+   `backend.json`. Identify the adapter path, any helper sources, dependency
+   builder and implementation label. Structured constants may be compiled into a
+   configuration-bound dependency; they must remain in its source inventory.
+5. Check exact bytes with published KATs or a separate reference, including input
+   validation and rejection. Round trips alone can miss the same error in both
+   parties. Keep conformance records distinct from correctness-failure claims.
+6. Run the selected measurement profiles and retain sources, hashes, all planned
+   outcomes and raw numeric receipts. Export reviewed evidence for the website.
+
+The automatic package generator presently handles fixed object lengths and
+`setup.kind` equal to `none` or `fixed-built-in`, with zero setup delivery. It
+rejects separate or unspecified setup. For explicit setup, variable lengths or
+other operation graphs, use the preserved `protocol-native-v1` interface in
+`evaluation/protocolkit/`; connecting those packages to the new catalogue exporter
+is still work to do. Missing support is an explicit gap, not a zero-cost profile.
+
+A built-in public parameter table is a declared deployment assumption. Its
+distribution, loading and storage do not become free in every other deployment.
+Likewise, a seed-storage profile must account for expansion when that work is
+needed. Use a distinct profile for prepared keys, amortized setup, accelerator
+transfers or other changed execution boundaries.
+
+New parameters are not automatically new cryptographic schemes, and a new native
+implementation is not automatically a new construction. Change the construction
+identity when algorithms, encodings or distributions change. Keep independent
+build identities for faithful implementations and immutable receipts for their
+measurements. Never relabel a failed run after fixing the code.
+
+The interface is assumption-independent for ordinary finite byte-oriented KEMs.
+It is not a promise that every proposed protocol, every arbitrary parameter value
+or every hardware target fits one execution profile. Stateful, interactive,
+distributed and unusual setup models need explicit extensions.

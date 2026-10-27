@@ -1,0 +1,80 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"For honestly generated X25519 keys, both DH operations agree. Both sides use identical enc||pkR and RFC labeled HKDF, hence identical 32-byte KEM shared secrets.\", \"assumptions\": \"Correct X25519 arithmetic, RFC encodings and deterministic SHA-256/HMAC. Confidentiality assumptions are separate.\", \"evidence_status\": \"RFC vector and local conformance tests; independent implementation audit not claimed.\", \"failure_bound\": \"0\", \"implementation_checks\": \"tests/test_dhkem_x25519.py: all pinned unauthenticated RFC vectors, malformed/low-order inputs, freshness and target preservation.\", \"kind\": \"perfect\", \"scope\": \"The fixed published profile and honest successful generation, assuming faithful primitive and encoding implementation; malformed inputs are outside honest correctness.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "db7e73604bde582c9eac1c27f2461100fd0483450ed14b06e646a8a5fbb5793d",
+      "label": "dhkem-x25519-v1-rfc9180",
+      "parameters": {
+        "curve": "X25519",
+        "kdf": "HKDF-SHA256",
+        "kem_id": 32
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 32,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 32,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 32,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Complete native RFC9180 DHKEM X25519 HKDF-SHA256",
+    "private_key_representation": "RFC9180 X25519 scalar bytes",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "curve": {
+      "type": "string",
+      "values": [
+        "X25519"
+      ]
+    },
+    "kdf": {
+      "type": "string",
+      "values": [
+        "HKDF-SHA256"
+      ]
+    },
+    "kem_id": {
+      "type": "integer",
+      "values": [
+        32
+      ]
+    }
+  },
+  "scheme": {
+    "id": "dhkem-x25519",
+    "name": "dhkem-x25519 / 1",
+    "revision": "1",
+    "specification": "specification.txt"
+  }
+}

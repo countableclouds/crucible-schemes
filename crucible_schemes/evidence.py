@@ -30,6 +30,27 @@ def compress(path):
     return target
 
 
+def audit_package_binding(package, specification):
+    """Bind an archived native package to the declared construction and codecs."""
+    manifest = package["manifest"]
+    definition = c.construction(manifest["scheme"]["id"], manifest["scheme"]["revision"])
+    selected = c.select(definition, parameters=specification["parameters"])
+    if (specification["configuration"] != selected["id"]
+            or specification["specification_sha256"] != definition["specification_sha256"]
+            or [x["id"] for x in package["configurations"]] != [selected["id"]]):
+        raise ValueError("Native package construction binding mismatch")
+    expected = {k: {"kind": "fixed", "bytes": v} for k, v in selected["sizes"].items()}
+    if manifest["encodings"] != expected:
+        raise ValueError("Measured codecs differ from declared resource sizes")
+    if (selected["setup"].get("kind") not in ("none", "fixed-built-in")
+            or selected["setup"].get("delivery_bytes") != 0
+            or manifest["implementation"]["setup"]["kind"] != "none"):
+        raise ValueError("Three-operation package omits a separate setup boundary")
+    if manifest["implementation"]["private_key_representation"] != selected["private_key_representation"]:
+        raise ValueError("Private-key representation mismatch")
+    return selected
+
+
 def audit_run(path,check_local_artifacts=False):
     path=Path(path);record=c.read(path)
     if record["format"]!="crucible-benchmark-record-v1":raise ValueError("Unknown benchmark record")
@@ -44,8 +65,11 @@ def audit_run(path,check_local_artifacts=False):
     if package["package_id"]!=record["package_id"] or package["package_id"]!=receipt["package"]["package_id"]:raise ValueError("Archived package differs from measured source")
     spec=c.read(path.parent/"package/specification.txt")
     if spec["configuration"]!=record["configuration"] or c.canonical(spec["parameters"])!=c.canonical(record["parameters"]):raise ValueError("Specification/configuration binding mismatch")
-    d=c.construction(record["scheme"],record["release"]);selected=c.select(d,parameters=record["parameters"])
-    if selected["id"]!=record["configuration"] or spec["specification_sha256"]!=d["specification_sha256"]:raise ValueError("Construction specification mismatch")
+    selected=audit_package_binding(package,spec)
+    if (selected["id"]!=record["configuration"] or package["manifest"]["scheme"]["id"]!=record["scheme"]
+            or package["manifest"]["scheme"]["revision"]!=record["release"]):raise ValueError("Construction specification mismatch")
+    if check_local_artifacts and Path(receipt["build"]["binary"]).stat().st_size != record["executable_footprint"]["binary_file_bytes"]:
+        raise ValueError("Executable footprint differs from retained binary")
     complete=all(y["complete"] for x in summary.values() for y in x["computation"].values())
     if record["status"]!=("measured" if complete else "incomplete"):raise ValueError("Incorrect completeness label")
     return {"configuration":record["configuration"],"status":record["status"],"verification":"Offline consistency check; not independent reproduction"}

@@ -19,6 +19,7 @@ def create(identifier,name,root=c.ROOT):
                             "meaning":"Placeholder syntax only; replace with this construction's justified domain"},
         "configurations":[],"size_formulas":{k:None for k in ("public_key","private_key","ciphertext","shared_secret")},
         "setup":{"kind":"unspecified","delivery_bytes":None,"description":"Specify any setup and its delivery/caching conditions"},
+        "private_key_representation":"unspecified",
         "domain_correctness":{"status":"not-assessed"}}
     write(folder/"definition.json",definition)
     write(folder/"stages.json",{"format":"crucible-route-v1","id":"default","description":"Select configurations after defining the parameter domain","stages":[]})

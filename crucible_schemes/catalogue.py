@@ -160,7 +160,8 @@ def select(definition, *, parameters=None, configuration=None):
         if any(v is not None and v < 0 for v in sizes.values()): raise ValueError("Negative encoded size")
         row = {"id": ident, "parameters": parameters, "sizes": sizes,
                "correctness": definition.get("domain_correctness", {"status": "not-assessed"}),
-               "size_basis": "declared-codec-formula", "setup": definition["setup"]}
+               "size_basis": "declared-codec-formula", "setup": definition["setup"],
+               "private_key_representation": definition.get("private_key_representation", "unspecified")}
     if row["id"] != configuration_id(definition, row["parameters"]):
         raise ValueError("Configuration identity mismatch")
     return row

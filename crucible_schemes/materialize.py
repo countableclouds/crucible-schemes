@@ -14,6 +14,10 @@ def prepare(definition, config, output):
     sizes = config["sizes"]
     if any(type(sizes.get(x)) is not int for x in ("public_key", "private_key", "ciphertext", "shared_secret")):
         raise ValueError("Complete all serialized encodings before native measurement")
+    if config["setup"].get("kind") not in ("none", "fixed-built-in") or config["setup"].get("delivery_bytes") != 0:
+        raise ValueError("Separate or unspecified setup requires an explicit protocol-native-v1 package")
+    if config.get("private_key_representation", "unspecified") == "unspecified":
+        raise ValueError("Define the serialized private-key representation before native measurement")
     source = c.local_file(c.ROOT, backend["adapter"])
     output = Path(output).resolve(); output.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(source, output/"adapter.c")
@@ -21,7 +25,7 @@ def prepare(definition, config, output):
     if backend["kind"] == "oqs": parameters["algorithm"] = config["parameters"].get("parameter_set",backend.get("algorithm"))
     elif backend["kind"] == "dhkem-x25519":
         parameters = {"curve":"X25519", "kem_id":32, "kdf":"HKDF-SHA256"}
-    elif backend["kind"] in ("frodo-research", "module-research", "dh-research", "code-research"):
+    elif backend["kind"] in ("native", "frodo-research", "module-research", "dh-research", "code-research"):
         parameters = {k:v for k,v in config["parameters"].items() if type(v) in (int,str,bool)}
     else: raise ValueError("Unsupported materialization backend")
     spec = {"construction":definition["release"], "configuration":config["id"],
