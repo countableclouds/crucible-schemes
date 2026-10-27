@@ -1,0 +1,150 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"The independent-noise model with worst-case dependent u-compression gives an exact rational Chernoff/union bound at most2^-193, stronger than the common2^-128 target.\", \"assumptions\": \"Faithful arithmetic/encodings/transform and ideal independent expanded CBD noise. u-compression is kept dependent and bounded conservatively; v-compression has deterministic bound104. This is not an unconditional theorem for seeded SHA3/SHAKE.\", \"evidence\": \"docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py\", \"evidence_class\": \"conditional-analytical-bound\", \"evidence_status\": \"Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.\", \"failure_bound\": \"2^-128\", \"failure_bound_exponent\": 128, \"implementation_checks\": \"tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.\", \"kind\": \"statistical\", \"per_profile_failure_bound\": \"2^-193\", \"policy_id\": \"crucible-honest-agreement-128-v1\", \"scope\": \"Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "25265b6eb675058d18366e9a6ecc361d79cdbbe1076e3c1966c7c638e738317d",
+      "label": "module-lwe-v4-tier-4",
+      "parameters": {
+        "compression": "FIPS203 nearest-integer coefficient quantization",
+        "du": 10,
+        "dv": 4,
+        "eta1": 3,
+        "eta2": 2,
+        "flattened_dimension": 128,
+        "generic_message_search_bits": 64,
+        "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+        "message_bits": 64,
+        "message_bytes": 8,
+        "n": 64,
+        "q": "3329",
+        "rank": 2
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 192,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 480,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 224,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Portable C reference port of the exact compressed module-LWE research algorithms; conformance and side-channel evidence are separate",
+    "private_key_representation": "Existing serialized PKE secret || pk || H(pk) || fallback",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "compression": {
+      "type": "string",
+      "values": [
+        "FIPS203 nearest-integer coefficient quantization"
+      ]
+    },
+    "du": {
+      "type": "integer",
+      "values": [
+        10
+      ]
+    },
+    "dv": {
+      "type": "integer",
+      "values": [
+        4
+      ]
+    },
+    "eta1": {
+      "type": "integer",
+      "values": [
+        3
+      ]
+    },
+    "eta2": {
+      "type": "integer",
+      "values": [
+        2
+      ]
+    },
+    "flattened_dimension": {
+      "type": "integer",
+      "values": [
+        128
+      ]
+    },
+    "generic_message_search_bits": {
+      "type": "integer",
+      "values": [
+        64
+      ]
+    },
+    "hash_domains": {
+      "type": "string",
+      "values": [
+        "Crucible/module-compressed-v4 purpose and parameter prefix"
+      ]
+    },
+    "message_bits": {
+      "type": "integer",
+      "values": [
+        64
+      ]
+    },
+    "message_bytes": {
+      "type": "integer",
+      "values": [
+        8
+      ]
+    },
+    "n": {
+      "type": "integer",
+      "values": [
+        64
+      ]
+    },
+    "q": {
+      "type": "string",
+      "values": [
+        "3329"
+      ]
+    },
+    "rank": {
+      "type": "integer",
+      "values": [
+        2
+      ]
+    }
+  },
+  "scheme": {
+    "id": "ml-kem",
+    "name": "ml-kem / compressed-research-v4",
+    "revision": "compressed-research-v4",
+    "specification": "specification.txt"
+  }
+}

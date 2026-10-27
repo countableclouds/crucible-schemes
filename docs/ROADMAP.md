@@ -6,12 +6,12 @@
   declared domains, configuration hashes and independent stage routes.
 - Primitive communication accounting for all 395 current configurations, including
   fresh delivery, cached recipient keys and reuse. Native pilots cross-check
-  complete object lengths for 262 configurations.
+  complete object lengths for 395 configurations.
 - Pinned dependency builders, native adapters, numeric receipts, read-only audits
   and whole-executable footprint records. Every published reference configuration
-  and every DH, Frodo, HQC and Classic McEliece research tuple has a pilot.
+  and every research tuple has a pilot.
 - Fifteen pinned liboqs known-answer checks; deterministic differential checks for
-  all 50 DH and all 80 Frodo research tuples. Honest exchanges in the remaining
+  all DH, Frodo, custom EC, reduced-degree ML-KEM, sntrup and RSA research tuples. Honest exchanges in the remaining
   pilots are useful smoke evidence but do not replace independent conformance.
 - Separate stack-watermark and process-RSS measurements, plus a reproducible Linux
   Massif profile for coherent heap-and-stack observations. Five configurations
@@ -21,19 +21,13 @@
 - Two archived proposals, two attack packages and one narrowly scoped local
   attack reproduction with public instances and a separate verifier.
 
-## Next native ports
+## Native coverage complete
 
-| Construction | Tuples | Remaining work |
-|---|---:|---|
-| Compressed-curve research | 50 | Fix the private scalar codec, preserve curve/subgroup checks and exact KDF, then compare against the reference. |
-| Reduced-degree ML-KEM research | 6 | Preserve custom degree, domain separation, packing, sampling and rejection; published ML-KEM timing is not a substitute. |
-| sntrup research | 27 | Pin its exact reference source and preserve the modified distribution and decoding. |
-| RSA research | 50 | Specify the complete private-key encoding, including validation/certificate data; preserve the exact key sampler and prime checks. |
-
-Each port should acquire deterministic or differential conformance evidence
-before its resource results are promoted beyond pilot status. HQC/McEliece
-research adapters reuse the preserved parameter substitutions; further independent
-conformance checking is still valuable.
+All 395 configurations now have native pilots. RSA and EC private object encodings
+are specified in [PRIVATE-KEY-ENCODINGS.md](PRIVATE-KEY-ENCODINGS.md), with the
+complete import and validation cost inside each operation. HQC/McEliece adapters
+reuse preserved parameter substitutions; further independent conformance checking
+remains valuable.
 
 ## Work needed for mature comparisons
 

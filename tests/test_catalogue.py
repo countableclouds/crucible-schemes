@@ -27,7 +27,8 @@ class CatalogueTests(unittest.TestCase):
 
     def test_unknown_is_not_zero(self):
         d = c.construction("rsa-kem")
-        self.assertIsNone(d["configurations"][0]["sizes"]["private_key"])
+        d["configurations"][0]["sizes"]["private_key"] = None
+        self.assertIsNone(c.costs(d, d["configurations"][0])["sizes_bytes"]["private_key"])
         x = copy.deepcopy(d["configurations"][0]); x["setup"]["delivery_bytes"] = None
         self.assertIsNone(c.costs(d, x)["communication"]["fresh_exchange_bytes"])
 

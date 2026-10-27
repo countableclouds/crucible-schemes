@@ -1,0 +1,39 @@
+{
+  "configuration": "42a2b78f567bd3a65ee0e3be980802f32babd4321fbc537a51e339d54891c05e",
+  "construction": "compressed-research-v4",
+  "correctness": {
+    "claim": {
+      "argument": "All six configurations meet the common target in the explicitly stated independent-noise/uniform-u-rounding model. Degrees8/16 have deterministic zero disagreement; degrees32/64 additionally have conservative compression bounds2^-367/2^-193 without the uniform-rounding assumption. Degrees128/256 require the additional heuristic u-rounding model for the stated target.",
+      "assumptions": "Faithful arithmetic/encoding/transform; ideal independent expanded CBD noise. For degrees128/256, u-compression errors additionally follow the independent uniform-input rounding law, independent of relevant secrets/errors. This is an explicit heuristic model, not a theorem about actual seeded SHA3/SHAKE executions. v-compression uses its deterministic104 bound, without an independence assumption.",
+      "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+      "evidence_class": "heuristic-model-analytical-bound",
+      "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+      "failure_bound": "2^-128",
+      "failure_bound_exponent": 128,
+      "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+      "kind": "statistical",
+      "per_profile_failure_bound": "2^-236",
+      "policy_id": "crucible-honest-agreement-128-v1",
+      "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "compression": "FIPS203 nearest-integer coefficient quantization",
+    "du": 10,
+    "dv": 4,
+    "eta1": 3,
+    "eta2": 2,
+    "flattened_dimension": 256,
+    "generic_message_search_bits": 128,
+    "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+    "message_bits": 128,
+    "message_bytes": 16,
+    "n": 128,
+    "q": "3329",
+    "rank": 2
+  },
+  "private_key_representation": "Existing serialized PKE secret || pk || H(pk) || fallback",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+}

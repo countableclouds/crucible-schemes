@@ -5,7 +5,7 @@ parameter domain, stages, native backend and evidence identity.
 
 | Release | Kind | Configurations | Native backend |
 |---|---|---:|---|
-| [4](constructions/4/definition.json) | research | 50 | pending-native-adapter |
+| [4](constructions/4/definition.json) | research | 50 | native-adapter |
 
 A native backend means the code path exists, not that all implementations are
 independently validated or production-ready. See the [audited coverage table](../../docs/COVERAGE.md)

@@ -5,7 +5,7 @@ parameter domain, stages, native backend and evidence identity.
 
 | Release | Kind | Configurations | Native backend |
 |---|---|---:|---|
-| [compressed-research-v4](constructions/compressed-research-v4/definition.json) | research | 6 | pending-native-adapter |
+| [compressed-research-v4](constructions/compressed-research-v4/definition.json) | research | 6 | native-adapter |
 | [fips203-oqs016-v1](constructions/fips203-oqs016-v1/definition.json) | published-reference | 3 | native-adapter |
 
 A native backend means the code path exists, not that all implementations are

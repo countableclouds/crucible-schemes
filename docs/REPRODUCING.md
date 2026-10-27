@@ -94,9 +94,33 @@ python3 -m crucible_schemes benchmark teaching-dh-kem --configuration dh-v7-tier
 ```
 
 For RFC9180 use `benchmark dhkem-x25519 --release 1 --configuration
-dhkem-x25519-v1-rfc9180` with the same dependency. Other native research ports are
-listed as pending in the coverage report, and cannot silently use a published
-reference's timings.
+dhkem-x25519-v1-rfc9180` with the same dependency. RSA, custom EC and module
+research ports also use this OpenSSL artifact. Check them before benchmarking:
+
+```sh
+python3 scripts/check_ec_native.py --dependency .local/openssl/artifact.json \
+  --output .local/ec-conformance
+python3 scripts/check_rsa_native.py --dependency .local/openssl/artifact.json \
+  --output .local/rsa-conformance
+python3 scripts/check_module_native.py --dependency .local/openssl/artifact.json \
+  --oqs-dependency .local/oqs/artifact.json --output .local/module-conformance
+```
+
+Sntrup research uses its separately pinned NTRU Prime source and exact preserved
+sampling substitutions:
+
+```sh
+curl --fail --location --retry 3 --output .local/downloads/ntruprime.tar.gz \
+  https://ntruprime.cr.yp.to/nist/ntruprime-20201007.tar.gz
+python3 scripts/build_sntrup_research.py --archive .local/downloads/ntruprime.tar.gz \
+  --dependency .local/openssl/artifact.json --output .local/sntrup-research
+python3 scripts/check_sntrup_native.py --dependency .local/sntrup-research/artifact.json \
+  --output .local/sntrup-conformance
+```
+
+The research core has process-global parameter state: use one configuration and
+one thread per worker. It is not a general reentrant multi-session library.
+Published reference timings are never substituted for research constructions.
 
 ## Linux memory
 

@@ -1,0 +1,98 @@
+{
+  "adapter_sha256": "f40156dbc18b7c56cc4a1937050c35fe946e9edffb35ecccca15ce451148c5d7",
+  "binary_sha256": "43b53461977757d0b05d3844f262b94a8aa31df1f71ecebf3f555b63214ba87e",
+  "bridge_sha256": "3e1aba3ce296411c4286eaa7f3ba22a29c28015680f9d690ec1c7ca8a30ea990",
+  "checker_sha256": "965faa88a9ffb7d088368ae68d77f292029332e0837d522c40d1eda27e4b075e",
+  "command": [
+    "cc",
+    "-std=c11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIC",
+    "-dynamiclib",
+    "-I",
+    "/Users/aksharramkumar/git/crucible-schemes/evaluation/kemkit",
+    "-I",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/dependencies/openssl-v1/build/include",
+    "-I",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/dependencies/openssl-v1/source/openssl-3.6.3/include",
+    "-I",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/dependencies/liboqs-v1/build/include",
+    "/Users/aksharramkumar/git/crucible-schemes/implementations/module_research_adapter.c",
+    ".local/module-conformance-v1/oqs_bridge.c",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/dependencies/liboqs-v1/build/lib/liboqs.a",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/dependencies/openssl-v1/build/libcrypto.a",
+    "-o",
+    ".local/module-conformance-v1/module-check.dylib"
+  ],
+  "construction": "ml-kem/compressed-research-v4",
+  "format": "crucible-differential-conformance-v1",
+  "openssl_library_sha256": "227604ca07cdc109154fcdce01c25aa4f313647501c73da98db9182e3207ee65",
+  "oqs_library_sha256": "481ad182557858d894e6da12938d4dc48374b4b1b168c2853bf3f66415bdbc89",
+  "reference_sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982",
+  "results": [
+    {
+      "capacity_cases": 5,
+      "configuration": "e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a",
+      "fixed_cases": 5,
+      "implicit_rejection_cases": 10,
+      "independent_published_endpoint_cases": 0,
+      "invalid_input_cases": 15,
+      "noncanonical_secret_polynomial_cases": 5,
+      "status": "passed"
+    },
+    {
+      "capacity_cases": 5,
+      "configuration": "98a5f36cf7591b6c63f6e527d8e9f4ad4f2dacbfb68ab983014c255cc11ebc02",
+      "fixed_cases": 5,
+      "implicit_rejection_cases": 10,
+      "independent_published_endpoint_cases": 0,
+      "invalid_input_cases": 15,
+      "noncanonical_secret_polynomial_cases": 5,
+      "status": "passed"
+    },
+    {
+      "capacity_cases": 5,
+      "configuration": "533aa901c7adca86a1337ec4b1b0e299777606145bf792198794e47f46854b91",
+      "fixed_cases": 5,
+      "implicit_rejection_cases": 10,
+      "independent_published_endpoint_cases": 0,
+      "invalid_input_cases": 15,
+      "noncanonical_secret_polynomial_cases": 5,
+      "status": "passed"
+    },
+    {
+      "capacity_cases": 5,
+      "configuration": "25265b6eb675058d18366e9a6ecc361d79cdbbe1076e3c1966c7c638e738317d",
+      "fixed_cases": 5,
+      "implicit_rejection_cases": 10,
+      "independent_published_endpoint_cases": 0,
+      "invalid_input_cases": 15,
+      "noncanonical_secret_polynomial_cases": 5,
+      "status": "passed"
+    },
+    {
+      "capacity_cases": 5,
+      "configuration": "42a2b78f567bd3a65ee0e3be980802f32babd4321fbc537a51e339d54891c05e",
+      "fixed_cases": 5,
+      "implicit_rejection_cases": 10,
+      "independent_published_endpoint_cases": 0,
+      "invalid_input_cases": 15,
+      "noncanonical_secret_polynomial_cases": 5,
+      "status": "passed"
+    },
+    {
+      "capacity_cases": 5,
+      "configuration": "5fa2341b3f9769c79ef52304b20872fffd6aeb03e0ee3be283070df1931ec24b",
+      "fixed_cases": 5,
+      "implicit_rejection_cases": 10,
+      "independent_published_endpoint_cases": 5,
+      "invalid_input_cases": 15,
+      "noncanonical_secret_polynomial_cases": 5,
+      "status": "passed"
+    }
+  ],
+  "scope": "Five deterministic byte-for-byte cases per degree, independent pinned liboqs comparison at n=256, malformed input checks; not exhaustive correctness or side-channel audit"
+}

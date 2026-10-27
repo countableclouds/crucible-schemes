@@ -13,6 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from crucible_schemes import catalogue as c
+from crucible_schemes.codecs import rsa_private_bytes, RSA_PRIVATE_CODEC
 
 
 def write(path, value, replace):
@@ -49,6 +50,12 @@ def main():
                 if scheme == "teaching-dh-kem":
                     sizes["private_key"] = (int(params["exponent_upper_bound"],16).bit_length()+7)//8
                     codec = "Evaluation codec v1: x in [1,M] as ceil(bit_length(M)/8) big-endian bytes; the configuration is supplied separately"
+                elif scheme == "dhkem-x25519" and version == "curve-compressed-v2":
+                    sizes["private_key"] = 1 + ((params["q"]-1).bit_length()+7)//8
+                    codec = "Evaluation codec ec-scalar-context-v1: one-byte frozen curve code 1..50 followed by scalar x in [1,q-1] as ceil(bit_length(q-1)/8) big-endian bytes; reject a curve-code mismatch"
+                elif scheme == "rsa-kem":
+                    sizes["private_key"] = rsa_private_bytes(params["modulus_bits"])
+                    codec = RSA_PRIVATE_CODEC
                 elif scheme == "frodokem" and version == "anchor-research-v3":
                     sizes["private_key"] = 48 + 31*params["n"]; codec = "Existing serialized fallback || pk || S (uint16le) || H(pk)"
                 elif scheme == "ml-kem" and version == "compressed-research-v4":

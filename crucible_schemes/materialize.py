@@ -25,7 +25,12 @@ def prepare(definition, config, output):
     if backend["kind"] == "oqs": parameters["algorithm"] = config["parameters"].get("parameter_set",backend.get("algorithm"))
     elif backend["kind"] == "dhkem-x25519":
         parameters = {"curve":"X25519", "kem_id":32, "kdf":"HKDF-SHA256"}
-    elif backend["kind"] in ("native", "frodo-research", "module-research", "dh-research", "code-research"):
+    elif backend["kind"] == "ec-research":
+        parameters = {k:v for k,v in config["parameters"].items() if type(v) in (int,str,bool)}
+        parameters.update({"g_x":config["parameters"]["g"][0], "g_y":config["parameters"]["g"][1],
+            "domain_parameters":c.canonical({k:config["parameters"][k] for k in ("p","a","b","q","g")}).decode(),
+            "curve_code":int(config["parameters"]["transcript_profile"].rsplit("-",1)[1])})
+    elif backend["kind"] in ("native", "frodo-research", "module-research", "rsa-research", "dh-research", "code-research"):
         parameters = {k:v for k,v in config["parameters"].items() if type(v) in (int,str,bool)}
     else: raise ValueError("Unsupported materialization backend")
     spec = {"construction":definition["release"], "configuration":config["id"],

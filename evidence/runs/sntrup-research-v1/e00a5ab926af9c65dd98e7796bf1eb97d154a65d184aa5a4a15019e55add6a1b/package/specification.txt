@@ -1,0 +1,25 @@
+{
+  "configuration": "e00a5ab926af9c65dd98e7796bf1eb97d154a65d184aa5a4a15019e55add6a1b",
+  "construction": "3",
+  "correctness": {
+    "claim": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "p": 41,
+    "polynomial": "x^41-x-1",
+    "q": 1321,
+    "w": 27
+  },
+  "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "1895e23c8612b4da684a5b1ca05d750db223583278494c0c6215a4722aa74fbc"
+}

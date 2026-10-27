@@ -1,0 +1,24 @@
+{
+  "configuration": "281f29e5f9aea2f1284fbc44c750767520e1a6b611055b0a0d071a7542ba228e",
+  "construction": "4",
+  "correctness": {
+    "claim": {
+      "argument": "For distinct primes p,q and ed=1 mod (p-1)(q-1), z^(ed)=z modulo both p and q for every z in 0..N-1, including nonunits, by Fermat's theorem and the zero case. The Chinese remainder theorem gives (z^e)^d=z modulo N. Identical transcript encodings and deterministic SHA-256 then give identical 32-byte outputs.",
+      "assumptions": "Exact trial division for leaves and exact Pocklington certificate checks prove distinct prime factors; e is invertible. Exact modular arithmetic and identical deterministic encoding and hashing. No probable-prime assumption; collision resistance is not needed for honest agreement.",
+      "evidence_status": "Local reference argument and executable tests; independent review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_classical_frontier.py: compact encoding, selected-tier round trips, nonunit inputs, malformed public keys and public-only first-tier recovery. tests/test_classical_frontier_audit.py independently reconstructs the transcript. The inherited proof/sampling machinery is also covered in archived test_rsa_v3.py; that does not constitute a new-source audit. This manifest is not a test-run attestation.",
+      "kind": "perfect",
+      "scope": "All registered tiers 1..50, conditioned on successful bounded key generation, and every honest encapsulation draw including nonunits. A sampling-limit abort produces no instance and is separate from agreement. This arithmetic/encoding argument is not executable certification or a confidentiality guarantee."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "e": "010001",
+    "modulus_bits": 2302,
+    "transcript_profile": "rsa-v4-tier-44"
+  },
+  "private_key_representation": "Evaluation codec rsa-certified-private-v1: fixed-width big-endian d at modulus width, then p-certificate values root to leaf, then q-certificate values root to leaf; each value has ceil(k/8) bytes, child k=ceil(parent_k/2)+1 until k<=16; recover each multiplier exactly as (value-1)/(2*child), reject nonintegral division, and validate both complete certificates and the private exponent",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "a507190de32f906b55ca8a83f0f7732c0302795b4e06ec3c738743d4edf07e6e"
+}

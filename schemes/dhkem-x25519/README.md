@@ -5,7 +5,7 @@ parameter domain, stages, native backend and evidence identity.
 
 | Release | Kind | Configurations | Native backend |
 |---|---|---:|---|
-| [curve-compressed-v2](constructions/curve-compressed-v2/definition.json) | research | 50 | pending-native-adapter |
+| [curve-compressed-v2](constructions/curve-compressed-v2/definition.json) | research | 50 | native-adapter |
 | [1](constructions/1/definition.json) | published-reference | 1 | native-adapter |
 
 The directory identifier is historical: `curve-compressed-v2` uses custom

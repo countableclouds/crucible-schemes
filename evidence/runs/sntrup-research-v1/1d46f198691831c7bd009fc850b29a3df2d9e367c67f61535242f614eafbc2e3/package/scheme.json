@@ -1,0 +1,87 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.\", \"assumptions\": \"Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.\", \"evidence_status\": \"Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.\", \"failure_bound\": \"0\", \"implementation_checks\": \"tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.\", \"kind\": \"perfect\", \"scope\": \"All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "1d46f198691831c7bd009fc850b29a3df2d9e367c67f61535242f614eafbc2e3",
+      "label": "sntrup-v3-tier-5",
+      "parameters": {
+        "p": 29,
+        "polynomial": "x^29-x-1",
+        "q": 313,
+        "w": 19
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 57,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 87,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 31,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Exact archived sntrup research core and uniform samplers; common native operation interface",
+    "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "p": {
+      "type": "integer",
+      "values": [
+        29
+      ]
+    },
+    "polynomial": {
+      "type": "string",
+      "values": [
+        "x^29-x-1"
+      ]
+    },
+    "q": {
+      "type": "integer",
+      "values": [
+        313
+      ]
+    },
+    "w": {
+      "type": "integer",
+      "values": [
+        19
+      ]
+    }
+  },
+  "scheme": {
+    "id": "sntrup",
+    "name": "sntrup / 3",
+    "revision": "3",
+    "specification": "specification.txt"
+  }
+}

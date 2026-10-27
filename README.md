@@ -10,7 +10,7 @@ identified by its exact parameters and construction; a stage is only a reference
 to that configuration. Reordering stages does not change scientific identities.
 
 The current catalogue contains 14 construction releases and 395 configurations.
-Communication is declared for every configuration; 262 have native timing pilots,
+Communication is declared for every configuration; 395 have native timing pilots,
 including all 16 published reference configurations. Five published configurations
 also have Linux heap-and-stack observations. These are small coverage pilots, not
 controlled performance rankings. See the generated [coverage table](docs/COVERAGE.md).
@@ -51,9 +51,8 @@ and a graph renderer. Existing ML-KEM and RFC9180 DHKEM receipts are retained wi
 their original identities. The source snapshot in `upstream/` contains the current
 research implementations and their local dependencies, with file hashes.
 
-Native research coverage includes all current DH, Frodo, HQC and Classic McEliece
-tuples. RSA, the compressed-curve research construction, reduced-degree ML-KEM and
-the sntrup research family still need native ports. In particular, the family
+Native research coverage includes every current research tuple, including the
+complete private-key encodings for RSA and custom curves. In particular, the family
 directory named `dhkem-x25519` also contains a distinct custom-curve research
 release; its published `1` release is the actual RFC9180 X25519 construction.
 
