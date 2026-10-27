@@ -121,7 +121,9 @@ and self-contained native adapters. A new external dependency needs its own revi
 build step and then the generic `evaluate` command. GitHub-hosted timings have their
 own recorded host profile; they are not substituted for a controlled reference
 machine. Downloads expire after 30 days; retain valuable evidence in the repository
-or durable hashed storage before expiry. This workflow does not deploy the live site.
+or durable hashed storage before expiry. This manual workflow does not deploy the
+live site. For automatic measurement and transfer of reviewed main implementations,
+see [the website publication workflow](PUBLICATION.md).
 
 ## Explicit setup and variable-length protocols
 

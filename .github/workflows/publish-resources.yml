@@ -1,0 +1,114 @@
+name: Measure and publish approved website resources
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'publication/**'
+      - 'schemes/**'
+      - 'crucible_schemes/**'
+      - 'evaluation/kemkit/**'
+      - 'evaluation/protocolkit/**'
+      - 'scripts/**'
+      - 'website/**'
+      - '.github/workflows/publish-resources.yml'
+  workflow_dispatch:
+    inputs:
+      binding:
+        description: 'Approved scheme or scheme@release (blank measures all approved releases)'
+        default: dhkem-x25519@1
+        required: false
+      publish:
+        description: Publish to the configured Crucible origin after audit
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.CRUCIBLE_RESOURCE_ORIGIN != '')
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          BASE: ${{ github.event.before }}
+          ONLY: ${{ inputs.binding }}
+        run: python3 scripts/publish_resources.py plan --base "$BASE" --only "$ONLY"
+  measure:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install measurement tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y valgrind cmake
+          sudo update-alternatives --install /usr/bin/cc cc "$(command -v clang)" 100
+      - name: Measure the complete approved route
+        env:
+          SCHEME: ${{ matrix.scheme }}
+          RELEASE: ${{ matrix.release }}
+          IMPLEMENTATION: ${{ matrix.implementation }}
+          CONFIGURATIONS: ''
+        run: python3 scripts/evaluate_on_ci.py
+      - name: Retain complete and failed measurement evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: resource-${{ matrix.scheme }}-${{ matrix.release }}
+          include-hidden-files: true
+          path: |
+            .local/resource-evaluation/
+            !.local/resource-evaluation/**/build/**
+          if-no-files-found: warn
+          retention-days: 30
+  publish:
+    # Each binding is independent. Failed/incomplete bundles fail their clean
+    # audit here, while another binding's complete run can still be published.
+    needs: [plan, measure]
+    if: always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: resource-${{ matrix.scheme }}-${{ matrix.release }}
+          path: .local/downloaded
+      - name: Audit receipts on a clean runner and package data only
+        env:
+          BINDING: ${{ matrix.key }}
+        run: python3 scripts/publish_resources.py package .local/downloaded --key "$BINDING" --output .local/publication.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: publication-${{ matrix.scheme }}-${{ matrix.release }}
+          path: .local/publication.zip
+          retention-days: 30
+      - name: Transfer the audited publication to Crucible
+        if: vars.CRUCIBLE_RESOURCE_ORIGIN != '' && (github.event_name == 'push' || inputs.publish)
+        env:
+          ORIGIN: ${{ vars.CRUCIBLE_RESOURCE_ORIGIN }}
+        run: python3 scripts/publish_resources.py upload .local/publication.zip --origin "$ORIGIN"
