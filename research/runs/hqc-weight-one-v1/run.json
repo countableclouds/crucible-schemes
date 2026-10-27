@@ -1,0 +1,81 @@
+{
+  "attack_sha256": "24ea59a22fcab30db6d9ee258cfd70128245151c007a5a580b510834a2f40675",
+  "attempts": [
+    {
+      "exit_code": 0,
+      "honest_agreement": true,
+      "public_artifact": "public-0.json",
+      "public_sha256": "0c067607e67c5d05c9ddbc3057f23d86c991a05b6e9431c74ebcabe10020566d",
+      "status": "recovered",
+      "trial": 0,
+      "wall_ns": 54538542
+    },
+    {
+      "exit_code": 0,
+      "honest_agreement": true,
+      "public_artifact": "public-1.json",
+      "public_sha256": "28257f70f8559ff17ea17e89432e97845f84a0d4a002b52954c8ef34f2414a64",
+      "status": "recovered",
+      "trial": 1,
+      "wall_ns": 32288167
+    },
+    {
+      "exit_code": 0,
+      "honest_agreement": true,
+      "public_artifact": "public-2.json",
+      "public_sha256": "93d6edb9f866c6d1bf0b01d26d86589058a3fcd5dfb14ab9a3585624f4d347aa",
+      "status": "recovered",
+      "trial": 2,
+      "wall_ns": 24695333
+    }
+  ],
+  "build_command": [
+    "cc",
+    "-std=c11",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I",
+    "/Users/aksharramkumar/git/crucible-schemes/evaluation/kemkit",
+    "-I",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/hqc-attack-reproduction-v1",
+    "-I",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/dependencies/hqc-research-1/source",
+    "-I",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/dependencies/liboqs-v1/build/include",
+    "-I",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/dependencies/liboqs-v1/source/liboqs-5a1a854b0dc9f2141bdc771c555ee60c37950183/src/common/pqclean_shims",
+    "/Users/aksharramkumar/git/crucible-schemes/implementations/public_game_worker.c",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/hqc-attack-reproduction-v1/package/adapter.c",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/dependencies/hqc-research-1/libconstruction.a",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/dependencies/liboqs-v1/build/lib/liboqs.a",
+    "-o",
+    "/Users/aksharramkumar/git/crucible-schemes/.local/hqc-attack-reproduction-v1/generator"
+  ],
+  "checker_sha256": "b904bef8be46c95b80fb455eb78cf01446f3d9b9776e671f2d76d78adc9c872c",
+  "configuration": "6b80839ec2bfc4a630c68f65186c81e9a6f8a44c019bf0c4e39e196eaed4b7d4",
+  "dependency_sha256": "db6c28d95c226690729360329dc52789852efd6a93ecfcf8434e5542df2eab0a",
+  "environment": {
+    "architecture": "arm64",
+    "background_load": "not isolated",
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "cpu": "unavailable",
+    "cpu_affinity": "not pinned",
+    "frequency_control": "OS managed; not fixed",
+    "hardware": {},
+    "identified": false,
+    "os": "Darwin",
+    "os_release": "25.5.0",
+    "threads": 1
+  },
+  "format": "crucible-attack-run-v1",
+  "game": "passive-public-transcript-shared-secret-recovery",
+  "generator_binary_sha256": "25a46b84b1406377fda2214370b855e6a59557c160e3a35319a4d8bda36d87a8",
+  "generator_source_sha256": "4500a00d43d4b29dd73df9d248477fd42b146ef40056f8c53d8730773b770d45",
+  "ranking": "Unranked: three public instances do not establish a population success rate or best-attack claim",
+  "release": "modeled-research-v3",
+  "scheme": "hqc",
+  "timing_scope": "Entire Python solver process, including startup and reading the public JSON; generator excluded",
+  "verification": "Local reproduction with trusted solver code and a separate verifier process; not an adversarial sandbox"
+}

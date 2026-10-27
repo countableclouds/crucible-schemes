@@ -13,12 +13,14 @@ def run(definition, config, output, dependency, *, workers=5, warmups=25, trials
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
     prepared=prepare(definition,config,out/"package")
     dep=c.read(dependency)
+    if "configuration" in dep and dep["configuration"]!=config["id"]:raise ValueError("Dependency compiled for a different configuration")
     library=Path(dep.get("library", ""))
     includes=[Path(x) for x in dep.get("includes",[dep.get("include", "")])]
     if not library.is_file() or not includes or any(not x.is_dir() for x in includes):raise ValueError("Dependency record must provide existing library and include paths")
     if contract.file_hash(library)!=dep["library_sha256"]:raise ValueError("Dependency library hash mismatch")
     package=contract.load(out/"package")
-    build=native.build(package,out/"build",includes,[library],[dependency])
+    libraries=[Path(x) for x in dep.get("libraries",[str(library)])]
+    build=native.build(package,out/"build",includes,libraries,[dependency])
     receipt=native.collect(package,build,native.sampling(workers,warmups,trials,memory_trials))
     with (out/"receipt.json").open("x") as f:json.dump(receipt,f,indent=2,sort_keys=True);f.write("\n")
     summary=receipts.validate(receipt,True)
@@ -36,4 +38,6 @@ def run(definition, config, output, dependency, *, workers=5, warmups=25, trials
             "scope":"Entire linked measurement executable, including harness and dependencies; excludes dynamically loaded shared libraries"},
         "summary":summary}
     with (out/"record.json").open("x") as f:json.dump(record,f,indent=2,sort_keys=True);f.write("\n")
+    from .evidence import compress
+    compress(out/"receipt.json")
     return {"record":str(out/"record.json"),"status":record["status"],"configuration":config["id"]}

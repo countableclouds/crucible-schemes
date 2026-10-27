@@ -10,8 +10,10 @@ def main():
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("validate")
     sub.add_parser("list")
+    init=sub.add_parser("init");init.add_argument("id");init.add_argument("--name",required=True)
     mem=sub.add_parser("memory");mem.add_argument("package");mem.add_argument("--build",required=True);mem.add_argument("--output",required=True);mem.add_argument("--trials",type=int,default=2)
     aud=sub.add_parser("audit-memory");aud.add_argument("receipt")
+    aud=sub.add_parser("audit-run");aud.add_argument("record");aud.add_argument("--check-local-artifacts",action="store_true")
     for name in ("parameters", "costs", "stage-costs", "prepare", "benchmark"):
         s = sub.add_parser(name); s.add_argument("scheme"); s.add_argument("--release")
         if name in ("costs", "prepare", "benchmark"):
@@ -28,12 +30,18 @@ def main():
     try:
         if a.command == "validate": result = c.validate_all()
         elif a.command == "list": result = c.read(c.ROOT/"catalogue.json")
+        elif a.command == "init":
+            from .scaffold import create
+            result=create(a.id,a.name)
         elif a.command=="memory":
             from .memory import collect
             result=collect(a.package,a.build,a.output,a.trials)
         elif a.command=="audit-memory":
             from .memory import audit
             result=audit(a.receipt)
+        elif a.command=="audit-run":
+            from .evidence import audit_run
+            result=audit_run(a.record,a.check_local_artifacts)
         else:
             d = c.construction(a.scheme, a.release)
             if a.command == "parameters": result = [{k:x[k] for k in ("id", "alias", "parameters")} for x in d["configurations"]]

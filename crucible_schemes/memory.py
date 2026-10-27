@@ -82,7 +82,8 @@ def collect(package_path,build_path,output,trials=2):
 
 
 def audit(path):
-    path=Path(path);record=c.read(path)
+    from .evidence import json_from
+    path=Path(path);record=json_from(path)
     if record["format"]!="crucible-memory-run-v1":raise ValueError("Unsupported memory record")
     if c.digest({k:v for k,v in record.items() if k!="sha256"})!=record["sha256"]:raise ValueError("Memory payload hash mismatch")
     if c.digest(record["profile"])!=record["profile_sha256"] or record["profile"]!=c.read(c.ROOT/"profiles/linux-massif-worker-v1.json"):raise ValueError("Memory profile mismatch")
@@ -105,6 +106,8 @@ def audit(path):
             command=row["command"]
             if command[1:1+len(record["profile"]["options"])]!=record["profile"]["options"] or command[-4:]!=[record["build"]["binary"],"rss",row["configuration"],row["operation"]]:raise ValueError("Memory invocation differs from declared profile")
         if "artifact" in row:
-            file=c.local_file(path.parent,row["artifact"])
-            if hashlib.sha256(file.read_bytes()).hexdigest()!=row["artifact_sha256"] or parse_massif(file.read_text())!=row["summary"]:raise ValueError("Memory artifact/summary mismatch")
+            from .evidence import bytes_from
+            name=row["artifact"] if (path.parent/row["artifact"]).exists() else row["artifact"]+".gz"
+            file=c.local_file(path.parent,name);raw=bytes_from(file,32_000_000)
+            if hashlib.sha256(raw).hexdigest()!=row["artifact_sha256"] or parse_massif(raw.decode())!=row["summary"]:raise ValueError("Memory artifact/summary mismatch")
     return {"attempts":len(actual),"measured":sum(x["status"]=="measured" for x in record["attempts"]),"verification":"Offline consistency check; not independent reproduction"}

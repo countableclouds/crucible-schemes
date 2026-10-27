@@ -1,0 +1,94 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"For every admitted p,q,g and honest x,r, (g^x)^r=g^(xr)=(g^r)^x modulo p. Both parties hash identical profile, parameters, public key, ciphertext and fixed-width shared element. Exact prime certificates and generator checks establish prime order q; nonzero x,r pass subgroup/nonidentity checks.\", \"assumptions\": \"Exact modular arithmetic, valid recursively proved primes, prime-order generator, and identical deterministic encodings/SHA-256. Collision resistance is not needed for agreement.\", \"evidence_status\": \"Local reference argument and executable tests; independent review pending.\", \"failure_bound\": \"0\", \"implementation_checks\": \"tests/test_classical_frontier.py verifies all certificates, parameter/estimate mapping, honest round trips, input rejection and independent public-input recovery. This is not a test-run attestation.\", \"kind\": \"perfect\", \"scope\": \"Every registered tier 1..50 and all honest x,r, under exact arithmetic and deterministic encoding/hashing. This is an algebraic agreement claim, not executable certification or confidentiality.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "509897241af281911c163b42cb9bee2dbf75bde123d6fb6775770bcfb1c20444",
+      "label": "dh-v7-tier-16",
+      "parameters": {
+        "exponent_upper_bound": "3ffffffffffffffffffffffffffffff",
+        "g": "24559de75f90c639f3966867b31fdcecc58d9a097fd4f1dc552f48b6694dbd8dd8bfd7",
+        "p": "5f805c81738002f3cf7887a1fc4694fa4b49d385a01490ef494316339eb33d391794b3",
+        "q": "000000000000000000000000000000000018c0601f3c9ec9fdf9ad5bd1668a82161887",
+        "transcript_profile": "dh-v7-tier-16"
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 35,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 16,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 35,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Native DH v7 with exact transcript KDF and uniform interval; research implementation",
+    "private_key_representation": "Evaluation codec v1: x in [1,M] as ceil(bit_length(M)/8) big-endian bytes; the configuration is supplied separately",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "exponent_upper_bound": {
+      "type": "string",
+      "values": [
+        "3ffffffffffffffffffffffffffffff"
+      ]
+    },
+    "g": {
+      "type": "string",
+      "values": [
+        "24559de75f90c639f3966867b31fdcecc58d9a097fd4f1dc552f48b6694dbd8dd8bfd7"
+      ]
+    },
+    "p": {
+      "type": "string",
+      "values": [
+        "5f805c81738002f3cf7887a1fc4694fa4b49d385a01490ef494316339eb33d391794b3"
+      ]
+    },
+    "q": {
+      "type": "string",
+      "values": [
+        "000000000000000000000000000000000018c0601f3c9ec9fdf9ad5bd1668a82161887"
+      ]
+    },
+    "transcript_profile": {
+      "type": "string",
+      "values": [
+        "dh-v7-tier-16"
+      ]
+    }
+  },
+  "scheme": {
+    "id": "teaching-dh-kem",
+    "name": "teaching-dh-kem / 7",
+    "revision": "7",
+    "specification": "specification.txt"
+  }
+}

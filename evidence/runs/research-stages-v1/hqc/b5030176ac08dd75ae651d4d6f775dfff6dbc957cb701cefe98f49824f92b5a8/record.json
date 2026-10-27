@@ -1,0 +1,274 @@
+{
+  "configuration": "b5030176ac08dd75ae651d4d6f775dfff6dbc957cb701cefe98f49824f92b5a8",
+  "conformance": "Adapter hook and honest exchanges in receipt; independent vectors are separate evidence",
+  "executable_footprint": {
+    "binary_file_bytes": 160919,
+    "scope": "Entire linked measurement executable, including harness and dependencies; excludes dynamically loaded shared libraries",
+    "section_tool": [
+      "size",
+      "/Users/aksharramkumar/git/crucible-schemes/evidence/runs/research-stages-v1/hqc/b5030176ac08dd75ae651d4d6f775dfff6dbc957cb701cefe98f49824f92b5a8/build/kem-runner"
+    ],
+    "section_tool_output": "__TEXT\t__DATA\t__OBJC\tothers\tdec\thex\n114688\t16384\t0\t4295000064\t4295131136\t100028000\n"
+  },
+  "format": "crucible-benchmark-record-v1",
+  "package_id": "a0937d8632636c979fcb0925757c04451bfdaade9fdb72a0baa9d7438d5c7f3d",
+  "parameters": {
+    "code_length": 10240,
+    "encryption_weight": 49,
+    "error_weight": 49,
+    "n": 10253,
+    "rm_length": 256,
+    "rm_repetitions": 2,
+    "rs_delta": 12,
+    "rs_dimension": 16,
+    "rs_length": 40,
+    "secret_weight": 43
+  },
+  "payload_sha256": "ce1c355aee3b53a9f74f08032e27d6e38ad1b6385dfa54dcdc98f0e4cb14b60a",
+  "receipt_sha256": "e2c941459fa8e7d7822d5bf14d6f718ace08fc1a21c379f9aee607fadaf92c31",
+  "release": "modeled-research-v3",
+  "scheme": "hqc",
+  "status": "measured",
+  "summary": {
+    "b5030176ac08dd75ae651d4d6f775dfff6dbc957cb701cefe98f49824f92b5a8": {
+      "computation": {
+        "decapsulate": {
+          "agreement_failures": 0,
+          "all_phase_statuses": {
+            "0": 10
+          },
+          "complete": true,
+          "duration_ns": {
+            "max": 1727042,
+            "mean": 1450187.5,
+            "median": 1448562.0,
+            "min": 1196792,
+            "n": 6,
+            "q1": 1258426.75,
+            "q3": 1625979.5
+          },
+          "encoding_checks_passed": true,
+          "planned": 6,
+          "recorded": 6,
+          "statuses": {
+            "0": 6
+          },
+          "worker_medians_ns": [
+            1644584,
+            1235583
+          ]
+        },
+        "encapsulate": {
+          "agreement_failures": 0,
+          "all_phase_statuses": {
+            "0": 10
+          },
+          "complete": true,
+          "duration_ns": {
+            "max": 1145583,
+            "mean": 982499.8333333334,
+            "median": 992270.5,
+            "min": 772875,
+            "n": 6,
+            "q1": 866093.75,
+            "q3": 1124041.5
+          },
+          "encoding_checks_passed": true,
+          "planned": 6,
+          "recorded": 6,
+          "statuses": {
+            "0": 6
+          },
+          "worker_medians_ns": [
+            1126250,
+            865750
+          ]
+        },
+        "keygen": {
+          "agreement_failures": 0,
+          "all_phase_statuses": {
+            "0": 10
+          },
+          "complete": true,
+          "duration_ns": {
+            "max": 569541,
+            "mean": 472798.3333333333,
+            "median": 434333.0,
+            "min": 403666,
+            "n": 6,
+            "q1": 432291.75,
+            "q3": 531062.5
+          },
+          "encoding_checks_passed": true,
+          "planned": 6,
+          "recorded": 6,
+          "statuses": {
+            "0": 6
+          },
+          "worker_medians_ns": [
+            563250,
+            431667
+          ]
+        }
+      },
+      "lengths": {
+        "ciphertext": {
+          "max": 2578,
+          "mean": 2578.0,
+          "median": 2578.0,
+          "min": 2578,
+          "n": 6,
+          "q1": 2578.0,
+          "q3": 2578.0
+        },
+        "fresh_exchange": {
+          "max": 3892,
+          "mean": 3892.0,
+          "median": 3892.0,
+          "min": 3892,
+          "n": 6,
+          "q1": 3892.0,
+          "q3": 3892.0
+        },
+        "private_key": {
+          "max": 1394,
+          "mean": 1394.0,
+          "median": 1394.0,
+          "min": 1394,
+          "n": 6,
+          "q1": 1394.0,
+          "q3": 1394.0
+        },
+        "public_key": {
+          "max": 1314,
+          "mean": 1314.0,
+          "median": 1314.0,
+          "min": 1314,
+          "n": 6,
+          "q1": 1314.0,
+          "q3": 1314.0
+        },
+        "shared_secret": {
+          "max": 32,
+          "mean": 32.0,
+          "median": 32.0,
+          "min": 32,
+          "n": 6,
+          "q1": 32.0,
+          "q3": 32.0
+        }
+      },
+      "memory": {
+        "decapsulate:rss": {
+          "complete": true,
+          "values": {
+            "max": 1572864,
+            "mean": 1564672.0,
+            "median": 1564672.0,
+            "min": 1556480,
+            "n": 2,
+            "q1": 1560576.0,
+            "q3": 1568768.0
+          }
+        },
+        "decapsulate:rss-baseline": {
+          "complete": true,
+          "values": {
+            "max": 1458176,
+            "mean": 1458176.0,
+            "median": 1458176.0,
+            "min": 1458176,
+            "n": 2,
+            "q1": 1458176.0,
+            "q3": 1458176.0
+          }
+        },
+        "decapsulate:stack": {
+          "complete": true,
+          "values": {
+            "max": 38720,
+            "mean": 38720.0,
+            "median": 38720.0,
+            "min": 38720,
+            "n": 2,
+            "q1": 38720.0,
+            "q3": 38720.0
+          }
+        },
+        "encapsulate:rss": {
+          "complete": true,
+          "values": {
+            "max": 1572864,
+            "mean": 1572864.0,
+            "median": 1572864.0,
+            "min": 1572864,
+            "n": 2,
+            "q1": 1572864.0,
+            "q3": 1572864.0
+          }
+        },
+        "encapsulate:rss-baseline": {
+          "complete": true,
+          "values": {
+            "max": 1458176,
+            "mean": 1458176.0,
+            "median": 1458176.0,
+            "min": 1458176,
+            "n": 2,
+            "q1": 1458176.0,
+            "q3": 1458176.0
+          }
+        },
+        "encapsulate:stack": {
+          "complete": true,
+          "values": {
+            "max": 34720,
+            "mean": 34720.0,
+            "median": 34720.0,
+            "min": 34720,
+            "n": 2,
+            "q1": 34720.0,
+            "q3": 34720.0
+          }
+        },
+        "keygen:rss": {
+          "complete": true,
+          "values": {
+            "max": 1556480,
+            "mean": 1556480.0,
+            "median": 1556480.0,
+            "min": 1556480,
+            "n": 2,
+            "q1": 1556480.0,
+            "q3": 1556480.0
+          }
+        },
+        "keygen:rss-baseline": {
+          "complete": true,
+          "values": {
+            "max": 1458176,
+            "mean": 1458176.0,
+            "median": 1458176.0,
+            "min": 1458176,
+            "n": 2,
+            "q1": 1458176.0,
+            "q3": 1458176.0
+          }
+        },
+        "keygen:stack": {
+          "complete": true,
+          "values": {
+            "max": 30928,
+            "mean": 30928.0,
+            "median": 30928.0,
+            "min": 30928,
+            "n": 2,
+            "q1": 30928.0,
+            "q3": 30928.0
+          }
+        }
+      }
+    }
+  },
+  "verification": "local-run; not independent reproduction"
+}

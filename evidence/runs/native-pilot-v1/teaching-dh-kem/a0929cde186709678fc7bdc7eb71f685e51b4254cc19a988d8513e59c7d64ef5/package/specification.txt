@@ -1,0 +1,26 @@
+{
+  "configuration": "a0929cde186709678fc7bdc7eb71f685e51b4254cc19a988d8513e59c7d64ef5",
+  "construction": "7",
+  "correctness": {
+    "claim": {
+      "argument": "For every admitted p,q,g and honest x,r, (g^x)^r=g^(xr)=(g^r)^x modulo p. Both parties hash identical profile, parameters, public key, ciphertext and fixed-width shared element. Exact prime certificates and generator checks establish prime order q; nonzero x,r pass subgroup/nonidentity checks.",
+      "assumptions": "Exact modular arithmetic, valid recursively proved primes, prime-order generator, and identical deterministic encodings/SHA-256. Collision resistance is not needed for agreement.",
+      "evidence_status": "Local reference argument and executable tests; independent review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_classical_frontier.py verifies all certificates, parameter/estimate mapping, honest round trips, input rejection and independent public-input recovery. This is not a test-run attestation.",
+      "kind": "perfect",
+      "scope": "Every registered tier 1..50 and all honest x,r, under exact arithmetic and deterministic encoding/hashing. This is an algebraic agreement claim, not executable certification or confidentiality."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "exponent_upper_bound": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "g": "28e52f498174b178892da9c19fce707afeeece1ee2216191dcbb575d77721d1ff37c13c3e482ad321ed22b88fa67be0ee65ccfcf8945075f1f8573f00f4c4c022460f8979d7a09c9a913c9ef5462c1b6ecbed2447934f7ecb49451e3793d627e52a42c8723f1a78f58bdab8bcfb309f68f0c9b32946fd5a59c1bbde4dc3d4cfbfdd7fe2e3f4ac9eba155ef4d8c934e592899510d40266f9de134e8246b69cd84ec6e99536522b9dc9eab153e5c4f47415c231fe8c5ed251bbd95f4b26716897217a4148359b81bb385bf9208fbeda501c0bcdfe85a39086d81de6ebf2cc03a0bee3fa595eb3754c6ed304b24054ebb0f0ac7f9a9413a",
+    "p": "36c4acf617a6fa59f7a2621968be608bc4869195656122b150937f6599651ea228da30227a777559abd97a606df709ff7a3dfa6ff9022b57fe0cfa8ef7935738d0cbac74cbf367ce5fc834048dc7b33eaf141a4d27ef40ac00b589b83a0c4afd4a2ff1821282cc813ae0b5237ac25a888445770fffbaf01aff97a31780fcec338c04bbf58b1127e2345c43b277b0aa12c1db33af85c67f5d252c2d46b1ed1cc9384c496814a66211cca62efa5daf25742d038b3e4cf1d352618489b13d0d86fb393f1f48a02b69139d6b7fc867eab677e74f498bb387579fdfb43060c0019eeb3b55a6def02f82965fb150588b2118c9c653bb1cc087",
+    "q": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f610bf9ff4be4e917261892fda8565190545a579b632e5f3264f225c65bc036fcca27d16874e80cb80e00dbf70b251ab88be8a219cf639ca6072633f96b219684280949c676bec553844cdcc37ec00c9e5d140d2f382739fcae1fa04bf7e3337aa80bdfc28f0e654c2658d1e663053ceac49c8b930704c9d8041fd",
+    "transcript_profile": "dh-v7-tier-41"
+  },
+  "private_key_representation": "Evaluation codec v1: x in [1,M] as ceil(bit_length(M)/8) big-endian bytes; the configuration is supplied separately",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "075c9049de9b160c52e4903aa21c7a3dc4c6b4b75bcf10b6407ca6fccce38ff3"
+}

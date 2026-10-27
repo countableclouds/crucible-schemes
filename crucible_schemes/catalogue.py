@@ -13,6 +13,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}\Z")
+SPEC_FIELDS=("parameters", "parameter_bits", "distribution", "algorithms", "encoding", "kdf", "implementation")
 
 
 def canonical(value):
@@ -71,6 +72,12 @@ def construction(scheme, release=None, root=ROOT):
     value = read(path)
     if value.get("format") != "crucible-construction-v1" or value["scheme"] != scheme or value["release"] != release:
         raise ValueError("Construction identity mismatch")
+    spec=local_file(path.parent,value["specification_source"])
+    method=value.get("specification_method","canonical-imported-fields-v1")
+    if method=="canonical-imported-fields-v1": actual=digest([{k:m.get(k) for k in SPEC_FIELDS} for m in read(spec)])
+    elif method=="file-sha256": actual=hashlib.sha256(spec.read_bytes()).hexdigest()
+    else: raise ValueError("Unknown specification identity method")
+    if actual!=value["specification_sha256"]:raise ValueError("Specification differs from its pinned identity")
     return value
 
 
@@ -149,8 +156,8 @@ def select(definition, *, parameters=None, configuration=None):
     ident = configuration_id(definition, parameters)
     row = next((x for x in definition["configurations"] if x["id"] == ident), None)
     if row is None:
-        sizes = {k: expression(v, parameters) for k, v in definition["size_formulas"].items()}
-        if any(v < 0 for v in sizes.values()): raise ValueError("Negative encoded size")
+        sizes = {k: expression(v, parameters) if v is not None else None for k, v in definition["size_formulas"].items()}
+        if any(v is not None and v < 0 for v in sizes.values()): raise ValueError("Negative encoded size")
         row = {"id": ident, "parameters": parameters, "sizes": sizes,
                "correctness": definition.get("domain_correctness", {"status": "not-assessed"}),
                "size_basis": "declared-codec-formula", "setup": definition["setup"]}
@@ -191,6 +198,7 @@ def validate_all(root=ROOT):
                 row = select(d, parameters=config["parameters"])
                 if row["id"] in seen: raise ValueError("Repeated configuration")
                 seen.add(row["id"])
+                if set(row["sizes"])!={"public_key","private_key","ciphertext","shared_secret"}:raise ValueError("Declare all encoded object sizes, including unknown values")
                 for value in row["sizes"].values():
                     if value is not None and (type(value) is not int or value < 0): raise ValueError("Invalid byte size")
             route = read(root/f"schemes/{f['id']}/constructions/{release['id']}/stages.json")

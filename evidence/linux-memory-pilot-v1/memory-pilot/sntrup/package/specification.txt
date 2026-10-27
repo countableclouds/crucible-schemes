@@ -1,0 +1,25 @@
+{
+  "configuration": "d8410a958856850c4a2498716df3556c78979d8155a4136345c5f5b2628d941b",
+  "construction": "1",
+  "correctness": {
+    "claim": {
+      "argument": "Spec section 2.3.1 and Theorem4: prime p,q, 2p>=3w, q>=16w+1 and irreducible x^p-x-1 modulo q bound core coefficients so honest inversion is exact. The KEM's matching encoding/confirmation/hash layer then agrees.",
+      "assumptions": "Faithful arithmetic, sampling, encodings and native implementation of the published sntrup761 profile. This is not a confidentiality proof or a claim about arbitrary reduced parameters.",
+      "evidence_status": "Original submission KAT decapsulation, upstream conventional checks and local boundaries; no independent implementation audit or complete TIMECOP run claimed.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_sntrup.py and docs/implementation-dhkem-sntrup.txt; each issued instance receives one honest agreement self-check.",
+      "kind": "perfect",
+      "scope": "Only published sntrup761 with its prescribed samplers and successful key generation. Worker resource aborts and invalid ciphertext implicit rejection are separate events."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "p": 761,
+    "polynomial": "x^761-x-1",
+    "q": 4591,
+    "w": 286
+  },
+  "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "5f312f690a5c3cc6ece4258edcb85843faab89e25338b7197afa28bb51f2b288"
+}

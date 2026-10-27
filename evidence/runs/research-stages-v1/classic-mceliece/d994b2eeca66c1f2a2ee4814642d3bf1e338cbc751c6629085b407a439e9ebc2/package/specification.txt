@@ -1,0 +1,28 @@
+{
+  "configuration": "d994b2eeca66c1f2a2ee4814642d3bf1e338cbc751c6629085b407a439e9ebc2",
+  "construction": "length-research-v1",
+  "correctness": {
+    "claim": {
+      "argument": "The unchanged binary irreducible Goppa construction has minimum distance at least2t+1=129, so every honest weight64 error is uniquely decodable. m=12,t=64, both field polynomials and native decoder stay unchanged; only byte-aligned length768<n\u22643488 varies. Successful systematic-key generation and exact native arithmetic/encoding are assumptions.",
+      "assumptions": "Exact specified finite-field/ring arithmetic, stated code-distance/decoder properties, correct native implementation",
+      "evidence_status": "Native honest-agreement checks and analytical admissibility argument; independent review pending",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_code_research.py and recorded native build checks; every runtime draw is checked once and mismatches remain visible",
+      "kind": "perfect",
+      "scope": "All registered research parameters, conditioned on successful bounded key generation and correct implementation. This local argument is not independent formal certification."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "base_field_polynomial": "x^12+x^3+1",
+    "code_dimension": 520,
+    "extension_polynomial": "y^64+y^3+y+z; z is encoded as 0x002",
+    "fixed_weight_sampling_batch": 256,
+    "m": 12,
+    "n": 1288,
+    "t": 64
+  },
+  "private_key_representation": "Native general-n 348864-derived serialized decapsulation key",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "1b4b6432b4e13b19f0be847b9968cc84b626ebe93b64f268202d07e3bd6c9aa2"
+}

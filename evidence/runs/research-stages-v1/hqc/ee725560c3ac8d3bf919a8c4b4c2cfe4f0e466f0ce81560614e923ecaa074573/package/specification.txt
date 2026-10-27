@@ -1,0 +1,36 @@
+{
+  "configuration": "ee725560c3ac8d3bf919a8c4b4c2cfe4f0e466f0ce81560614e923ecaa074573",
+  "construction": "modeled-research-v3",
+  "correctness": {
+    "claim": {
+      "argument": "Exact rational evaluation of the 2026 HQC Model 1 improved RM bound, RS tail, deterministic-tie coupling correction and native sampler-density factor. The per-profile arithmetic certificate proves the stated bound inside the model; its conservativity for actual correlated ring products is a conjectural premise.",
+      "assumptions": "Model 1 is a surrogate with independent Bernoulli error coordinates at the exact one-coordinate marginal. Actual ring products have correlations and fixed parity; we conjecture the complete adjusted model bound conservatively bounds the actual decoder failure for this tuple. IdealXOF sampling/seed expansion and faithful 2025 native arithmetic, decoding and encodings are also required. This bridge is not proved for reduced tuples.",
+      "evidence_status": "Conditional exact arithmetic; not an unconditional proof or empirical verification of a 2^-128 event rate",
+      "failure_bound": "<=2^-128 under the declared conditional model",
+      "failure_bound_exponent": 128,
+      "implementation_checks": "Unconditioned honest checks, native boundary fixtures and exact published-endpoint conformance; see docs/hqc-model-v3.txt",
+      "kind": "statistical",
+      "model_bound_exponent": 161,
+      "model_id": "hqc-20261012-model1-ties-bias-v1",
+      "model_log2_bound_display": -161.18178752842323,
+      "policy_id": "crucible-honest-agreement-128-v1",
+      "scope": "Average honest Encaps/Decaps disagreement over uniform messages and keys for this exact tuple, conditional on the stated model and faithful implementation. Resource aborts and implementation faults are separate."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "code_length": 14592,
+    "encryption_weight": 64,
+    "error_weight": 64,
+    "n": 14621,
+    "rm_length": 384,
+    "rm_repetitions": 3,
+    "rs_delta": 11,
+    "rs_dimension": 16,
+    "rs_length": 38,
+    "secret_weight": 56
+  },
+  "private_key_representation": "Native HQC-1-derived serialized decapsulation key",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "94a3212679bea1202d07ddc2b721c8c275b6cb8e07ec636b966d5f5bce2d7eff"
+}

@@ -1,0 +1,26 @@
+{
+  "configuration": "dd43e98dcdc51ec4b7e88315341b541220a86d57ec799ad35703df0b44fdd5bc",
+  "construction": "7",
+  "correctness": {
+    "claim": {
+      "argument": "For every admitted p,q,g and honest x,r, (g^x)^r=g^(xr)=(g^r)^x modulo p. Both parties hash identical profile, parameters, public key, ciphertext and fixed-width shared element. Exact prime certificates and generator checks establish prime order q; nonzero x,r pass subgroup/nonidentity checks.",
+      "assumptions": "Exact modular arithmetic, valid recursively proved primes, prime-order generator, and identical deterministic encodings/SHA-256. Collision resistance is not needed for agreement.",
+      "evidence_status": "Local reference argument and executable tests; independent review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_classical_frontier.py verifies all certificates, parameter/estimate mapping, honest round trips, input rejection and independent public-input recovery. This is not a test-run attestation.",
+      "kind": "perfect",
+      "scope": "Every registered tier 1..50 and all honest x,r, under exact arithmetic and deterministic encoding/hashing. This is an algebraic agreement claim, not executable certification or confidentiality."
+    },
+    "status": "imported-claim-not-new-verification"
+  },
+  "parameters": {
+    "exponent_upper_bound": "7fffffffffffffffffffffffffffffff",
+    "g": "0026d931e218d8ca6b7fa36a2e97aa28343446b142841b7e523a197b38d3db7778b4d68951284df7",
+    "p": "015b14e55fd0ae42e50499ee142e4c93d1dfdf5a65b33194c5c4c574afd48a3362cba63eb0ceb857",
+    "q": "000000000000000000000000000000000000000027a206e7d7101a9f8da5926190c7a61c26ceeac7",
+    "transcript_profile": "dh-v7-tier-17"
+  },
+  "private_key_representation": "Evaluation codec v1: x in [1,M] as ceil(bit_length(M)/8) big-endian bytes; the configuration is supplied separately",
+  "source": "Archived upstream specification in this repository; full construction identity is bound here",
+  "specification_sha256": "075c9049de9b160c52e4903aa21c7a3dc4c6b4b75bcf10b6407ca6fccce38ff3"
+}

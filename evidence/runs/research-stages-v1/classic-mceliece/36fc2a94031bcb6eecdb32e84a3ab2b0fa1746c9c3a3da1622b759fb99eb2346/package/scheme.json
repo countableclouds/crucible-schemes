@@ -1,0 +1,108 @@
+{
+  "claims": {
+    "assumptions": "See exact construction specification and its scoped claims",
+    "correctness": "{\"claim\": {\"argument\": \"The unchanged binary irreducible Goppa construction has minimum distance at least2t+1=129, so every honest weight64 error is uniquely decodable. m=12,t=64, both field polynomials and native decoder stay unchanged; only byte-aligned length768<n\\u22643488 varies. Successful systematic-key generation and exact native arithmetic/encoding are assumptions.\", \"assumptions\": \"Exact specified finite-field/ring arithmetic, stated code-distance/decoder properties, correct native implementation\", \"evidence_status\": \"Native honest-agreement checks and analytical admissibility argument; independent review pending\", \"failure_bound\": \"0\", \"implementation_checks\": \"tests/test_code_research.py and recorded native build checks; every runtime draw is checked once and mismatches remain visible\", \"kind\": \"perfect\", \"scope\": \"All registered research parameters, conditioned on successful bounded key generation and correct implementation. This local argument is not independent formal certification.\"}, \"status\": \"imported-claim-not-new-verification\"}",
+    "security": "Not assessed by this resource pipeline",
+    "side_channels": "Not independently assessed by this runner"
+  },
+  "configurations": [
+    {
+      "id": "36fc2a94031bcb6eecdb32e84a3ab2b0fa1746c9c3a3da1622b759fb99eb2346",
+      "label": "classic-mceliece-length-research-v1-tier-26",
+      "parameters": {
+        "base_field_polynomial": "x^12+x^3+1",
+        "code_dimension": 960,
+        "extension_polynomial": "y^64+y^3+y+z; z is encoded as 0x002",
+        "fixed_weight_sampling_batch": 256,
+        "m": 12,
+        "n": 1728,
+        "t": 64
+      }
+    }
+  ],
+  "encodings": {
+    "ciphertext": {
+      "bytes": 96,
+      "kind": "fixed"
+    },
+    "private_key": {
+      "bytes": 6272,
+      "kind": "fixed"
+    },
+    "public_key": {
+      "bytes": 92160,
+      "kind": "fixed"
+    },
+    "shared_secret": {
+      "bytes": 32,
+      "kind": "fixed"
+    }
+  },
+  "evidence": {
+    "analysis": [],
+    "known_answer_tests": []
+  },
+  "format": "crucible-kem-package-draft-1",
+  "implementation": {
+    "adapter": "adapter.c",
+    "label": "Exact parameter-specialized native research construction",
+    "private_key_representation": "Native general-n 348864-derived serialized decapsulation key",
+    "randomness": "Native cryptographic RNG; complete generation inside each timed operation",
+    "setup": {
+      "artifacts": [],
+      "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+      "kind": "none"
+    },
+    "sources": []
+  },
+  "parameter_domain": {
+    "base_field_polynomial": {
+      "type": "string",
+      "values": [
+        "x^12+x^3+1"
+      ]
+    },
+    "code_dimension": {
+      "type": "integer",
+      "values": [
+        960
+      ]
+    },
+    "extension_polynomial": {
+      "type": "string",
+      "values": [
+        "y^64+y^3+y+z; z is encoded as 0x002"
+      ]
+    },
+    "fixed_weight_sampling_batch": {
+      "type": "integer",
+      "values": [
+        256
+      ]
+    },
+    "m": {
+      "type": "integer",
+      "values": [
+        12
+      ]
+    },
+    "n": {
+      "type": "integer",
+      "values": [
+        1728
+      ]
+    },
+    "t": {
+      "type": "integer",
+      "values": [
+        64
+      ]
+    }
+  },
+  "scheme": {
+    "id": "classic-mceliece",
+    "name": "classic-mceliece / length-research-v1",
+    "revision": "length-research-v1",
+    "specification": "specification.txt"
+  }
+}
