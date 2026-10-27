@@ -1,0 +1,166 @@
+Executable protocol author workflow — v1
+
+Read PROTOCOL-METHOD.txt for the accounting and measurement definitions.
+PRACTICAL-BASELINE.txt selects the ordinary-use default: warmed complete native
+calls, with fresh-process first-call measurements as optional separate evidence.
+Run commands below from the repository root. Python 3 and a C11 compiler are
+required; the read-only commands use the Python standard library only.
+
+Repository shape
+
+  scheme.json          parameters, complete core encodings, files, claims
+  protocol.json        parties, typed operations, flows and initial conditions
+  specification.txt    mathematics, exact algorithms/codecs/coins/rejection rules
+  adapter.c            complete native operation entry points
+  implementation/*    reference/optimized source, listed in scheme.json
+  tests/*              fixed test coins, inputs, expected outputs and edge cases
+  evidence/*           versioned receipts and provenance
+
+The native C ABI can bridge other compiled languages or pinned static libraries.
+Do not import author Python or run package commands during read-only validation.
+The ordinary KEM scaffold avoids designing a different harness for each scheme.
+Additional setup or serialized preparation uses protocolkit/protocol.h, named
+input/output types and explicit call/send steps. The deliberately insecure
+tests/protocol_fixture.c demonstrates those mechanics; it is not a scheme.
+
+Starting a new scheme
+
+  python3 prototypes/evaluation/kit.py init /path/to/scheme --name NAME --id ID
+
+Complete the mathematical specification, actual adapter and scheme.json. The
+starter intentionally reports unsupported operations and unknown lengths rather
+than shipping a pretend secure toy. Declare setup.kind as none only when true.
+For a normal complete three-operation ce_kem.h adapter:
+
+  python3 prototypes/evaluation/protocol.py init /path/to/scheme
+  python3 prototypes/evaluation/protocol.py validate /path/to/scheme
+  python3 prototypes/evaluation/protocol.py costs /path/to/scheme
+  python3 prototypes/evaluation/protocol.py report /path/to/scheme --output NEW_DIR
+
+init writes protocol.json once and refuses overwrites. It creates fresh, cached
+and five-exchange same-key scenarios. Review their assumptions; choosing a scenario
+does not establish that key reuse is appropriate for the intended application.
+Unknown or unsupported execution is still a valid incomplete research submission.
+
+For generated setup use backend protocol-native-v1; implement pk_open, pk_call
+and pk_close. Add an explicit setup operation, public/private types, and setup
+inputs to every operation that needs them. A call's output names must match the
+declaration; native arrays use lexicographically sorted argument names. State
+that survives a call is an explicit serialized output. The runner provides no
+opaque persistent handle. New operation stages are setup/keygen/encapsulate/
+decapsulate/preparation; names and typed arguments can be scheme-specific.
+
+Running native code (trusted local execution)
+
+  python3 prototypes/evaluation/protocol.py build /path/to/scheme \
+    --output NEW_BUILD_DIR --include /path/to/include \
+    --library /path/to/pinned/library.a \
+    --dependency-evidence /path/to/dependency-provenance.json
+  python3 prototypes/evaluation/protocol.py run /path/to/scheme \
+    --build NEW_BUILD_DIR/build.json --trials 60 --output NEW_RECEIPT.json
+  python3 prototypes/evaluation/protocol.py audit NEW_RECEIPT.json
+  python3 prototypes/evaluation/protocol.py audit NEW_RECEIPT.json \
+    --check-local-artifacts
+  python3 prototypes/evaluation/protocol.py report /path/to/scheme \
+    --receipt NEW_RECEIPT.json --output NEW_REPORT_DIR
+
+To supply the default warmed baseline for a complete ce_kem.h KEM adapter, use
+the existing kit.py build/run/audit commands in AUTHOR-KIT.txt. Then combine it
+with the executable flow report:
+
+  python3 prototypes/evaluation/protocol.py report /path/to/scheme \
+    --receipt FIRST_CALL_RECEIPT.json --warm-receipt WARM_RECEIPT.json \
+    --output NEW_REPORT_DIR
+
+Both receipts must identify the same unchanged base scheme package; each is
+audited against its own producer and profile. No values are pooled between them.
+Without a warmed receipt the baseline shows missing evidence, even if first-call
+measurements exist. Generic setup/preparation interfaces currently have only the
+first-call backend; their warmed implementation is still outstanding.
+
+Include/library/provenance arguments can repeat or be omitted. Libraries must be
+explicit static .a files; actual compiler dependencies are recorded. Provenance
+must identify a linked library digest. This does not independently attest a build.
+The executable and original source files must match before and after a run.
+Use a fresh output path for each build/receipt/report; preserve past versions.
+
+Outputs
+
+  build.json: producer/source/library/compiled-table and binary identities.
+  receipt: exact archived declarations, host, per-flow attempt schedule, numeric
+    call events, actual lengths, transfer counts, statuses and offline agreement.
+  observations.json: four-panel projection, evidence context and honest gaps.
+  communication.json: exact/scoped declared costs, bounds, categories, transfers,
+    cache preconditions and finite amortization fractions.
+  evaluation-preview.html: local interactive preview from the shared template.
+
+No private bytes or private hashes enter numeric receipts. The orchestrator holds
+private fixtures in memory and does not promise production-grade secret erasure
+in Python. It is a measurement harness. Arbitrary native submissions could still
+read/write files or leak secrets; do not run them on production infrastructure.
+
+Validation and immutability
+
+The protocol identity binds the existing scheme package plus protocol.json and
+declared artifact files. The sidecar does not rewrite earlier package identities.
+Measurement receipts pin the exact producer closure, profile and native build.
+An auditor can check archived declarations/trace arithmetic without compiling or
+executing the scheme. Local-artifact checking additionally verifies the original
+binary, sources/headers and libraries if present. Offline audits deliberately
+reject a different producer revision; use the matching frozen archive.
+
+Checksums are identities, not signatures or attestations. A malicious author can
+fabricate an internally consistent receipt. A trusted independent runner or
+reproducer must supply the evidence identity used for a verified website status.
+The receipt also cannot prove that a byte formula expresses the intended scheme;
+it checks declaration consistency and actual observed outputs, not all inputs.
+
+GitHub and Crucible responsibilities
+
+One repository per proposed scheme is a useful versioned technical artifact.
+GitHub supplies source review, issues, revision IDs and build/test collaboration.
+Crucible stores notes, structured proposal metadata and immutable evidence
+receipts; the website renders the validated projection. A note can reference a
+repository revision and a particular observation without becoming a code PR.
+
+Suggested CI/admission sequence:
+  1. Read-only stage: validate declarations, file hashes and formulas; generate a
+     provisional size report. Do not execute PR-supplied code in this stage.
+  2. Review: establish intended algorithm/codec and complete inputs; review setup,
+     randomness, failure semantics, conformance vectors, dependency provenance
+     and the license. Separate construction changes from implementation changes.
+  3. Isolated native worker: build pinned inputs, run independent conformance
+     checks, then collect benchmark receipts under a selected platform profile.
+     No production secrets; bounded resources; clean disposable environment.
+  4. Protected checker: load numeric receipts without running submitted scripts,
+     recompute quantities and link receipt/build/source identities. An author's
+     own CI result and a trusted reproduction get different evidence labels.
+  5. Admission: store the checked receipt and immutable source revision, then
+     update the website projection. Keep old evidence addressable. Security
+     claims and review discussions continue as notes/assumption evidence.
+
+This release supplies steps 1 and the local tools for 3–4. It does not configure
+a hosted untrusted-code service, protect a CI secret, or deploy admission changes.
+Pin the kit by its checked archive SHA-256 and dependency versions in the scheme
+repository. Do not fetch a mutable main-branch benchmark at measurement time.
+
+Engineering limits of this backend
+
+2–16 parties, 4–64 byte-object types, 3–32 named operations, at most 16 arguments
+per side, 1–16 flows, 1–1,000 declared exchanges and at most 5,000 steps per flow;
+2–1,000 planned attempts per configuration/flow; 30-second native worker timeout;
+64 MiB capacity per native byte object; public package artifacts at most 128 MiB.
+These are implementation resource limits, not mathematical limits or size bounds.
+Larger fixed sizes can be statically evaluated but will not be natively executed.
+Static formulas are bounded to 4,096-bit integers. Native execution supports macOS
+and Linux. Streaming, adaptive branching and opaque device state need new profiles.
+
+Local verification
+
+  cd prototypes/evaluation
+  python3 -m unittest test_protocol test_kit test_contract \
+    test_native_costs test_dhkem_costs -q
+
+The protocol tests need no crypto dependency: they compile an explicitly insecure
+plumbing fixture. Real published-construction receipts are separate. Archive
+verification instructions and hashes are recorded next to the frozen snapshot.

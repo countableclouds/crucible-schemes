@@ -1,0 +1,2447 @@
+[
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "80",
+      "log2_candidate_count": 6.3219,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 35,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 4,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-1",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 1,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 1",
+    "parameter_bits": 5,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 5,
+      "polynomial": "x^5-x-1",
+      "q": 79,
+      "w": 3
+    },
+    "profile_id": "sntrup-v3-tier-1",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 1",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "38080",
+      "log2_candidate_count": 15.2167,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 42,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 13,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-2",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 2,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 2",
+    "parameter_bits": 17,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 17,
+      "polynomial": "x^17-x-1",
+      "q": 67,
+      "w": 4
+    },
+    "profile_id": "sntrup-v3-tier-2",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 2",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "329472",
+      "log2_candidate_count": 18.3298,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 43,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 14,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-3",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 3,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 3",
+    "parameter_bits": 13,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 13,
+      "polynomial": "x^13-x-1",
+      "q": 313,
+      "w": 8
+    },
+    "profile_id": "sntrup-v3-tier-3",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 3",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "25346048",
+      "log2_candidate_count": 24.5953,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 48,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 19,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-4",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 4,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 4",
+    "parameter_bits": 17,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 17,
+      "polynomial": "x^17-x-1",
+      "q": 457,
+      "w": 11
+    },
+    "profile_id": "sntrup-v3-tier-4",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 4",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "10501493882880",
+      "log2_candidate_count": 43.2557,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 57,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 31,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-5",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 5,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 5",
+    "parameter_bits": 29,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 29,
+      "polynomial": "x^29-x-1",
+      "q": 313,
+      "w": 19
+    },
+    "profile_id": "sntrup-v3-tier-5",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 5",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "59768283385036800",
+      "log2_candidate_count": 55.7302,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 68,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 43,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-6",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 6,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 6",
+    "parameter_bits": 37,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 37,
+      "polynomial": "x^37-x-1",
+      "q": 601,
+      "w": 24
+    },
+    "profile_id": "sntrup-v3-tier-6",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 6",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "4729853232451420160",
+      "log2_candidate_count": 62.0365,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 78,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 54,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-7",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 7,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 7",
+    "parameter_bits": 41,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 41,
+      "polynomial": "x^41-x-1",
+      "q": 1321,
+      "w": 27
+    },
+    "profile_id": "sntrup-v3-tier-7",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 7",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "2220242652084290988277760",
+      "log2_candidate_count": 80.877,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 100,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 78,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-8",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 8,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 8",
+    "parameter_bits": 53,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 53,
+      "polynomial": "x^53-x-1",
+      "q": 3331,
+      "w": 35
+    },
+    "profile_id": "sntrup-v3-tier-8",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 8",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "13387994682556524164724817920",
+      "log2_candidate_count": 93.4349,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 102,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 82,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-9",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 9,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 9",
+    "parameter_bits": 61,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 61,
+      "polynomial": "x^61-x-1",
+      "q": 1627,
+      "w": 40
+    },
+    "profile_id": "sntrup-v3-tier-9",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 9",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "2453588959242325341386496848953344",
+      "log2_candidate_count": 110.9185,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 104,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 87,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-10",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 10,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 10",
+    "parameter_bits": 73,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 73,
+      "polynomial": "x^73-x-1",
+      "q": 691,
+      "w": 43
+    },
+    "profile_id": "sntrup-v3-tier-10",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 10",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "76244504343741830667842946057051207200931840",
+      "log2_candidate_count": 145.7735,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 132,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 119,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-11",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 11,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 11",
+    "parameter_bits": 97,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 97,
+      "polynomial": "x^97-x-1",
+      "q": 859,
+      "w": 53
+    },
+    "profile_id": "sntrup-v3-tier-11",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 11",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "129187692695590404142503537054761689092508876800",
+      "log2_candidate_count": 156.5001,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 146,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 134,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-12",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 12,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 12",
+    "parameter_bits": 101,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 101,
+      "polynomial": "x^101-x-1",
+      "q": 1543,
+      "w": 67
+    },
+    "profile_id": "sntrup-v3-tier-12",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 12",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "809006281154195842715720835533224363697691615559680",
+      "log2_candidate_count": 169.1126,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 154,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 144,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-13",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": null,
+    "instance_size": 13,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 13",
+    "parameter_bits": 109,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 109,
+      "polynomial": "x^109-x-1",
+      "q": 1483,
+      "w": 72
+    },
+    "profile_id": "sntrup-v3-tier-13",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 13",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "627056741868319123936509523641669821493242662105898407396638720",
+      "log2_candidate_count": 208.6081,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 181,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 176,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-14",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 16.584778417548993,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 14,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 14",
+    "parameter_bits": 137,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 137,
+      "polynomial": "x^137-x-1",
+      "q": 1237,
+      "w": 77
+    },
+    "profile_id": "sntrup-v3-tier-14",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 14",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "42182906589678733470361752094954437705274228474975958463833702400",
+      "log2_candidate_count": 214.6801,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 198,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 198,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-15",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 21.286099416096135,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 15,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 15",
+    "parameter_bits": 157,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 157,
+      "polynomial": "x^157-x-1",
+      "q": 1051,
+      "w": 65
+    },
+    "profile_id": "sntrup-v3-tier-15",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 15",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "5501771533305105319950634299208126309398541762560",
+      "log2_candidate_count": 161.9124,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 246,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 259,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-16",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 34.650815732961156,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 16,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 16",
+    "parameter_bits": 229,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 229,
+      "polynomial": "x^229-x-1",
+      "q": 523,
+      "w": 32
+    },
+    "profile_id": "sntrup-v3-tier-16",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 16",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "94684569681470524650685968613297900794494702820163505039520757536392775252749021783431825063936",
+      "log2_candidate_count": 315.5044,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 301,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 317,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-17",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 39.69232335929704,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 17,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 17",
+    "parameter_bits": 241,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 241,
+      "polynomial": "x^241-x-1",
+      "q": 1447,
+      "w": 90
+    },
+    "profile_id": "sntrup-v3-tier-17",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 17",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "40378636894870155088500115225039717387526890965820233901670400",
+      "log2_candidate_count": 204.6512,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 302,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 325,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-18",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 44.019021545245806,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 18,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 18",
+    "parameter_bits": 277,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 277,
+      "polynomial": "x^277-x-1",
+      "q": 661,
+      "w": 41
+    },
+    "profile_id": "sntrup-v3-tier-18",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 18",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "15360706424044646391516210645069438482317177492963917124064054640149384057115487249712017141252832489381880864139722245871828477099940915824857972736",
+      "log2_candidate_count": 492.2646,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 454,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 491,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-19",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 62.07168187783489,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 19,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 19",
+    "parameter_bits": 349,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 349,
+      "polynomial": "x^349-x-1",
+      "q": 2437,
+      "w": 152
+    },
+    "profile_id": "sntrup-v3-tier-19",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 19",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "169014900115553937071443316581582348528622486851612579266774751892952324022177488511358176039214596034711146880273778457016024154772185073634508800",
+      "log2_candidate_count": 485.7587,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 505,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 552,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-20",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 74.57687081400672,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 20,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 20",
+    "parameter_bits": 401,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 401,
+      "polynomial": "x^401-x-1",
+      "q": 2053,
+      "w": 128
+    },
+    "profile_id": "sntrup-v3-tier-20",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 20",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "1125841185755736919896151683270784939962530989222617137721635374484361246388414545648949593486190296113158936891523362431305646669998242614704312799673522181722077326190793466441681627407724728182374400",
+      "log2_candidate_count": 667.8786,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 593,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 647,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-21",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 80.23227969609704,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 21,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 21",
+    "parameter_bits": 433,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 433,
+      "polynomial": "x^433-x-1",
+      "q": 3931,
+      "w": 245
+    },
+    "profile_id": "sntrup-v3-tier-21",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 21",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "91244864963057721838014709649705430880019331824198874384698850341411303845764484178011465343253404459334150006409555432605003253742225375352504611379842789934675226758006833116478923949998080",
+      "log2_candidate_count": 634.3561,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 604,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 662,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-22",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 85.81070348153395,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 22,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 22",
+    "parameter_bits": 457,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 457,
+      "polynomial": "x^457-x-1",
+      "q": 3061,
+      "w": 191
+    },
+    "profile_id": "sntrup-v3-tier-22",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 22",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "4707351787588728790673986549734143406373954162269533982896963710974558426896127728974954519212869544581461993304857305871836314308392989491200",
+      "log2_candidate_count": 470.6268,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 676,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 756,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-23",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 96.50635677239879,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 23,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 23",
+    "parameter_bits": 569,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 569,
+      "polynomial": "x^569-x-1",
+      "q": 1579,
+      "w": 98
+    },
+    "profile_id": "sntrup-v3-tier-23",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 23",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "734695831799656939724671255435986797801073253591903031207865567766544405462961041034871400842840423398736252893233281079395894460950773760",
+      "log2_candidate_count": 457.9813,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 717,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 806,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-24",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 100.66192489758373,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 24,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 24",
+    "parameter_bits": 613,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 613,
+      "polynomial": "x^613-x-1",
+      "q": 1459,
+      "w": 91
+    },
+    "profile_id": "sntrup-v3-tier-24",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 24",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "1189304854499456389740112879154468452368868559882578527376303845602471795366359578721409811535374315650304933901553984543780927208252326261402360152789115500813549585386114595447191142475793778181325947936980745150425697071070495752516284546038556377743360",
+      "log2_candidate_count": 847.3418,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 773,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 851,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-25",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 107.45420823955341,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 25,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 25",
+    "parameter_bits": 557,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 557,
+      "polynomial": "x^557-x-1",
+      "q": 4759,
+      "w": 297
+    },
+    "profile_id": "sntrup-v3-tier-25",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 25",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "1233775141979116779929299798738993664915673373427563146821977561240077438876560947253486211267194498547634449512325288213144929247955827923247992594313748243087386957961485554599503838628076250845037604995731006646643767145857548288",
+      "log2_candidate_count": 767.6685,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 807,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 897,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-26",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 121.33616171806575,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 26,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 26",
+    "parameter_bits": 613,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 613,
+      "polynomial": "x^613-x-1",
+      "q": 3319,
+      "w": 207
+    },
+    "profile_id": "sntrup-v3-tier-26",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 26",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Local research availability is separate from independent manual admission and scoring enrollment.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+      "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+      "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+    },
+    "assumption_context": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+    "attack_reference": {
+      "candidate_count": "6171187020225164255472529897896607529709498535324661024399796768151495008941378979177623330711191250456265227782300580606321483918155524408517233207678505810467095897876440174789694904454194274100399126246421539064175161666920187275521757471528203449817956297706340722088607744000",
+      "log2_candidate_count": 929.4435,
+      "meaning": "An explicit public attack upper bound, not the best known attack or a security-bit estimate; lattice and hybrid attacks may be much faster.",
+      "model": "Classical exhaustive encapsulation-input enumeration"
+    },
+    "correctness": {
+      "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+      "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+      "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+      "kind": "perfect",
+      "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+    },
+    "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "2020 rounded-polynomial encoding || 32-byte HashConfirm",
+      "ciphertext_bytes": 897,
+      "public_key": "2020 Streamlined NTRU Prime mixed-radix R/q encoding",
+      "public_key_bytes": 994,
+      "shared_secret": "32-byte HashSession output, hexadecimal",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v3-tier-27",
+    "implementation": {
+      "artifact_sha256": "41946529a91d1428319f253ede8fff96f8e88988f46fc5d0f377b31a610073c2",
+      "evidence": "docs/ntru-parameter-frontier.txt",
+      "runtime": "Pinned static native process with 15-second wall deadline; reference samplers are not constant-time audited",
+      "source": "crucible/ntru_frontier.py",
+      "source_sha256": "7f2acddc26fe0f2e60edefc0749b74d290d0ac045529ff58829fdd9055252e4e",
+      "version": "3"
+    },
+    "initial_security_estimate": {
+      "bits": 129.2330884297,
+      "model_id": "ntruprime-20200927-hybrid-classical-free-memory-v1"
+    },
+    "instance_size": 27,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+      "hash": "SHA-512 truncated to 32 bytes",
+      "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+      "name": "Streamlined NTRU Prime 2020 HashSession",
+      "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+    },
+    "name": "Streamlined NTRU Prime \u2014 Tier 27",
+    "parameter_bits": 653,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 653,
+      "polynomial": "x^653-x-1",
+      "q": 4621,
+      "w": 288
+    },
+    "profile_id": "sntrup-v3-tier-27",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 27",
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "scoring_eligible": false,
+    "security_claim": "Research parameter family. Finite-candidate minimum communication under an incomplete heuristic classical hybrid-inclusive model, not full security or a global optimum. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Distinct certified tuples selected by minimum public-key plus ciphertext bytes among a published finite candidate set, under the declared hybrid-inclusive classical reference. Tiny unsupported profiles remain uncalibrated; no global optimization or full-security claim.",
+      "meaning": "A certified Streamlined NTRU Prime research parameter tuple",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "version": "3"
+  }
+]

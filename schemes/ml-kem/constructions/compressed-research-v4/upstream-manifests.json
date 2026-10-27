@@ -1,0 +1,612 @@
+[
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Research progression; numerical evidence, model acceptance and independent manual admission remain separate.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Validate lengths and private-key hash; decompress u,v, recover full native m from v-s^T*u, reencrypt, and select K or J(z||ciphertext). Reduced degrees use declared parameter/purpose-separated hashes.",
+      "encapsulate": "Validate pk length/canonical coefficients; derive K,r=G(m||H(pk)); form u=A^T*y+e1 and v=t^T*y+e2+Encode(m), compress to du10/dv4 and serialize.",
+      "keygen": "G(d||rank) yields rho,sigma. Expand A directly in incomplete-NTT coordinates; sample CBD3 s,e and form t=A*s+e. Encode t||rho; retain s||pk||H(pk)||z."
+    },
+    "assumption_context": "Module-LWE over Z_3329[x]/(x^8+1), rank2, CBD3 key/encryption secrets and key errors, CBD2 encryption errors, compressed ciphertext and the exact transform/hash assumptions. Smaller rings can have additional algebraic structure.",
+    "correctness": {
+      "argument": "The deterministic coefficient residual is at most442<832, including both compression errors; every full-support honest draw decodes.",
+      "assumptions": "Faithful exact arithmetic, canonical encodings, bounded CBD3/CBD2 support and complete reencryption; no hash-independence or rounding-independence assumption is needed for agreement.",
+      "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+      "evidence_class": "deterministic-support-proof",
+      "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+      "failure_bound": "0",
+      "failure_bound_exponent": null,
+      "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+      "kind": "perfect",
+      "policy_id": "crucible-honest-agreement-128-v1",
+      "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+    },
+    "distribution": "Fresh independent32-byte key-generation and rejection seeds, uniform full native8-bit encapsulation message. SHA3/SHAKE expansions, unbiased matrix rejection sampling and full CBD distributions. Exactly one honest exchange; no failure-conditioned retries.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "rank u polynomials compressed to10bits/coefficient, then v compressed to4bits/coefficient; LSB-first packing",
+      "ciphertext_bytes": 24,
+      "coefficient_bits": 12,
+      "native_plaintext_bits": 8,
+      "native_plaintext_bytes": 1,
+      "polynomial_coefficients": 8,
+      "public_key": "rank polynomials in generalized incomplete-NTT coordinates, canonical12-bit LSB-first coefficients, then rho32",
+      "public_key_bytes": 56,
+      "shared_secret": "32bytes,64hexadecimal characters",
+      "shared_secret_bytes": 32
+    },
+    "id": "module-lwe-v4-tier-1",
+    "implementation": {
+      "artifact_sha256": "4e57f4490a91ac563861091c58682b295de2a01b8368420de143de2342dd1d3b",
+      "evidence": "docs/mlkem-correctness-candidates.txt",
+      "runtime": "Variable-time Python NTT reference; bounded isolated generator; no public decapsulation API",
+      "source": "crucible/lattice_module_v4.py",
+      "source_sha256": "b3bd1e34b22a93e1e049868dfcd29b7e4f134793b411b1619029c8ad0dca452c",
+      "version": "compressed-research-v4"
+    },
+    "instance_size": 1,
+    "kdf": {
+      "framing": "Each hash/XOF includes its purpose and exact parameter prefix. K||r=SHA3-512(m||H(pk)); native m contains nbits. H uses SHA3-256.",
+      "implicit_rejection": "Each hash/XOF includes its purpose and exact parameter prefix. On reencryption mismatch return SHAKE256(z||ciphertext,32); wrong-length ciphertexts are rejected before decapsulation.",
+      "name": "Domain-separated reduced-degree ML-KEM transform"
+    },
+    "name": "Reduced-degree module lattice \u2014 degree8",
+    "parameter_bits": 16,
+    "parameter_label": "lattice coordinates",
+    "parameters": {
+      "compression": "FIPS203 nearest-integer coefficient quantization",
+      "du": 10,
+      "dv": 4,
+      "eta1": 3,
+      "eta2": 2,
+      "flattened_dimension": 16,
+      "generic_message_search_bits": 8,
+      "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+      "message_bits": 8,
+      "message_bytes": 1,
+      "n": 8,
+      "q": "3329",
+      "rank": 2
+    },
+    "profile_id": "module-lwe-v4-tier-1",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 1",
+    "profile_order": 1,
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "FIPS203 ML-KEM: exact endpoint specification",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      },
+      {
+        "title": "Pinned NIST ACVP vectors",
+        "url": "https://github.com/usnistgov/ACVP-Server/tree/v1.1.0.41/gen-val/json-files"
+      }
+    ],
+    "scheme_id": "ml-kem",
+    "security_claim": "Reduced-degree module-LWE research construction; no inherited ML-KEM security guarantee, no calibrated attack-cost estimate. Full n-bit native-message enumeration is an explicit generic attack route; it is not a measured security level.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Degrees8,16,32,64,128,256; fixed q3329, rank2, eta1=3, eta2=2, du10,dv4. The degree256 endpoint is the published ML-KEM-512 parameter set. Smaller degrees are separate research configurations with parameter/purpose-separated hashes.",
+      "meaning": "Six natural ring degrees, with an ML-KEM-512 endpoint",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "standard_equivalence": null,
+    "version": "compressed-research-v4"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Research progression; numerical evidence, model acceptance and independent manual admission remain separate.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Validate lengths and private-key hash; decompress u,v, recover full native m from v-s^T*u, reencrypt, and select K or J(z||ciphertext). Reduced degrees use declared parameter/purpose-separated hashes.",
+      "encapsulate": "Validate pk length/canonical coefficients; derive K,r=G(m||H(pk)); form u=A^T*y+e1 and v=t^T*y+e2+Encode(m), compress to du10/dv4 and serialize.",
+      "keygen": "G(d||rank) yields rho,sigma. Expand A directly in incomplete-NTT coordinates; sample CBD3 s,e and form t=A*s+e. Encode t||rho; retain s||pk||H(pk)||z."
+    },
+    "assumption_context": "Module-LWE over Z_3329[x]/(x^16+1), rank2, CBD3 key/encryption secrets and key errors, CBD2 encryption errors, compressed ciphertext and the exact transform/hash assumptions. Smaller rings can have additional algebraic structure.",
+    "correctness": {
+      "argument": "The deterministic coefficient residual is at most778<832, including both compression errors; every full-support honest draw decodes.",
+      "assumptions": "Faithful exact arithmetic, canonical encodings, bounded CBD3/CBD2 support and complete reencryption; no hash-independence or rounding-independence assumption is needed for agreement.",
+      "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+      "evidence_class": "deterministic-support-proof",
+      "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+      "failure_bound": "0",
+      "failure_bound_exponent": null,
+      "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+      "kind": "perfect",
+      "policy_id": "crucible-honest-agreement-128-v1",
+      "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+    },
+    "distribution": "Fresh independent32-byte key-generation and rejection seeds, uniform full native16-bit encapsulation message. SHA3/SHAKE expansions, unbiased matrix rejection sampling and full CBD distributions. Exactly one honest exchange; no failure-conditioned retries.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "rank u polynomials compressed to10bits/coefficient, then v compressed to4bits/coefficient; LSB-first packing",
+      "ciphertext_bytes": 48,
+      "coefficient_bits": 12,
+      "native_plaintext_bits": 16,
+      "native_plaintext_bytes": 2,
+      "polynomial_coefficients": 16,
+      "public_key": "rank polynomials in generalized incomplete-NTT coordinates, canonical12-bit LSB-first coefficients, then rho32",
+      "public_key_bytes": 80,
+      "shared_secret": "32bytes,64hexadecimal characters",
+      "shared_secret_bytes": 32
+    },
+    "id": "module-lwe-v4-tier-2",
+    "implementation": {
+      "artifact_sha256": "4e57f4490a91ac563861091c58682b295de2a01b8368420de143de2342dd1d3b",
+      "evidence": "docs/mlkem-correctness-candidates.txt",
+      "runtime": "Variable-time Python NTT reference; bounded isolated generator; no public decapsulation API",
+      "source": "crucible/lattice_module_v4.py",
+      "source_sha256": "b3bd1e34b22a93e1e049868dfcd29b7e4f134793b411b1619029c8ad0dca452c",
+      "version": "compressed-research-v4"
+    },
+    "instance_size": 2,
+    "kdf": {
+      "framing": "Each hash/XOF includes its purpose and exact parameter prefix. K||r=SHA3-512(m||H(pk)); native m contains nbits. H uses SHA3-256.",
+      "implicit_rejection": "Each hash/XOF includes its purpose and exact parameter prefix. On reencryption mismatch return SHAKE256(z||ciphertext,32); wrong-length ciphertexts are rejected before decapsulation.",
+      "name": "Domain-separated reduced-degree ML-KEM transform"
+    },
+    "name": "Reduced-degree module lattice \u2014 degree16",
+    "parameter_bits": 32,
+    "parameter_label": "lattice coordinates",
+    "parameters": {
+      "compression": "FIPS203 nearest-integer coefficient quantization",
+      "du": 10,
+      "dv": 4,
+      "eta1": 3,
+      "eta2": 2,
+      "flattened_dimension": 32,
+      "generic_message_search_bits": 16,
+      "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+      "message_bits": 16,
+      "message_bytes": 2,
+      "n": 16,
+      "q": "3329",
+      "rank": 2
+    },
+    "profile_id": "module-lwe-v4-tier-2",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 2",
+    "profile_order": 2,
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "FIPS203 ML-KEM: exact endpoint specification",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      },
+      {
+        "title": "Pinned NIST ACVP vectors",
+        "url": "https://github.com/usnistgov/ACVP-Server/tree/v1.1.0.41/gen-val/json-files"
+      }
+    ],
+    "scheme_id": "ml-kem",
+    "security_claim": "Reduced-degree module-LWE research construction; no inherited ML-KEM security guarantee, no calibrated attack-cost estimate. Full n-bit native-message enumeration is an explicit generic attack route; it is not a measured security level.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Degrees8,16,32,64,128,256; fixed q3329, rank2, eta1=3, eta2=2, du10,dv4. The degree256 endpoint is the published ML-KEM-512 parameter set. Smaller degrees are separate research configurations with parameter/purpose-separated hashes.",
+      "meaning": "Six natural ring degrees, with an ML-KEM-512 endpoint",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "standard_equivalence": null,
+    "version": "compressed-research-v4"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Research progression; numerical evidence, model acceptance and independent manual admission remain separate.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Validate lengths and private-key hash; decompress u,v, recover full native m from v-s^T*u, reencrypt, and select K or J(z||ciphertext). Reduced degrees use declared parameter/purpose-separated hashes.",
+      "encapsulate": "Validate pk length/canonical coefficients; derive K,r=G(m||H(pk)); form u=A^T*y+e1 and v=t^T*y+e2+Encode(m), compress to du10/dv4 and serialize.",
+      "keygen": "G(d||rank) yields rho,sigma. Expand A directly in incomplete-NTT coordinates; sample CBD3 s,e and form t=A*s+e. Encode t||rho; retain s||pk||H(pk)||z."
+    },
+    "assumption_context": "Module-LWE over Z_3329[x]/(x^32+1), rank2, CBD3 key/encryption secrets and key errors, CBD2 encryption errors, compressed ciphertext and the exact transform/hash assumptions. Smaller rings can have additional algebraic structure.",
+    "correctness": {
+      "argument": "The independent-noise model with worst-case dependent u-compression gives an exact rational Chernoff/union bound at most2^-367, stronger than the common2^-128 target.",
+      "assumptions": "Faithful arithmetic/encodings/transform and ideal independent expanded CBD noise. u-compression is kept dependent and bounded conservatively; v-compression has deterministic bound104. This is not an unconditional theorem for seeded SHA3/SHAKE.",
+      "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+      "evidence_class": "conditional-analytical-bound",
+      "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+      "failure_bound": "2^-128",
+      "failure_bound_exponent": 128,
+      "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+      "kind": "statistical",
+      "per_profile_failure_bound": "2^-367",
+      "policy_id": "crucible-honest-agreement-128-v1",
+      "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+    },
+    "distribution": "Fresh independent32-byte key-generation and rejection seeds, uniform full native32-bit encapsulation message. SHA3/SHAKE expansions, unbiased matrix rejection sampling and full CBD distributions. Exactly one honest exchange; no failure-conditioned retries.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "rank u polynomials compressed to10bits/coefficient, then v compressed to4bits/coefficient; LSB-first packing",
+      "ciphertext_bytes": 96,
+      "coefficient_bits": 12,
+      "native_plaintext_bits": 32,
+      "native_plaintext_bytes": 4,
+      "polynomial_coefficients": 32,
+      "public_key": "rank polynomials in generalized incomplete-NTT coordinates, canonical12-bit LSB-first coefficients, then rho32",
+      "public_key_bytes": 128,
+      "shared_secret": "32bytes,64hexadecimal characters",
+      "shared_secret_bytes": 32
+    },
+    "id": "module-lwe-v4-tier-3",
+    "implementation": {
+      "artifact_sha256": "4e57f4490a91ac563861091c58682b295de2a01b8368420de143de2342dd1d3b",
+      "evidence": "docs/mlkem-correctness-candidates.txt",
+      "runtime": "Variable-time Python NTT reference; bounded isolated generator; no public decapsulation API",
+      "source": "crucible/lattice_module_v4.py",
+      "source_sha256": "b3bd1e34b22a93e1e049868dfcd29b7e4f134793b411b1619029c8ad0dca452c",
+      "version": "compressed-research-v4"
+    },
+    "instance_size": 3,
+    "kdf": {
+      "framing": "Each hash/XOF includes its purpose and exact parameter prefix. K||r=SHA3-512(m||H(pk)); native m contains nbits. H uses SHA3-256.",
+      "implicit_rejection": "Each hash/XOF includes its purpose and exact parameter prefix. On reencryption mismatch return SHAKE256(z||ciphertext,32); wrong-length ciphertexts are rejected before decapsulation.",
+      "name": "Domain-separated reduced-degree ML-KEM transform"
+    },
+    "name": "Reduced-degree module lattice \u2014 degree32",
+    "parameter_bits": 64,
+    "parameter_label": "lattice coordinates",
+    "parameters": {
+      "compression": "FIPS203 nearest-integer coefficient quantization",
+      "du": 10,
+      "dv": 4,
+      "eta1": 3,
+      "eta2": 2,
+      "flattened_dimension": 64,
+      "generic_message_search_bits": 32,
+      "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+      "message_bits": 32,
+      "message_bytes": 4,
+      "n": 32,
+      "q": "3329",
+      "rank": 2
+    },
+    "profile_id": "module-lwe-v4-tier-3",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 3",
+    "profile_order": 3,
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "FIPS203 ML-KEM: exact endpoint specification",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      },
+      {
+        "title": "Pinned NIST ACVP vectors",
+        "url": "https://github.com/usnistgov/ACVP-Server/tree/v1.1.0.41/gen-val/json-files"
+      }
+    ],
+    "scheme_id": "ml-kem",
+    "security_claim": "Reduced-degree module-LWE research construction; no inherited ML-KEM security guarantee, no calibrated attack-cost estimate. Full n-bit native-message enumeration is an explicit generic attack route; it is not a measured security level.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Degrees8,16,32,64,128,256; fixed q3329, rank2, eta1=3, eta2=2, du10,dv4. The degree256 endpoint is the published ML-KEM-512 parameter set. Smaller degrees are separate research configurations with parameter/purpose-separated hashes.",
+      "meaning": "Six natural ring degrees, with an ML-KEM-512 endpoint",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "standard_equivalence": null,
+    "version": "compressed-research-v4"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Research progression; numerical evidence, model acceptance and independent manual admission remain separate.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Validate lengths and private-key hash; decompress u,v, recover full native m from v-s^T*u, reencrypt, and select K or J(z||ciphertext). Reduced degrees use declared parameter/purpose-separated hashes.",
+      "encapsulate": "Validate pk length/canonical coefficients; derive K,r=G(m||H(pk)); form u=A^T*y+e1 and v=t^T*y+e2+Encode(m), compress to du10/dv4 and serialize.",
+      "keygen": "G(d||rank) yields rho,sigma. Expand A directly in incomplete-NTT coordinates; sample CBD3 s,e and form t=A*s+e. Encode t||rho; retain s||pk||H(pk)||z."
+    },
+    "assumption_context": "Module-LWE over Z_3329[x]/(x^64+1), rank2, CBD3 key/encryption secrets and key errors, CBD2 encryption errors, compressed ciphertext and the exact transform/hash assumptions. Smaller rings can have additional algebraic structure.",
+    "correctness": {
+      "argument": "The independent-noise model with worst-case dependent u-compression gives an exact rational Chernoff/union bound at most2^-193, stronger than the common2^-128 target.",
+      "assumptions": "Faithful arithmetic/encodings/transform and ideal independent expanded CBD noise. u-compression is kept dependent and bounded conservatively; v-compression has deterministic bound104. This is not an unconditional theorem for seeded SHA3/SHAKE.",
+      "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+      "evidence_class": "conditional-analytical-bound",
+      "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+      "failure_bound": "2^-128",
+      "failure_bound_exponent": 128,
+      "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+      "kind": "statistical",
+      "per_profile_failure_bound": "2^-193",
+      "policy_id": "crucible-honest-agreement-128-v1",
+      "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+    },
+    "distribution": "Fresh independent32-byte key-generation and rejection seeds, uniform full native64-bit encapsulation message. SHA3/SHAKE expansions, unbiased matrix rejection sampling and full CBD distributions. Exactly one honest exchange; no failure-conditioned retries.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "rank u polynomials compressed to10bits/coefficient, then v compressed to4bits/coefficient; LSB-first packing",
+      "ciphertext_bytes": 192,
+      "coefficient_bits": 12,
+      "native_plaintext_bits": 64,
+      "native_plaintext_bytes": 8,
+      "polynomial_coefficients": 64,
+      "public_key": "rank polynomials in generalized incomplete-NTT coordinates, canonical12-bit LSB-first coefficients, then rho32",
+      "public_key_bytes": 224,
+      "shared_secret": "32bytes,64hexadecimal characters",
+      "shared_secret_bytes": 32
+    },
+    "id": "module-lwe-v4-tier-4",
+    "implementation": {
+      "artifact_sha256": "4e57f4490a91ac563861091c58682b295de2a01b8368420de143de2342dd1d3b",
+      "evidence": "docs/mlkem-correctness-candidates.txt",
+      "runtime": "Variable-time Python NTT reference; bounded isolated generator; no public decapsulation API",
+      "source": "crucible/lattice_module_v4.py",
+      "source_sha256": "b3bd1e34b22a93e1e049868dfcd29b7e4f134793b411b1619029c8ad0dca452c",
+      "version": "compressed-research-v4"
+    },
+    "instance_size": 4,
+    "kdf": {
+      "framing": "Each hash/XOF includes its purpose and exact parameter prefix. K||r=SHA3-512(m||H(pk)); native m contains nbits. H uses SHA3-256.",
+      "implicit_rejection": "Each hash/XOF includes its purpose and exact parameter prefix. On reencryption mismatch return SHAKE256(z||ciphertext,32); wrong-length ciphertexts are rejected before decapsulation.",
+      "name": "Domain-separated reduced-degree ML-KEM transform"
+    },
+    "name": "Reduced-degree module lattice \u2014 degree64",
+    "parameter_bits": 128,
+    "parameter_label": "lattice coordinates",
+    "parameters": {
+      "compression": "FIPS203 nearest-integer coefficient quantization",
+      "du": 10,
+      "dv": 4,
+      "eta1": 3,
+      "eta2": 2,
+      "flattened_dimension": 128,
+      "generic_message_search_bits": 64,
+      "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+      "message_bits": 64,
+      "message_bytes": 8,
+      "n": 64,
+      "q": "3329",
+      "rank": 2
+    },
+    "profile_id": "module-lwe-v4-tier-4",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 4",
+    "profile_order": 4,
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "FIPS203 ML-KEM: exact endpoint specification",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      },
+      {
+        "title": "Pinned NIST ACVP vectors",
+        "url": "https://github.com/usnistgov/ACVP-Server/tree/v1.1.0.41/gen-val/json-files"
+      }
+    ],
+    "scheme_id": "ml-kem",
+    "security_claim": "Reduced-degree module-LWE research construction; no inherited ML-KEM security guarantee, no calibrated attack-cost estimate. Full n-bit native-message enumeration is an explicit generic attack route; it is not a measured security level.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Degrees8,16,32,64,128,256; fixed q3329, rank2, eta1=3, eta2=2, du10,dv4. The degree256 endpoint is the published ML-KEM-512 parameter set. Smaller degrees are separate research configurations with parameter/purpose-separated hashes.",
+      "meaning": "Six natural ring degrees, with an ML-KEM-512 endpoint",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "standard_equivalence": null,
+    "version": "compressed-research-v4"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Research progression; numerical evidence, model acceptance and independent manual admission remain separate.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Validate lengths and private-key hash; decompress u,v, recover full native m from v-s^T*u, reencrypt, and select K or J(z||ciphertext). Reduced degrees use declared parameter/purpose-separated hashes.",
+      "encapsulate": "Validate pk length/canonical coefficients; derive K,r=G(m||H(pk)); form u=A^T*y+e1 and v=t^T*y+e2+Encode(m), compress to du10/dv4 and serialize.",
+      "keygen": "G(d||rank) yields rho,sigma. Expand A directly in incomplete-NTT coordinates; sample CBD3 s,e and form t=A*s+e. Encode t||rho; retain s||pk||H(pk)||z."
+    },
+    "assumption_context": "Module-LWE over Z_3329[x]/(x^128+1), rank2, CBD3 key/encryption secrets and key errors, CBD2 encryption errors, compressed ciphertext and the exact transform/hash assumptions. Smaller rings can have additional algebraic structure.",
+    "correctness": {
+      "argument": "All six configurations meet the common target in the explicitly stated independent-noise/uniform-u-rounding model. Degrees8/16 have deterministic zero disagreement; degrees32/64 additionally have conservative compression bounds2^-367/2^-193 without the uniform-rounding assumption. Degrees128/256 require the additional heuristic u-rounding model for the stated target.",
+      "assumptions": "Faithful arithmetic/encoding/transform; ideal independent expanded CBD noise. For degrees128/256, u-compression errors additionally follow the independent uniform-input rounding law, independent of relevant secrets/errors. This is an explicit heuristic model, not a theorem about actual seeded SHA3/SHAKE executions. v-compression uses its deterministic104 bound, without an independence assumption.",
+      "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+      "evidence_class": "heuristic-model-analytical-bound",
+      "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+      "failure_bound": "2^-128",
+      "failure_bound_exponent": 128,
+      "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+      "kind": "statistical",
+      "per_profile_failure_bound": "2^-236",
+      "policy_id": "crucible-honest-agreement-128-v1",
+      "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+    },
+    "distribution": "Fresh independent32-byte key-generation and rejection seeds, uniform full native128-bit encapsulation message. SHA3/SHAKE expansions, unbiased matrix rejection sampling and full CBD distributions. Exactly one honest exchange; no failure-conditioned retries.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "rank u polynomials compressed to10bits/coefficient, then v compressed to4bits/coefficient; LSB-first packing",
+      "ciphertext_bytes": 384,
+      "coefficient_bits": 12,
+      "native_plaintext_bits": 128,
+      "native_plaintext_bytes": 16,
+      "polynomial_coefficients": 128,
+      "public_key": "rank polynomials in generalized incomplete-NTT coordinates, canonical12-bit LSB-first coefficients, then rho32",
+      "public_key_bytes": 416,
+      "shared_secret": "32bytes,64hexadecimal characters",
+      "shared_secret_bytes": 32
+    },
+    "id": "module-lwe-v4-tier-5",
+    "implementation": {
+      "artifact_sha256": "4e57f4490a91ac563861091c58682b295de2a01b8368420de143de2342dd1d3b",
+      "evidence": "docs/mlkem-correctness-candidates.txt",
+      "runtime": "Variable-time Python NTT reference; bounded isolated generator; no public decapsulation API",
+      "source": "crucible/lattice_module_v4.py",
+      "source_sha256": "b3bd1e34b22a93e1e049868dfcd29b7e4f134793b411b1619029c8ad0dca452c",
+      "version": "compressed-research-v4"
+    },
+    "instance_size": 5,
+    "kdf": {
+      "framing": "Each hash/XOF includes its purpose and exact parameter prefix. K||r=SHA3-512(m||H(pk)); native m contains nbits. H uses SHA3-256.",
+      "implicit_rejection": "Each hash/XOF includes its purpose and exact parameter prefix. On reencryption mismatch return SHAKE256(z||ciphertext,32); wrong-length ciphertexts are rejected before decapsulation.",
+      "name": "Domain-separated reduced-degree ML-KEM transform"
+    },
+    "name": "Reduced-degree module lattice \u2014 degree128",
+    "parameter_bits": 256,
+    "parameter_label": "lattice coordinates",
+    "parameters": {
+      "compression": "FIPS203 nearest-integer coefficient quantization",
+      "du": 10,
+      "dv": 4,
+      "eta1": 3,
+      "eta2": 2,
+      "flattened_dimension": 256,
+      "generic_message_search_bits": 128,
+      "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+      "message_bits": 128,
+      "message_bytes": 16,
+      "n": 128,
+      "q": "3329",
+      "rank": 2
+    },
+    "profile_id": "module-lwe-v4-tier-5",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 5",
+    "profile_order": 5,
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "FIPS203 ML-KEM: exact endpoint specification",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      },
+      {
+        "title": "Pinned NIST ACVP vectors",
+        "url": "https://github.com/usnistgov/ACVP-Server/tree/v1.1.0.41/gen-val/json-files"
+      }
+    ],
+    "scheme_id": "ml-kem",
+    "security_claim": "Reduced-degree module-LWE research construction; no inherited ML-KEM security guarantee, no calibrated attack-cost estimate. Full n-bit native-message enumeration is an explicit generic attack route; it is not a measured security level.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Degrees8,16,32,64,128,256; fixed q3329, rank2, eta1=3, eta2=2, du10,dv4. The degree256 endpoint is the published ML-KEM-512 parameter set. Smaller degrees are separate research configurations with parameter/purpose-separated hashes.",
+      "meaning": "Six natural ring degrees, with an ML-KEM-512 endpoint",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "standard_equivalence": null,
+    "version": "compressed-research-v4"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Research progression; numerical evidence, model acceptance and independent manual admission remain separate.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Validate lengths and private-key hash; decompress u,v, recover full native m from v-s^T*u, reencrypt, and select K or J(z||ciphertext). Reduced degrees use declared parameter/purpose-separated hashes.",
+      "encapsulate": "Validate pk length/canonical coefficients; derive K,r=G(m||H(pk)); form u=A^T*y+e1 and v=t^T*y+e2+Encode(m), compress to du10/dv4 and serialize.",
+      "keygen": "G(d||rank) yields rho,sigma. Expand A directly in incomplete-NTT coordinates; sample CBD3 s,e and form t=A*s+e. Encode t||rho; retain s||pk||H(pk)||z."
+    },
+    "assumption_context": "Module-LWE over Z_3329[x]/(x^256+1), rank2, CBD3 key/encryption secrets and key errors, CBD2 encryption errors, compressed ciphertext and the exact transform/hash assumptions. Smaller rings can have additional algebraic structure.",
+    "correctness": {
+      "argument": "All six configurations meet the common target in the explicitly stated independent-noise/uniform-u-rounding model. Degrees8/16 have deterministic zero disagreement; degrees32/64 additionally have conservative compression bounds2^-367/2^-193 without the uniform-rounding assumption. Degrees128/256 require the additional heuristic u-rounding model for the stated target.",
+      "assumptions": "Faithful arithmetic/encoding/transform; ideal independent expanded CBD noise. For degrees128/256, u-compression errors additionally follow the independent uniform-input rounding law, independent of relevant secrets/errors. This is an explicit heuristic model, not a theorem about actual seeded SHA3/SHAKE executions. v-compression uses its deterministic104 bound, without an independence assumption.",
+      "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+      "evidence_class": "heuristic-model-analytical-bound",
+      "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+      "failure_bound": "2^-128",
+      "failure_bound_exponent": 128,
+      "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+      "kind": "statistical",
+      "per_profile_failure_bound": "2^-128",
+      "policy_id": "crucible-honest-agreement-128-v1",
+      "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+    },
+    "distribution": "Fresh independent32-byte key-generation and rejection seeds, uniform full native256-bit encapsulation message. SHA3/SHAKE expansions, unbiased matrix rejection sampling and full CBD distributions. Exactly one honest exchange; no failure-conditioned retries.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "rank u polynomials compressed to10bits/coefficient, then v compressed to4bits/coefficient; LSB-first packing",
+      "ciphertext_bytes": 768,
+      "coefficient_bits": 12,
+      "native_plaintext_bits": 256,
+      "native_plaintext_bytes": 32,
+      "polynomial_coefficients": 256,
+      "public_key": "rank polynomials in generalized incomplete-NTT coordinates, canonical12-bit LSB-first coefficients, then rho32",
+      "public_key_bytes": 800,
+      "shared_secret": "32bytes,64hexadecimal characters",
+      "shared_secret_bytes": 32
+    },
+    "id": "module-lwe-v4-tier-6",
+    "implementation": {
+      "artifact_sha256": "4e57f4490a91ac563861091c58682b295de2a01b8368420de143de2342dd1d3b",
+      "evidence": "docs/mlkem-correctness-candidates.txt",
+      "runtime": "Variable-time Python NTT reference; bounded isolated generator; no public decapsulation API",
+      "source": "crucible/lattice_module_v4.py",
+      "source_sha256": "b3bd1e34b22a93e1e049868dfcd29b7e4f134793b411b1619029c8ad0dca452c",
+      "version": "compressed-research-v4"
+    },
+    "instance_size": 6,
+    "kdf": {
+      "framing": "K||r=SHA3-512(m||H(pk)); native m contains nbits. H uses SHA3-256.",
+      "implicit_rejection": "On reencryption mismatch return SHAKE256(z||ciphertext,32); wrong-length ciphertexts are rejected before decapsulation.",
+      "name": "ML-KEM SHA3/SHAKE transform"
+    },
+    "name": "ML-KEM-512",
+    "parameter_bits": 512,
+    "parameter_label": "lattice coordinates",
+    "parameters": {
+      "compression": "FIPS203 nearest-integer coefficient quantization",
+      "du": 10,
+      "dv": 4,
+      "eta1": 3,
+      "eta2": 2,
+      "flattened_dimension": 512,
+      "generic_message_search_bits": 256,
+      "hash_domains": "FIPS203 unmodified",
+      "message_bits": 256,
+      "message_bytes": 32,
+      "n": 256,
+      "q": "3329",
+      "rank": 2
+    },
+    "profile_id": "module-lwe-v4-tier-6",
+    "profile_kind": "research-tier",
+    "profile_label": "Tier 6",
+    "profile_order": 6,
+    "record_inheritance": false,
+    "references": [
+      {
+        "title": "FIPS203 ML-KEM: exact endpoint specification",
+        "url": "https://csrc.nist.gov/pubs/fips/203/final"
+      },
+      {
+        "title": "Pinned NIST ACVP vectors",
+        "url": "https://github.com/usnistgov/ACVP-Server/tree/v1.1.0.41/gen-val/json-files"
+      }
+    ],
+    "scheme_id": "ml-kem",
+    "security_claim": "ML-KEM-512 published parameter set; no independent security certification.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Degrees8,16,32,64,128,256; fixed q3329, rank2, eta1=3, eta2=2, du10,dv4. The degree256 endpoint is the published ML-KEM-512 parameter set. Smaller degrees are separate research configurations with parameter/purpose-separated hashes.",
+      "meaning": "Six natural ring degrees, with an ML-KEM-512 endpoint",
+      "name": "Challenge tier",
+      "symbol": "",
+      "unit": "tier"
+    },
+    "standard_equivalence": "FIPS203 ML-KEM-512; NIST category1; tested byte conformance, not certification",
+    "version": "compressed-research-v4"
+  }
+]

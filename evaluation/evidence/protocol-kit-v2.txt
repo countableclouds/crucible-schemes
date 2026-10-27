@@ -1,0 +1,37 @@
+Portable executable-protocol kit and practical baseline
+Verified locally 2026-10-27
+
+Archive: protocol-kit-v2.tar.gz
+Bytes: 361514
+SHA-256: 8e9bb6113f96d2560ef9369e8aca65fe77c5ee307566b1f8aa7c952706fab5cf
+
+Extract into an empty directory using a safe tar reader. The archive contains
+crucible-protocol-kit-v2/MANIFEST.json with SHA-256 and sizes for 47 files.
+Check that manifest before importing or executing the trusted kit. Archive hashes
+identify content, not the authenticity of a submitter or an execution host.
+
+From crucible-protocol-kit-v2/prototypes/evaluation:
+
+  python3 protocol.py audit evidence/protocol-mlkem-apple-m5-v1.json
+  python3 protocol.py audit evidence/protocol-dhkem-apple-m5-v1.json
+  python3 kit.py audit evidence/kit-mlkem-apple-m5-v1.json
+  python3 kit.py audit evidence/kit-dhkem-apple-m5-v1.json
+  python3 -m unittest test_protocol test_kit -q
+  python3 build_protocol_preview.py
+
+All four read-only audits passed after extraction into an empty directory. The
+40 bundled tests passed using system Python and the system C compiler; the native
+test fixture is explicitly insecure byte-copy plumbing. The regenerated preview
+matched the working repository preview byte for byte. The full working-repository
+evaluation suite, including older cost-contract tests, passed 71 tests.
+
+This is portable arithmetic/identity verification and fixture execution. It is not
+independent cryptographic reproduction. Real crypto library binaries and source
+archives are not bundled; their pins, build details and provenance are retained
+in receipts. Rebuilding/rebenchmarking them needs the declared external toolchain
+and dependencies. --check-local-artifacts also needs the original local build
+files. Source-bound audit must use this matching kit snapshot.
+
+The earlier protocol-kit-v1 snapshot preserves the first-call-only projection.
+v2 adds the chosen practical baseline and both unchanged warmed receipts. Existing
+author-kit-v2 and cost-evidence-v1 snapshots were preserved byte for byte.

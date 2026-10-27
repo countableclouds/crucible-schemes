@@ -1,0 +1,245 @@
+[
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for FrodoKEM-640-SHAKE"
+    },
+    "assumption_context": "Unstructured Learning With Errors with the specified noise distribution, plus the construction\u2019s transform and hash assumptions.",
+    "correctness": {
+      "argument": "Honest agreement depends on the sampled error staying within the reconciliation bounds. Salt changes the multi-ciphertext construction; it does not make correctness perfect.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "Published estimates for dimensions 640/976/1344: approximately 2^-138.7 / 2^-199.6 / 2^-252.5; analytical estimates, not empirically measured here.",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "statistical",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 9752,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 9616,
+      "shared_secret": "Exactly 32 hexadecimal characters (16 complete bytes)",
+      "shared_secret_bytes": 16
+    },
+    "id": "frodokem-salted-oqs016-v1-frodokem-640-shake",
+    "implementation": {
+      "artifact_sha256": "84169f2fed4464fd94536793d043decbe07a26e88853b65ad68b9cb397b44934",
+      "limitations": "Source identity is pinned to the released code, not a claim of complete conformance to a later Internet-Draft. Only SHAKE variants are registered; AES variants are not separate families. Shared secrets are 16, 24, 32 bytes, respectively.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_frodokem.py",
+      "source_sha256": "16bf988ac5b841bc897e7534dfe62e0426bfcd3b3f8554392e113794dd0ca596",
+      "upstream": "liboqs 0.16.0 salted FrodoKEM, Microsoft/PQCrypto-LWEKE commit a2f9dec8917ccc3464b3378d46b140fa7353320d; MIT.",
+      "version": "salted-oqs016-v1"
+    },
+    "instance_size": 1,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "FrodoKEM-640-SHAKE",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 1,
+      "parameter_set": "FrodoKEM-640-SHAKE"
+    },
+    "profile_id": "frodokem-salted-oqs016-v1-frodokem-640-shake",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "FrodoKEM-640-SHAKE",
+    "profile_order": 1,
+    "references": [
+      {
+        "title": "FrodoKEM, IACR Communications in Cryptology 2025",
+        "url": "https://cic.iacr.org/p/2/3/25"
+      },
+      {
+        "title": "liboqs 0.16.0 release: salted FrodoKEM addition",
+        "url": "https://github.com/open-quantum-safe/liboqs/releases/tag/0.16.0"
+      },
+      {
+        "title": "Pinned FrodoKEM source metadata",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/frodokem.yml"
+      }
+    ],
+    "scheme_id": "frodokem",
+    "security_claim": "The salted FrodoKEM construction in liboqs 0.16.0 with named SHAKE parameter sets; not the earlier unsalted construction now called eFrodoKEM. No interpolation or reduced-entropy variant. A recovered shared secret is instance-specific evidence, not a measurement of the complete security game.",
+    "shared_secret_bytes": 16,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "salted-oqs016-v1"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for FrodoKEM-976-SHAKE"
+    },
+    "assumption_context": "Unstructured Learning With Errors with the specified noise distribution, plus the construction\u2019s transform and hash assumptions.",
+    "correctness": {
+      "argument": "Honest agreement depends on the sampled error staying within the reconciliation bounds. Salt changes the multi-ciphertext construction; it does not make correctness perfect.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "Published estimates for dimensions 640/976/1344: approximately 2^-138.7 / 2^-199.6 / 2^-252.5; analytical estimates, not empirically measured here.",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "statistical",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 15792,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 15632,
+      "shared_secret": "Exactly 48 hexadecimal characters (24 complete bytes)",
+      "shared_secret_bytes": 24
+    },
+    "id": "frodokem-salted-oqs016-v1-frodokem-976-shake",
+    "implementation": {
+      "artifact_sha256": "84169f2fed4464fd94536793d043decbe07a26e88853b65ad68b9cb397b44934",
+      "limitations": "Source identity is pinned to the released code, not a claim of complete conformance to a later Internet-Draft. Only SHAKE variants are registered; AES variants are not separate families. Shared secrets are 16, 24, 32 bytes, respectively.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_frodokem.py",
+      "source_sha256": "16bf988ac5b841bc897e7534dfe62e0426bfcd3b3f8554392e113794dd0ca596",
+      "upstream": "liboqs 0.16.0 salted FrodoKEM, Microsoft/PQCrypto-LWEKE commit a2f9dec8917ccc3464b3378d46b140fa7353320d; MIT.",
+      "version": "salted-oqs016-v1"
+    },
+    "instance_size": 2,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "FrodoKEM-976-SHAKE",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 3,
+      "parameter_set": "FrodoKEM-976-SHAKE"
+    },
+    "profile_id": "frodokem-salted-oqs016-v1-frodokem-976-shake",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "FrodoKEM-976-SHAKE",
+    "profile_order": 2,
+    "references": [
+      {
+        "title": "FrodoKEM, IACR Communications in Cryptology 2025",
+        "url": "https://cic.iacr.org/p/2/3/25"
+      },
+      {
+        "title": "liboqs 0.16.0 release: salted FrodoKEM addition",
+        "url": "https://github.com/open-quantum-safe/liboqs/releases/tag/0.16.0"
+      },
+      {
+        "title": "Pinned FrodoKEM source metadata",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/frodokem.yml"
+      }
+    ],
+    "scheme_id": "frodokem",
+    "security_claim": "The salted FrodoKEM construction in liboqs 0.16.0 with named SHAKE parameter sets; not the earlier unsalted construction now called eFrodoKEM. No interpolation or reduced-entropy variant. A recovered shared secret is instance-specific evidence, not a measurement of the complete security game.",
+    "shared_secret_bytes": 24,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "salted-oqs016-v1"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for FrodoKEM-1344-SHAKE"
+    },
+    "assumption_context": "Unstructured Learning With Errors with the specified noise distribution, plus the construction\u2019s transform and hash assumptions.",
+    "correctness": {
+      "argument": "Honest agreement depends on the sampled error staying within the reconciliation bounds. Salt changes the multi-ciphertext construction; it does not make correctness perfect.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "Published estimates for dimensions 640/976/1344: approximately 2^-138.7 / 2^-199.6 / 2^-252.5; analytical estimates, not empirically measured here.",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "statistical",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 21696,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 21520,
+      "shared_secret": "Exactly 64 hexadecimal characters (32 complete bytes)",
+      "shared_secret_bytes": 32
+    },
+    "id": "frodokem-salted-oqs016-v1-frodokem-1344-shake",
+    "implementation": {
+      "artifact_sha256": "84169f2fed4464fd94536793d043decbe07a26e88853b65ad68b9cb397b44934",
+      "limitations": "Source identity is pinned to the released code, not a claim of complete conformance to a later Internet-Draft. Only SHAKE variants are registered; AES variants are not separate families. Shared secrets are 16, 24, 32 bytes, respectively.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_frodokem.py",
+      "source_sha256": "16bf988ac5b841bc897e7534dfe62e0426bfcd3b3f8554392e113794dd0ca596",
+      "upstream": "liboqs 0.16.0 salted FrodoKEM, Microsoft/PQCrypto-LWEKE commit a2f9dec8917ccc3464b3378d46b140fa7353320d; MIT.",
+      "version": "salted-oqs016-v1"
+    },
+    "instance_size": 3,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "FrodoKEM-1344-SHAKE",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 5,
+      "parameter_set": "FrodoKEM-1344-SHAKE"
+    },
+    "profile_id": "frodokem-salted-oqs016-v1-frodokem-1344-shake",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "FrodoKEM-1344-SHAKE",
+    "profile_order": 3,
+    "references": [
+      {
+        "title": "FrodoKEM, IACR Communications in Cryptology 2025",
+        "url": "https://cic.iacr.org/p/2/3/25"
+      },
+      {
+        "title": "liboqs 0.16.0 release: salted FrodoKEM addition",
+        "url": "https://github.com/open-quantum-safe/liboqs/releases/tag/0.16.0"
+      },
+      {
+        "title": "Pinned FrodoKEM source metadata",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/frodokem.yml"
+      }
+    ],
+    "scheme_id": "frodokem",
+    "security_claim": "The salted FrodoKEM construction in liboqs 0.16.0 with named SHAKE parameter sets; not the earlier unsalted construction now called eFrodoKEM. No interpolation or reduced-entropy variant. A recovered shared secret is instance-specific evidence, not a measurement of the complete security game.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "salted-oqs016-v1"
+  }
+]

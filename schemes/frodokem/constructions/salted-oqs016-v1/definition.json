@@ -1,0 +1,106 @@
+{
+  "configurations": [
+    {
+      "alias": "frodokem-salted-oqs016-v1-frodokem-640-shake",
+      "correctness": {
+        "claim": {
+          "argument": "Honest agreement depends on the sampled error staying within the reconciliation bounds. Salt changes the multi-ciphertext construction; it does not make correctness perfect.",
+          "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+          "failure_bound": "Published estimates for dimensions 640/976/1344: approximately 2^-138.7 / 2^-199.6 / 2^-252.5; analytical estimates, not empirically measured here.",
+          "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+          "kind": "statistical",
+          "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "e9fa4d120e370b94c6ee9b0451354dd0134ee6f2d7409862bc5c8bb29f85fb55",
+      "parameters": {
+        "parameter_set": "FrodoKEM-640-SHAKE"
+      },
+      "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 9752,
+        "private_key": 19888,
+        "public_key": 9616,
+        "shared_secret": 16
+      }
+    },
+    {
+      "alias": "frodokem-salted-oqs016-v1-frodokem-976-shake",
+      "correctness": {
+        "claim": {
+          "argument": "Honest agreement depends on the sampled error staying within the reconciliation bounds. Salt changes the multi-ciphertext construction; it does not make correctness perfect.",
+          "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+          "failure_bound": "Published estimates for dimensions 640/976/1344: approximately 2^-138.7 / 2^-199.6 / 2^-252.5; analytical estimates, not empirically measured here.",
+          "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+          "kind": "statistical",
+          "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "4ab5ecfe9a84a7de3ca920830315cce3f404d5fed5f1bc8f630f3758832e3156",
+      "parameters": {
+        "parameter_set": "FrodoKEM-976-SHAKE"
+      },
+      "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 15792,
+        "private_key": 31296,
+        "public_key": 15632,
+        "shared_secret": 24
+      }
+    },
+    {
+      "alias": "frodokem-salted-oqs016-v1-frodokem-1344-shake",
+      "correctness": {
+        "claim": {
+          "argument": "Honest agreement depends on the sampled error staying within the reconciliation bounds. Salt changes the multi-ciphertext construction; it does not make correctness perfect.",
+          "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+          "failure_bound": "Published estimates for dimensions 640/976/1344: approximately 2^-138.7 / 2^-199.6 / 2^-252.5; analytical estimates, not empirically measured here.",
+          "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+          "kind": "statistical",
+          "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "d8c285061b4f4c8fb887689bb12312d3244f3b3ae4cb565f074d0be723fdd408",
+      "parameters": {
+        "parameter_set": "FrodoKEM-1344-SHAKE"
+      },
+      "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 21696,
+        "private_key": 43088,
+        "public_key": 21520,
+        "shared_secret": 32
+      }
+    }
+  ],
+  "format": "crucible-construction-v1",
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "Exact tuples admitted by this frozen construction release; not an assertion of security or correctness"
+  },
+  "release": "salted-oqs016-v1",
+  "scheme": "frodokem",
+  "specification_sha256": "bb2d8172f4822d29f6329a83ace2dfd2a8bd29211d9c5598d18e3b04135d9a6a",
+  "specification_source": "upstream-manifests.json"
+}

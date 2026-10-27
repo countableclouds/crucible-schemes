@@ -1,0 +1,25 @@
+{
+  "format": "crucible-evaluation-profile-draft-1",
+  "id": "serialized-native-honest-v1",
+  "platforms": ["Darwin", "Linux"],
+  "implementation": "Single-thread native adapter with serialized public/private/ciphertext inputs and byte outputs",
+  "timed": ["complete adapter operation", "sampling and RNG calls", "validation and import", "KDFs", "internal allocations", "serialization", "temporary per-operation state cleanup"],
+  "not_timed": ["process creation", "ce_open library/global initialization", "runner I/O buffer allocation", "post-call lengths and honest-agreement checks"],
+  "state": "No prepared per-key object may survive a call; fixed public setup/library caches must be declared",
+  "workload": "Fresh key per trial, followed by one honest encapsulation and decapsulation; first exchange and warmups retained separately",
+  "sampling_defaults": {"workers": 5, "warmups_per_worker": 25, "measured_trials_per_worker": 200, "memory_trials": 5},
+  "statistics": "Arithmetic mean, median, inclusive sample quartiles and sample min/max; not confidence intervals or tail guarantees",
+  "failures": "All planned calls retain outcomes. Dependent calls after failure are not-run. No complete-series number from successful-only samples.",
+  "clock": "CLOCK_MONOTONIC_RAW; clock resolution and minimum positive clock-pair interval retained, no subtraction",
+  "memory": {
+    "process_rss": "Uninstrumented fresh-worker lifetime RSS high-water mark through one operation, including initialization and declared I/O capacities",
+    "rss_baseline": "Matching fresh worker and inputs without the operation, reported alongside, never subtracted",
+    "stack": "Guarded 1 MiB thread stack; deepest overwritten canary byte after the operation, including runtime/probe frames; misses reserved unwritten space and canary collisions",
+    "heap": "Not supplied by this generic collector; library-specific probes are separate evidence",
+    "total_working_ram": "Not supplied; neither RSS nor stack is substituted for total algorithm working RAM",
+    "fixture": "Constructed in another worker, transferred only through anonymous pipes, never persisted"
+  },
+  "limits": {"per_buffer_bytes": 67108864, "worker_timeout_seconds": 30, "core_dumps": "disabled"},
+  "trust": "Local execution, not a sandbox for hostile submissions, host attestation, side-channel review, NIST platform compliance or security certification",
+  "compatibility": "Compare only matched profile, environment, sampling, workload and encoding semantics. Source/build identity remains explicit."
+}

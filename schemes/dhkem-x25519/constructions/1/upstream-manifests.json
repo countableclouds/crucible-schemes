@@ -1,0 +1,84 @@
+[
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Published profile with bounded conformance evidence; operator activation is separate from manual scientific admission.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "dh=X25519(skR,DeserializePublicKey(enc)); K=ExtractAndExpand(dh,enc||SerializePublicKey(pk(skR))). Reject a null DH result.",
+      "encapsulate": "Generate ephemeral key; enc=SerializePublicKey(pkE); dh=X25519(skE,pkR); K=ExtractAndExpand(dh,enc||pkR). Reject a null DH result.",
+      "keygen": "RFC 9180 DeriveKeyPair(random(32)) for KEM 0x0020."
+    },
+    "assumption_context": "Elliptic-curve Diffie\u2013Hellman on X25519, with the RFC 9180 DHKEM analysis and HKDF assumptions; not finite-field DH and not raw X25519 output.",
+    "correctness": {
+      "argument": "For honestly generated X25519 keys, both DH operations agree. Both sides use identical enc||pkR and RFC labeled HKDF, hence identical 32-byte KEM shared secrets.",
+      "assumptions": "Correct X25519 arithmetic, RFC encodings and deterministic SHA-256/HMAC. Confidentiality assumptions are separate.",
+      "evidence_status": "RFC vector and local conformance tests; independent implementation audit not claimed.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_dhkem_x25519.py: all pinned unauthenticated RFC vectors, malformed/low-order inputs, freshness and target preservation.",
+      "kind": "perfect",
+      "scope": "The fixed published profile and honest successful generation, assuming faithful primitive and encoding implementation; malformed inputs are outside honest correctness."
+    },
+    "distribution": "Fresh independent 32-byte OS-random input to RFC 9180 DeriveKeyPair for recipient and ephemeral keys; X25519 clamping follows RFC 7748. No reuse of private keys across issued instances and no correctness-conditioned retries.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "RFC 9180 enc: serialized ephemeral X25519 public key",
+      "ciphertext_bytes": 32,
+      "public_key": "RFC 7748 X25519 u-coordinate, 32-byte little-endian encoding",
+      "public_key_bytes": 32,
+      "shared_secret": "RFC 9180 KEM shared_secret; 64 hexadecimal characters",
+      "shared_secret_bytes": 32
+    },
+    "id": "dhkem-x25519-v1-rfc9180",
+    "implementation": {
+      "artifact_sha256": "7a46b241a631ea510b9331076e4f913760416db4f05245a8a842169d93b960da",
+      "evidence": "docs/implementation-dhkem-sntrup.txt",
+      "runtime": "cryptography==50.0.2 X25519; Python SHA-256/HMAC labeled HKDF",
+      "source": "crucible/dhkem_x25519.py",
+      "source_sha256": "a03adc5035dbd7b3719b9a22e055418cc995a7c65649c404eaec1c3506a09199",
+      "version": "1"
+    },
+    "instance_size": 1,
+    "kdf": {
+      "context": "enc || pkR",
+      "name": "RFC 9180 LabeledExtract/LabeledExpand with HKDF-SHA256",
+      "output": "KEM shared_secret",
+      "suite_id_hex": "4b454d0020"
+    },
+    "name": "DHKEM(X25519, HKDF-SHA256)",
+    "parameter_bits": 255,
+    "parameter_label": "field bits",
+    "parameters": {
+      "curve": "X25519",
+      "kdf": "HKDF-SHA256",
+      "kem_id": "0x0020"
+    },
+    "profile_id": "dhkem-x25519-v1-rfc9180",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "DHKEM(X25519, HKDF-SHA256)",
+    "profile_order": 1,
+    "references": [
+      {
+        "title": "RFC 9180 sections 4.1 and 7.1",
+        "url": "https://www.rfc-editor.org/rfc/rfc9180.html"
+      },
+      {
+        "title": "RFC 7748 X25519",
+        "url": "https://www.rfc-editor.org/rfc/rfc7748.html"
+      }
+    ],
+    "scheme_id": "dhkem-x25519",
+    "security_claim": "Exact RFC 9180 base DHKEM construction. This challenge tests one honest KEM shared-secret recovery, not the whole HPKE stack or an IND-CCA experiment. X25519 is not post-quantum secure. No measured security level is asserted.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Profile 1 is the fixed RFC 9180 DHKEM(X25519, HKDF-SHA256) KEM (ID 0x0020). It is an ordinal, not security bits or a reduced-size ladder.",
+      "meaning": "Published RFC 9180 parameter set",
+      "name": "Parameter set",
+      "symbol": "",
+      "unit": "profile"
+    },
+    "version": "1"
+  }
+]

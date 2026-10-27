@@ -1,0 +1,70 @@
+{
+  "format": "crucible-kem-package-draft-1",
+  "scheme": {
+    "id": "dhkem-kit",
+    "name": "DHKEM X25519 \u00b7 common runner",
+    "revision": "rfc9180-raw-v1",
+    "specification": "specification.txt"
+  },
+  "parameter_domain": {
+    "kem_id": {
+      "type": "integer",
+      "values": [
+        32
+      ]
+    }
+  },
+  "configurations": [
+    {
+      "id": "dhkem-x25519",
+      "label": "X25519 / HKDF-SHA256",
+      "parameters": {
+        "kem_id": 32
+      }
+    }
+  ],
+  "encodings": {
+    "public_key": {
+      "kind": "fixed",
+      "bytes": 32
+    },
+    "private_key": {
+      "kind": "fixed",
+      "bytes": 32
+    },
+    "ciphertext": {
+      "kind": "fixed",
+      "bytes": 32
+    },
+    "shared_secret": {
+      "kind": "fixed",
+      "bytes": 32
+    }
+  },
+  "implementation": {
+    "adapter": "adapter.c",
+    "sources": [],
+    "label": "OpenSSL 3.6.3 \u00b7 default provider \u00b7 native C/assembly",
+    "private_key_representation": "Raw private-key storage",
+    "randomness": "OpenSSL default-provider RNG; fresh key-generation IKM and encapsulation coins",
+    "setup": {
+      "kind": "none",
+      "artifacts": [],
+      "description": "No separately delivered public setup artifact; fixed RFC constants in code."
+    }
+  },
+  "claims": {
+    "security": "RFC 9180 DHKEM security claims; no numerical estimate loaded. X25519 is vulnerable to a sufficiently capable quantum computer.",
+    "correctness": "Honest agreement under the specified algorithms and valid keys; no probability bound inferred from these tests.",
+    "assumptions": "X25519 DH problem plus RFC 9180 KEM transform and HKDF/hash assumptions; implementation and RNG correctness.",
+    "side_channels": "No independent side-channel assessment supplied for this build."
+  },
+  "evidence": {
+    "known_answer_tests": [
+      "adapter.c"
+    ],
+    "analysis": [
+      "specification.txt"
+    ]
+  }
+}

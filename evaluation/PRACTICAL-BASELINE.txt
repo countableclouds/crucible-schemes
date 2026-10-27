@@ -1,0 +1,143 @@
+Crucible's practical KEM evaluation baseline — proposal v1
+2026-10-27
+
+The default should answer an implementer's ordinary questions: how many bytes must
+move, how much work each party performs, and what resources an implementation
+needs. It should also expose the material omissions that a serious evaluator
+would ask about. A single universal score is not the target.
+
+Use this baseline for the website and for new scheme repositories. The broader
+executable model in PROTOCOL-METHOD.txt is the mechanism for supplying evidence.
+An exploratory scheme can be admitted with missing fields; a comparative claim
+must have the relevant evidence. Unsupported results stay missing, not estimated
+from another profile. Security evaluation remains a separate, paused workstream.
+
+1. Communication — required definitions and default graph
+
+Define complete byte encodings for the public key, ciphertext, private-key
+representation and shared secret. Identify every additional public/private input,
+its origin and the exact parties that receive it. Keep the primitive boundary
+separate from any TLS/HPKE/application wrapper.
+
+Default graph: one fresh primitive exchange, including required setup delivery.
+Other standard views: public-key object, ciphertext object, an exchange with all
+specified public inputs already cached, and a finite reuse scenario with an
+explicit recipient/key pattern. The provided simple KEM template uses five
+exchanges. Five is a convenient displayed example, not a security parameter or a
+claim of NIST preference; real deployment studies should choose their horizon.
+
+Fixed encodings: exact integer counts. Variable encodings: mean observed total
+from complete paired traces, with the sample, distribution and declared bound
+available separately. No observed maximum is relabeled a worst case. This is a
+standard metric for every declared byte-level KEM interface; incomplete schemes
+can explicitly leave an encoding unknown.
+
+2. Computation — required baseline, optional first call
+
+Default: complete serialized native KeyGen, Encaps and Decaps in an initialized,
+warmed library, using one thread and fresh keys/coins for each trial. Import,
+validation, randomness, hashing/KDF, allocations, serialization and temporary
+cleanup are inside the measured operation. No hidden prepared key objects.
+
+Use a pinned implementation/dependencies/compiler and a named machine profile.
+Record source/build identity, CPU, architecture, OS, memory, compiler/options,
+clock, affinity/frequency controls and sampling. Clock cycles are meaningful only
+with a defined counter/platform; milliseconds or microseconds are also valid.
+
+Our initial implementation is serialized-native-honest-v1: five independent
+worker processes, one separately recorded first sequence, 25 warmup sequences,
+then 200 measured KeyGen → Encaps → Decaps sequences per worker. This is 1,000
+measured calls per operation/configuration. Sampling can be varied but must be
+recorded. No failed attempts are dropped to improve the result. Present median
+and middle 50%; retain mean, ranges, per-worker results and all raw outcomes.
+
+This is an ordinary fresh-key workload in a warmed process, not a claim to model
+every application's cache behavior. It measures individual operations, not an
+end-to-end handshake or throughput at saturation. The sequential harness and
+shared process are part of the profile. Optimized implementations and reference
+implementations have distinct identities and require conformance evidence.
+
+Optional first-call profile: serialized-process-per-call-v1, one complete native
+operation in a fresh worker. It captures different lifecycle costs and may include
+lazy initialization inside the first library operation. It remains separately
+labeled and is never substituted for a missing warmed baseline. The graph exposes
+the first scenario's first-call operations; other traced contexts remain in the
+receipt without filling the main selector with every repeated exchange.
+
+Optional later profiles: persistent prepared keys, batched operations, server
+throughput, constrained devices and hardware acceleration. Add one when its
+workload, boundary and instrumentation are specified and implemented. Do not
+invent cross-platform operation weights or infer native speed from Python loops.
+
+3. Memory and storage — keep the requirement; narrow the claims
+
+NIST's original PQC requirements explicitly include memory requirements (2.B.2).
+Memory should remain part of the standard, especially for constrained devices.
+Existing practice demonstrates tractable components: pqm4 automates stack-usage,
+speed and code-size measurement on specified Cortex-M4 targets. It is cited here
+as a methodological example, not recommended as a new maintained dependency.
+
+Required declarations: serialized private-key representation, persistent prepared
+state, byte-object capacities and the execution platform. For a mature evaluation,
+provide measured memory requirements appropriate to that platform; an exploratory
+submission may honestly mark the measurement incomplete.
+
+Current defensible views:
+  Private-key storage: exact encoded length, visibly labeled storage, not RAM.
+  Peak stack: observed stack watermark for each operation, including the stated
+    runner/runtime frames and probe limitations. Never called all working RAM.
+  Whole-process footprint: observed process high-water RSS, a supplementary
+    operational measurement including runtime/initialization/driver buffers.
+
+The current warmed baseline has separately instrumented stack and process-memory
+attempts, with fresh fixture inputs and raw outcomes. The first-call profile has
+process RSS only. These observations retain their own scopes; selecting a first
+call does not reuse a stack number measured under the other profile.
+
+Do not headline a total working-RAM number until its components are coherently
+covered. The intended target is maximum simultaneously live memory attributable
+to the operation and explicitly retained state under a named deployment model,
+with caller buffers included exactly once. Different runtimes require different
+instruments. Individual observed stack/heap maxima do not identify that total;
+process RSS minus a baseline does not identify it either.
+
+Thus memory is a meaningful, feasible standardization task, not a reason to hold
+up communication or runtime. For now the graph defaults to key storage and offers
+the scoped measurements that exist. A fabricated total-RAM scalar is omitted;
+the coverage detail explicitly records incomplete working-memory coverage.
+
+4. Four entries; a small default surface
+
+Communication: fresh-exchange bytes, with component/cached/reuse views.
+Computation: warmed complete operation, with first-call views grouped separately.
+Memory & storage: private-key storage, observed stack and supplementary process
+footprint where available; no unsupported total-RAM plot.
+Security & correctness: claims and existing evidence; no new scores in this work.
+
+Each displayed quantity identifies the construction/configuration, implementation
+where relevant, method/profile, scope, raw evidence and verification level.
+Review details are expandable. Omit speculative metrics from the default surface;
+preserve material evaluation gaps in the evidence coverage, not as silent zeros.
+
+5. Acceptance and implementation status
+
+Implemented now: declared/trace-checked communication scenarios, complete native
+operations for ML-KEM and RFC 9180 DHKEM, both warmed and first-call evidence,
+separate storage/stack/process measurements, strict receipts and a local graph.
+The warmed profile currently uses the established three-operation ce_kem.h bridge;
+the generic setup/preparation ABI has a first-call runner but no warmed runner yet.
+A new unsupported interface therefore shows a missing baseline, not substituted
+first-call data. All three-operation ordinary KEM authors can use the common kit.
+
+Independent KAT/differential checking, invalid-input/side-channel review, controlled
+benchmark machines, complete working-memory coverage and production admission are
+still required work. This is a defensible evaluation template and local evidence
+pipeline, not a claim that a submission satisfies all NIST requirements.
+
+Basis (our baseline choices are an engineering proposal, not rules NIST issued):
+NIST original PQC algorithm documentation, 2.B.1–3:
+https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Submission-Requirements/Algo-Specs-(PQC)
+NIST original PQC cost criteria, 4.B.1–4:
+https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Cost-(Evaluation-Criteria)
+pqm4's stated testing/benchmarking goals and supported targets:
+https://github.com/mupq/pqm4

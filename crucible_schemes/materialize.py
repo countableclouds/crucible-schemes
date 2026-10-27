@@ -1,0 +1,57 @@
+"""Create a one-configuration native package without changing the construction."""
+import json
+from pathlib import Path
+import shutil
+import sys
+from . import catalogue as c
+
+
+def prepare(definition, config, output):
+    base = c.ROOT/f"schemes/{definition['scheme']}/constructions/{definition['release']}"
+    backend = c.read(base/"backend.json")
+    if backend["status"] != "native-adapter":
+        raise ValueError(backend["reason"])
+    sizes = config["sizes"]
+    if any(type(sizes.get(x)) is not int for x in ("public_key", "private_key", "ciphertext", "shared_secret")):
+        raise ValueError("Complete all serialized encodings before native measurement")
+    source = c.local_file(c.ROOT, backend["adapter"])
+    output = Path(output).resolve(); output.mkdir(parents=True, exist_ok=False)
+    shutil.copyfile(source, output/"adapter.c")
+    parameters = {}
+    if backend["kind"] == "oqs": parameters["algorithm"] = config["parameters"]["parameter_set"]
+    elif backend["kind"] == "dhkem-x25519":
+        parameters = {"curve":"X25519", "kem_id":32, "kdf":"HKDF-SHA256"}
+    elif backend["kind"] in ("frodo-research", "module-research"):
+        parameters = {k:v for k,v in config["parameters"].items() if type(v) in (int,str,bool)}
+    else: raise ValueError("Unsupported materialization backend")
+    spec = {"construction":definition["release"], "configuration":config["id"],
+            "specification_sha256":definition["specification_sha256"], "parameters":config["parameters"],
+            "private_key_representation":config["private_key_representation"],
+            "source": "Archived upstream specification in this repository; full construction identity is bound here",
+            "correctness":config["correctness"]}
+    (output/"specification.txt").write_text(json.dumps(spec, indent=2, sort_keys=True)+"\n")
+    manifest = {"format":"crucible-kem-package-draft-1",
+        "scheme":{"id":definition["scheme"], "name":definition["scheme"]+" / "+definition["release"],
+                  "revision":definition["release"], "specification":"specification.txt"},
+        "parameter_domain":{k:{"type":{int:"integer",str:"string",bool:"boolean"}[type(v)],"values":[v]} for k,v in parameters.items()},
+        "configurations":[{"id":config["id"], "label":config.get("alias",config["id"]), "parameters":parameters}],
+        "encodings":{k:{"kind":"fixed","bytes":v} for k,v in sizes.items()},
+        "implementation":{"adapter":"adapter.c", "sources":[], "label":backend["label"],
+            "private_key_representation":config["private_key_representation"], "randomness":"Native cryptographic RNG; complete generation inside each timed operation",
+            "setup":{"kind":"none","artifacts":[],"description":config["setup"]["description"]}},
+        "claims":{"security":"Not assessed by this resource pipeline", "correctness":json.dumps(config["correctness"],sort_keys=True),
+            "assumptions":"See exact construction specification and its scoped claims", "side_channels":"Not independently assessed by this runner"},
+        "evidence":{"known_answer_tests":[],"analysis":[]}}
+    # Preserve required helper source files as part of the generated package inventory.
+    for name in backend.get("sources",[]):
+        src = c.local_file(c.ROOT,name); target=output/src.name
+        if target.exists(): raise ValueError("Duplicate helper basename")
+        shutil.copyfile(src,target); manifest["implementation"]["sources"].append(src.name)
+    (output/"scheme.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
+    sys.path.insert(0,str(c.ROOT/"evaluation"))
+    from kemkit import contract
+    from protocolkit import starter,model
+    package=contract.load(output)
+    (output/"protocol.json").write_text(json.dumps(starter.kem_protocol(package),indent=2)+"\n")
+    model.load(output)
+    return {"configuration":config["id"],"package_id":package["package_id"],"output":str(output),"dependency":backend["dependency"]}

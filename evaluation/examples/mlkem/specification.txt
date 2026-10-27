@@ -1,0 +1,30 @@
+ML-KEM author-kit example — FIPS 203, expanded private-key encoding
+
+Canonical specification: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf
+FIPS 203 supplies the algorithms, parameter choices, encodings and rationale;
+this file is an index and adapter scope, not an independent specification.
+
+Parameters: n=256, q=3329; k=2/3/4. The manifest lists exact named parameter
+sets. Their order is not an interpolated security ladder. du,dv determine the
+ciphertext compression. eta1,eta2 determine the noise distributions.
+Public key: 384*k + 32 bytes. Expanded private key: 768*k + 96 bytes.
+Ciphertext: 32*(k*du + dv) bytes. Shared secret: 32 bytes.
+The expanded private key includes material needed by decapsulation; storing
+the 64-byte key-generation seed would be a different execution profile.
+
+Adapter: complete serialized OQS_KEM keypair/encaps/decaps APIs, including
+sampling, hashing, implicit rejection and temporary cleanup. Calls use liboqs
+system randomness. OQS library initialization and algorithm metadata are in
+ce_open; no prepared key survives calls. No generated public setup artifact.
+Native optimized AArch64 code is selected by the explicitly linked library.
+The adapter alone neither demonstrates constant-time behavior nor establishes
+conformance to FIPS 203. Honest input timings exclude adversarial-input paths.
+
+Dependency used in the local example:
+liboqs commit 5a1a854b0dc9f2141bdc771c555ee60c37950183 (0.16.0).
+Source archive SHA-256:
+83c6e6cff490638312e1e20ed5de593fb5d7bfab162235f6238f519d6a1feafb
+See the build record for the exact library hash, compiler and dependency record.
+This package has no adapter-level deterministic KAT suite yet. ce_self_test
+returns unsupported. Existing upstream KAT evidence can be attached as build
+provenance but must not be promoted to an independent check of this adapter.

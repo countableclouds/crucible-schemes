@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crucible-schemes"
+version = "0.1.0"
+description = "Parameterized KEM packages and reproducible resource evidence"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+crucible-schemes = "crucible_schemes.cli:main"
+
+[tool.setuptools]
+packages = ["crucible_schemes"]

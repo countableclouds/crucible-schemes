@@ -1,0 +1,958 @@
+{
+  "configurations": [
+    {
+      "alias": "sntrup-v3-tier-1",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "b9a4ce792c34a4ed401cca8fc9c9c14864d64d75bb56fb9df2a2dcc782d0baa7",
+      "parameters": {
+        "p": 5,
+        "polynomial": "x^5-x-1",
+        "q": 79,
+        "w": 3
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 35,
+        "private_key": 42,
+        "public_key": 4,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-2",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "199d0dae7875d3cb1ebd7fd6d6156ba3833e53e288281cc31f0f71c92acbf3c2",
+      "parameters": {
+        "p": 17,
+        "polynomial": "x^17-x-1",
+        "q": 67,
+        "w": 4
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 42,
+        "private_key": 60,
+        "public_key": 13,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-3",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "9437b8956dcc305a0a5943e1e98c20698ba96637ddfe3bc61b5a34a36402c2eb",
+      "parameters": {
+        "p": 13,
+        "polynomial": "x^13-x-1",
+        "q": 313,
+        "w": 8
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 43,
+        "private_key": 58,
+        "public_key": 14,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-4",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "9def7a9cb2a7e42e142535dd6e5413610877f5079fda2bf040ba9bb0e47d5a25",
+      "parameters": {
+        "p": 17,
+        "polynomial": "x^17-x-1",
+        "q": 457,
+        "w": 11
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 48,
+        "private_key": 66,
+        "public_key": 19,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-5",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "1d46f198691831c7bd009fc850b29a3df2d9e367c67f61535242f614eafbc2e3",
+      "parameters": {
+        "p": 29,
+        "polynomial": "x^29-x-1",
+        "q": 313,
+        "w": 19
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 57,
+        "private_key": 87,
+        "public_key": 31,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-6",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "c65ff416695e0bb11459610bb11492e1ef306d7c27da7d744c9cb7ba9e8988b9",
+      "parameters": {
+        "p": 37,
+        "polynomial": "x^37-x-1",
+        "q": 601,
+        "w": 24
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 68,
+        "private_key": 105,
+        "public_key": 43,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-7",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "e00a5ab926af9c65dd98e7796bf1eb97d154a65d184aa5a4a15019e55add6a1b",
+      "parameters": {
+        "p": 41,
+        "polynomial": "x^41-x-1",
+        "q": 1321,
+        "w": 27
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 78,
+        "private_key": 119,
+        "public_key": 54,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-8",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "ed5aadd377c4d3afc13ad06cb828ded1413a301160eb662a29b6a89e26cd0293",
+      "parameters": {
+        "p": 53,
+        "polynomial": "x^53-x-1",
+        "q": 3331,
+        "w": 35
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 100,
+        "private_key": 152,
+        "public_key": 78,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-9",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "13249793897391b45f2a6e915c7dea188e539effa036dbfe85aec4d956ed778a",
+      "parameters": {
+        "p": 61,
+        "polynomial": "x^61-x-1",
+        "q": 1627,
+        "w": 40
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 102,
+        "private_key": 162,
+        "public_key": 82,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-10",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "6a5cbac8e2b6077df3940442c3b93545ac1db216e843b0cfa7b37bf045901a2b",
+      "parameters": {
+        "p": 73,
+        "polynomial": "x^73-x-1",
+        "q": 691,
+        "w": 43
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 104,
+        "private_key": 176,
+        "public_key": 87,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-11",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "ed02a7d9d163d661dc9ab4fd55037abe5b1a6390bb7c18063c5d9eca367b12ec",
+      "parameters": {
+        "p": 97,
+        "polynomial": "x^97-x-1",
+        "q": 859,
+        "w": 53
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 132,
+        "private_key": 226,
+        "public_key": 119,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-12",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "2a45a4de727d074f234c9ca331e4b7d108dea6a036637cd3ae1d2f35ab36cb70",
+      "parameters": {
+        "p": 101,
+        "polynomial": "x^101-x-1",
+        "q": 1543,
+        "w": 67
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 146,
+        "private_key": 244,
+        "public_key": 134,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-13",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "f3b1b3e1d9c58f43464099ec0d1b96ab4dd2123cf7424708dde7d62f18db9e11",
+      "parameters": {
+        "p": 109,
+        "polynomial": "x^109-x-1",
+        "q": 1483,
+        "w": 72
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 154,
+        "private_key": 260,
+        "public_key": 144,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-14",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "464954dd030b5024dd8bc3d2b3f5f710fa80e712b6f09ebaabf248fe8c95929f",
+      "parameters": {
+        "p": 137,
+        "polynomial": "x^137-x-1",
+        "q": 1237,
+        "w": 77
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 181,
+        "private_key": 313,
+        "public_key": 176,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-15",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "c29c11e9a12c0467897a08f1690bc8d3a97a80e336946ffa833e2e9ef7718550",
+      "parameters": {
+        "p": 157,
+        "polynomial": "x^157-x-1",
+        "q": 1051,
+        "w": 65
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 198,
+        "private_key": 350,
+        "public_key": 198,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-16",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "afb5fe586b7ae27d462112d9151ced9e600dfd4839b428e2b08f2e155085bc84",
+      "parameters": {
+        "p": 229,
+        "polynomial": "x^229-x-1",
+        "q": 523,
+        "w": 32
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 246,
+        "private_key": 465,
+        "public_key": 259,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-17",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "41a6d8414c9127f560cdcbe7ac1d32297afbf9dbb492c3433fe423c993b8ad5b",
+      "parameters": {
+        "p": 241,
+        "polynomial": "x^241-x-1",
+        "q": 1447,
+        "w": 90
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 301,
+        "private_key": 532,
+        "public_key": 317,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-18",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "1f38659850ac0d3908cd56da45ac177944df60f485a55d649c37cec1ce30daf9",
+      "parameters": {
+        "p": 277,
+        "polynomial": "x^277-x-1",
+        "q": 661,
+        "w": 41
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 302,
+        "private_key": 567,
+        "public_key": 325,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-19",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "967e92c9214c721d700b414d2d3b55dcaee1d4f1a7c6ef1b792d1971f6458a77",
+      "parameters": {
+        "p": 349,
+        "polynomial": "x^349-x-1",
+        "q": 2437,
+        "w": 152
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 454,
+        "private_key": 787,
+        "public_key": 491,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-20",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "97360f196355c55f859025435de8a1b4fcc4f9cae9d8628bed6d0bb35ab1a4d6",
+      "parameters": {
+        "p": 401,
+        "polynomial": "x^401-x-1",
+        "q": 2053,
+        "w": 128
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 505,
+        "private_key": 887,
+        "public_key": 552,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-21",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "6a0409d670d425f5923b18a88bd189a6a9130bb1c114626b8595c685bf319952",
+      "parameters": {
+        "p": 433,
+        "polynomial": "x^433-x-1",
+        "q": 3931,
+        "w": 245
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 593,
+        "private_key": 1006,
+        "public_key": 647,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-22",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "d0e0f30d9b118a969d2ac4453b7ef1c57881058d15743a6c9a434db61f1c0e04",
+      "parameters": {
+        "p": 457,
+        "polynomial": "x^457-x-1",
+        "q": 3061,
+        "w": 191
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 604,
+        "private_key": 1039,
+        "public_key": 662,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-23",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "7e660552aae4a7b59dde9188dda2d52e3c030eafa0d58233ac7969fa211dc678",
+      "parameters": {
+        "p": 569,
+        "polynomial": "x^569-x-1",
+        "q": 1579,
+        "w": 98
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 676,
+        "private_key": 1217,
+        "public_key": 756,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-24",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "52683041fc7f27bf72f44e2a231e7a57e3ab50db2db86900ad54da93cb775c2a",
+      "parameters": {
+        "p": 613,
+        "polynomial": "x^613-x-1",
+        "q": 1459,
+        "w": 91
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 717,
+        "private_key": 1300,
+        "public_key": 806,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-25",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "aa422ec36c9a6b269109869c37cd4553940db53e351e2784a64be1994584530a",
+      "parameters": {
+        "p": 557,
+        "polynomial": "x^557-x-1",
+        "q": 4759,
+        "w": 297
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 773,
+        "private_key": 1303,
+        "public_key": 851,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-26",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "8f5e7265e61e1a2fce8c9401d4b844b2b1143026bf398f269631fd018e008600",
+      "parameters": {
+        "p": 613,
+        "polynomial": "x^613-x-1",
+        "q": 3319,
+        "w": 207
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 807,
+        "private_key": 1391,
+        "public_key": 897,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "sntrup-v3-tier-27",
+      "correctness": {
+        "claim": {
+          "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+          "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+          "evidence_status": "Parameter certificates and local conformance tests; not independent manual scientific admission or a constant-time audit.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_ntru_frontier.py; one independent honest decapsulation per issued instance.",
+          "kind": "perfect",
+          "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "701d5b9ebc707622ef7dc41b328e92dc84698859053d2b01df39a9ef4600e036",
+      "parameters": {
+        "p": 653,
+        "polynomial": "x^653-x-1",
+        "q": 4621,
+        "w": 288
+      },
+      "private_key_representation": "Pinned NTRU Prime serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 897,
+        "private_key": 1518,
+        "public_key": 994,
+        "shared_secret": 32
+      }
+    }
+  ],
+  "format": "crucible-construction-v1",
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "Exact tuples admitted by this frozen construction release; not an assertion of security or correctness"
+  },
+  "release": "3",
+  "scheme": "sntrup",
+  "specification_sha256": "1895e23c8612b4da684a5b1ca05d750db223583278494c0c6215a4722aa74fbc",
+  "specification_source": "upstream-manifests.json"
+}

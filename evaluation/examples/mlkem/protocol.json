@@ -1,0 +1,449 @@
+{
+  "format": "crucible-executable-protocol-v1",
+  "backend": "ce-kem-v1",
+  "parties": [
+    "sender",
+    "recipient"
+  ],
+  "interface_claim": "The native byte interface is the complete primitive encoding. No external per-key/per-encapsulation data or hidden prepared key state is required. Requires specification and implementation review.",
+  "scope": "Complete serialized KEM primitive. Public keys require authentication by the embedding protocol; this accounting does not supply it. Key generation in a cached scenario constructs a fixture, not an online sender operation.",
+  "types": {
+    "pk": {
+      "visibility": "public",
+      "category": "public-key",
+      "codec": "FIPS 203 encapsulation key ek: encoded polynomial vector t-hat followed by 32-byte rho.",
+      "length": {
+        "encoding": "public_key"
+      }
+    },
+    "sk": {
+      "visibility": "private",
+      "category": "private-key",
+      "codec": "FIPS 203 expanded decapsulation key dk: dkPKE || ek || H(ek) || z; seed-only storage is another representation.",
+      "length": {
+        "encoding": "private_key"
+      }
+    },
+    "ct": {
+      "visibility": "public",
+      "category": "ciphertext",
+      "codec": "FIPS 203 ciphertext c: ByteEncode_du(Compress_du(u)) || ByteEncode_dv(Compress_dv(v)).",
+      "length": {
+        "encoding": "ciphertext"
+      }
+    },
+    "ss": {
+      "visibility": "private",
+      "category": "shared-secret",
+      "codec": "FIPS 203 32-byte shared secret K.",
+      "length": {
+        "encoding": "shared_secret"
+      }
+    }
+  },
+  "operations": {
+    "keygen": {
+      "stage": "keygen",
+      "inputs": {},
+      "outputs": {
+        "pk": "pk",
+        "sk": "sk"
+      },
+      "randomness": "liboqs system RNG; fresh independent coins for each operation",
+      "description": "Generate and serialize a fresh complete public/private key pair."
+    },
+    "encapsulate": {
+      "stage": "encapsulate",
+      "inputs": {
+        "pk": "pk"
+      },
+      "outputs": {
+        "ct": "ct",
+        "ss": "ss"
+      },
+      "randomness": "liboqs system RNG; fresh independent coins for each operation",
+      "description": "Import and validate a serialized public key, encapsulate with fresh coins, return serialized ciphertext and shared secret."
+    },
+    "decapsulate": {
+      "stage": "decapsulate",
+      "inputs": {
+        "sk": "sk",
+        "ct": "ct"
+      },
+      "outputs": {
+        "ss": "ss"
+      },
+      "randomness": "As specified by the implementation; deterministic decapsulation where the standard requires it.",
+      "description": "Import serialized private key/ciphertext, perform complete validation and decapsulation including specified rejection behavior, return shared secret."
+    }
+  },
+  "flows": [
+    {
+      "id": "fresh",
+      "label": "Fresh exchange",
+      "description": "Recipient key delivered once to this sender; all ciphertexts then sent to that recipient. Primitive payload only; certificates, authentication, transport and application data are outside this scenario.",
+      "exchanges": 1,
+      "steps": [
+        {
+          "id": "keygen",
+          "kind": "call",
+          "operation": "keygen",
+          "party": "recipient",
+          "inputs": {},
+          "outputs": {
+            "pk": "recipient-pk",
+            "sk": "recipient-sk"
+          }
+        },
+        {
+          "id": "public-key",
+          "kind": "send",
+          "value": "recipient-pk",
+          "from": "recipient",
+          "to": "sender",
+          "channel": "public"
+        },
+        {
+          "id": "encapsulate-1",
+          "kind": "call",
+          "operation": "encapsulate",
+          "party": "sender",
+          "inputs": {
+            "pk": "recipient-pk"
+          },
+          "outputs": {
+            "ct": "ct-1",
+            "ss": "sender-ss-1"
+          }
+        },
+        {
+          "id": "ciphertext-1",
+          "kind": "send",
+          "value": "ct-1",
+          "from": "sender",
+          "to": "recipient",
+          "channel": "public"
+        },
+        {
+          "id": "decapsulate-1",
+          "kind": "call",
+          "operation": "decapsulate",
+          "party": "recipient",
+          "inputs": {
+            "sk": "recipient-sk",
+            "ct": "ct-1"
+          },
+          "outputs": {
+            "ss": "recipient-ss-1"
+          }
+        },
+        {
+          "id": "agreement-1",
+          "kind": "check-equal",
+          "left": "sender-ss-1",
+          "right": "recipient-ss-1"
+        }
+      ]
+    },
+    {
+      "id": "cached",
+      "label": "Public key already cached",
+      "description": "Incremental exchange with this recipient key already at the sender. Primitive payload only; certificates, authentication, transport and application data are outside this scenario.",
+      "exchanges": 1,
+      "steps": [
+        {
+          "id": "keygen",
+          "kind": "call",
+          "operation": "keygen",
+          "party": "recipient",
+          "inputs": {},
+          "outputs": {
+            "pk": "recipient-pk",
+            "sk": "recipient-sk"
+          }
+        },
+        {
+          "id": "public-key",
+          "kind": "cached",
+          "value": "recipient-pk",
+          "from": "recipient",
+          "to": "sender",
+          "precondition": "The sender already has this exact recipient public key, obtained and authenticated earlier. That onboarding transfer is outside this incremental scenario."
+        },
+        {
+          "id": "encapsulate-1",
+          "kind": "call",
+          "operation": "encapsulate",
+          "party": "sender",
+          "inputs": {
+            "pk": "recipient-pk"
+          },
+          "outputs": {
+            "ct": "ct-1",
+            "ss": "sender-ss-1"
+          }
+        },
+        {
+          "id": "ciphertext-1",
+          "kind": "send",
+          "value": "ct-1",
+          "from": "sender",
+          "to": "recipient",
+          "channel": "public"
+        },
+        {
+          "id": "decapsulate-1",
+          "kind": "call",
+          "operation": "decapsulate",
+          "party": "recipient",
+          "inputs": {
+            "sk": "recipient-sk",
+            "ct": "ct-1"
+          },
+          "outputs": {
+            "ss": "recipient-ss-1"
+          }
+        },
+        {
+          "id": "agreement-1",
+          "kind": "check-equal",
+          "left": "sender-ss-1",
+          "right": "recipient-ss-1"
+        }
+      ]
+    },
+    {
+      "id": "reuse-5",
+      "label": "Five exchanges, one delivered key",
+      "description": "Recipient key delivered once to this sender; all ciphertexts then sent to that recipient. Primitive payload only; certificates, authentication, transport and application data are outside this scenario.",
+      "exchanges": 5,
+      "steps": [
+        {
+          "id": "keygen",
+          "kind": "call",
+          "operation": "keygen",
+          "party": "recipient",
+          "inputs": {},
+          "outputs": {
+            "pk": "recipient-pk",
+            "sk": "recipient-sk"
+          }
+        },
+        {
+          "id": "public-key",
+          "kind": "send",
+          "value": "recipient-pk",
+          "from": "recipient",
+          "to": "sender",
+          "channel": "public"
+        },
+        {
+          "id": "encapsulate-1",
+          "kind": "call",
+          "operation": "encapsulate",
+          "party": "sender",
+          "inputs": {
+            "pk": "recipient-pk"
+          },
+          "outputs": {
+            "ct": "ct-1",
+            "ss": "sender-ss-1"
+          }
+        },
+        {
+          "id": "ciphertext-1",
+          "kind": "send",
+          "value": "ct-1",
+          "from": "sender",
+          "to": "recipient",
+          "channel": "public"
+        },
+        {
+          "id": "decapsulate-1",
+          "kind": "call",
+          "operation": "decapsulate",
+          "party": "recipient",
+          "inputs": {
+            "sk": "recipient-sk",
+            "ct": "ct-1"
+          },
+          "outputs": {
+            "ss": "recipient-ss-1"
+          }
+        },
+        {
+          "id": "agreement-1",
+          "kind": "check-equal",
+          "left": "sender-ss-1",
+          "right": "recipient-ss-1"
+        },
+        {
+          "id": "encapsulate-2",
+          "kind": "call",
+          "operation": "encapsulate",
+          "party": "sender",
+          "inputs": {
+            "pk": "recipient-pk"
+          },
+          "outputs": {
+            "ct": "ct-2",
+            "ss": "sender-ss-2"
+          }
+        },
+        {
+          "id": "ciphertext-2",
+          "kind": "send",
+          "value": "ct-2",
+          "from": "sender",
+          "to": "recipient",
+          "channel": "public"
+        },
+        {
+          "id": "decapsulate-2",
+          "kind": "call",
+          "operation": "decapsulate",
+          "party": "recipient",
+          "inputs": {
+            "sk": "recipient-sk",
+            "ct": "ct-2"
+          },
+          "outputs": {
+            "ss": "recipient-ss-2"
+          }
+        },
+        {
+          "id": "agreement-2",
+          "kind": "check-equal",
+          "left": "sender-ss-2",
+          "right": "recipient-ss-2"
+        },
+        {
+          "id": "encapsulate-3",
+          "kind": "call",
+          "operation": "encapsulate",
+          "party": "sender",
+          "inputs": {
+            "pk": "recipient-pk"
+          },
+          "outputs": {
+            "ct": "ct-3",
+            "ss": "sender-ss-3"
+          }
+        },
+        {
+          "id": "ciphertext-3",
+          "kind": "send",
+          "value": "ct-3",
+          "from": "sender",
+          "to": "recipient",
+          "channel": "public"
+        },
+        {
+          "id": "decapsulate-3",
+          "kind": "call",
+          "operation": "decapsulate",
+          "party": "recipient",
+          "inputs": {
+            "sk": "recipient-sk",
+            "ct": "ct-3"
+          },
+          "outputs": {
+            "ss": "recipient-ss-3"
+          }
+        },
+        {
+          "id": "agreement-3",
+          "kind": "check-equal",
+          "left": "sender-ss-3",
+          "right": "recipient-ss-3"
+        },
+        {
+          "id": "encapsulate-4",
+          "kind": "call",
+          "operation": "encapsulate",
+          "party": "sender",
+          "inputs": {
+            "pk": "recipient-pk"
+          },
+          "outputs": {
+            "ct": "ct-4",
+            "ss": "sender-ss-4"
+          }
+        },
+        {
+          "id": "ciphertext-4",
+          "kind": "send",
+          "value": "ct-4",
+          "from": "sender",
+          "to": "recipient",
+          "channel": "public"
+        },
+        {
+          "id": "decapsulate-4",
+          "kind": "call",
+          "operation": "decapsulate",
+          "party": "recipient",
+          "inputs": {
+            "sk": "recipient-sk",
+            "ct": "ct-4"
+          },
+          "outputs": {
+            "ss": "recipient-ss-4"
+          }
+        },
+        {
+          "id": "agreement-4",
+          "kind": "check-equal",
+          "left": "sender-ss-4",
+          "right": "recipient-ss-4"
+        },
+        {
+          "id": "encapsulate-5",
+          "kind": "call",
+          "operation": "encapsulate",
+          "party": "sender",
+          "inputs": {
+            "pk": "recipient-pk"
+          },
+          "outputs": {
+            "ct": "ct-5",
+            "ss": "sender-ss-5"
+          }
+        },
+        {
+          "id": "ciphertext-5",
+          "kind": "send",
+          "value": "ct-5",
+          "from": "sender",
+          "to": "recipient",
+          "channel": "public"
+        },
+        {
+          "id": "decapsulate-5",
+          "kind": "call",
+          "operation": "decapsulate",
+          "party": "recipient",
+          "inputs": {
+            "sk": "recipient-sk",
+            "ct": "ct-5"
+          },
+          "outputs": {
+            "ss": "recipient-ss-5"
+          }
+        },
+        {
+          "id": "agreement-5",
+          "kind": "check-equal",
+          "left": "sender-ss-5",
+          "right": "recipient-ss-5"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "FIPS 203 ML-KEM",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf"
+    }
+  ]
+}

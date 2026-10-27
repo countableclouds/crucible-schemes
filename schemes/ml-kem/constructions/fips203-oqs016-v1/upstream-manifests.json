@@ -1,0 +1,233 @@
+[
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for ML-KEM-512"
+    },
+    "assumption_context": "Module-LWE-based ML-KEM construction and its transform/hash assumptions; not a claim of equivalence between computational and decisional problems.",
+    "correctness": {
+      "argument": "Published key-generation and noise distributions permit a very small nonzero decapsulation-failure probability; the published analytical estimates are not replaced by local sampling.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "Published estimates: ML-KEM-512 2^-138.8, ML-KEM-768 2^-164.8, ML-KEM-1024 2^-174.8 (FIPS 203 Table 1).",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "statistical",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 768,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 800,
+      "shared_secret": "Exactly 64 hexadecimal characters (32 complete bytes)",
+      "shared_secret_bytes": 32
+    },
+    "id": "ml-kem-fips203-oqs016-v1-ml-kem-512",
+    "implementation": {
+      "artifact_sha256": "a16965f1a80448e42b58428c079e3fae5a2fca5a0e33e2e9200fd2e33d5129ac",
+      "limitations": "Not an independent FIPS conformance certification or full security audit. Checked 180 pinned NIST ACVP keygen, encapsulation and decapsulation cases across the three sets, plus one upstream deterministic KAT per set and local honest round trips. Separate ACVP key-validation groups were not exercised. No decapsulation service is exposed.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_mlkem.py",
+      "source_sha256": "48b7f2fa901240dc960873eaa1c24beb79c34bc1b5f58818e5dcdfd75e1dc9c6",
+      "upstream": "liboqs 0.16.0, mlkem-native commit 0ba906cb14b1c241476134d7403a811b382ca498 (MIT OR Apache-2.0 OR ISC).",
+      "version": "fips203-oqs016-v1"
+    },
+    "instance_size": 1,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "ML-KEM-512",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 1,
+      "parameter_set": "ML-KEM-512"
+    },
+    "profile_id": "ml-kem-fips203-oqs016-v1-ml-kem-512",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "ML-KEM-512",
+    "profile_order": 1,
+    "references": [
+      {
+        "title": "FIPS 203, 13 August 2024",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf"
+      },
+      {
+        "title": "Pinned liboqs 0.16.0 ML-KEM source metadata",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/ml_kem.yml"
+      }
+    ],
+    "scheme_id": "ml-kem",
+    "security_claim": "FIPS 203 ML-KEM parameter sets with their stated NIST security categories. Categories are claims under the standard model, not measured bits of security. Shared-secret recovery on one hourly instance is narrower than the full IND-CCA security game.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "fips203-oqs016-v1"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for ML-KEM-768"
+    },
+    "assumption_context": "Module-LWE-based ML-KEM construction and its transform/hash assumptions; not a claim of equivalence between computational and decisional problems.",
+    "correctness": {
+      "argument": "Published key-generation and noise distributions permit a very small nonzero decapsulation-failure probability; the published analytical estimates are not replaced by local sampling.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "Published estimates: ML-KEM-512 2^-138.8, ML-KEM-768 2^-164.8, ML-KEM-1024 2^-174.8 (FIPS 203 Table 1).",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "statistical",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 1088,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 1184,
+      "shared_secret": "Exactly 64 hexadecimal characters (32 complete bytes)",
+      "shared_secret_bytes": 32
+    },
+    "id": "ml-kem-fips203-oqs016-v1-ml-kem-768",
+    "implementation": {
+      "artifact_sha256": "a16965f1a80448e42b58428c079e3fae5a2fca5a0e33e2e9200fd2e33d5129ac",
+      "limitations": "Not an independent FIPS conformance certification or full security audit. Checked 180 pinned NIST ACVP keygen, encapsulation and decapsulation cases across the three sets, plus one upstream deterministic KAT per set and local honest round trips. Separate ACVP key-validation groups were not exercised. No decapsulation service is exposed.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_mlkem.py",
+      "source_sha256": "48b7f2fa901240dc960873eaa1c24beb79c34bc1b5f58818e5dcdfd75e1dc9c6",
+      "upstream": "liboqs 0.16.0, mlkem-native commit 0ba906cb14b1c241476134d7403a811b382ca498 (MIT OR Apache-2.0 OR ISC).",
+      "version": "fips203-oqs016-v1"
+    },
+    "instance_size": 2,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "ML-KEM-768",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 3,
+      "parameter_set": "ML-KEM-768"
+    },
+    "profile_id": "ml-kem-fips203-oqs016-v1-ml-kem-768",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "ML-KEM-768",
+    "profile_order": 2,
+    "references": [
+      {
+        "title": "FIPS 203, 13 August 2024",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf"
+      },
+      {
+        "title": "Pinned liboqs 0.16.0 ML-KEM source metadata",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/ml_kem.yml"
+      }
+    ],
+    "scheme_id": "ml-kem",
+    "security_claim": "FIPS 203 ML-KEM parameter sets with their stated NIST security categories. Categories are claims under the standard model, not measured bits of security. Shared-secret recovery on one hourly instance is narrower than the full IND-CCA security game.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "fips203-oqs016-v1"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for ML-KEM-1024"
+    },
+    "assumption_context": "Module-LWE-based ML-KEM construction and its transform/hash assumptions; not a claim of equivalence between computational and decisional problems.",
+    "correctness": {
+      "argument": "Published key-generation and noise distributions permit a very small nonzero decapsulation-failure probability; the published analytical estimates are not replaced by local sampling.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "Published estimates: ML-KEM-512 2^-138.8, ML-KEM-768 2^-164.8, ML-KEM-1024 2^-174.8 (FIPS 203 Table 1).",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "statistical",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 1568,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 1568,
+      "shared_secret": "Exactly 64 hexadecimal characters (32 complete bytes)",
+      "shared_secret_bytes": 32
+    },
+    "id": "ml-kem-fips203-oqs016-v1-ml-kem-1024",
+    "implementation": {
+      "artifact_sha256": "a16965f1a80448e42b58428c079e3fae5a2fca5a0e33e2e9200fd2e33d5129ac",
+      "limitations": "Not an independent FIPS conformance certification or full security audit. Checked 180 pinned NIST ACVP keygen, encapsulation and decapsulation cases across the three sets, plus one upstream deterministic KAT per set and local honest round trips. Separate ACVP key-validation groups were not exercised. No decapsulation service is exposed.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_mlkem.py",
+      "source_sha256": "48b7f2fa901240dc960873eaa1c24beb79c34bc1b5f58818e5dcdfd75e1dc9c6",
+      "upstream": "liboqs 0.16.0, mlkem-native commit 0ba906cb14b1c241476134d7403a811b382ca498 (MIT OR Apache-2.0 OR ISC).",
+      "version": "fips203-oqs016-v1"
+    },
+    "instance_size": 3,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "ML-KEM-1024",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 5,
+      "parameter_set": "ML-KEM-1024"
+    },
+    "profile_id": "ml-kem-fips203-oqs016-v1-ml-kem-1024",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "ML-KEM-1024",
+    "profile_order": 3,
+    "references": [
+      {
+        "title": "FIPS 203, 13 August 2024",
+        "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf"
+      },
+      {
+        "title": "Pinned liboqs 0.16.0 ML-KEM source metadata",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/ml_kem.yml"
+      }
+    ],
+    "scheme_id": "ml-kem",
+    "security_claim": "FIPS 203 ML-KEM parameter sets with their stated NIST security categories. Categories are claims under the standard model, not measured bits of security. Shared-secret recovery on one hourly instance is narrower than the full IND-CCA security game.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "fips203-oqs016-v1"
+  }
+]

@@ -1,0 +1,197 @@
+{
+  "format": "crucible-kem-package-draft-1",
+  "scheme": {
+    "id": "mlkem-kit",
+    "name": "ML-KEM \u00b7 common runner",
+    "revision": "fips203-expanded-v1",
+    "specification": "specification.txt"
+  },
+  "parameter_domain": {
+    "algorithm": {
+      "type": "string",
+      "values": [
+        "ML-KEM-512",
+        "ML-KEM-768",
+        "ML-KEM-1024"
+      ]
+    },
+    "k": {
+      "type": "integer",
+      "values": [
+        2,
+        3,
+        4
+      ]
+    },
+    "n": {
+      "type": "integer",
+      "values": [
+        256
+      ]
+    },
+    "q": {
+      "type": "integer",
+      "values": [
+        3329
+      ]
+    },
+    "du": {
+      "type": "integer",
+      "values": [
+        10,
+        11
+      ]
+    },
+    "dv": {
+      "type": "integer",
+      "values": [
+        4,
+        5
+      ]
+    },
+    "eta1": {
+      "type": "integer",
+      "values": [
+        2,
+        3
+      ]
+    },
+    "eta2": {
+      "type": "integer",
+      "values": [
+        2
+      ]
+    }
+  },
+  "configurations": [
+    {
+      "id": "ml-kem-512",
+      "label": "ML-KEM-512",
+      "parameters": {
+        "algorithm": "ML-KEM-512",
+        "k": 2,
+        "n": 256,
+        "q": 3329,
+        "du": 10,
+        "dv": 4,
+        "eta1": 3,
+        "eta2": 2
+      }
+    },
+    {
+      "id": "ml-kem-768",
+      "label": "ML-KEM-768",
+      "parameters": {
+        "algorithm": "ML-KEM-768",
+        "k": 3,
+        "n": 256,
+        "q": 3329,
+        "du": 10,
+        "dv": 4,
+        "eta1": 2,
+        "eta2": 2
+      }
+    },
+    {
+      "id": "ml-kem-1024",
+      "label": "ML-KEM-1024",
+      "parameters": {
+        "algorithm": "ML-KEM-1024",
+        "k": 4,
+        "n": 256,
+        "q": 3329,
+        "du": 11,
+        "dv": 5,
+        "eta1": 2,
+        "eta2": 2
+      }
+    }
+  ],
+  "encodings": {
+    "public_key": {
+      "kind": "fixed",
+      "bytes": {
+        "add": [
+          {
+            "mul": [
+              384,
+              {
+                "param": "k"
+              }
+            ]
+          },
+          32
+        ]
+      }
+    },
+    "private_key": {
+      "kind": "fixed",
+      "bytes": {
+        "add": [
+          {
+            "mul": [
+              768,
+              {
+                "param": "k"
+              }
+            ]
+          },
+          96
+        ]
+      }
+    },
+    "ciphertext": {
+      "kind": "fixed",
+      "bytes": {
+        "mul": [
+          32,
+          {
+            "add": [
+              {
+                "mul": [
+                  {
+                    "param": "k"
+                  },
+                  {
+                    "param": "du"
+                  }
+                ]
+              },
+              {
+                "param": "dv"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "shared_secret": {
+      "kind": "fixed",
+      "bytes": 32
+    }
+  },
+  "implementation": {
+    "adapter": "adapter.c",
+    "sources": [],
+    "label": "liboqs 0.16 \u00b7 native C/assembly \u00b7 expanded keys",
+    "private_key_representation": "Expanded private-key storage",
+    "randomness": "liboqs system RNG; fresh independent coins for each operation",
+    "setup": {
+      "kind": "none",
+      "artifacts": [],
+      "description": "No separately delivered public setup artifact; standard fixed constants are part of implementation code."
+    }
+  },
+  "claims": {
+    "security": "FIPS 203 named parameter sets; security categories are not measured bits. Numerical security assessment is outside this report.",
+    "correctness": "FIPS 203 analytical failure estimates remain source claims; local honest agreement is neither a failure bound nor a conformance test.",
+    "assumptions": "Module-LWE, the ML-KEM transform/hash model, specified randomness and correct implementation. See FIPS 203.",
+    "side_channels": "No side-channel assessment supplied for this adapter/build."
+  },
+  "evidence": {
+    "known_answer_tests": [],
+    "analysis": [
+      "specification.txt"
+    ]
+  }
+}

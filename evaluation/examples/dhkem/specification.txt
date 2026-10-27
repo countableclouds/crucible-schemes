@@ -1,0 +1,31 @@
+RFC 9180 DHKEM(X25519, HKDF-SHA256) — KEM identifier 0x0020
+https://www.rfc-editor.org/rfc/rfc9180.html#section-4.1
+https://www.rfc-editor.org/rfc/rfc9180.html#appendix-A.1
+
+The normative algorithms, labeled extract/expand, key derivation and encodings
+are in RFC 9180. This package measures the unauthenticated KEM, not the whole
+HPKE protocol. Public/private/ciphertext/shared-secret encodings are 32 bytes.
+There is no separately distributed setup artifact. Fixed constants and KEM
+suite identifiers are contained in the implementation.
+
+The native adapter uses OpenSSL's default-provider EVP KEM operations. The full
+KEM context and HKDF are included; it does not time bare X25519 multiplication.
+Every operation imports serialized inputs and frees temporary key/context
+objects. Decapsulation regenerates the recipient public key when constructing
+the KEM context; it is not cached outside the measurement. Library/provider
+initialization is in ce_open; RNG/provider caches may persist until ce_close.
+Key generation samples fresh IKM with RAND_priv_bytes_ex; encapsulation uses
+the provider's internal RNG. Timing inputs are honest.
+
+Pinned dependency: OpenSSL 3.6.3, static optimized build.
+https://github.com/openssl/openssl/releases/download/openssl-3.6.3/openssl-3.6.3.tar.gz
+Archive SHA-256:
+243a86649cf6f23eeb6a2ff2456e09e5d77dd9018a54d3d96b0c6bdd6ba6c7f1
+Actual library, headers and compilation inputs are identified by build hashes.
+
+Operations and public RFC test vectors were adapted from the previous local
+dhkem_driver.c; the generic runner owns all measurement code. ce_self_test
+checks the common unauthenticated KEM layer of RFC Appendix A.1.1 and A.1.2
+using fixed IKM, public keys, ciphertexts and expected shared secrets. It also
+checks rejection of all-zero DH public inputs. These are adapter-reported
+checks, not comprehensive vector coverage or independent conformance review.

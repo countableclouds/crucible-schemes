@@ -1,0 +1,191 @@
+CRUCIBLE AUTHOR KIT — DRAFT 1
+26 October 2026
+
+Purpose and boundary
+
+A new scheme supplies its specification, exact parameter sets, encoding rules,
+claims and a small native adapter. Crucible owns timing, sampling, caller-buffer
+checks, statistical summaries and report generation. The same interface has
+been exercised on FIPS 203 ML-KEM and full RFC 9180 DHKEM(X25519, HKDF-SHA256).
+This is a local prototype, not a production submission executor or certification.
+
+Start without cryptographic code
+
+  python3 prototypes/evaluation/kit.py init /tmp/my-new-kem --name 'My new KEM' --id my-new-kem
+  python3 prototypes/evaluation/kit.py validate /tmp/my-new-kem
+  python3 prototypes/evaluation/kit.py report /tmp/my-new-kem --output /tmp/my-new-kem-report
+
+Destinations must be new. The starter has unsupported operation stubs and unknown
+sizes, rather than toy security values or invented measurements. Validation only
+reads declared package files; it never imports code or executes manifest commands.
+report writes observations.json, coverage.json and an interactive HTML fragment.
+The fragment uses the same template and observation validator as the catalogue.
+Use the normal visualization renderer to wrap it for standalone browser viewing.
+
+The package
+
+  scheme.json          versioned manifest; no executable commands
+  specification.txt   algorithm specification or precise normative reference
+  adapter.c            ce_kem.h native interface
+  optional sources     explicitly listed .c and header files
+  optional evidence    deterministic known-answer tests and analysis
+  optional setup       fixed public artifacts with delivery frequency
+
+See examples/mlkem and examples/dhkem for complete manifests. Identities cover
+manifest bytes, specification, adapter, listed source/evidence/setup files,
+parameter values, generated configuration table, actual compiler dependencies,
+runner methods and binary/library hashes. Supplied dependency provenance is
+retained only when its library hash matches a linked archive; it is not a build
+attestation. Do not treat a digest as proof of an honest execution.
+
+The domain describes integer, string or boolean parameters. Configurations are
+exact points, not automatically interpolated security levels. Domain constraints
+and adapter review must prevent false parameter descriptions. A configuration's
+order has no security meaning. Separate implementation/storage choices need
+separate package revisions or profiles rather than silently changing a point.
+
+Encoding rules for public_key, private_key, ciphertext and shared_secret:
+
+  Fixed:    {"kind":"fixed","bytes":{"add":[{"mul":[384,{"param":"k"}]},32]}}
+  Variable: {"kind":"variable","minimum":0,"maximum":null,"capacity_bytes":4096,
+             "rule":"Explain the serialization","distribution":"Explain the input/coin distribution"}
+  Unknown:  {"kind":"unknown","reason":"Explain what is missing"}
+
+Integer formulas support param, add, sub, mul, ceil_div, bit_length, min and max.
+They do not evaluate source code. Intermediate precision, depth and collection
+sizes are bounded. This is not a universal symbolic analyzer: supply an evaluated
+integer constant and supporting derivation when the small expression language is
+insufficient. Formula evaluation is distinct from proving the encoding rule.
+Zero-byte key/ciphertext encodings are representable; a runnable shared secret
+has positive capacity. The local native profile caps each buffer at 64 MiB.
+
+A variable output has its actual byte count recorded on every operation. The
+execution capacity may be below a declared maximum, and is not an upper bound on
+the construction. Capacity failures remain failures, never truncated outputs or
+successful-only statistics. A bound does not imply a known distribution. Paired
+public-key + ciphertext lengths are added per exchange before summarization:
+medians of the separate components generally cannot be added.
+
+Public setup has kind none, fixed-public, generated or unspecified. Fixed artifact
+files are hashed and sized, with built-in, once-per-recipient, per-key or
+per-encapsulation delivery. The report keeps these separate from key+ct bytes.
+Generated setup is representable, but this native workload does not measure it;
+running is refused until a supporting profile exists. No silent zero setup cost.
+
+The native adapter
+
+  ce_open / ce_close       initialize/finalize declared library/global state
+  ce_keygen               write public/private serialized bytes and lengths
+  ce_encapsulate          consume public bytes, produce ciphertext + secret
+  ce_decapsulate          consume private/ciphertext bytes, produce secret
+  ce_self_test            optional adapter-reported check; return unsupported
+                          when absent, not success
+
+ce_buffer carries data, capacity and returned length. Inputs carry actual lengths.
+Statuses distinguish success, rejection, insufficient capacity, unsupported and
+error. The runner marks dependent operations not-run after failure. No prepared
+per-key object may survive calls in this profile; ce_open may retain declared
+fixed setup and library caches. The profile is single-thread native software on
+Darwin/Linux. It does not yet cover generated setup, hardware engines, batching,
+managed runtimes, key reuse/preparation, other platforms or arbitrary huge buffers.
+Authors must supply an appropriate implementation; a Python interpreter around a
+C call is not inside the timed region. Do not falsely declare foreign calls as
+native operation costs when the scheme's actual work occurs outside that call.
+
+Measurements and reproduction
+
+  python3 prototypes/evaluation/kit.py build PACKAGE --output NEW_BUILD \
+    --include HEADERS --library /absolute/path/libimplementation.a
+  python3 prototypes/evaluation/kit.py run PACKAGE --build NEW_BUILD/build.json \
+    --output NEW_RECEIPT.json
+  python3 prototypes/evaluation/kit.py audit NEW_RECEIPT.json
+  python3 prototypes/evaluation/kit.py report PACKAGE --receipt NEW_RECEIPT.json \
+    --output NEW_REPORT
+
+Repeat --include / --library for dependencies. --dependency-evidence accepts a
+JSON provenance record with a library_sha256 matching a linked .a file. The
+existing native_bench.py and dhkem_bench.py builders can prepare the pinned
+dependencies described in README.txt. Build/run execute trusted local native code;
+they are not a sandbox for untrusted uploads. Hosted execution remains separate.
+
+The default plan is five fresh timing workers, each retaining a first exchange,
+25 warmups and 200 measured fresh-key exchanges, plus five fresh memory trials
+per operation and method. The clock is CLOCK_MONOTONIC_RAW with measured resolution
+and clock-pair intervals, without subtracting timer overhead. Operations include
+random sampling, import/validation, KDFs, encoding, internal allocation and
+temporary cleanup. ce_open, runner allocation and post-checks are outside timing.
+Initialization duration is retained separately. This is not first-use end-to-end
+latency, a worst-case bound, or a production service throughput benchmark.
+
+Mean, median, inclusive quartiles, observed extrema and worker medians are
+recomputed from raw events. The report plots the median and middle 50%, not a
+confidence interval. Any failed planned worker/call or encoding check prevents a
+complete timing series from being represented by its successful siblings alone.
+The receipt retains failed workers, partial numeric prefixes and skipped calls.
+Arbitrary stdout is rejected and not archived; fixtures containing fresh keys
+and secrets pass only through anonymous pipes, never receipt files.
+
+Stack is a guarded 1 MiB overwritten-canary watermark, including probe/runtime
+frames; unwritten reservations and canary collisions remain limitations. RSS is
+the fresh worker's uninstrumented lifetime resident-memory peak through the call.
+The matching no-operation worker is reported alongside and is never subtracted.
+Caller I/O capacities, verification buffers and guards are separate recorded
+quantities. Stack, heap, RSS, encoded storage and total working RAM are different.
+The generic runner supplies neither full heap accounting nor total working RAM.
+Earlier library-specific heap receipts remain separate evidence, not merged into
+this profile. Never add component maxima to manufacture a total.
+
+Builds use -O3 and retain commands, compiler and headers. The accepted examples
+ran on an Apple M5/macOS host with OS-managed frequency, no CPU pinning and no
+background-load isolation. Receipt identity restricts automatic comparisons to
+the same run. Different builds/runs need explicit comparison review. Historical
+receipts remain immutable when methods or producer code change; archive the
+corresponding kit sources to audit an older version.
+
+Evidence and the NIST goal
+
+coverage.json maps artifacts and measurements to the original NIST PQC call's
+algorithm-documentation and cost criteria. It reports availability and gaps,
+not approval or a readiness score. Those original criteria are a methodological
+reference, not a claim that this machine meets the historical reference-platform
+requirement or that a new submission process is open.
+
+https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Submission-Requirements/Algo-Specs-(PQC)
+https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Cost-(Evaluation-Criteria)
+
+Required distinctions: declaration versus reviewed specification; formula
+evaluation versus correct encoding; adapter-reported KAT versus independently
+checked conformance; honest agreement versus failure analysis; local sample
+versus independent reproduction; available evidence versus acceptance.
+Security and side-channel claims remain text. This work adds no security model.
+
+The ML-KEM adapter lacks its own deterministic KAT suite; ce_self_test reports
+unsupported. Its linked-library provenance retains upstream KAT evidence, which
+does not certify this adapter. The DHKEM hook checks two public RFC vectors and
+zero DH inputs, and reports success; independent conformance review is pending.
+
+Validation and remaining work
+
+  python3 -m unittest discover -s prototypes/evaluation -p test_kit.py -v
+
+The standalone tests compile a deliberately insecure byte-copy fixture confined
+to tests/. It exercises correlated variable lengths, public setup, capacity
+failure, rejection/error propagation, guard corruption, disagreement, incorrect
+lengths, unexpected stdout, missing/duplicated attempts and altered receipt
+semantics. It is never a scheme proposal or part of the public example catalogue.
+The full prototype suite currently has 47 passing tests.
+
+Accepted generic receipts: evidence/kit-mlkem-apple-m5-v1.json (three parameter
+sets) and evidence/kit-dhkem-apple-m5-v1.json (one). Together: 12,000 measured
+operation calls, 180 memory rows and all initialization/warmup/failure outcomes.
+The receipts pass audit with local binary/header/library verification. The new
+scheme-kit-preview.html is produced from those packages and receipts.
+
+Still outstanding: deployment-specific total RAM and fuller memory coverage;
+reference-platform/other-platform runs; independent reproduction and review;
+broader KAT/malformed-input coverage; source/dependency archival policy; protected
+hosted execution; production integration. Fixed setup and variable lengths have
+been exercised with protocol fixtures, not yet diverse real cryptosystems.
+The north star is not reached. This closes the local author/runner/report loop
+and gives reviewers a concrete contract to criticize, rather than a chart score
+that conceals those gaps.

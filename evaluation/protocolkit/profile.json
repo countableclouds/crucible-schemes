@@ -1,0 +1,10 @@
+{
+  "id": "serialized-process-per-call-v1",
+  "version": "1",
+  "timing": "First complete native call in a newly initialized process. Import, validation, randomness, computation, encoding and temporary cleanup are charged inside the call. Library initialization and teardown are recorded separately. Process launch, driver buffers, IPC and offline agreement checks are excluded.",
+  "memory": "Uninstrumented process high-water RSS, including runtime, library initialization, driver buffers and operation. The before value is also a process high-water mark; subtracting it does not measure live heap. RSS is not algorithm-only RAM, and is not added to storage or component maxima.",
+  "state": "No implicit per-key state can cross calls. Explicit serialized setup/private state can. Initialization receives only parameter configuration, no variable inputs. Fixed public constants and library initialization are permitted.",
+  "sampling": "Complete finite flows, fresh fixtures on every attempt. Timing is grouped by exact flow step, never pooled across different input states. Every scheduled step and failure is retained. Uncontrolled host scheduling/frequency; OS caches may be warm. This is not a steady-state throughput profile.",
+  "trust": "Trusted reviewed local native code only. Receipts check arithmetic, identity and trace consistency, not authenticity of an author-controlled host or semantic correctness of C. Hosted untrusted submissions need an external sandbox and protected checker.",
+  "communication": "Sum serialized objects actually sent at the declared primitive/application boundary; each directed send counts once. Caches are explicit initial-state preconditions. Private IPC used to execute a local call is excluded. Shared secrets are never transmitted by a KEM flow. No secret bytes or secret hashes are retained in receipts."
+}

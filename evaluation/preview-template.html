@@ -1,0 +1,380 @@
+<div class="viz-dotted-background">
+<div id="crucible-evaluation-preview" aria-label="Crucible evaluation navigation prototype">
+  <header class="ce-header">
+    <div><span class="ce-brand">Crucible</span><h2>Scheme evaluation</h2></div>
+    <span class="ce-caption">Design preview · local measurements</span>
+  </header>
+  <div class="ce-context">
+    <label>Scheme<select data-scheme aria-label="Scheme"></select></label>
+    <label>Configuration<select data-configuration aria-label="Selected configuration"></select></label>
+  </div>
+  <div class="ce-release" data-release></div>
+  <div class="ce-grid">
+    <section class="ce-panel" data-panel="security" aria-labelledby="ce-security-heading">
+      <div class="ce-panel-heading"><h3 id="ce-security-heading">Security &amp; correctness</h3></div>
+      <label class="ce-view-label">View<select data-view="security" aria-label="Security view">
+        <option value="classical">Classical attack work</option><option value="quantum">Quantum attack work</option><option value="correctness">Honest failure bound</option>
+      </select></label>
+      <div class="ce-value-row"><strong data-value></strong><span data-unit></span></div>
+      <div class="ce-caption ce-method" data-method></div><div class="ce-chart" data-chart></div>
+      <details><summary>Method and evidence</summary><div class="ce-evidence" data-evidence></div></details>
+    </section>
+    <section class="ce-panel" data-panel="communication" aria-labelledby="ce-communication-heading">
+      <div class="ce-panel-heading"><h3 id="ce-communication-heading">Communication</h3></div>
+      <label class="ce-view-label">View<select data-view="communication" aria-label="Communication view">
+        <option value="public_key_bytes">Public key</option><option value="ciphertext_bytes">Ciphertext</option><option value="fresh_exchange_bytes">One key + one ciphertext</option>
+      </select></label>
+      <div class="ce-value-row"><strong data-value></strong><span data-unit></span></div>
+      <div class="ce-caption" data-wire-parts></div>
+      <div class="ce-caption ce-method" data-method></div><div class="ce-chart" data-chart></div>
+      <details><summary>Method and evidence</summary><div class="ce-evidence" data-evidence></div></details>
+    </section>
+    <section class="ce-panel" data-panel="computation" aria-labelledby="ce-computation-heading">
+      <div class="ce-panel-heading"><h3 id="ce-computation-heading">Computation</h3></div>
+      <label class="ce-view-label">View<select data-view="computation" aria-label="Computation view">
+        <option value="keygen">Key generation</option><option value="encapsulate" selected>Encapsulation</option><option value="decapsulate">Decapsulation · expanded key</option>
+        <option value="seed_expand">Expand private seed</option><option value="decapsulate_from_seed">Decapsulation · stored seed</option>
+      </select></label>
+      <div class="ce-value-row"><strong data-value></strong><span data-unit></span></div>
+      <div class="ce-caption ce-method" data-method></div><div class="ce-chart" data-chart></div>
+      <details><summary>Method and evidence</summary><div class="ce-evidence" data-evidence></div></details>
+    </section>
+    <section class="ce-panel" data-panel="memory" aria-labelledby="ce-memory-heading">
+      <div class="ce-panel-heading"><h3 id="ce-memory-heading">Memory &amp; storage</h3></div>
+      <label class="ce-view-label">View<select data-view="memory" aria-label="Memory and storage view">
+        <option value="stack_watermark">Operation stack</option>
+        <option value="library_heap">Library heap allocations</option>
+        <option value="process_rss">Process footprint</option>
+        <option value="peak_ram">Total working RAM</option>
+        <option value="private_key_bytes">Private-key storage</option>
+        <option value="private_seed_bytes">Private seed storage</option>
+      </select></label>
+      <div class="ce-value-row"><strong data-value></strong><span data-unit></span></div>
+      <div class="ce-caption ce-method" data-method></div><div class="ce-chart" data-chart></div>
+      <details><summary>Method and evidence</summary><div class="ce-evidence" data-evidence></div></details>
+    </section>
+  </div>
+  <details class="ce-assumptions">
+    <summary>Assumptions behind this configuration</summary>
+    <div data-assumptions></div>
+  </details>
+  <details class="ce-assumptions" data-review hidden>
+    <summary>Evaluation evidence coverage</summary>
+    <div data-review-content></div>
+  </details>
+  <div class="ce-footer">Each point identifies a specified configuration. Byte sizes describe the construction; time and RAM require an implementation. Missing values stay empty.</div>
+  <div class="ce-tooltip" role="tooltip" hidden></div>
+  <div class="ce-announcement" data-announcement aria-live="polite"></div>
+</div>
+</div>
+<style>
+#crucible-evaluation-preview {
+  --ce-bg:light-dark(#ffffff,#181b1d); --ce-ink:light-dark(#202824,#e4e9e5);
+  --ce-subtle:light-dark(#59655e,#b0bbb3); --ce-line:light-dark(#dfe5df,#3b4640);
+  --ce-soft:light-dark(#f4f6f3,#222a25); --ce-selected:light-dark(#203d30,#c3dace);
+  --ce-selected-text:light-dark(#ffffff,#19291f); --ce-data:light-dark(#347456,#91c9aa);
+  --ce-band:light-dark(#a8c7b5,#526e5e); --ce-pop:light-dark(#f4f6f3,#29322b);
+  color:var(--ce-ink); background:var(--ce-bg); border:1px solid var(--ce-line);
+  border-radius:10px; padding:22px; font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  position:relative; text-align:left; overflow-wrap:anywhere;
+}
+#crucible-evaluation-preview * { box-sizing:border-box; }
+#crucible-evaluation-preview [hidden] { display:none!important; }
+#crucible-evaluation-preview .ce-header {display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px;padding-right:80px;}
+#crucible-evaluation-preview .ce-brand {font-size:12px;letter-spacing:.08em;color:var(--ce-subtle);}
+#crucible-evaluation-preview h2 {font-size:22px;font-weight:500;line-height:1.25;margin:4px 0 0;}
+#crucible-evaluation-preview h3 {font-size:15px;font-weight:500;line-height:1.3;margin:0;}
+#crucible-evaluation-preview .ce-caption {color:var(--ce-subtle);font-size:12px;line-height:1.5;}
+#crucible-evaluation-preview .ce-context {display:grid;grid-template-columns:1.5fr 1fr;gap:12px;}
+#crucible-evaluation-preview label {display:flex;gap:5px;flex-direction:column;font-size:12px;color:var(--ce-subtle);min-width:0;}
+#crucible-evaluation-preview select {font-family:inherit;font-size:13px;line-height:1.4;color:var(--ce-ink);background:var(--ce-bg);border:1px solid var(--ce-line);border-radius:5px;padding:8px 26px 8px 9px;max-width:100%;width:100%;min-width:0;}
+#crucible-evaluation-preview select:focus-visible,#crucible-evaluation-preview summary:focus-visible {outline:2px solid var(--ce-data);outline-offset:3px;}
+#crucible-evaluation-preview .ce-release {color:var(--ce-subtle);font-size:12px;margin:8px 0 16px;}
+#crucible-evaluation-preview .ce-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;}
+#crucible-evaluation-preview .ce-panel {background:var(--ce-bg);border:1px solid var(--ce-line);border-radius:7px;padding:15px;min-width:0;}
+#crucible-evaluation-preview .ce-panel-heading {margin-bottom:12px;}
+#crucible-evaluation-preview .ce-view-label {flex-direction:row;align-items:center;gap:9px;}
+#crucible-evaluation-preview .ce-view-label select {flex:1;font-size:12px;padding-top:5px;padding-bottom:5px;}
+#crucible-evaluation-preview .ce-value-row {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;min-height:32px;margin-top:14px;}
+#crucible-evaluation-preview .ce-value-row strong {font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2;}
+#crucible-evaluation-preview .ce-value-row span {font-size:12px;color:var(--ce-subtle);}
+#crucible-evaluation-preview .ce-method {min-height:36px;margin-top:5px;}
+#crucible-evaluation-preview .ce-chart {position:relative;width:100%;min-height:182px;margin-top:4px;}
+#crucible-evaluation-preview .ce-chart svg {display:block;overflow:visible;}
+#crucible-evaluation-preview .ce-chart svg text {fill:var(--ce-ink);font-size:11px;font-family:inherit;}
+#crucible-evaluation-preview .ce-chart .domain {display:none;}
+#crucible-evaluation-preview .ce-chart .tick line {stroke:var(--ce-line);}
+#crucible-evaluation-preview details {font-size:12px;margin-top:8px;}
+#crucible-evaluation-preview summary {color:var(--ce-ink);padding:5px 0;}
+#crucible-evaluation-preview .ce-evidence {padding-top:7px;line-height:1.55;}
+#crucible-evaluation-preview .ce-evidence p,#crucible-evaluation-preview .ce-assumptions p {margin:0 0 9px;}
+#crucible-evaluation-preview .ce-evidence dl {margin:8px 0;}
+#crucible-evaluation-preview .ce-evidence dt {font-weight:500;margin-top:7px;}
+#crucible-evaluation-preview .ce-evidence dd {margin:1px 0 0;color:var(--ce-subtle);}
+#crucible-evaluation-preview .ce-evidence code {font:11px/1.5 ui-monospace,SFMono-Regular,monospace;color:var(--ce-subtle);}
+#crucible-evaluation-preview a {color:var(--ce-ink);text-underline-offset:3px;}
+#crucible-evaluation-preview .ce-assumptions {border-top:1px solid var(--ce-line);margin-top:16px;padding-top:10px;}
+#crucible-evaluation-preview .ce-assumptions > div {padding-top:8px;}
+#crucible-evaluation-preview .ce-footer {font-size:11px;color:var(--ce-subtle);margin-top:10px;}
+#crucible-evaluation-preview .ce-tooltip {position:absolute;z-index:5;pointer-events:none;background:var(--ce-pop);color:var(--ce-ink);border:1px solid var(--ce-line);border-radius:5px;padding:7px 9px;font-size:12px;max-width:240px;}
+#crucible-evaluation-preview .ce-announcement {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+@media (max-width:640px) {
+ #crucible-evaluation-preview {padding:14px;}
+ #crucible-evaluation-preview .ce-grid,#crucible-evaluation-preview .ce-context {grid-template-columns:1fr;}
+ #crucible-evaluation-preview .ce-header {padding-right:70px;}
+}
+@media (pointer:coarse) {
+ #crucible-evaluation-preview select,#crucible-evaluation-preview summary {min-height:44px;}
+ #crucible-evaluation-preview select {font-size:16px;}
+}
+</style>
+<script id="crucible-evaluation-data" type="application/json">__EVALUATION_DATA__</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+(() => {
+  const root=document.getElementById('crucible-evaluation-preview');
+  const packed=JSON.parse(document.getElementById('crucible-evaluation-data').textContent);
+  const data=packed.bundle;
+  for(const scheme of data.schemes)for(const record of scheme.observations)for(const field of ['subject','method','evidence','limitations']){
+    record[field]=packed.objects[record[field+'_ref']];delete record[field+'_ref'];
+  }
+  const d3=window.d3;
+  const state={scheme:data.schemes[0].id,stage:data.schemes[0].default_stage,views:{security:'classical',communication:data.schemes[0].default_communication||'public_key_bytes',computation:'encapsulate',memory:data.schemes[0].default_memory||'stack_watermark'}};
+  const categories={security:['classical','quantum','correctness'],communication:['public_key_bytes','ciphertext_bytes','fresh_exchange_bytes'],computation:['keygen','encapsulate','decapsulate','seed_expand','decapsulate_from_seed'],memory:['private_key_bytes','private_seed_bytes','peak_ram','stack_watermark','library_heap','process_rss']};
+  categories.communication=[...new Set([...categories.communication,...data.schemes.flatMap(s=>Object.keys(s.communication_views||{}))])];
+  categories.computation=[...new Set([...categories.computation,...data.schemes.flatMap(s=>s.operations||[])])];
+  const operationLabels={keygen:'Key generation',encapsulate:'Encapsulation',decapsulate:'Decapsulation',seed_expand:'Seed expansion',decapsulate_from_seed:'Decapsulation from seed'};
+  const memoryComponents=['peak_ram','stack_watermark','library_heap','process_rss'];
+  const effectiveMetric=category=>category==='memory'&&memoryComponents.includes(state.views.memory)?state.views.memory+'_'+state.views.computation:state.views[category];
+  const selectedScheme=()=>data.schemes.find(s=>s.id===state.scheme);
+  const selectedConfiguration=()=>selectedScheme().configurations.find(c=>c.stage===state.stage);
+  const recordFor=(scheme,configuration,metric)=>scheme.observations.find(r=>r.subject.configuration===configuration.id&&r.metric===metric);
+  const text=(tag,value)=>{const e=document.createElement(tag);e.textContent=value;return e;};
+  const numeral=v=>typeof v==='string'&&/^\d+$/.test(v)?BigInt(v).toLocaleString('en-US'):Number(v).toLocaleString('en-US',{maximumFractionDigits:3});
+  const isTiming=r=>r.semantics==='sample-median';
+  const factors=new Map();
+  for(const s of data.schemes)for(const metric of categories.computation){
+    const values=s.observations.filter(r=>r.metric===metric&&r.status==='available').map(r=>r.value);
+    factors.set(s.scheme_id+':'+s.release+':'+metric,values.length&&Math.max(...values)<0.001?1e6:1e3);
+  }
+  for(const s of data.schemes)for(const op of categories.computation)for(const prefix of memoryComponents){
+    const metric=prefix+'_'+op,values=s.observations.filter(r=>r.metric===metric&&r.status==='available').map(r=>r.value);
+    const maximum=values.length?Math.max(...values):0;
+    factors.set(s.scheme_id+':'+s.release+':'+metric,maximum>=1048576?1/1048576:maximum>=1024?1/1024:1);
+  }
+  const factor=r=>factors.get(r.subject.scheme+':'+r.subject.release+':'+r.metric)??1;
+  const displayNumber=r=>r.value*factor(r);
+  const unit=r=>isTiming(r)?(factor(r)===1e6?'µs':'ms'):factor(r)===1/1048576?'MiB':factor(r)===1/1024?'KiB':r.metric==='correctness'?'−log₂ upper bound':r.unit;
+  const missing={unestimated:'No estimate loaded','not-measured':'Not measured','not-defined':'Not defined',qualitative:'Quantum attack known','perfect-claim':'Perfect agreement claimed','exact-outside-chart-range':'Exact value exceeds chart range'};
+  const verificationLabels={'formula-recomputed':'Formula recomputed','raw-samples-recomputed':'Stored samples recomputed','source-transcribed':'Source transcribed · not recomputed','not-run':'No numeric evidence'};
+  function restore(saved) {
+    if(!saved||typeof saved!=='object'||saved.version!==3)return;
+    if(data.schemes.some(s=>s.id===saved.scheme))state.scheme=saved.scheme;
+    const s=selectedScheme();
+    const c=s.configurations.find(c=>c.id===saved.configuration);
+    state.stage=c?c.stage:s.default_stage;
+    if(saved.views)for(const key of Object.keys(categories))if(categories[key].includes(saved.views[key]))state.views[key]=saved.views[key];
+  }
+  function persist(){
+    if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{version:3,scheme:state.scheme,configuration:selectedConfiguration().id,views:{...state.views}},privateContent:null}).catch(()=>{});
+  }
+  function addPair(dl,key,value){dl.append(text('dt',key),text('dd',value));}
+  function renderEvidence(panel,record,scheme) {
+    const box=panel.querySelector('[data-evidence]');box.replaceChildren();
+    box.append(text('p',record.method.scope));
+    const dl=document.createElement('dl');
+    addPair(dl,'Evidence',verificationLabels[record.evidence.verification]);
+    addPair(dl,'Method',record.method.id+' · revision '+record.method.version);
+    if(record.spread)addPair(dl,'Spread',`${record.spread.n} samples · middle 50% ${numeral(record.spread.low*factor(record))}–${numeral(record.spread.high*factor(record))} ${unit(record)}; not a confidence interval`);
+    if(record.statistics){
+      const s=record.statistics;
+      addPair(dl,'Distribution',`Mean ${numeral(s.mean_seconds*factor(record))} ${unit(record)} · observed ${numeral(s.min_seconds*factor(record))}–${numeral(s.max_seconds*factor(record))} ${unit(record)}`);
+      addPair(dl,'Repeats',`${s.runs} fresh workers · ${s.warmups_per_run} warmups each · worker medians ${s.run_medians_seconds.map(v=>numeral(v*factor(record))).join(', ')} ${unit(record)}`);
+    }
+    if(record.sample_range)addPair(dl,'Observed range',`${record.sample_range.n} trials · ${numeral(record.sample_range.low)}–${numeral(record.sample_range.high)} bytes · plotted value is the observed maximum`);
+    if(record.protocol_statistics){const s=record.protocol_statistics;addPair(dl,'Sampling',`${s.n} fresh processes · no in-process warmups`);addPair(dl,'Operation distribution',`Mean ${numeral(s.mean_ns/1000)} µs · observed ${numeral(s.min_ns/1000)}–${numeral(s.max_ns/1000)} µs`);addPair(dl,'Initialization',`${numeral(s.init_median_ns/1000)} µs median · recorded separately from the operation`);}
+    if(record.flow_cost){
+      const f=record.flow_cost;addPair(dl,'Scenario',record.flow_label+' · '+f.exchanges+' exchange'+(f.exchanges===1?'':'s'));
+      addPair(dl,'Declared total',f.exact!==null?numeral(f.exact)+' B':`Minimum ${f.minimum===null?'unknown':numeral(f.minimum)+' B'} · maximum ${f.maximum===null?f.maximum_kind:numeral(f.maximum)+' B'}`);
+      if(f.exact_per_exchange&&f.exchanges>1)addPair(dl,'Exact amortization',numeral(f.exact_per_exchange.numerator)+' / '+f.exact_per_exchange.denominator+' B per exchange');
+      addPair(dl,'Transfers',f.transfers.map(t=>`${t.from} → ${t.to}: ${t.category}, ${t.exact===null?'variable':numeral(t.exact)+' B'} (${t.channel})`).join('; ')||'No transfers in this declared scenario');
+      if(record.flow_observed){const o=record.flow_observed;addPair(dl,'Observed totals',`${o.n} complete traces · mean ${numeral(o.mean)} B · median ${numeral(o.median)} B · observed maximum ${numeral(o.max)} B`);}
+    }
+    if(record.exact_decimal)addPair(dl,'Exact byte count',numeral(record.exact_decimal)+' B · omitted from the numerical chart to avoid rounding');
+    if(record.buffers)addPair(dl,'Runner allocations',`${numeral(record.buffers.driver_io_capacity_bytes)} B I/O capacity · ${numeral(record.buffers.verification_capacity_bytes)} B verification capacity · ${numeral(record.buffers.guard_bytes)} B guards; not a total-RAM estimate`);
+    const benchmark=scheme.benchmarks?.[record.method.id]||scheme.benchmark;
+    if(record.method.kind==='measurement'&&benchmark){
+      addPair(dl,'Implementation',benchmark.implementation.label);
+      addPair(dl,'Environment',benchmark.environment.cpu+' · '+benchmark.environment.runtime);
+      addPair(dl,'Operating system',benchmark.environment.os);
+      addPair(dl,'Compiler',benchmark.environment.compiler||'Not recorded');
+      addPair(dl,'Measurement conditions',benchmark.environment.cpu_affinity+' · '+benchmark.environment.threads+' thread · '+benchmark.measured_at);
+      if(record.subject.implementation_sha256)addPair(dl,'Measured binary',record.subject.implementation_sha256);
+      else if(benchmark.native_builds?.length)addPair(dl,'Native build',benchmark.native_builds.find(b=>b.profile_id===record.subject.configuration).binary_sha256);
+    }
+    if(record.method.workload_id)addPair(dl,'Workload',record.method.workload_id);
+    addPair(dl,'Configuration',record.subject.configuration);
+    addPair(dl,'Exact public inputs',scheme.configurations.find(c=>c.id===record.subject.configuration).parameters_json);
+    const expandedParameters=scheme.configurations.find(c=>c.id===record.subject.configuration).spec_parameters_json;
+    if(expandedParameters)addPair(dl,'FIPS 203 parameters',expandedParameters);
+    addPair(dl,'Observation',record.id.slice(0,16));
+    box.append(dl);
+    for(const limitation of record.limitations)box.append(text('p',limitation));
+    if(record.method.assumption_ids.length)box.append(text('p','Assumptions: '+record.method.assumption_ids.join(', ')));
+    for(const source of record.evidence.sources){
+      const p=document.createElement('p'),a=text('a',source.title);a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';p.append(a);box.append(p);
+    }
+    for(const artifact of record.evidence.artifacts){const p=document.createElement('p');p.append(text('code',artifact.path+' · SHA-256 '+artifact.sha256.slice(0,16)));box.append(p);}
+  }
+  const tooltip=root.querySelector('.ce-tooltip');
+  function showTooltip(event,configuration,record){
+    tooltip.textContent=configuration.label+' · '+(record.exact_decimal?numeral(record.exact_decimal)+' bytes':record.status==='available'?numeral(displayNumber(record))+' '+unit(record):missing[record.status]);
+    tooltip.hidden=false;
+    const bounds=root.getBoundingClientRect();
+    const desired=event.clientX-bounds.left+12;
+    tooltip.style.left=Math.max(8,Math.min(desired,bounds.width-tooltip.offsetWidth-8))+'px';
+    tooltip.style.top=Math.max(8,event.clientY-bounds.top-tooltip.offsetHeight-10)+'px';
+  }
+  function draw(panel,metric,scheme){
+    const area=panel.querySelector('[data-chart]');
+    const width=Math.floor(area.getBoundingClientRect().width),height=182;
+    if(width<100)return;
+    area.replaceChildren();
+    if(!d3){area.append(text('p','Chart library unavailable. The selected value and evidence remain available.'));return;}
+    const all=scheme.configurations.map(c=>({c,r:recordFor(scheme,c,metric)}));
+    const valid=all.filter(d=>d.r.status==='available');
+    const margin={left:64,right:12,top:24,bottom:35};
+    const named=scheme.axis_kind==='named-parameters';
+    const x=d3.scalePoint().domain(scheme.configurations.map(c=>c.stage)).range([margin.left+8,width-margin.right-8]).padding(named?0.35:0);
+    const nearest=px=>all.reduce((best,d)=>Math.abs(x(d.c.stage)-px)<Math.abs(x(best.c.stage)-px)?d:best,all[0]);
+    const observed=valid.flatMap(d=>d.r.spread?[d.r.spread.low*factor(d.r),d.r.spread.high*factor(d.r)]:d.r.sample_range?[d.r.sample_range.low*factor(d.r),d.r.sample_range.high*factor(d.r)]:[displayNumber(d.r)]);
+    const high=d3.extent(observed)[1]??1;
+    const y=d3.scaleLinear().domain([0,high>0?high*1.12:1]).nice(3).range([height-margin.bottom,margin.top]);
+    const svg=d3.select(area).append('svg').attr('viewBox',`0 0 ${width} ${height}`).attr('width',width).attr('height',height).attr('role','img').attr('aria-label',metric+' by '+(named?'named parameter set':'research stage')+'; '+valid.length+' numeric values.');
+    svg.append('title').text(metric+' by configuration');
+    svg.append('desc').text('Each point identifies an exact configuration. Missing values are not interpolated. Select a configuration using the selector above.');
+    svg.append('rect').attr('data-chart-frame','').attr('x',margin.left).attr('y',margin.top).attr('width',width-margin.left-margin.right).attr('height',height-margin.top-margin.bottom).attr('fill','none').attr('stroke','var(--ce-line)');
+    if(valid.length){
+      const axis=svg.append('g').attr('transform',`translate(${margin.left},0)`).call(d3.axisLeft(y).ticks(3).tickSize(0).tickPadding(7).tickFormat(v=>v>=1000?d3.format('~s')(v):d3.format('~g')(v)));
+      axis.select('.domain').remove();
+      for(const tick of y.ticks(3))svg.append('line').attr('x1',margin.left).attr('x2',width-margin.right).attr('y1',y(tick)).attr('y2',y(tick)).attr('stroke','var(--ce-line)').attr('stroke-width',0.6);
+    }
+    const count=scheme.configurations.length;
+    const sparse=[1,Math.round(1+(count-1)/3),Math.round(1+2*(count-1)/3),count].filter((v,i,a)=>a.indexOf(v)===i);
+    const ticks=named&&count<=4?scheme.configurations.map(c=>c.stage):sparse;
+    const xAxis=svg.append('g').attr('transform',`translate(0,${height-margin.bottom})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(v=>named?scheme.configurations.find(c=>c.stage===v).tick_label:String(v)).tickSize(3));
+    // Measure real label geometry after drawing; retain useful non-overlapping
+    // ticks without shrinking text. Every point remains selectable and named.
+    const bounds=svg.node().getBoundingClientRect(),kept=[];
+    const labels=xAxis.selectAll('.tick text').nodes();
+    for(const node of labels){
+      let b=node.getBoundingClientRect();
+      if(b.left<bounds.left+margin.left)d3.select(node).attr('text-anchor','start');
+      b=node.getBoundingClientRect();
+      if(b.right>bounds.right-margin.right)d3.select(node).attr('text-anchor','end');
+    }
+    labels.sort((a,b)=>(Number(b.__data__===state.stage)-Number(a.__data__===state.stage))||a.__data__-b.__data__);
+    for(const node of labels){
+      const b=node.getBoundingClientRect();
+      if(b.left<bounds.left||b.right>bounds.right||kept.some(k=>b.left<k.right+4&&b.right>k.left-4))d3.select(node).attr('display','none');
+      else kept.push(b);
+    }
+    const axisLabel=metric==='correctness'?'−log₂(failure upper bound)':valid.length?unit(valid[0].r):metric.startsWith('peak_ram')||metric.endsWith('_bytes')?'Bytes':categories.computation.includes(metric)?'Time':'No numerical model';
+    svg.append('text').attr('class','axis-title').attr('data-axis','y').attr('x',margin.left).attr('y',12).text(axisLabel);
+    svg.append('text').attr('class','axis-title').attr('data-axis','x').attr('x',(margin.left+width-margin.right)/2).attr('y',height-3).attr('text-anchor','middle').text(named?'Named parameter set':'Research stage');
+    svg.append('line').attr('x1',x(state.stage)).attr('x2',x(state.stage)).attr('y1',margin.top).attr('y2',height-margin.bottom).attr('stroke','var(--ce-subtle)').attr('stroke-width',1).attr('stroke-dasharray','3 4');
+    if(valid.length){
+      if(metric!=='correctness'&&!named){
+        const line=d3.line().defined(d=>d.r.status==='available').x(d=>x(d.c.stage)).y(d=>y(displayNumber(d.r)));
+        svg.append('path').datum(all).attr('d',line).attr('fill','none').attr('stroke','var(--ce-data)').attr('stroke-width',1.5);
+      }
+      for(const d of valid){
+        if(d.r.spread){
+          svg.append('line').attr('x1',x(d.c.stage)).attr('x2',x(d.c.stage)).attr('y1',y(d.r.spread.low*factor(d.r))).attr('y2',y(d.r.spread.high*factor(d.r))).attr('stroke','var(--ce-band)').attr('stroke-width',3);
+        }
+        if(d.r.sample_range)svg.append('line').attr('x1',x(d.c.stage)).attr('x2',x(d.c.stage)).attr('y1',y(d.r.sample_range.low*factor(d.r))).attr('y2',y(d.r.sample_range.high*factor(d.r))).attr('stroke','var(--ce-band)').attr('stroke-width',3);
+        svg.append('circle').attr('cx',x(d.c.stage)).attr('cy',y(displayNumber(d.r))).attr('r',d.c.stage===state.stage?4.5:count>20?2:3).attr('fill','var(--ce-data)');
+      }
+    } else {
+      const lines=metric==='quantum'&&scheme.id==='ec'?['Quantum attack known','No resource estimate loaded']:metric.startsWith('peak_ram')?['No working RAM samples','Key storage is separate']:metric.endsWith('_bytes')?['No encoding measurement loaded']:metric==='correctness'&&all.every(d=>d.r.status==='perfect-claim')?['Perfect agreement claimed','No finite exponent to plot']:categories.computation.includes(metric)?['No native timing loaded']:['No numerical estimate loaded','Claims in details'];
+      lines.forEach((line,i)=>svg.append('text').attr('x',(margin.left+width-margin.right)/2).attr('y',76+i*19).attr('text-anchor','middle').text(line));
+    }
+    if(metric==='correctness'&&valid.length&&all.some(d=>d.r.status==='perfect-claim'))svg.append('text').attr('x',margin.left+7).attr('y',43).text('Stages 1–2: perfect claims');
+    svg.append('rect').attr('data-chart-hit','').attr('x',margin.left).attr('y',margin.top).attr('width',width-margin.left-margin.right).attr('height',height-margin.top-margin.bottom).attr('fill','transparent')
+      .on('pointermove',event=>{const [px]=d3.pointer(event);const d=nearest(px);showTooltip(event,d.c,d.r);})
+      .on('pointerleave',()=>{tooltip.hidden=true;})
+      .on('click',event=>{const [px]=d3.pointer(event);state.stage=nearest(px).c.stage;tooltip.hidden=true;render();persist();});
+  }
+  function render(){
+    const scheme=selectedScheme(),configuration=selectedConfiguration();
+    const operations=scheme.operations||(scheme.id==='mlkem'?categories.computation:['keygen','encapsulate','decapsulate']);
+    const operationPicker=root.querySelector('[data-view="computation"]');operationPicker.replaceChildren();const opGroups=new Map();
+    for(const op of operations){const option=text('option',scheme.operation_labels?.[op]||operationLabels[op]||op);option.value=op;const name=scheme.operation_groups?.[op];if(name){if(!opGroups.has(name)){const group=document.createElement('optgroup');group.label=name;opGroups.set(name,group);operationPicker.append(group);}opGroups.get(name).append(option);}else operationPicker.append(option);}
+    if(!operations.includes(state.views.computation))state.views.computation=operations.includes('encapsulate')?'encapsulate':operations[0];
+    const communicationViews=scheme.communication_views||{public_key_bytes:'Public key',ciphertext_bytes:'Ciphertext',fresh_exchange_bytes:'One key + one ciphertext'};
+    const communicationPicker=root.querySelector('[data-view="communication"]');communicationPicker.replaceChildren();
+    for(const id of scheme.communication_order||Object.keys(communicationViews)){const option=text('option',communicationViews[id]);option.value=id;communicationPicker.append(option);}
+    if(!Object.hasOwn(communicationViews,state.views.communication))state.views.communication=scheme.default_communication||'public_key_bytes';
+    const memoryViews=scheme.memory_views||{stack_watermark:'Operation stack',library_heap:'Library heap allocations',process_rss:'Process footprint',peak_ram:'Total working RAM',private_key_bytes:scheme.storage_label,private_seed_bytes:'Private seed storage'};
+    const memoryPicker=root.querySelector('[data-view="memory"]');memoryPicker.replaceChildren();
+    for(const [id,label] of Object.entries(memoryViews)){const option=text('option',label);option.value=id;memoryPicker.append(option);}
+    if(!Object.hasOwn(memoryViews,state.views.memory))state.views.memory=scheme.default_memory||'private_key_bytes';
+    const picker=root.querySelector('[data-scheme]');picker.value=state.scheme;picker.parentElement.hidden=data.schemes.length===1;
+    const configurationPicker=root.querySelector('[data-configuration]');configurationPicker.replaceChildren();
+    for(const c of scheme.configurations){const option=text('option',c.label+(scheme.axis_kind!=='named-parameters'?' · '+c.stage+'/'+scheme.configurations.length:''));option.value=String(c.stage);configurationPicker.append(option);}
+    configurationPicker.value=String(state.stage);
+    configurationPicker.parentElement.hidden=scheme.configurations.length===1;
+    root.querySelector('[data-release]').textContent=(scheme.declaration_label||(scheme.group==='published'?'Published specification':'Experimental research construction'))+' · '+scheme.implementation_label;
+    root.querySelector('option[value="private_key_bytes"]').textContent=scheme.storage_label;
+    const byteText=metric=>{const r=recordFor(scheme,configuration,metric);return r.status==='available'?numeral(r.value)+' B'+(r.semantics==='sample-median-bytes'?' median':''):'unknown';};
+    const setup=(scheme.setup_artifacts||[]).map(a=>`${numeral(a.bytes)} B ${a.delivery}`).join('; ');
+    root.querySelector('[data-wire-parts]').textContent=scheme.wire_description||(`Key ${byteText('public_key_bytes')} · ciphertext ${byteText('ciphertext_bytes')} · both once ${byteText('fresh_exchange_bytes')}`+(setup?' · separate setup: '+setup:''));
+    for(const panel of root.querySelectorAll('[data-panel]')){
+      const category=panel.dataset.panel,metric=effectiveMetric(category),record=recordFor(scheme,configuration,metric);
+      panel.querySelector('[data-view]').value=state.views[category];
+      panel.querySelector('[data-value]').textContent=record.exact_decimal?numeral(record.exact_decimal):record.status==='available'?numeral(displayNumber(record)):missing[record.status];
+      panel.querySelector('[data-unit]').textContent=record.exact_decimal?'bytes':record.status==='available'?unit(record):'';
+      let label=record.method.kind==='measurement'?((scheme.benchmark?.implementation.language==='python'||scheme.implementation_label?.includes('Python'))?'Python reference pilot':'Native local pilot')+' · middle 50% shown':record.method.kind==='specification'?(record.evidence.verification==='formula-recomputed'?'Encoding formula checked':'Published encoding · source transcribed'):record.method.kind==='model'?'Limited attack model · calculation checked':record.method.kind==='published-reference'?'Published reference · assumptions apply':record.method.kind==='claim'?'Scoped correctness claim · premises apply':'Missing evidence is explicit';
+      if(metric.startsWith('peak_ram'))label=operationLabels[state.views.computation]+' · total coverage pending';
+      if(metric.startsWith('stack_watermark'))label=operationLabels[state.views.computation]+' · stack component only · observed maximum';
+      if(metric.startsWith('library_heap'))label=operationLabels[state.views.computation]+' · library allocations only · observed maximum';
+      if(metric.startsWith('process_rss'))label=operationLabels[state.views.computation]+' · process peak including initialization';
+      if(metric==='private_key_bytes'&&record.status==='available')label=scheme.storage_label+' · excludes working RAM';
+      if(metric==='private_seed_bytes'&&record.status==='available')label=recordFor(scheme,configuration,'seed_expand').status==='available'?'Expansion is measured in the computation panel':'Requires key expansion · expansion cost not measured';
+      if(metric==='fresh_exchange_bytes')label='Public key sent once + one ciphertext · no protocol overhead';
+      if(scheme.group==='published'&&category==='security')label='Published claims retained · numerical assessment not loaded';
+      if(record.status==='perfect-claim')label='No finite failure exponent · claim details below';
+      if(record.display_label)label=record.display_label;
+      panel.querySelector('[data-method]').textContent=label;
+      renderEvidence(panel,record,scheme);draw(panel,metric,scheme);
+    }
+    const assumptions=root.querySelector('[data-assumptions]');assumptions.replaceChildren();
+    assumptions.append(text('p',configuration.security_claim));
+    assumptions.append(text('p',configuration.assumption_context));
+    assumptions.append(text('p','Honest correctness: '+(configuration.correctness.assumptions||configuration.correctness.argument)));
+    assumptions.append(text('p','Claim reference: '+configuration.assumption_id));
+    if(scheme.setup_description)assumptions.append(text('p','Public setup: '+scheme.setup_description));
+    root.querySelector('[data-review]').hidden=!scheme.review;
+    const review=root.querySelector('[data-review-content]');review.replaceChildren();
+    for(const row of scheme.review||[]){
+      const p=text('p',row.requirement+' · '+row.status+'. '+row.detail);
+      if(row.url){const a=text('a',' '+row.basis);a.href=row.url;a.target='_blank';a.rel='noopener noreferrer';p.append(a);}
+      review.append(p);
+    }
+    root.querySelector('[data-announcement]').textContent=scheme.name+', '+configuration.label+'. All four panels updated.';
+  }
+  for(const [group,label] of [['published','Published references'],['research','Experimental research routes']]){
+    const optgroup=document.createElement('optgroup');optgroup.label=label;
+    for(const scheme of data.schemes.filter(s=>s.group===group)){const option=text('option',scheme.name);option.value=scheme.id;optgroup.append(option);}
+    root.querySelector('[data-scheme]').append(optgroup);
+  }
+  restore(window.openai?.widgetState?.modelContent);
+  root.querySelector('[data-scheme]').addEventListener('change',event=>{state.scheme=event.target.value;state.stage=selectedScheme().default_stage;render();persist();});
+  root.querySelector('[data-configuration]').addEventListener('change',event=>{state.stage=Number(event.target.value);render();persist();});
+  for(const picker of root.querySelectorAll('[data-view]'))picker.addEventListener('change',event=>{state.views[event.target.dataset.view]=event.target.value;render();persist();});
+  render();
+  let width=root.getBoundingClientRect().width;
+  new ResizeObserver(()=>{const next=root.getBoundingClientRect().width;if(Math.abs(next-width)>1){width=next;render();}}).observe(root);
+  window.addEventListener('openai:set_globals',event=>{const saved=event.detail?.globals?.widgetState?.modelContent;if(saved){restore(saved);render();}});
+})();
+</script>

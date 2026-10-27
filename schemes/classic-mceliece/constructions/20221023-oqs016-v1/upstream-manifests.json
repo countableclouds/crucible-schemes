@@ -1,0 +1,407 @@
+[
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for Classic-McEliece-348864"
+    },
+    "assumption_context": "Hidden binary Goppa-code structure and fixed-weight syndrome decoding; security needs more than a generic random-code decoding claim.",
+    "correctness": {
+      "argument": "The Goppa-code decoder corrects the prescribed fixed-weight honest error vector, and both parties apply the same specified hash transform.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "perfect",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 96,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 261120,
+      "shared_secret": "Exactly 64 hexadecimal characters (32 complete bytes)",
+      "shared_secret_bytes": 32
+    },
+    "id": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-348864",
+    "implementation": {
+      "artifact_sha256": "af0e99d3482b89a8e81585378c0ef0e91c9b6d925565099d1baf309c2213f557",
+      "limitations": "The enclosing liboqs release is maintained, but its PQClean McEliece upstream is explicitly marked inactive. liboqs documents compiler/platform constant-time caveats for 460896/6960119. This local challenge implementation is not a side-channel or deployment endorsement. Large public keys and variable key-generation work require bounded isolated workers. Current official libmceliece is a possible separately reviewed replacement, not silently equivalent source.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_mceliece.py",
+      "source_sha256": "e5a6571d540828734f54f78efb196f54e3424a228418eefa968a43c4968e31a8",
+      "upstream": "liboqs 0.16.0 wrapper with vendored PQClean commit 1eacfdafc15ddc5d5759d0b85b4cef26627df181 and patches, derived from official SUPERCOP 20221025; public-domain source.",
+      "version": "20221023-oqs016-v1"
+    },
+    "instance_size": 1,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "Classic-McEliece-348864",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 1,
+      "parameter_set": "Classic-McEliece-348864"
+    },
+    "profile_id": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-348864",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "Classic-McEliece-348864",
+    "profile_order": 1,
+    "references": [
+      {
+        "title": "Classic McEliece specification23 October 2022",
+        "url": "https://classic.mceliece.org/mceliece-spec-20221023.pdf"
+      },
+      {
+        "title": "Pinned liboqs McEliece implementation and advisories",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/classic_mceliece.yml"
+      },
+      {
+        "title": "Classic McEliece security updates",
+        "url": "https://classic.mceliece.org/"
+      }
+    ],
+    "scheme_id": "classic-mceliece",
+    "security_claim": "Classic McEliece 2022-10-23 non-pc, non-f parameter sets. Kept as a structural-cryptanalysis research target, not a deployment recommendation or a claim that current structural attacks are irrelevant. The five names are discrete parameter sets, not five security levels.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "20221023-oqs016-v1"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for Classic-McEliece-460896"
+    },
+    "assumption_context": "Hidden binary Goppa-code structure and fixed-weight syndrome decoding; security needs more than a generic random-code decoding claim.",
+    "correctness": {
+      "argument": "The Goppa-code decoder corrects the prescribed fixed-weight honest error vector, and both parties apply the same specified hash transform.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "perfect",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 156,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 524160,
+      "shared_secret": "Exactly 64 hexadecimal characters (32 complete bytes)",
+      "shared_secret_bytes": 32
+    },
+    "id": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-460896",
+    "implementation": {
+      "artifact_sha256": "af0e99d3482b89a8e81585378c0ef0e91c9b6d925565099d1baf309c2213f557",
+      "limitations": "The enclosing liboqs release is maintained, but its PQClean McEliece upstream is explicitly marked inactive. liboqs documents compiler/platform constant-time caveats for 460896/6960119. This local challenge implementation is not a side-channel or deployment endorsement. Large public keys and variable key-generation work require bounded isolated workers. Current official libmceliece is a possible separately reviewed replacement, not silently equivalent source.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_mceliece.py",
+      "source_sha256": "e5a6571d540828734f54f78efb196f54e3424a228418eefa968a43c4968e31a8",
+      "upstream": "liboqs 0.16.0 wrapper with vendored PQClean commit 1eacfdafc15ddc5d5759d0b85b4cef26627df181 and patches, derived from official SUPERCOP 20221025; public-domain source.",
+      "version": "20221023-oqs016-v1"
+    },
+    "instance_size": 2,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "Classic-McEliece-460896",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 3,
+      "parameter_set": "Classic-McEliece-460896"
+    },
+    "profile_id": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-460896",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "Classic-McEliece-460896",
+    "profile_order": 2,
+    "references": [
+      {
+        "title": "Classic McEliece specification23 October 2022",
+        "url": "https://classic.mceliece.org/mceliece-spec-20221023.pdf"
+      },
+      {
+        "title": "Pinned liboqs McEliece implementation and advisories",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/classic_mceliece.yml"
+      },
+      {
+        "title": "Classic McEliece security updates",
+        "url": "https://classic.mceliece.org/"
+      }
+    ],
+    "scheme_id": "classic-mceliece",
+    "security_claim": "Classic McEliece 2022-10-23 non-pc, non-f parameter sets. Kept as a structural-cryptanalysis research target, not a deployment recommendation or a claim that current structural attacks are irrelevant. The five names are discrete parameter sets, not five security levels.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "20221023-oqs016-v1"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for Classic-McEliece-6688128"
+    },
+    "assumption_context": "Hidden binary Goppa-code structure and fixed-weight syndrome decoding; security needs more than a generic random-code decoding claim.",
+    "correctness": {
+      "argument": "The Goppa-code decoder corrects the prescribed fixed-weight honest error vector, and both parties apply the same specified hash transform.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "perfect",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 208,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 1044992,
+      "shared_secret": "Exactly 64 hexadecimal characters (32 complete bytes)",
+      "shared_secret_bytes": 32
+    },
+    "id": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-6688128",
+    "implementation": {
+      "artifact_sha256": "af0e99d3482b89a8e81585378c0ef0e91c9b6d925565099d1baf309c2213f557",
+      "limitations": "The enclosing liboqs release is maintained, but its PQClean McEliece upstream is explicitly marked inactive. liboqs documents compiler/platform constant-time caveats for 460896/6960119. This local challenge implementation is not a side-channel or deployment endorsement. Large public keys and variable key-generation work require bounded isolated workers. Current official libmceliece is a possible separately reviewed replacement, not silently equivalent source.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_mceliece.py",
+      "source_sha256": "e5a6571d540828734f54f78efb196f54e3424a228418eefa968a43c4968e31a8",
+      "upstream": "liboqs 0.16.0 wrapper with vendored PQClean commit 1eacfdafc15ddc5d5759d0b85b4cef26627df181 and patches, derived from official SUPERCOP 20221025; public-domain source.",
+      "version": "20221023-oqs016-v1"
+    },
+    "instance_size": 3,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "Classic-McEliece-6688128",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 5,
+      "parameter_set": "Classic-McEliece-6688128"
+    },
+    "profile_id": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-6688128",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "Classic-McEliece-6688128",
+    "profile_order": 3,
+    "references": [
+      {
+        "title": "Classic McEliece specification23 October 2022",
+        "url": "https://classic.mceliece.org/mceliece-spec-20221023.pdf"
+      },
+      {
+        "title": "Pinned liboqs McEliece implementation and advisories",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/classic_mceliece.yml"
+      },
+      {
+        "title": "Classic McEliece security updates",
+        "url": "https://classic.mceliece.org/"
+      }
+    ],
+    "scheme_id": "classic-mceliece",
+    "security_claim": "Classic McEliece 2022-10-23 non-pc, non-f parameter sets. Kept as a structural-cryptanalysis research target, not a deployment recommendation or a claim that current structural attacks are irrelevant. The five names are discrete parameter sets, not five security levels.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "20221023-oqs016-v1"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for Classic-McEliece-6960119"
+    },
+    "assumption_context": "Hidden binary Goppa-code structure and fixed-weight syndrome decoding; security needs more than a generic random-code decoding claim.",
+    "correctness": {
+      "argument": "The Goppa-code decoder corrects the prescribed fixed-weight honest error vector, and both parties apply the same specified hash transform.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "perfect",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 194,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 1047319,
+      "shared_secret": "Exactly 64 hexadecimal characters (32 complete bytes)",
+      "shared_secret_bytes": 32
+    },
+    "id": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-6960119",
+    "implementation": {
+      "artifact_sha256": "af0e99d3482b89a8e81585378c0ef0e91c9b6d925565099d1baf309c2213f557",
+      "limitations": "The enclosing liboqs release is maintained, but its PQClean McEliece upstream is explicitly marked inactive. liboqs documents compiler/platform constant-time caveats for 460896/6960119. This local challenge implementation is not a side-channel or deployment endorsement. Large public keys and variable key-generation work require bounded isolated workers. Current official libmceliece is a possible separately reviewed replacement, not silently equivalent source.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_mceliece.py",
+      "source_sha256": "e5a6571d540828734f54f78efb196f54e3424a228418eefa968a43c4968e31a8",
+      "upstream": "liboqs 0.16.0 wrapper with vendored PQClean commit 1eacfdafc15ddc5d5759d0b85b4cef26627df181 and patches, derived from official SUPERCOP 20221025; public-domain source.",
+      "version": "20221023-oqs016-v1"
+    },
+    "instance_size": 4,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "Classic-McEliece-6960119",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 5,
+      "parameter_set": "Classic-McEliece-6960119"
+    },
+    "profile_id": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-6960119",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "Classic-McEliece-6960119",
+    "profile_order": 4,
+    "references": [
+      {
+        "title": "Classic McEliece specification23 October 2022",
+        "url": "https://classic.mceliece.org/mceliece-spec-20221023.pdf"
+      },
+      {
+        "title": "Pinned liboqs McEliece implementation and advisories",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/classic_mceliece.yml"
+      },
+      {
+        "title": "Classic McEliece security updates",
+        "url": "https://classic.mceliece.org/"
+      }
+    ],
+    "scheme_id": "classic-mceliece",
+    "security_claim": "Classic McEliece 2022-10-23 non-pc, non-f parameter sets. Kept as a structural-cryptanalysis research target, not a deployment recommendation or a claim that current structural attacks are irrelevant. The five names are discrete parameter sets, not five security levels.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "20221023-oqs016-v1"
+  },
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "User-authorized local challenge; no formal admission or deployment-security endorsement.",
+      "status": "local-beta; independent admission pending"
+    },
+    "algorithms": {
+      "decapsulate": "One honest Decaps in the isolated worker, never exposed as an oracle",
+      "encapsulate": "Published Encaps; challenge target is the entire returned shared secret",
+      "keygen": "Published KeyGen for Classic-McEliece-8192128"
+    },
+    "assumption_context": "Hidden binary Goppa-code structure and fixed-weight syndrome decoding; security needs more than a generic random-code decoding claim.",
+    "correctness": {
+      "argument": "The Goppa-code decoder corrects the prescribed fixed-weight honest error vector, and both parties apply the same specified hash transform.",
+      "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+      "failure_bound": "0",
+      "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+      "kind": "perfect",
+      "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+    },
+    "distribution": "The pinned native implementation generates a fresh honest keypair and one encapsulation with operating-system randomness. No entropy restriction, parameter interpolation, or application-level correctness retries. Published key-generation rejection sampling remains part of the native construction.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "Complete published ciphertext byte encoding; lowercase hexadecimal in JSON",
+      "ciphertext_bytes": 208,
+      "public_key": "Complete published public-key byte encoding; lowercase hexadecimal in JSON",
+      "public_key_bytes": 1357824,
+      "shared_secret": "Exactly 64 hexadecimal characters (32 complete bytes)",
+      "shared_secret_bytes": 32
+    },
+    "id": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-8192128",
+    "implementation": {
+      "artifact_sha256": "af0e99d3482b89a8e81585378c0ef0e91c9b6d925565099d1baf309c2213f557",
+      "limitations": "The enclosing liboqs release is maintained, but its PQClean McEliece upstream is explicitly marked inactive. liboqs documents compiler/platform constant-time caveats for 460896/6960119. This local challenge implementation is not a side-channel or deployment endorsement. Large public keys and variable key-generation work require bounded isolated workers. Current official libmceliece is a possible separately reviewed replacement, not silently equivalent source.",
+      "runtime": "Pinned statically linked liboqs0.16.0 worker; OS randomness, bounded separate process",
+      "source": "crucible/pq_mceliece.py",
+      "source_sha256": "e5a6571d540828734f54f78efb196f54e3424a228418eefa968a43c4968e31a8",
+      "upstream": "liboqs 0.16.0 wrapper with vendored PQClean commit 1eacfdafc15ddc5d5759d0b85b4cef26627df181 and patches, derived from official SUPERCOP 20221025; public-domain source.",
+      "version": "20221023-oqs016-v1"
+    },
+    "instance_size": 5,
+    "kdf": {
+      "construction": "Exact KEM output from the pinned published construction; no additional application KDF"
+    },
+    "name": "Classic-McEliece-8192128",
+    "parameter_bits": 0,
+    "parameter_label": "Named published parameter set; not a bit count",
+    "parameters": {
+      "claimed_nist_category": 5,
+      "parameter_set": "Classic-McEliece-8192128"
+    },
+    "profile_id": "classic-mceliece-20221023-oqs016-v1-classic-mceliece-8192128",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "Classic-McEliece-8192128",
+    "profile_order": 5,
+    "references": [
+      {
+        "title": "Classic McEliece specification23 October 2022",
+        "url": "https://classic.mceliece.org/mceliece-spec-20221023.pdf"
+      },
+      {
+        "title": "Pinned liboqs McEliece implementation and advisories",
+        "url": "https://github.com/open-quantum-safe/liboqs/blob/5a1a854b0dc9f2141bdc771c555ee60c37950183/docs/algorithms/kem/classic_mceliece.yml"
+      },
+      {
+        "title": "Classic McEliece security updates",
+        "url": "https://classic.mceliece.org/"
+      }
+    ],
+    "scheme_id": "classic-mceliece",
+    "security_claim": "Classic McEliece 2022-10-23 non-pc, non-f parameter sets. Kept as a structural-cryptanalysis research target, not a deployment recommendation or a claim that current structural attacks are irrelevant. The five names are discrete parameter sets, not five security levels.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "none",
+      "mapping": "Only the named published parameter sets listed in this release. Numeric positions are storage identifiers, not a security scale.",
+      "meaning": "Named published parameter set; positions do not estimate security",
+      "name": "Parameter set",
+      "unit": "parameter set"
+    },
+    "version": "20221023-oqs016-v1"
+  }
+]

@@ -1,0 +1,305 @@
+{
+  "configurations": [
+    {
+      "alias": "module-lwe-v4-tier-1",
+      "correctness": {
+        "claim": {
+          "argument": "The deterministic coefficient residual is at most442<832, including both compression errors; every full-support honest draw decodes.",
+          "assumptions": "Faithful exact arithmetic, canonical encodings, bounded CBD3/CBD2 support and complete reencryption; no hash-independence or rounding-independence assumption is needed for agreement.",
+          "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+          "evidence_class": "deterministic-support-proof",
+          "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+          "failure_bound": "0",
+          "failure_bound_exponent": null,
+          "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+          "kind": "perfect",
+          "policy_id": "crucible-honest-agreement-128-v1",
+          "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a",
+      "parameters": {
+        "compression": "FIPS203 nearest-integer coefficient quantization",
+        "du": 10,
+        "dv": 4,
+        "eta1": 3,
+        "eta2": 2,
+        "flattened_dimension": 16,
+        "generic_message_search_bits": 8,
+        "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+        "message_bits": 8,
+        "message_bytes": 1,
+        "n": 8,
+        "q": "3329",
+        "rank": 2
+      },
+      "private_key_representation": "Existing serialized PKE secret || pk || H(pk) || fallback",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 24,
+        "private_key": 144,
+        "public_key": 56,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "module-lwe-v4-tier-2",
+      "correctness": {
+        "claim": {
+          "argument": "The deterministic coefficient residual is at most778<832, including both compression errors; every full-support honest draw decodes.",
+          "assumptions": "Faithful exact arithmetic, canonical encodings, bounded CBD3/CBD2 support and complete reencryption; no hash-independence or rounding-independence assumption is needed for agreement.",
+          "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+          "evidence_class": "deterministic-support-proof",
+          "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+          "failure_bound": "0",
+          "failure_bound_exponent": null,
+          "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+          "kind": "perfect",
+          "policy_id": "crucible-honest-agreement-128-v1",
+          "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "98a5f36cf7591b6c63f6e527d8e9f4ad4f2dacbfb68ab983014c255cc11ebc02",
+      "parameters": {
+        "compression": "FIPS203 nearest-integer coefficient quantization",
+        "du": 10,
+        "dv": 4,
+        "eta1": 3,
+        "eta2": 2,
+        "flattened_dimension": 32,
+        "generic_message_search_bits": 16,
+        "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+        "message_bits": 16,
+        "message_bytes": 2,
+        "n": 16,
+        "q": "3329",
+        "rank": 2
+      },
+      "private_key_representation": "Existing serialized PKE secret || pk || H(pk) || fallback",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 48,
+        "private_key": 192,
+        "public_key": 80,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "module-lwe-v4-tier-3",
+      "correctness": {
+        "claim": {
+          "argument": "The independent-noise model with worst-case dependent u-compression gives an exact rational Chernoff/union bound at most2^-367, stronger than the common2^-128 target.",
+          "assumptions": "Faithful arithmetic/encodings/transform and ideal independent expanded CBD noise. u-compression is kept dependent and bounded conservatively; v-compression has deterministic bound104. This is not an unconditional theorem for seeded SHA3/SHAKE.",
+          "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+          "evidence_class": "conditional-analytical-bound",
+          "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+          "failure_bound": "2^-128",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+          "kind": "statistical",
+          "per_profile_failure_bound": "2^-367",
+          "policy_id": "crucible-honest-agreement-128-v1",
+          "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "533aa901c7adca86a1337ec4b1b0e299777606145bf792198794e47f46854b91",
+      "parameters": {
+        "compression": "FIPS203 nearest-integer coefficient quantization",
+        "du": 10,
+        "dv": 4,
+        "eta1": 3,
+        "eta2": 2,
+        "flattened_dimension": 64,
+        "generic_message_search_bits": 32,
+        "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+        "message_bits": 32,
+        "message_bytes": 4,
+        "n": 32,
+        "q": "3329",
+        "rank": 2
+      },
+      "private_key_representation": "Existing serialized PKE secret || pk || H(pk) || fallback",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 96,
+        "private_key": 288,
+        "public_key": 128,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "module-lwe-v4-tier-4",
+      "correctness": {
+        "claim": {
+          "argument": "The independent-noise model with worst-case dependent u-compression gives an exact rational Chernoff/union bound at most2^-193, stronger than the common2^-128 target.",
+          "assumptions": "Faithful arithmetic/encodings/transform and ideal independent expanded CBD noise. u-compression is kept dependent and bounded conservatively; v-compression has deterministic bound104. This is not an unconditional theorem for seeded SHA3/SHAKE.",
+          "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+          "evidence_class": "conditional-analytical-bound",
+          "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+          "failure_bound": "2^-128",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+          "kind": "statistical",
+          "per_profile_failure_bound": "2^-193",
+          "policy_id": "crucible-honest-agreement-128-v1",
+          "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "25265b6eb675058d18366e9a6ecc361d79cdbbe1076e3c1966c7c638e738317d",
+      "parameters": {
+        "compression": "FIPS203 nearest-integer coefficient quantization",
+        "du": 10,
+        "dv": 4,
+        "eta1": 3,
+        "eta2": 2,
+        "flattened_dimension": 128,
+        "generic_message_search_bits": 64,
+        "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+        "message_bits": 64,
+        "message_bytes": 8,
+        "n": 64,
+        "q": "3329",
+        "rank": 2
+      },
+      "private_key_representation": "Existing serialized PKE secret || pk || H(pk) || fallback",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 192,
+        "private_key": 480,
+        "public_key": 224,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "module-lwe-v4-tier-5",
+      "correctness": {
+        "claim": {
+          "argument": "All six configurations meet the common target in the explicitly stated independent-noise/uniform-u-rounding model. Degrees8/16 have deterministic zero disagreement; degrees32/64 additionally have conservative compression bounds2^-367/2^-193 without the uniform-rounding assumption. Degrees128/256 require the additional heuristic u-rounding model for the stated target.",
+          "assumptions": "Faithful arithmetic/encoding/transform; ideal independent expanded CBD noise. For degrees128/256, u-compression errors additionally follow the independent uniform-input rounding law, independent of relevant secrets/errors. This is an explicit heuristic model, not a theorem about actual seeded SHA3/SHAKE executions. v-compression uses its deterministic104 bound, without an independence assumption.",
+          "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+          "evidence_class": "heuristic-model-analytical-bound",
+          "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+          "failure_bound": "2^-128",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+          "kind": "statistical",
+          "per_profile_failure_bound": "2^-236",
+          "policy_id": "crucible-honest-agreement-128-v1",
+          "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "42a2b78f567bd3a65ee0e3be980802f32babd4321fbc537a51e339d54891c05e",
+      "parameters": {
+        "compression": "FIPS203 nearest-integer coefficient quantization",
+        "du": 10,
+        "dv": 4,
+        "eta1": 3,
+        "eta2": 2,
+        "flattened_dimension": 256,
+        "generic_message_search_bits": 128,
+        "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+        "message_bits": 128,
+        "message_bytes": 16,
+        "n": 128,
+        "q": "3329",
+        "rank": 2
+      },
+      "private_key_representation": "Existing serialized PKE secret || pk || H(pk) || fallback",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 384,
+        "private_key": 864,
+        "public_key": 416,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "module-lwe-v4-tier-6",
+      "correctness": {
+        "claim": {
+          "argument": "All six configurations meet the common target in the explicitly stated independent-noise/uniform-u-rounding model. Degrees8/16 have deterministic zero disagreement; degrees32/64 additionally have conservative compression bounds2^-367/2^-193 without the uniform-rounding assumption. Degrees128/256 require the additional heuristic u-rounding model for the stated target.",
+          "assumptions": "Faithful arithmetic/encoding/transform; ideal independent expanded CBD noise. For degrees128/256, u-compression errors additionally follow the independent uniform-input rounding law, independent of relevant secrets/errors. This is an explicit heuristic model, not a theorem about actual seeded SHA3/SHAKE executions. v-compression uses its deterministic104 bound, without an independence assumption.",
+          "evidence": "docs/mlkem-correctness-candidates.txt; docs/mlkem-correctness-candidates.json; scripts/mlkem_correctness_certificate.py",
+          "evidence_class": "heuristic-model-analytical-bound",
+          "evidence_status": "Exact rational Chernoff/union calculation conditional on its named model; independent NIST endpoint conformance vectors and polynomial algebra tests. No FIPS certification or independent end-to-end implementation audit.",
+          "failure_bound": "2^-128",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_module_compressed_v4_core.py; tests/test_lattice_module_v4.py; tests/test_mlkem_correctness_certificate.py; one retained honest exchange per challenge.",
+          "kind": "statistical",
+          "per_profile_failure_bound": "2^-128",
+          "policy_id": "crucible-honest-agreement-128-v1",
+          "scope": "Fresh honest key generation and encapsulation, averaged over the declared randomness for each fixed admitted configuration. One disagreement or honest rejection counts as failure. Resource aborts remain separate; no correctness-conditioned retries."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "5fa2341b3f9769c79ef52304b20872fffd6aeb03e0ee3be283070df1931ec24b",
+      "parameters": {
+        "compression": "FIPS203 nearest-integer coefficient quantization",
+        "du": 10,
+        "dv": 4,
+        "eta1": 3,
+        "eta2": 2,
+        "flattened_dimension": 512,
+        "generic_message_search_bits": 256,
+        "hash_domains": "FIPS203 unmodified",
+        "message_bits": 256,
+        "message_bytes": 32,
+        "n": 256,
+        "q": "3329",
+        "rank": 2
+      },
+      "private_key_representation": "Existing serialized PKE secret || pk || H(pk) || fallback",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 768,
+        "private_key": 1632,
+        "public_key": 800,
+        "shared_secret": 32
+      }
+    }
+  ],
+  "format": "crucible-construction-v1",
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "Exact tuples admitted by this frozen construction release; not an assertion of security or correctness"
+  },
+  "release": "compressed-research-v4",
+  "scheme": "ml-kem",
+  "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba",
+  "specification_source": "upstream-manifests.json"
+}

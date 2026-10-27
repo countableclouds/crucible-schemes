@@ -1,0 +1,286 @@
+Executable KEM protocols and cost accounting — release candidate 1
+2026-10-27
+
+Decision
+
+The unit of evaluation is a versioned, executable construction: mathematical
+specification + parameter configuration + complete encodings + native operations
++ a declared communication scenario. A native implementation is separately
+identified. The website consumes derived evidence; authors do not type preferred
+benchmark numbers into a graph.
+
+Actual code settles serialization, sampling, rejection, KDF/domain separation,
+setup and key representation choices. Those choices must be written down too.
+Code is not proof that these choices preserve the proposed mathematics, that the
+implementation is constant-time, or that it is fast on another architecture.
+An optimization may replace the implementation only after conformance review;
+a changed encoding or algorithm is a new construction/profile revision.
+
+There are three distinct outputs of this foundation:
+  - Exact communication arithmetic, conditional on reviewed encoding/flow rules.
+  - Observed execution costs, conditional on a build, machine and workload.
+  - Evidence gaps, including unknown bounds, unsupported execution, conformance
+    and security. Missing values never become zero.
+
+This is a concrete proposal and working local implementation, not NIST approval
+or a claim that the broader non-security north star is complete.
+PRACTICAL-BASELINE.txt selects the default deployment-oriented views. In particular,
+warmed native operations are the baseline; first-call costs are optional. Scoped
+memory evidence remains visible, while an unsupported total-RAM scalar is omitted.
+
+1. The executable model
+
+scheme.json retains parameters, base key/ciphertext/shared-secret encodings,
+source inventory, implementation identity and claims. protocol.json adds:
+  parties; public/private byte-object types; codecs; operation signatures;
+  randomness declarations; scenario steps; scope; source references.
+
+Operations return explicit serialized outputs. A native operation receives every
+variable input it needs, including generated public setup and private state.
+Public constants may be fixed by the specification, with provenance. The native
+API is protocolkit/protocol.h; existing ce_kem.h adapters use a compatibility
+bridge without changing their previously measured source files.
+
+Five flow instructions have precise meanings:
+  call: invoke actual native code at one party, producing named byte objects;
+  artifact: load a hashed public file at a specified supplying party;
+  send: deliver an entire serialized object to another party, counting its bytes;
+  cached: declare that the receiver already has that exact public object;
+  check-equal: an offline test of independently produced shared secrets.
+
+Transfers are logical primitive/application payload transfers, not real network
+sockets. Actual algorithm outputs are passed to later native calls through
+private pipes; the orchestrator counts only declared protocol sends. Pipe framing
+is measurement machinery. It is not KEM wire overhead or operation runtime.
+
+Read-only validation checks types, arity, ownership, distinct producers and
+distinct-party agreement pairs. A party cannot call an operation before obtaining
+its declared inputs. Shared-secret outputs cannot be sent; private state can only
+use an explicitly named protected-provisioning channel. This protects accounting
+semantics, not secret confidentiality from an adversarial native program.
+
+Each native operation runs in its own process. This prevents accidental reuse of
+an in-process prepared key from a previous call. It does not prove that an author
+has honestly declared every input or has not read an external file. Completeness
+of the interface and source remain review obligations. This is trusted-local code
+execution, not a sandbox for hostile submissions.
+
+2. Communication: one general rule, several named questions
+
+For a specified parameter configuration and complete finite flow:
+
+    total payload bytes = sum of actual encoded length at every send step.
+
+Keep directions, object categories and channel scopes in the report. The same
+object sent to two parties contributes twice to this directed-delivery metric.
+Public setup, auxiliary fields and protected provisioning are included when
+their transfers are in the scenario. Public-key and ciphertext object sizes
+remain separately visible: they are components, not necessarily the total.
+
+Recommended baseline scenarios:
+  Fresh: no per-recipient cached public material; perform and deliver required
+    setup, public key and ciphertext. Fixed standard constants may be built in.
+  Cached public inputs: specify the exact inputs already available and how they
+    were obtained. Report incremental bytes; do not call onboarding free.
+  Finite reuse: specify number of exchanges, recipients and key changes; show
+    both the total and total / exchange count, retaining the exact fraction.
+
+The current published examples have no separate public setup. ML-KEM-512 gives
+800 B key + 768 B ciphertext = 1,568 B for one fresh primitive exchange; cached-key
+incremental cost is 768 B; five exchanges sharing one delivered key total 4,640 B,
+or 928 B per exchange. These scenarios do not supply authentication or forward
+secrecy. Reuse changes application/security properties even when it saves bytes.
+RFC 9180 DHKEM(X25519, HKDF-SHA256) gives 32 B key and 32 B encapsulation output.
+Neither example is a complete TLS, HPKE-message or authenticated-channel cost.
+
+Length rules use bounded integer arithmetic, not executable author expressions.
+Fixed lengths can be recomputed without running any submitted code. Variable
+lengths retain declared minimum, finite/unknown/unbounded maximum, distribution
+description and a separate runner capacity. A capacity is an execution limit.
+
+For variable outputs, sum lengths within each trace first, then summarize totals.
+The default is observed mean for bandwidth; median and maximum are in evidence;
+declared upper bound and observed maximum have distinct graph entries. An
+observed maximum is not a worst-case bound. Minima/maxima summed across objects
+are conservative bounds; correlated lengths may make them unattainable.
+
+Every planned attempt is retained. Failed attempts retain partial transfer costs
+and operation outcomes. An incomplete series does not publish a successful-only
+average for complete exchanges. This profile has no implicit retry loop. A retry
+protocol requires an explicit policy/workload and its own evidence; do not infer
+expected cost or a cryptographic failure probability from a few successful runs.
+
+Large exact values are Python integers in the cost engine. The UI preserves exact
+decimal strings beyond JavaScript's safe integer range and omits those points
+from numerical plotting. It must never round an exact byte count silently.
+
+3. Awkward cases and their resolution
+
+Packed coefficients / non-byte-aligned representations
+  Count the specified bytes including padding and format tags, not abstract
+  field elements or entropy. A bit-level transport would need its own boundary;
+  this profile counts byte encodings actually accepted by the native interface.
+
+Seeds, hashes and compression
+  Count a seed only if the specified receiver reconstructs the necessary object
+  from that seed and its declared public inputs. Charge reconstruction work where
+  it occurs. ML-KEM's rho is already included in its public key; it does not replace
+  the transmitted polynomial vector. A private key-generation seed is storage,
+  not a compressed public key. Changing codecs requires a versioned protocol and
+  corresponding code; a smaller theoretical representation is not enough.
+
+Different standard encodings for the same mathematical group
+  Pin the exact scheme/variant and codec. RFC 9180 specifies uncompressed P-256
+  public keys/encapsulation outputs of 65 B; a generic 33 B compressed EC point
+  must not silently replace them. Its X25519 encoding is 32 B. A useful curve
+  comparison is not necessarily a comparison of the same standardized protocol.
+
+Variable framing, DER integers and alternative containers
+  Include required tags, length prefixes, leading-zero/sign padding and variant
+  identifiers in the actual encoder. ASN.1 RSAPublicKey, for example, includes
+  both modulus and exponent; modulus bit length alone is not its DER wire size.
+  Container formats are named profiles; arbitrary enclosing certificates are not
+  charged to a primitive while omitted for another. Unknown codecs remain unknown.
+
+Built-in constants versus public setup
+  A published fixed constant compiled into both parties is not sent per exchange.
+  A provisioned file starts at its supplying party; consumers need sends or
+  explicit cache preconditions. Runtime-generated public setup must be delivered
+  to each consumer that needs it. A hash/URL for a setup object is not the object;
+  lookup/download is included unless availability is an explicit precondition.
+
+Trusted or identity-based setup
+  Record setup/extraction as native operations, delivery of public parameters,
+  and protected provisioning of private material. Authority and trust assumptions
+  remain visible. Such a system must not be presented as an ordinary independent
+  KeyGen KEM with free setup. The generic API can express serialized operations;
+  this release's real cryptographic examples do not validate a trusted-setup KEM.
+
+Preprocessing and amortization
+  A prepared representation is an explicit state object with a producer. Setup
+  time and storage are visible; per-call savings identify that starting state.
+  This runner supports serialized prepared state. Persistent opaque handles,
+  hardware state and steady-state service caches require another execution
+  profile. Do not quietly subtract preparation or divide by unlimited reuse.
+
+Same key, different recipients
+  Caches are per receiving party. A key delivered to one sender is not already
+  delivered to all other senders. A finite flow enumerates those deliveries.
+  Broadcast-link traffic is a different network metric from directed deliveries;
+  no multicast, packet-loss or transport model is inferred here.
+
+Hybrid constructions / auxiliary inputs
+  Specify the complete combined KEM, including combiner/KDF, bindings, encodings
+  and validation. The top-level operation can encapsulate to both components and
+  return a combined secret; count its full messages once. Independent component
+  rows do not establish combined runtime, memory, conformance or security.
+
+Authenticated variants / identifiers / context
+  Required variable context, sender keys, identifiers and authentication objects
+  are explicit inputs and transfers or initial-state conditions. Fixed negotiated
+  identifiers can be preconditions. The ordinary three-operation scaffold does
+  not pretend to supply authentication. Use a different named scenario/interface.
+
+Invalid ciphertexts and implicit rejection
+  Honest-flow runtime is one workload. Invalid-input timing and failure modes need
+  a separately defined corpus; native status-success can be correct for implicit
+  rejection. This runner does not alter a scheme's rejection behavior or treat
+  honest agreement as a constant-time or chosen-ciphertext security test.
+
+Interactive protocols, retries, streaming and very large objects
+  Finite serialized sequences can be represented, with explicit operations and
+  transfers. The current checker expects one encap/decap secret pair per declared
+  KEM exchange. Adaptive branching, unbounded retries, native streaming buffers,
+  opaque hardware handles and multiparty security games are not this backend.
+  Report unsupported execution honestly; do not force them into misleading zeros.
+  A noninteractive KEM can expose the standard three operations through an ABI.
+
+4. Runtime and memory measurement boundary
+
+Profile serialized-process-per-call-v1 measures the first native operation after
+library initialization in a fresh worker. Required parsing/import, validation,
+randomness, KDFs, allocations, encoding and temporary cleanup belong inside the
+call. The adapter has no clock or benchmark loop. Initialization/teardown are
+recorded separately; OS process creation, IPC, driver buffers and offline tests
+are outside the timed operation. Global/public library setup is permitted in open;
+key-, ciphertext- or generated-setup-specific work belongs in the operation.
+
+Inputs to the operation are produced by earlier actual calls in the same flow.
+Timing is grouped by exact step, not pooled across different scenarios or key
+states. Cached-scenario key generation creates the measurement fixture; it is not
+an online sender cost. The report never sums operation medians into a latency.
+Clock resolution and minimum observed positive clock-pair interval are retained.
+
+Results include build/source/library hashes, compiler, OS, CPU/architecture and
+host-memory identity where available. These workstation runs do not fix frequency,
+pin affinity or isolate background load. OS caches may be warm. The descriptive
+sample spread is not a confidence interval or worst-case guarantee. The profile
+is distinct from the existing warm-loop serialized-native-honest-v1 receipts;
+neither supersedes the other for every application.
+
+Memory here is uninstrumented process high-water RSS, before and after the call,
+plus driver I/O capacities and guards. RSS includes the runtime and initialization.
+Subtracting two high-water marks does not measure live heap or operation RAM.
+No stack/heap/algorithm-only total is claimed by this new profile. Existing older
+stack/heap measurements remain scoped evidence under their original methods.
+To finalize working RAM we need a defined deployment/runtime and coherent peak
+live-allocation coverage, including caller buffers and persistent state. Do not
+add independently observed component maxima or storage lengths to manufacture it.
+
+5. Relation to NIST and limits of a four-panel display
+
+NIST's original PQC submission documentation asks for complete algorithms,
+concrete parameter sets, platform-specific per-operation time, all input/output
+sizes, memory requirements and known-answer tests (2.B.1–3). Its cost criteria
+explicitly distinguish cached keys from fresh keys and include key generation,
+encapsulation/decapsulation and failure/retry costs (4.B.1–4). This motivates our
+separate components, scenarios, operation contexts and visible evidence gaps.
+
+NIST does not prescribe our JSON format, these scenarios, this process profile,
+or a universal four-number quality score. The Apple M5 runs are not measurements
+on the historical NIST reference platform. Security, assumptions, failure bounds,
+side channels, conformance, licensing and independent scrutiny remain essential.
+Good-looking graphs alone would not establish that a new scheme is usable.
+
+The four website entries can remain stable:
+  Communication: object sizes; selected scenario total/per-exchange; variable
+    observed statistics and declared bound; expandable transfer/precondition list.
+  Computation: operation choices grouped by scenario; native timing; separate
+    initialization, hardware and evidence details.
+  Memory & storage: private representation; process footprint; separately scoped
+    components or explicit missing total working-RAM evidence.
+  Security & correctness: current claims/evidence; development remains paused.
+
+6. Implemented checks and what still requires independent work
+
+Implemented: real ML-KEM and full RFC 9180 X25519 DHKEM native calls; explicit fresh,
+cached and five-exchange flows; integer formulas; exact typed ownership/transfer
+checks; generated-setup/variable-length insecure plumbing fixture; failure and
+malformed-output preservation; source-bound receipts; read-only arithmetic audit;
+four-panel projection; portable archive and author workflow.
+
+Independent KAT/differential validation remains an admission gate. The new runner
+does not expose generic deterministic coin injection or exercise the older
+adapter self-test hook. Existing DHKEM vector evidence and liboqs provenance remain
+separate evidence, not an implied certification of every new adapter. Algorithms
+should supply fixed coins/inputs/expected outputs and invalid-input tests; a
+reviewed checker must compare them before an optimized build is accepted.
+
+Also outstanding: independent cryptanalyst review and reproductions, more real
+schemes with setup/variable encodings, controlled multicore/constrained-device
+profiles, coherent working-RAM instrumentation, and production admission/UI wiring.
+The CLI and local graphs are working; they are not a deployed public service.
+
+Primary references, checked 2026-10-27
+
+NIST algorithm documentation, original PQC call, sections 2.B.1–3:
+https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Submission-Requirements/Algo-Specs-(PQC)
+NIST cost criteria, original PQC call, sections 4.B.1–4:
+https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization/Evaluation-Criteria/Cost-(Evaluation-Criteria)
+FIPS 203, ML-KEM encodings and parameter-size table:
+https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf
+RFC 9180, sections 4.1, 7.1, 7.1.1 and Table 2:
+https://www.rfc-editor.org/rfc/rfc9180.html
+RFC 8017, Appendix A.1.1, RSA public-key ASN.1 representation (encoding example,
+not a claim that raw RSA encryption is the KEM being benchmarked):
+https://www.rfc-editor.org/rfc/rfc8017.html

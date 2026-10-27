@@ -1,0 +1,89 @@
+[
+  {
+    "admission": {
+      "official_ranked": false,
+      "reason": "Published profile with bounded conformance evidence; operator activation is separate from manual scientific admission.",
+      "status": "local-beta"
+    },
+    "algorithms": {
+      "decapsulate": "Recover candidate r using private f and inverse g; reencrypt and compare; derive HashSession(1,r,C) if valid, otherwise the specified deterministic implicit-rejection key.",
+      "encapsulate": "Sample fixed-weight r; encode rounded h*r and HashConfirm; derive the specified 32-byte HashSession output.",
+      "keygen": "NTRU Prime 2020-10-07 sections 2.3.2, 2.3.6 and sntrup761 encodings; p=761,q=4591,w=286."
+    },
+    "assumption_context": "Quotient-NTRU problem in the specified non-cyclotomic ring and distribution, with the specified confirmation/implicit-rejection transform and hash assumptions.",
+    "correctness": {
+      "argument": "Spec section 2.3.1 and Theorem4: prime p,q, 2p>=3w, q>=16w+1 and irreducible x^p-x-1 modulo q bound core coefficients so honest inversion is exact. The KEM's matching encoding/confirmation/hash layer then agrees.",
+      "assumptions": "Faithful arithmetic, sampling, encodings and native implementation of the published sntrup761 profile. This is not a confidentiality proof or a claim about arbitrary reduced parameters.",
+      "evidence_status": "Original submission KAT decapsulation, upstream conventional checks and local boundaries; no independent implementation audit or complete TIMECOP run claimed.",
+      "failure_bound": "0",
+      "implementation_checks": "tests/test_sntrup.py and docs/implementation-dhkem-sntrup.txt; each issued instance receives one honest agreement self-check.",
+      "kind": "perfect",
+      "scope": "Only published sntrup761 with its prescribed samplers and successful key generation. Worker resource aborts and invalid ciphertext implicit rejection are separate events."
+    },
+    "distribution": "Fresh libntruprime key generation and encapsulation using OS-backed librandombytes-kernel. Specified small/short polynomial samplers; keygen rejects noninvertible g as required by the specification. No secret reuse across instances and no correctness-conditioned retries. A 15-second worker deadline yields no instance on exhaustion.",
+    "educational": false,
+    "encoding": {
+      "ciphertext": "sntrup761 rounded-polynomial encoding || 32-byte confirmation",
+      "ciphertext_bytes": 1039,
+      "public_key": "sntrup761 Encode(R/q), NTRU Prime 2020-10-07",
+      "public_key_bytes": 1158,
+      "shared_secret": "32-byte sntrup761 session key, exactly 64 hexadecimal characters",
+      "shared_secret_bytes": 32
+    },
+    "id": "sntrup-v1-761",
+    "implementation": {
+      "artifact_sha256": "69a510b09f8fff3af226db524efd78b260dde3bef606d029ce8a31371b47ec6b",
+      "evidence": "docs/implementation-dhkem-sntrup.txt",
+      "runtime": "Pinned libntruprime20260717 static native worker; 15-second hard process deadline",
+      "source": "crucible/sntrup.py",
+      "source_sha256": "f9aa860bfb898f08a882509188f96d43eb781f45de75bdfd8b5e4304a540f7bb",
+      "version": "1",
+      "worker_sha256": "313433b1bae0ff25c7a5b68f452c8307250ac2d3e7f7bbd4f08e7d3fb7bd310a",
+      "worker_source": "scripts/native/sntrup_worker.c"
+    },
+    "instance_size": 1,
+    "kdf": {
+      "confirmation": "Hash_2(Hash_3(Encode(r)) || Hash_4(public key))",
+      "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; K=Hash_b(Hash_3(y_bytes) || complete ciphertext)",
+      "hash": "SHA-512 truncated to its first 32 bytes",
+      "implicit_rejection": "b=0, y_bytes=the stored private fallback byte string rho",
+      "name": "sntrup761 HashSession, NTRU Prime 2020-10-07",
+      "valid_ciphertext": "b=1, y_bytes=Encode(recovered fixed-weight r)"
+    },
+    "name": "sntrup761",
+    "parameter_bits": 761,
+    "parameter_label": "polynomial degree",
+    "parameters": {
+      "p": 761,
+      "polynomial": "x^761-x-1",
+      "q": 4591,
+      "w": 286
+    },
+    "profile_id": "sntrup-v1-761",
+    "profile_kind": "standard-parameter-set",
+    "profile_label": "sntrup761",
+    "profile_order": 1,
+    "references": [
+      {
+        "title": "NTRU Prime specification 2020-10-07",
+        "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+      },
+      {
+        "title": "libntruprime release 20260717",
+        "url": "https://libntruprime.cr.yp.to/download.html"
+      }
+    ],
+    "scheme_id": "sntrup",
+    "security_claim": "Published sntrup761 KEM, distinct from NTRU LPRime and SSH hybrid combiners. The passive hourly challenge is not an IND-CCA experiment or a security-level measurement. Post-quantum security remains an assumption, not a measured guarantee.",
+    "shared_secret_bytes": 32,
+    "size_parameter": {
+      "comparison_scope": "scheme-version",
+      "mapping": "Profile 1 selects sntrup761 (p=761, q=4591, w=286). This is an ordinal, not security bits; no reduced-parameter ladder is offered.",
+      "meaning": "Published Streamlined NTRU Prime parameter set",
+      "name": "Parameter set",
+      "symbol": "",
+      "unit": "profile"
+    },
+    "version": "1"
+  }
+]

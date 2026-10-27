@@ -1,0 +1,106 @@
+{
+  "configurations": [
+    {
+      "alias": "ml-kem-fips203-oqs016-v1-ml-kem-512",
+      "correctness": {
+        "claim": {
+          "argument": "Published key-generation and noise distributions permit a very small nonzero decapsulation-failure probability; the published analytical estimates are not replaced by local sampling.",
+          "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+          "failure_bound": "Published estimates: ML-KEM-512 2^-138.8, ML-KEM-768 2^-164.8, ML-KEM-1024 2^-174.8 (FIPS 203 Table 1).",
+          "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+          "kind": "statistical",
+          "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "5c2dd90f8c8f2afbc7633ebf016401d09003588812c78a11fcb2b2614205e1f2",
+      "parameters": {
+        "parameter_set": "ML-KEM-512"
+      },
+      "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 768,
+        "private_key": 1632,
+        "public_key": 800,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "ml-kem-fips203-oqs016-v1-ml-kem-768",
+      "correctness": {
+        "claim": {
+          "argument": "Published key-generation and noise distributions permit a very small nonzero decapsulation-failure probability; the published analytical estimates are not replaced by local sampling.",
+          "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+          "failure_bound": "Published estimates: ML-KEM-512 2^-138.8, ML-KEM-768 2^-164.8, ML-KEM-1024 2^-174.8 (FIPS 203 Table 1).",
+          "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+          "kind": "statistical",
+          "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "e939cf96677aaf56f7633b0251ae77a8da60d8fd5145d9442fa77c06a3c37276",
+      "parameters": {
+        "parameter_set": "ML-KEM-768"
+      },
+      "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 1088,
+        "private_key": 2400,
+        "public_key": 1184,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "ml-kem-fips203-oqs016-v1-ml-kem-1024",
+      "correctness": {
+        "claim": {
+          "argument": "Published key-generation and noise distributions permit a very small nonzero decapsulation-failure probability; the published analytical estimates are not replaced by local sampling.",
+          "evidence_status": "Pinned upstream known-answer test and local honest round-trip checks; independent admission review pending.",
+          "failure_bound": "Published estimates: ML-KEM-512 2^-138.8, ML-KEM-768 2^-164.8, ML-KEM-1024 2^-174.8 (FIPS 203 Table 1).",
+          "implementation_checks": "Single deterministic upstream KAT per profile checked by build script; one unconditioned honest agreement check on every generated instance. Mismatch is returned to the service for quarantine, never silently retried.",
+          "kind": "statistical",
+          "scope": "Named published parameter set only; all implementation and machine assumptions still apply. A successful local test is not a proof of the stated analytical failure bound."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "b3cc9ccffdaff6c973e62664dd107b2cec7a8f6c33989252700130432cef5855",
+      "parameters": {
+        "parameter_set": "ML-KEM-1024"
+      },
+      "private_key_representation": "Pinned liboqs 0.16.0 complete serialized decapsulation key",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 1568,
+        "private_key": 3168,
+        "public_key": 1568,
+        "shared_secret": 32
+      }
+    }
+  ],
+  "format": "crucible-construction-v1",
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "Exact tuples admitted by this frozen construction release; not an assertion of security or correctness"
+  },
+  "release": "fips203-oqs016-v1",
+  "scheme": "ml-kem",
+  "specification_sha256": "82bb286fef37bce1d96aa49cd72dbcfaa1928c223cd46752c605accc17cbdb81",
+  "specification_source": "upstream-manifests.json"
+}

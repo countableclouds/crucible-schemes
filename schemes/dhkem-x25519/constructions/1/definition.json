@@ -1,0 +1,47 @@
+{
+  "configurations": [
+    {
+      "alias": "dhkem-x25519-v1-rfc9180",
+      "correctness": {
+        "claim": {
+          "argument": "For honestly generated X25519 keys, both DH operations agree. Both sides use identical enc||pkR and RFC labeled HKDF, hence identical 32-byte KEM shared secrets.",
+          "assumptions": "Correct X25519 arithmetic, RFC encodings and deterministic SHA-256/HMAC. Confidentiality assumptions are separate.",
+          "evidence_status": "RFC vector and local conformance tests; independent implementation audit not claimed.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_dhkem_x25519.py: all pinned unauthenticated RFC vectors, malformed/low-order inputs, freshness and target preservation.",
+          "kind": "perfect",
+          "scope": "The fixed published profile and honest successful generation, assuming faithful primitive and encoding implementation; malformed inputs are outside honest correctness."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "db7e73604bde582c9eac1c27f2461100fd0483450ed14b06e646a8a5fbb5793d",
+      "parameters": {
+        "curve": "X25519",
+        "kdf": "HKDF-SHA256",
+        "kem_id": "0x0020"
+      },
+      "private_key_representation": "RFC9180 X25519 scalar bytes",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Both parties implement this named construction and exact configuration. Fixed constants are built in. Protocol negotiation, certificates, and software distribution are outside this primitive profile.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt required for observed cross-check",
+      "sizes": {
+        "ciphertext": 32,
+        "private_key": 32,
+        "public_key": 32,
+        "shared_secret": 32
+      }
+    }
+  ],
+  "format": "crucible-construction-v1",
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "Exact tuples admitted by this frozen construction release; not an assertion of security or correctness"
+  },
+  "release": "1",
+  "scheme": "dhkem-x25519",
+  "specification_sha256": "64279fe49119ff437e505b7ccf4e06d8ed573ae1ed8d124d5202ebad98d37025",
+  "specification_source": "upstream-manifests.json"
+}
