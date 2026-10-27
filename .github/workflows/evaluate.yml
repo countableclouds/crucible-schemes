@@ -1,0 +1,52 @@
+name: Implementation to resource graphs
+on:
+  workflow_dispatch:
+    inputs:
+      scheme:
+        description: Registered scheme family
+        required: true
+        default: teaching-dh-kem
+      release:
+        description: Exact construction release
+        required: true
+        default: '7'
+      implementation:
+        description: Implementation revision (blank uses the registered default)
+        required: false
+      configurations:
+        description: Comma-separated aliases or hashes (blank measures the full stage route)
+        required: false
+        default: dh-v7-tier-1
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install the declared measurement tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y valgrind cmake
+          sudo update-alternatives --install /usr/bin/cc cc "$(command -v clang)" 100
+      - name: Build pinned dependencies, measure and render
+        env:
+          SCHEME: ${{ inputs.scheme }}
+          RELEASE: ${{ inputs.release }}
+          IMPLEMENTATION: ${{ inputs.implementation }}
+          CONFIGURATIONS: ${{ inputs.configurations }}
+        run: python3 scripts/evaluate_on_ci.py
+      - name: Preserve the portable dashboard and every completed outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: resource-evaluation
+          include-hidden-files: true
+          path: |
+            .local/resource-evaluation/
+            !.local/resource-evaluation/**/build/**
+          if-no-files-found: warn
+          retention-days: 30

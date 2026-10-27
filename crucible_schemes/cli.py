@@ -17,6 +17,20 @@ def main():
     cmp=sub.add_parser("compare");cmp.add_argument("--resources",type=Path,default=c.ROOT/"reports/resources.json")
     cmp.add_argument("--left-record",required=True);cmp.add_argument("--right-record",required=True)
     cmp.add_argument("--metrics",nargs="+");cmp.add_argument("--assumption")
+    evaluate=sub.add_parser("evaluate",help="Compile a registered implementation, measure selected tuples and generate resource graphs")
+    evaluate.add_argument("scheme");evaluate.add_argument("--release");evaluate.add_argument("--implementation")
+    selection=evaluate.add_mutually_exclusive_group()
+    selection.add_argument("--configuration",action="append");selection.add_argument("--parameters",type=Path,action="append")
+    dependency=evaluate.add_mutually_exclusive_group()
+    dependency.add_argument("--dependency",type=Path);dependency.add_argument("--dependency-map",type=Path)
+    evaluate.add_argument("--memory",choices=("auto","full","rss"),default="auto")
+    evaluate.add_argument("--output",type=Path,required=True)
+    rebuild=sub.add_parser("report-evaluation",help="Audit an evaluation bundle and rebuild its graphs without executing scheme code")
+    rebuild.add_argument("bundle",type=Path);rebuild.add_argument("--output",type=Path,required=True)
+    protocol=sub.add_parser("evaluate-protocol",help="Build and measure an explicit native flow package, including setup and variable lengths")
+    protocol.add_argument("package",type=Path);protocol.add_argument("--output",type=Path,required=True)
+    for name in ("include","library","dependency-evidence"):
+        protocol.add_argument("--"+name,type=Path,action="append",default=[])
     mem=sub.add_parser("memory");mem.add_argument("package");mem.add_argument("--build",required=True);mem.add_argument("--output",required=True);mem.add_argument("--trials",type=int,default=2)
     mem.add_argument("--profile",choices=["linux-massif-worker-v1","linux-massif-worker-v2"],default="linux-massif-worker-v2")
     stk=sub.add_parser("stack");stk.add_argument("package");stk.add_argument("--build",required=True);stk.add_argument("--output",required=True);stk.add_argument("--trials",type=int,default=5)
@@ -33,7 +47,7 @@ def main():
                 s.add_argument("--output", type=Path, required=True)
                 s.add_argument("--implementation")
             if name == "benchmark":
-                s.add_argument("--dependency",type=Path,required=True)
+                s.add_argument("--dependency",type=Path)
                 s.add_argument("--profile", choices=["serialized-native-honest-v1","serialized-native-honest-v2"], default="serialized-native-honest-v2")
                 for key,value in (("workers",5),("warmups",3),("trials",20),("memory-trials",5)):
                     s.add_argument("--"+key,type=int,default=value)
@@ -60,6 +74,25 @@ def main():
                 return str(path.relative_to(c.ROOT)) if path.is_absolute() else value
             result=compare(c.read(a.resources,limit=128_000_000),reference(a.left_record),reference(a.right_record),a.metrics or DEFAULT_METRICS,a.assumption)
             result["resource_sha256"]=hashlib.sha256(a.resources.read_bytes()).hexdigest()
+        elif a.command=="evaluate":
+            import sys
+            from .workflow import evaluate
+            result=evaluate(a.scheme,a.output,release=a.release,implementation=a.implementation,
+                configurations=a.configuration,parameters=[c.read(p) for p in a.parameters] if a.parameters else None,
+                dependency=a.dependency,dependency_map=a.dependency_map,memory_mode=a.memory,
+                progress=lambda row:print(json.dumps(row,sort_keys=True),file=sys.stderr,flush=True))
+            print(json.dumps(result,indent=2,sort_keys=True))
+            if result["status"]=="incomplete":raise SystemExit(2)
+            return
+        elif a.command=="report-evaluation":
+            from .workflow import rebuild
+            result=rebuild(a.bundle,a.output)
+        elif a.command=="evaluate-protocol":
+            from .protocol_workflow import evaluate
+            result=evaluate(a.package,a.output,a.include,a.library,a.dependency_evidence)
+            print(json.dumps(result,indent=2,sort_keys=True))
+            if result["status"]=="incomplete":raise SystemExit(2)
+            return
         elif a.command=="memory":
             from .memory import collect
             result=collect(a.package,a.build,a.output,a.trials,profile_id=a.profile)

@@ -28,6 +28,12 @@
   to another implementation. Side-channel resistance is outside this baseline.
 - Browser review of the standalone dashboard, including implementation switching,
   pinned comparisons, metric selection and absent measurements.
+- A single-command implementation-to-graphs workflow with pinned plans, automatic
+  supported memory collection, portable evidence links and read-only regeneration.
+  GitHub can dispatch new measurements and download the resulting graphs; ordinary
+  validation also publishes the regenerated archived dashboard as an artifact.
+- A single-command explicit-flow workflow for setup and variable-length protocols,
+  retaining its separate first-call/process-RSS profile and observation schema.
 - Two archived proposals, two attack packages and one narrowly scoped local
   attack reproduction with public instances and a separate verifier.
 
@@ -49,9 +55,10 @@ remains valuable.
 2. Add a constrained target profile with complete accounting if an actual RAM-fit
    bound is required. Current memory coverage is complete for the named
    instruments, but Massif, RSS, stack and executable size remain different quantities.
-3. Connect the frozen explicit-setup and variable-length protocol interfaces to
-   the new catalogue/export path. The automatic wrapper currently accepts fixed
-   encodings and no separately delivered setup; it rejects other cases.
+3. Unify the explicit-flow observations with the newer catalogue dashboard. The
+   explicit-flow workflow already produces graphs, but its first-call/process-RSS
+   profile remains separate from the fixed-encoding warm KEM and companion memory
+   profiles. Do not conflate these different execution boundaries.
 4. Connect the reviewed projection to the live website's four views. Dashboard
    arithmetic, evidence selection and the implementation-comparison flow are tested.
    Keep measurement workers separate from web requests and ordinary contribution checks.

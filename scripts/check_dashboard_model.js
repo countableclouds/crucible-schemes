@@ -2,7 +2,7 @@
 'use strict';
 function checkDashboard(source) {
   class Element {
-    constructor(tag='div'){this.tag=tag;this.children=[];this.style={};this.attrs={};this.dataset={};this.events={};this.textContent='';this.checked=false;this.classList={toggle(){}};}
+    constructor(tag='div'){this.tag=tag;this.children=[];this.style={};this.attrs={};this.dataset={};this.events={};this.textContent='';this.checked=false;this.classList={toggle(){},remove(){}};}
     append(...items){this.children.push(...items)}
     replaceChildren(...items){this.children=[...items];this._value=undefined}
     setAttribute(k,v){this.attrs[k]=v}
@@ -35,8 +35,11 @@ function checkDashboard(source) {
   const bundle={resource_sha256:'0'.repeat(64),configurations:[point,second],coverage:[{scheme:point.scheme,release:point.release}],routes:[],profiles:{native:{kind:'native',method:{id:'serialized-native-honest-v2'},environment:{os:'Linux',cpu:'Fixture'},sampling:{workers:5,trials:20},identified:true},massif:{kind:'memory',method:{id:'massif'},environment:{os:'Linux',cpu:'Fixture'},instrument:{version:'Fixture'}}}};
   bundle.implementations={'implementation-a':{id:'reference-v1'},'implementation-b':{id:'alternative-v1'}};
   bundle.implementation_catalogue={'ml-kem/fips203-oqs016-v1':{default:'implementation-a',implementations:['implementation-a','implementation-b']}};
+  bundle.link_mode='relative';bundle.workflow={status:'complete-with-unavailable',outcomes:[{configuration:point.configuration,native:{status:'measured'},rss:{status:'measured'},stack:{status:'unavailable',reason:'Fixture'},massif:{status:'unavailable',reason:'Fixture'}}]};
   get('resource-data').textContent=JSON.stringify(bundle);get('reuse').value='5';
-  const api=new Function('document',source+'\nreturn {values,setView,setProfiles,render,short,coordinate,pinComparison,compareVectors,points:()=>points};')(document);
+  const api=new Function('document',source+'\nreturn {values,setView,setProfiles,render,short,coordinate,pinComparison,compareVectors,sourceLink,points:()=>points};')(document);
+  assert(api.sourceLink('runs/example/record.json')==='./runs/example/record.json','Portable evidence links stay inside the bundle');
+  assert(get('workflow-note').children.length>0,'Unavailable collection outcomes are visible');
   assert(JSON.stringify(api.values(api.points()[0]))==='[800,768]','Complete encodings');
   get('metric').value='delivery';api.render();
   assert(api.values(api.points()[0]).map(String).join(',')==='1568,768,4640','Fresh, cached and reused delivery');

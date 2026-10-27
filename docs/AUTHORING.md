@@ -36,6 +36,12 @@ bound and no security claim. The placeholder domain must be replaced.
 6. Run the selected measurement profiles and retain sources, hashes, all planned
    outcomes and raw numeric receipts. Export reviewed evidence for the website.
 
+The [one-command workflow](WORKFLOW.md) handles step 6: `evaluate` compiles and
+measures a registered implementation across its selected tuples, audits the
+results and produces the resource graphs. Self-contained adapters need no external
+dependency argument. Explicit setup and variable-length packages can use
+`evaluate-protocol` with the preserved flow interface and its separate profile.
+
 Register each implementation with `register-implementation SCHEME --release RELEASE
 --id REVISION --backend BACKEND.json`. Select it using `prepare` or `benchmark`
 with `--implementation REVISION`. Several implementations may coexist under the

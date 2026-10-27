@@ -1,0 +1,137 @@
+from contextlib import ExitStack
+import copy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from crucible_schemes import catalogue as c, implementations as impl, workflow
+from crucible_schemes.scaffold import create
+
+REPOSITORY=c.ROOT
+sys.path.insert(0,str(REPOSITORY/"evaluation"))
+from protocolkit import model  # Load the preserved interface before temporary catalogue roots.
+
+FIXTURE='''/* INSECURE byte-copy fixture for workflow integration tests only. */
+#include "ce_kem.h"
+int ce_open(const ce_config *c,void **s){*s=(void *)c;return CE_OK;}
+void ce_close(void *s){(void)s;}
+int ce_keygen(void *s,ce_buffer *pk,ce_buffer *sk){
+ const ce_config *c=s;size_t n=c->capacities[0];
+ if(pk->capacity<n||!sk->capacity)return CE_CAPACITY;
+ memset(pk->data,1,n);sk->data[0]=1;pk->length=n;sk->length=1;return CE_OK;
+}
+int ce_encapsulate(void *s,ce_input pk,ce_buffer *ct,ce_buffer *ss){
+ (void)s;if(!pk.length||ct->capacity<pk.length||!ss->capacity)return CE_CAPACITY;
+ memset(ct->data,2,pk.length);ss->data[0]=3;ct->length=pk.length;ss->length=1;return CE_OK;
+}
+int ce_decapsulate(void *s,ce_input sk,ce_input ct,ce_buffer *ss){
+ (void)s;if(sk.length!=1||!ct.length||!ss->capacity)return CE_REJECT;
+ ss->data[0]=3;ss->length=1;return CE_OK;
+}
+int ce_self_test(const ce_config *c){(void)c;return CE_UNSUPPORTED;}
+'''
+
+
+class WorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
+        create("workflow-fixture","INSECURE workflow fixture",self.root)
+        self.folder=self.root/"schemes/workflow-fixture/constructions/draft-1"
+        self.definition=c.read(self.folder/"definition.json")
+        self.definition.update(setup={"kind":"none","delivery_bytes":0,"description":"Test-only byte interface"},
+            private_key_representation="One test byte; no cryptographic security",
+            size_formulas={"public_key":{"param":"n"},"ciphertext":{"param":"n"},"private_key":1,"shared_secret":1})
+        self.definition["configurations"]=[c.select(self.definition,parameters={"n":2})]
+        (self.folder/"definition.json").write_text(json.dumps(self.definition))
+        (self.folder/"stages.json").write_text(json.dumps({"stages":[{"configuration":self.definition["configurations"][0]["id"]}]}))
+        (self.root/"adapter.c").write_text(FIXTURE)
+        impl.register(self.definition,"fixture-v1",{"status":"native-adapter","kind":"native","adapter":"adapter.c",
+            "label":"INSECURE test fixture","dependency":"Self-contained test code"},root=self.root)
+        original=c.construction
+        self.patches=ExitStack()
+        self.patches.enter_context(patch.object(c,"ROOT",self.root))
+        self.patches.enter_context(patch.object(c,"construction",side_effect=lambda scheme,release=None:original(scheme,release,root=self.root)))
+
+    def tearDown(self):
+        self.patches.close();self.temp.cleanup()
+
+    def run_fixture(self,name="evaluation",**kwargs):
+        return workflow.evaluate("workflow-fixture",self.root/name,memory_mode="rss",**kwargs)
+
+    def test_unlisted_tuple_compiles_measures_and_rebuilds_without_execution(self):
+        result=self.run_fixture(parameters=[{"n":3}])
+        self.assertEqual(result["status"],"complete-with-unavailable")
+        out=Path(result["output"]);data=c.read(out/"resources.json",limit=128_000_000)
+        self.assertEqual(len(data["configurations"]),1)
+        point=data["configurations"][0]
+        self.assertEqual(point["sizes_bytes"]["public_key"],3)
+        self.assertEqual(point["native_evidence"][0]["computation"]["encapsulate"]["duration_ns"]["n"],100)
+        self.assertTrue(point["native_evidence"][0]["memory_components"]["keygen:rss"]["complete"])
+        self.assertEqual(data["routes"][0]["stages"][0]["configuration"],point["configuration"])
+        self.assertEqual(data["link_mode"],"relative")
+        self.assertIn("workflow-fixture",(out/"dashboard.html").read_text())
+        with patch.object(workflow.benchmark,"run",side_effect=AssertionError("Read-only rebuild executed code")):
+            rebuilt=workflow.rebuild(out,self.root/"rebuilt")
+        self.assertEqual((Path(rebuilt["output"])/"resources.json").read_bytes(),(out/"resources.json").read_bytes())
+        self.assertEqual((Path(rebuilt["output"])/"dashboard.html").read_bytes(),(out/"dashboard.html").read_bytes())
+        with self.assertRaises(FileExistsError):self.run_fixture(parameters=[{"n":3}])
+        (out/"workflow.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError,"inventory mismatch"):
+            workflow.rebuild(out,self.root/"tampered")
+        self.assertFalse((self.root/"tampered").exists())
+
+    def test_compiler_failure_preserves_declarations_and_explicit_gaps(self):
+        with patch.object(workflow.benchmark,"run",side_effect=ValueError("Fixture compiler rejection")):
+            result=self.run_fixture()
+        self.assertEqual(result["status"],"incomplete")
+        out=Path(result["output"]);data=c.read(out/"resources.json")
+        self.assertEqual(data["configurations"][0]["native_evidence"],[])
+        self.assertEqual(data["configurations"][0]["sizes_bytes"]["public_key"],2)
+        self.assertEqual(data["workflow"]["outcomes"][0]["native"]["status"],"failed")
+        self.assertTrue((out/"dashboard.html").is_file())
+
+    def test_full_memory_requires_instrument_before_creating_outputs(self):
+        with patch.object(workflow.platform,"system",return_value="Darwin"):
+            with self.assertRaisesRegex(ValueError,"Full memory"):
+                workflow.evaluate("workflow-fixture",self.root/"full",memory_mode="full")
+            self.assertFalse((self.root/"full").exists())
+            self.assertFalse(workflow.instruments("auto")["massif"]["enabled"])
+
+    def test_dependency_map_cannot_silently_skip_a_configuration(self):
+        path=self.root/"dependencies.json";path.write_text("{}")
+        with self.assertRaisesRegex(ValueError,"exactly the selected"):
+            self.run_fixture(dependency_map=path)
+        self.assertFalse((self.root/"evaluation").exists())
+
+    def test_separate_setup_requires_the_explicit_flow_workflow(self):
+        definition=copy.deepcopy(self.definition)
+        definition["configurations"][0]["setup"]={"kind":"public-setup","delivery_bytes":7}
+        with patch.object(c,"construction",return_value=definition):
+            with self.assertRaisesRegex(ValueError,"evaluate-protocol"):
+                self.run_fixture()
+
+
+class ProtocolWorkflowTests(unittest.TestCase):
+    def test_variable_lengths_setup_failures_and_read_only_regeneration(self):
+        from test_protocol import fixture
+        from crucible_schemes import protocol_workflow as p
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);fixture(root/"source")
+            result=p.evaluate(root/"source",root/"result",trials=2)
+            self.assertEqual(result["status"],"incomplete")  # Deliberate failed modes are retained.
+            data=c.read(root/"result/graphs/observations.json")
+            observations=data["schemes"][0]["observations"]
+            good=next(x for x in observations if x["metric"]=="flow-fresh_bytes" and x["subject"]["configuration"]=="good")
+            self.assertEqual(good["flow_cost"]["by_category_exact"]["setup"],7)
+            failed=next(x for x in observations if x["metric"]=="flow-fresh_bytes" and x["subject"]["configuration"]=="failure")
+            self.assertIsNone(failed["value"])
+            self.assertIn("Side-channel resistance is outside",(root/"result/dashboard.html").read_text())
+            with patch.object(p.modules()[1],"build",side_effect=AssertionError("Rebuild executed native code")):
+                workflow.rebuild(root/"result",root/"regenerated")
+            self.assertEqual((root/"result/dashboard.html").read_bytes(),(root/"regenerated/dashboard.html").read_bytes())
+
+
+if __name__=="__main__":unittest.main()

@@ -25,6 +25,13 @@ separate quantities and machine profiles. Exact values, parameter identities and
 source evidence accompany the graphs. The resource and dashboard exports are
 recomputed and checked in CI.
 
+For a new measurement, `python3 -m crucible_schemes evaluate SCHEME --output
+NEW_DIRECTORY` runs the standard implementation-to-graphs workflow. Supply the
+release, implementation and local dependency artifact as needed; without a tuple
+selection it follows the stage route. The output includes a portable dashboard,
+audited evidence and explicit collection outcomes. See [WORKFLOW.md](docs/WORKFLOW.md)
+for memory options, GitHub dispatch and explicit protocol-flow packages.
+
 Implementations can now be selected independently of the construction and its
 parameters. The dashboard can pin two configurations or implementations and
 compare their selected resource metrics, showing dominance, tradeoffs or missing

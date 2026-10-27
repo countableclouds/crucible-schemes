@@ -1,5 +1,9 @@
 # Reproduce the resource pipeline
 
+For the integrated implementation-to-graphs command and GitHub workflow, start
+with [WORKFLOW.md](WORKFLOW.md). The commands below expose the individual stages
+for dependency preparation, targeted inspection and reproduction of older runs.
+
 Use a source checkout with Python 3.12+, Clang, a system C development toolchain,
 `make`, `ar`, `size`, Perl and CMake. The commands below explicitly fetch pinned
 public dependencies. Inspection and offline audits need only Python. The package

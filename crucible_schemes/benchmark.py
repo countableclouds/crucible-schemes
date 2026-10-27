@@ -7,24 +7,39 @@ from . import catalogue as c
 from .materialize import prepare
 
 
-def run(definition, config, output, dependency, *, workers=5, warmups=3, trials=20, memory_trials=5,
+def dependency_inputs(dependency, config, backend):
+    """Validate an explicit local dependency, or use a self-contained adapter."""
+    if dependency is None:
+        if backend.get("compiled_parameters"):
+            raise ValueError("Compiled parameters require a configuration-bound dependency")
+        return [], [], []
+    from .runners import kit
+    contract,_,_=kit("serialized-native-honest-v2")
+    dep=c.read(dependency)
+    if "configuration" in dep and dep["configuration"]!=config["id"]:
+        raise ValueError("Dependency compiled for a different configuration")
+    if backend.get("compiled_parameters") and (dep.get("configuration")!=config["id"] or c.canonical(dep.get("parameters"))!=c.canonical(config["parameters"])):
+        raise ValueError("Compiled parameters require a dependency bound to the exact tuple")
+    library=Path(dep.get("library", ""))
+    includes=[Path(x) for x in dep.get("includes",[dep.get("include", "")])]
+    if not library.is_file() or not includes or any(not x.is_dir() for x in includes):
+        raise ValueError("Dependency record must provide existing library and include paths")
+    if contract.file_hash(library)!=dep["library_sha256"]:
+        raise ValueError("Dependency library hash mismatch")
+    libraries=[Path(x) for x in dep.get("libraries",[str(library)])]
+    return includes,libraries,[dependency]
+
+
+def run(definition, config, output, dependency=None, *, workers=5, warmups=3, trials=20, memory_trials=5,
         profile="serialized-native-honest-v2", implementation=None):
     from .runners import kit
     contract,native,receipts=kit(profile)
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
     prepared=prepare(definition,config,out/"package",implementation=implementation)
-    dep=c.read(dependency)
-    if "configuration" in dep and dep["configuration"]!=config["id"]:raise ValueError("Dependency compiled for a different configuration")
     backend=c.read(out/"package/implementation.json")["backend"]
-    if backend.get("compiled_parameters") and (dep.get("configuration")!=config["id"] or c.canonical(dep.get("parameters"))!=c.canonical(config["parameters"])):
-        raise ValueError("Compiled parameters require a dependency bound to the exact tuple")
-    library=Path(dep.get("library", ""))
-    includes=[Path(x) for x in dep.get("includes",[dep.get("include", "")])]
-    if not library.is_file() or not includes or any(not x.is_dir() for x in includes):raise ValueError("Dependency record must provide existing library and include paths")
-    if contract.file_hash(library)!=dep["library_sha256"]:raise ValueError("Dependency library hash mismatch")
+    includes,libraries,evidence=dependency_inputs(dependency,config,backend)
     package=contract.load(out/"package")
-    libraries=[Path(x) for x in dep.get("libraries",[str(library)])]
-    build=native.build(package,out/"build",includes,libraries,[dependency])
+    build=native.build(package,out/"build",includes,libraries,evidence)
     receipt=native.collect(package,build,native.sampling(workers,warmups,trials,memory_trials))
     with (out/"receipt.json").open("x") as f:json.dump(receipt,f,indent=2,sort_keys=True);f.write("\n")
     summary=receipts.validate(receipt,True)

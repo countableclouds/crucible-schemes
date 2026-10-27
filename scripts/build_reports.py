@@ -29,6 +29,8 @@ def main():
         "scope": "Audited primitive resources; all current configurations on the named reference platform, with separate historical and instrument profiles",
         "regeneration": "python3 scripts/build_reports.py --output NEW_DIRECTORY",
         "build_script_sha256": sha(Path(__file__)),
+        "projection_module_sha256": sha(ROOT / "crucible_schemes/projection.py"),
+        "dashboard_module_sha256": sha(ROOT / "crucible_schemes/dashboard.py"),
         "coverage_sha256": sha(out / "COVERAGE.md"),
         "dashboard": {"artifact": "dashboard.html", "sha256": sha(out / "dashboard.html"),
                       "generator": "scripts/render_resource_dashboard.py",

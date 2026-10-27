@@ -38,3 +38,10 @@ jobs:
           cmp .local/ci-resources/COVERAGE.md docs/COVERAGE.md
           cmp .local/ci-resources/dashboard.html reports/dashboard.html
           cmp .local/ci-resources/manifest.json reports/manifest.json
+      - name: Make the regenerated graphs downloadable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: resource-dashboard
+          include-hidden-files: true
+          path: .local/ci-resources/
+          retention-days: 30
