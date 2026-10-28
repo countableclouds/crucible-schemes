@@ -92,6 +92,39 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(data["configurations"][0]["sizes_bytes"]["public_key"],2)
         self.assertEqual(data["workflow"]["outcomes"][0]["native"]["status"],"failed")
         self.assertTrue((out/"dashboard.html").is_file())
+        self.assertNotIn("supporting_evidence",c.read(out/"plan.json"))
+        self.assertFalse((out/"support").exists())
+
+    def test_original_support_receipt_survives_report_and_clean_rebuild(self):
+        # An actual archived upstream receipt is only a byte-retention fixture
+        # here. It is not evidence that this INSECURE adapter passed those KATs.
+        raw=(REPOSITORY/"evidence/liboqs-library-kats-v1.json").read_bytes()
+        source=self.root/"library-kats.json";source.write_bytes(raw)
+        out=Path(self.run_fixture(supporting_evidence={"library-kats.json":source})["output"])
+        name="support/library-kats.json"
+        expected={"path":name,"sha256":workflow.sha(source),"bytes":len(raw)}
+        self.assertEqual(c.read(out/"plan.json")["supporting_evidence"],[expected])
+        self.assertIn(expected,c.read(out/"manifest.json")["files"])
+        self.assertEqual((out/name).read_bytes(),raw)
+        source.write_text("The source changed after collection; do not regenerate the receipt.")
+        with patch.object(workflow.benchmark,"run",side_effect=AssertionError("Rebuild executed code")):
+            rebuilt=Path(workflow.rebuild(out,self.root/"rebuilt-support")["output"])
+        self.assertEqual((rebuilt/name).read_bytes(),raw)
+        self.assertIn(expected,c.read(rebuilt/"manifest.json")["files"])
+        # Re-inventorying changed bytes cannot override the plan's commitment.
+        (out/name).write_text("{}")
+        manifest=c.read(out/"manifest.json")
+        manifest["files"]=[{"path":name,"sha256":workflow.sha(out/name),"bytes":2} if row["path"]==name else row for row in manifest["files"]]
+        (out/"manifest.json").write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError,"Supporting evidence differs"):
+            workflow.rebuild(out,self.root/"changed-support")
+
+    def test_missing_or_escaping_support_cannot_create_an_evaluation(self):
+        with self.assertRaises(FileNotFoundError):
+            self.run_fixture(supporting_evidence={"library-kats.json":self.root/"missing.json"})
+        with self.assertRaisesRegex(ValueError,"Invalid identifier"):
+            self.run_fixture(supporting_evidence={"../escape.json":self.root/"missing.json"})
+        self.assertFalse((self.root/"evaluation").exists())
 
     def test_full_memory_requires_instrument_before_creating_outputs(self):
         with patch.object(workflow.platform,"system",return_value="Darwin"):

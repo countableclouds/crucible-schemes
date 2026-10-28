@@ -38,7 +38,7 @@ def main():
             import shutil
             shutil.copyfileobj(response,stream)
         return archive
-    dependencies={};openssl=None;oqs=None
+    dependencies={};openssl=None;oqs=None;supporting_evidence={}
     if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or definition["scheme"]=="sntrup":
         archive=download("openssl","https://github.com/openssl/openssl/releases/download/openssl-3.6.3/openssl-3.6.3.tar.gz")
         run("build_openssl.py","--archive",archive,"--output",cache/"openssl")
@@ -47,6 +47,7 @@ def main():
         archive=download("liboqs","https://codeload.github.com/open-quantum-safe/liboqs/tar.gz/5a1a854b0dc9f2141bdc771c555ee60c37950183")
         run("build_liboqs.py","--archive",archive,"--output",cache/"oqs")
         run("check_liboqs.py",cache/"oqs","--output",cache/"library-kats.json")
+        supporting_evidence["library-kats.json"]=cache/"library-kats.json"
         oqs=cache/"oqs/artifact.json"
     if definition["scheme"]=="sntrup":
         archive=download("ntruprime","https://ntruprime.cr.yp.to/nist/ntruprime-20201007.tar.gz")
@@ -65,6 +66,7 @@ def main():
     mapping=cache/"selected-dependencies.json";workflow.write(mapping,dependencies)
     result=workflow.evaluate(args.scheme,args.output,release=args.release,implementation=snapshot["id"],
         configurations=selected or None,dependency_map=mapping,memory_mode="full",
+        supporting_evidence=supporting_evidence,
         progress=lambda row:print(json.dumps(row,sort_keys=True),flush=True))
     print(json.dumps(result,sort_keys=True))
     if result["status"]=="incomplete":raise SystemExit(2)

@@ -151,8 +151,13 @@ class LifecycleTests(unittest.TestCase):
                 for field in ('native','rss','stack','massif')} for _ in binding['profiles']]}
             docs={'plan.json':plan,'workflow.json':outcomes,'resources.json':{'configurations':[]}}
             for name,value in docs.items():(bundle/name).write_bytes(p.c.canonical(value))
+            # Preserve actual historical receipt bytes as an archive-plumbing
+            # fixture; this synthetic bundle makes no new KAT execution claim.
+            support='support/library-kats.json'
+            raw=(p.c.ROOT/'evidence/liboqs-library-kats-v1.json').read_bytes()
+            (bundle/'support').mkdir();(bundle/support).write_bytes(raw)
             (bundle/'manifest.json').write_bytes(p.c.canonical({'files':[
-                {'path':name,'sha256':p.workflow.sha(bundle/name),'bytes':(bundle/name).stat().st_size} for name in docs]}))
+                {'path':name,'sha256':p.workflow.sha(bundle/name),'bytes':(bundle/name).stat().st_size} for name in [*docs,support]]}))
             output=root/'complete.zip'
             p.package(bundle,output,key=self.key,commit=self.source['commit'],run_id='123',run_attempt='2',
                       audit=False,expected=self.expected)
@@ -161,6 +166,9 @@ class LifecycleTests(unittest.TestCase):
                 self.assertEqual(value['expected'],self.expected);self.assertEqual(value['outcome'],'complete')
                 self.assertEqual(value['source'],self.source)
                 self.assertEqual(value['resources_sha256'],p.workflow.sha(bundle/'resources.json'))
+                self.assertEqual(archive.read('bundle/'+support),raw)
+                retained=json.loads(archive.read('bundle/manifest.json'))
+                self.assertIn({'path':support,'sha256':p.workflow.sha(bundle/support),'bytes':len(raw)},retained['files'])
 
     def test_failure_cannot_relabel_a_successful_job_as_timeout(self):
         with tempfile.TemporaryDirectory() as directory,self.assertRaises(ValueError):
