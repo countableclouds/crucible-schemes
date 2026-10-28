@@ -29,6 +29,9 @@ def main():
     rows,_=workflow.choose(definition,selected or None)
     snapshot=implementations.select(definition,args.implementation)
     kind=snapshot["backend"]["kind"]
+    # The same scheme has both a standard liboqs release and a research-native
+    # release. Only the selected native implementation uses the NTRU recipe.
+    native_sntrup=definition["scheme"]=="sntrup" and kind=="native"
     cache=ROOT/".local/dispatch-dependencies";cache.mkdir(parents=True,exist_ok=False)
     def run(script,*arguments):
         subprocess.run([sys.executable,str(ROOT/"scripts"/script),*map(str,arguments)],check=True)
@@ -39,7 +42,7 @@ def main():
             shutil.copyfileobj(response,stream)
         return archive
     dependencies={};openssl=None;oqs=None;supporting_evidence={}
-    if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or definition["scheme"]=="sntrup":
+    if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or native_sntrup:
         archive=download("openssl","https://github.com/openssl/openssl/releases/download/openssl-3.6.3/openssl-3.6.3.tar.gz")
         run("build_openssl.py","--archive",archive,"--output",cache/"openssl")
         openssl=cache/"openssl/artifact.json"
@@ -49,7 +52,7 @@ def main():
         run("check_liboqs.py",cache/"oqs","--output",cache/"library-kats.json")
         supporting_evidence["library-kats.json"]=cache/"library-kats.json"
         oqs=cache/"oqs/artifact.json"
-    if definition["scheme"]=="sntrup":
+    if native_sntrup:
         archive=download("ntruprime","https://ntruprime.cr.yp.to/nist/ntruprime-20201007.tar.gz")
         run("build_sntrup_research.py","--archive",archive,"--dependency",openssl,"--output",cache/"sntrup")
         shared=cache/"sntrup/artifact.json"
