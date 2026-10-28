@@ -20,8 +20,8 @@ existing admission, security and correctness processes remain authoritative.
 2. Change the binding's `implementation` to the revision chosen as main. A new
    construction also needs an admitted website release and exact profile mapping.
 3. Review and merge, then deliberately run **Measure and publish approved website
-   resources** from `main`. Choose one approved release, a scheme, or leave the
-   binding blank for all releases. Its clean planner announces the complete
+   resources** from `main`. Choose one approved release, a scheme, or enter `all` in the
+   binding input for all releases. Its clean planner announces the complete
    desired catalogue, then queues the selected measurements. Pushes and schedules
    do not run this workflow.
 4. The workflow builds pinned dependencies, measures the whole declared route
@@ -45,7 +45,11 @@ construction, implementation and measurement inputs that define compatibility.
 The planner checks current main before announcing desired resources; an old
 workflow rerun cannot announce a stale catalogue.
 
-The manual workflow can select `scheme@release`, a whole scheme, or all bindings.
+The manual workflow can select `scheme@release`, a whole scheme, or the exact
+reserved selector `all` for all approved bindings. Do not leave the input blank
+to request everything: GitHub can substitute the safe default for a blank input.
+Before treating a run as a full catalogue run, check the planner matrix contains
+all 14 approved release bindings (currently 395 configurations).
 Its default is a collection-only DHKEM(X25519) run. The `publish` input explicitly
 requests transfer for that run. Configuring a destination and enabling the receiver
 permit authenticated transfer; neither starts or schedules measurement jobs.

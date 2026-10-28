@@ -242,7 +242,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     plan = commands.add_parser("plan")
-    plan.add_argument("--base"); plan.add_argument("--only")
+    plan.add_argument("--base"); plan.add_argument("--only", help="Approved scheme, scheme@release, or all for every approved binding")
     plan.add_argument('--origin')
     pack = commands.add_parser("package")
     pack.add_argument("bundle", type=Path); pack.add_argument("--key", required=True)
