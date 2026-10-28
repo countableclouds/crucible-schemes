@@ -7,6 +7,7 @@ on:
       - 'schemes/**'
       - 'implementations/**'
       - 'instruments/**'
+      - 'profiles/**'
       - 'evaluation/examples/**'
       - 'crucible_schemes/**'
       - 'evaluation/kemkit/**'
@@ -30,6 +31,9 @@ jobs:
   plan:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.CRUCIBLE_RESOURCE_ORIGIN != '')
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
@@ -42,8 +46,17 @@ jobs:
         env:
           BASE: ${{ github.event.before }}
           ONLY: ${{ inputs.binding }}
-        run: python3 scripts/publish_resources.py plan --base "$BASE" --only "$ONLY"
+          ORIGIN: ${{ vars.CRUCIBLE_RESOURCE_ORIGIN }}
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$PUBLISH" = "true" ]; then
+            python3 scripts/publish_resources.py plan --base "$BASE" --only "$ONLY" --origin "$ORIGIN"
+          else
+            python3 scripts/publish_resources.py plan --base "$BASE" --only "$ONLY"
+          fi
   measure:
+    name: Measure ${{ matrix.key }}
     needs: plan
     if: needs.plan.outputs.count != '0'
     runs-on: ubuntu-24.04
@@ -72,7 +85,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: resource-${{ matrix.scheme }}-${{ matrix.release }}
+          name: resource-${{ matrix.scheme }}-${{ matrix.release }}-${{ github.run_attempt }}
           include-hidden-files: true
           path: |
             .local/resource-evaluation/
@@ -83,12 +96,13 @@ jobs:
     # Each binding is independent. Failed/incomplete bundles fail their clean
     # audit here, while another binding's complete run can still be published.
     needs: [plan, measure]
-    if: always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.count != '0'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
       id-token: write
+      actions: read
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -98,20 +112,27 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        continue-on-error: true
         with:
-          name: resource-${{ matrix.scheme }}-${{ matrix.release }}
+          name: resource-${{ matrix.scheme }}-${{ matrix.release }}-${{ github.run_attempt }}
           path: .local/downloaded
-      - name: Audit receipts on a clean runner and package data only
+      - name: Audit and publish complete or incomplete evidence on a clean runner
         env:
           BINDING: ${{ matrix.key }}
-        run: python3 scripts/publish_resources.py package .local/downloaded --key "$BINDING" --output .local/publication.zip
+          EXPECTED: ${{ matrix.expected && toJSON(matrix.expected) || '' }}
+          ORIGIN: ${{ vars.CRUCIBLE_RESOURCE_ORIGIN }}
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$PUBLISH" = "true" ]; then
+            python3 scripts/publish_resources.py finalize .local/downloaded --key "$BINDING" --output .local/publication.zip --origin "$ORIGIN"
+          else
+            python3 scripts/publish_resources.py finalize .local/downloaded --key "$BINDING" --output .local/publication.zip
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
         with:
-          name: publication-${{ matrix.scheme }}-${{ matrix.release }}
+          name: publication-${{ matrix.scheme }}-${{ matrix.release }}-${{ github.run_attempt }}
           path: .local/publication.zip
           retention-days: 30
-      - name: Transfer the audited publication to Crucible
-        if: vars.CRUCIBLE_RESOURCE_ORIGIN != '' && (github.event_name == 'push' || inputs.publish)
-        env:
-          ORIGIN: ${{ vars.CRUCIBLE_RESOURCE_ORIGIN }}
-        run: python3 scripts/publish_resources.py upload .local/publication.zip --origin "$ORIGIN"
+          if-no-files-found: warn
