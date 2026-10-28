@@ -48,7 +48,7 @@ def main():
                 s.add_argument("--implementation")
             if name == "benchmark":
                 s.add_argument("--dependency",type=Path)
-                s.add_argument("--profile", choices=["serialized-native-honest-v1","serialized-native-honest-v2"], default="serialized-native-honest-v2")
+                s.add_argument("--profile", choices=["serialized-native-honest-v1","serialized-native-honest-v2","serialized-native-honest-v3"], default="serialized-native-honest-v3")
                 for key,value in (("workers",5),("warmups",3),("trials",20),("memory-trials",5)):
                     s.add_argument("--"+key,type=int,default=value)
         if name == "stage-costs": s.add_argument("--output", type=Path, required=True)

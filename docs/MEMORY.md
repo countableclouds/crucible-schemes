@@ -50,6 +50,14 @@ failed traces are retained as errors and are never promoted to numeric results.
 The `memory` command defaults to v2; pass `--profile linux-massif-worker-v1` to
 reproduce the earlier instrument settings.
 
+New evaluations use the v3 platform-specific RSS collector described in
+[MEASUREMENT-PROFILES.md](MEASUREMENT-PROFILES.md). Archived Linux v1/v2
+`getrusage` peaks can include pre-exec launcher memory; those unchanged receipts
+are historical observations, not clean native-executable RSS. The v3 Linux
+collector reads current-mm `VmHWM`, fails closed when unavailable, and preserves
+the matching baseline alongside rather than subtracting it. The v2 8 MiB stack
+companion uses that runner; the old v1 probe is retained for old builds.
+
 The original guarded 1 MiB stack probe cannot accommodate key generation for
 the three largest published McEliece configurations. Those probe failures remain
 in the original receipts; ordinary process RSS and native timing are unaffected.

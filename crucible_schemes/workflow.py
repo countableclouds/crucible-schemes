@@ -112,7 +112,7 @@ def evaluate(scheme, output, *, release=None, implementation=None, configuration
     plan={"format":FORMAT,"scheme":scheme,"release":definition["release"],
           "definition_sha256":c.digest(definition),"implementation":snapshot,
           "configurations":rows,"route":route,"dependencies":dependency_ids,
-          "profile":"serialized-native-honest-v2","sampling":SAMPLING,
+          "profile":"serialized-native-honest-v3","sampling":SAMPLING,
           "memory_mode":memory_mode,"instruments":probes,
           "producer_sha256":sha(__file__)}
     if support:

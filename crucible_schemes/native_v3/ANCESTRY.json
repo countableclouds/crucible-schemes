@@ -1,0 +1,56 @@
+{
+  "format": "crucible-runner-fork-v1",
+  "ancestor_commit": "e2764fc9ef24350ea90db5974504d28c9a49aca2",
+  "ancestor_directory": "crucible_schemes/native_v2",
+  "ancestor_files": [
+    {
+      "path": "ANCESTRY.json",
+      "sha256": "ff23baca28e5f0a238c53700c51888062936bb2baa71c4d57cbc2294b897b130"
+    },
+    {
+      "path": "__init__.py",
+      "sha256": "e54bb7545c2f580bacc1aee33c70de34f27b4e835b04f70e00e96c5826fc98e8"
+    },
+    {
+      "path": "ce_kem.h",
+      "sha256": "7dcf514c1aefdbdc20cba8eddf203c8ba7e757e0a408af0fa05f301d7009c6ac"
+    },
+    {
+      "path": "contract.py",
+      "sha256": "3476a195d43cddf0c1873dd0a7517a319db514f7287fc2472945a818021f570f"
+    },
+    {
+      "path": "native.py",
+      "sha256": "6f05a2f2f9416ff9b89ff7ceb678dc565dc46ad3045ac531a40ac9dd88ef6ca5"
+    },
+    {
+      "path": "observations.py",
+      "sha256": "65fdff73c08ec482d2a2d57b9d5ffe00081ec8a9d272783f0907327b6067d874"
+    },
+    {
+      "path": "profile.json",
+      "sha256": "8172e3629e96db443e123891e21efd0557eb63e2787073b3e4927b1b502a1577"
+    },
+    {
+      "path": "receipts.py",
+      "sha256": "d85ef6d655495cd96c13ca527e7f48ecfa58f75ae5c6b93029f6d799460f2fb4"
+    },
+    {
+      "path": "report.py",
+      "sha256": "1766fb070fa5e5298f6b6aacce7fa3bbaa974afc1e774f4e4dacf42e64f17b5e"
+    },
+    {
+      "path": "runner.c",
+      "sha256": "799cd0fd30dfc65797c75089a1c7ea89525792029c9c1019cd8a81b2b1caad4f"
+    },
+    {
+      "path": "scaffold.py",
+      "sha256": "412973c2f846d14b05ed066f80372ead64882984e8d61dd7243e24deb09d41cf"
+    }
+  ],
+  "changes": [
+    "Linux RSS reads the current executable memory map high-water via /proc/self/status VmHWM, rejecting missing or malformed observations without fallback",
+    "Darwin retains getrusage(RUSAGE_SELF).ru_maxrss bytes with explicitly platform-specific provenance",
+    "The RSS header and selected platform method are bound into source/environment identities; timing, sampling, cryptographic operations and baseline-without-subtraction are unchanged"
+  ]
+}

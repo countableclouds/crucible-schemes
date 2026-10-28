@@ -43,7 +43,7 @@ def main():
     if not rows:
         raise ValueError("Empty matrix")
     plan = {"format": "crucible-resource-matrix-v1", "producer_sha256": sha(__file__),
-            "profile": "serialized-native-honest-v2", "sampling": {"workers": 5, "warmups": 3, "trials": 20, "memory_trials": 5},
+            "profile": "serialized-native-honest-v3", "sampling": {"workers": 5, "warmups": 3, "trials": 20, "memory_trials": 5},
             "massif_trials": 2, "configurations": [x["id"] for _, x in rows],
             "dependencies": {name: sha(getattr(args, name)) for name in ("openssl", "oqs", "sntrup")}}
     output = args.output.resolve()

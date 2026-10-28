@@ -6,7 +6,14 @@ from . import catalogue as c
 from .evidence import json_from
 from .runners import kit_for_build
 
-PROFILE = c.ROOT / "profiles/native-stack-watermark-8m-v1.json"
+CODE_ROOT = Path(__file__).resolve().parents[1]
+PROFILES = {name:CODE_ROOT / ("profiles/"+name+".json") for name in
+            ("native-stack-watermark-8m-v1", "native-stack-watermark-8m-v2")}
+
+
+def profile_for(native):
+    name="native-stack-watermark-8m-v2" if native.HERE.name=="native_v3" else "native-stack-watermark-8m-v1"
+    return c.read(PROFILES[name])
 
 
 def commands(base, directory, source):
@@ -31,7 +38,7 @@ def collect(package_path, build_path, output, trials=5):
         raise ValueError("Stack trials must be 2..20")
     base = c.read(build_path); contract, native, receipts = kit_for_build(base)
     package = contract.load(package_path); receipts.build_record(base, package["package_id"], True)
-    profile = c.read(PROFILE); source = c.local_file(c.ROOT, profile["instrument_source"])
+    profile = profile_for(native); source = c.local_file(CODE_ROOT, profile["instrument_source"])
     if contract.file_hash(source) != profile["instrument_sha256"]:
         raise ValueError("Stack instrument source changed")
     out = Path(output).resolve(); out.mkdir(parents=True, exist_ok=False)
@@ -80,15 +87,19 @@ def audit(path, package_path=None):
     if record["format"] != "crucible-stack-run-v1" or c.digest({k:v for k,v in record.items() if k != "sha256"}) != record["sha256"]:
         raise ValueError("Stack record identity mismatch")
     profile = record["profile"]
-    if profile != c.read(PROFILE) or c.digest(profile) != record["profile_sha256"]:
+    if profile.get("id") not in PROFILES or profile != c.read(PROFILES[profile["id"]]) or c.digest(profile) != record["profile_sha256"]:
         raise ValueError("Stack profile mismatch")
-    source = c.local_file(c.ROOT, profile["instrument_source"])
+    source = c.local_file(CODE_ROOT, profile["instrument_source"])
     if hashlib.sha256(source.read_bytes()).hexdigest() != profile["instrument_sha256"]:
         raise ValueError("Stack source mismatch")
-    ancestor=c.local_file(c.ROOT,profile["ancestor_source"])
+    ancestor=c.local_file(CODE_ROOT,profile["ancestor_source"])
     if hashlib.sha256(ancestor.read_bytes()).hexdigest()!=profile["ancestor_sha256"] or source.read_bytes()!=ancestor.read_bytes().replace(b"capacity=1024*1024;",b"capacity=8*1024*1024;"):
         raise ValueError("Stack instrument differs from its declared single change")
     base = record["build"]["base_build"]; contract, native, receipts = kit_for_build(base)
+    if profile != profile_for(native):
+        raise ValueError("Stack profile differs from the native runner revision")
+    if native.HERE.name=="native_v3" and record["environment"].get("rss_method")!=native.rss_method(base["os"]):
+        raise ValueError("Stack RSS method differs from the platform profile")
     receipts.build_record(base, record["package_id"], False)
     if record["environment"]["os"]!=base["os"] or record["environment"]["architecture"]!=base["architecture"]:
         raise ValueError("Stack build and run platforms differ")

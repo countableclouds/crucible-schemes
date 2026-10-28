@@ -1,0 +1,19 @@
+{
+  "ancestor_sha256": "20d663d9f286136ea8f06737a7a879313c9bb76c35dee4b4a6a056eceb1de9e1",
+  "ancestor_source": "crucible_schemes/native_v3/runner.c",
+  "boundary": "Fresh honest fixture over an anonymous pipe; no saved private data; process RSS and instrumented timing are not used as native resource values",
+  "change": "Only the guarded stack capacity changes, from 1 MiB to 8 MiB",
+  "id": "native-stack-watermark-8m-v2",
+  "instrument_sha256": "e9d5d86cb1755cf526544dc12466c3c3d738c31149dcc721314008d2b2847581",
+  "instrument_source": "instruments/stack8m_v2/runner.c",
+  "limitations": [
+    "Reserved but unwritten stack and canary collisions can be missed",
+    "This is an observed stack watermark, not a worst-case proof or total RAM",
+    "The larger stack capacity changes the probe profile; original 1 MiB failures remain recorded",
+    "Companion to native v3, with its platform-specific RSS helper; instrumented RSS is retained only as diagnostic data, never substituted for ordinary process RSS"
+  ],
+  "quantity": "Maximum observed overwritten stack extent in a guarded 8 MiB probe thread",
+  "scope": "Complete serialized operation plus probe/thread frames; fixed context initialization and caller buffers live outside the probe stack",
+  "stack_capacity_bytes": 8388608,
+  "unit": "bytes"
+}
