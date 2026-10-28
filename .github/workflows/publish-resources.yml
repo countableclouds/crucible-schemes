@@ -1,20 +1,7 @@
 name: Measure and publish approved website resources
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'publication/**'
-      - 'schemes/**'
-      - 'implementations/**'
-      - 'instruments/**'
-      - 'profiles/**'
-      - 'evaluation/examples/**'
-      - 'crucible_schemes/**'
-      - 'evaluation/kemkit/**'
-      - 'evaluation/protocolkit/**'
-      - 'scripts/**'
-      - 'website/**'
-      - '.github/workflows/publish-resources.yml'
+  # Measurement and transfer are deliberate operator actions during beta.
+  # Configuring the destination does not schedule work or run it after pushes.
   workflow_dispatch:
     inputs:
       binding:
@@ -29,7 +16,7 @@ permissions:
   contents: read
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.CRUCIBLE_RESOURCE_ORIGIN != '')
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -44,16 +31,15 @@ jobs:
           persist-credentials: false
       - id: plan
         env:
-          BASE: ${{ github.event.before }}
           ONLY: ${{ inputs.binding }}
           ORIGIN: ${{ vars.CRUCIBLE_RESOURCE_ORIGIN }}
-          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+          PUBLISH: ${{ inputs.publish }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "$PUBLISH" = "true" ]; then
-            python3 scripts/publish_resources.py plan --base "$BASE" --only "$ONLY" --origin "$ORIGIN"
+            python3 scripts/publish_resources.py plan --only "$ONLY" --origin "$ORIGIN"
           else
-            python3 scripts/publish_resources.py plan --base "$BASE" --only "$ONLY"
+            python3 scripts/publish_resources.py plan --only "$ONLY"
           fi
   measure:
     name: Measure ${{ matrix.key }}
@@ -121,7 +107,7 @@ jobs:
           BINDING: ${{ matrix.key }}
           EXPECTED: ${{ matrix.expected && toJSON(matrix.expected) || '' }}
           ORIGIN: ${{ vars.CRUCIBLE_RESOURCE_ORIGIN }}
-          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+          PUBLISH: ${{ inputs.publish }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "$PUBLISH" = "true" ]; then
