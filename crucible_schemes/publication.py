@@ -145,6 +145,10 @@ def checked_expected(binding, expected):
 
 def changed_jobs(base=None, only=None):
     current = jobs()
+    # Workflow dispatch may replace a blank input with its safe default.
+    # Reserve an explicit selector for the complete approved catalogue.
+    if only == "all":
+        return current
     if only:
         selected = [x for x in current if x["key"] == only or x["scheme"] == only]
         if not selected:

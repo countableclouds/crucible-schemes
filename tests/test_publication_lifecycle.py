@@ -1,6 +1,8 @@
 """Publication intent and terminal evidence do not manufacture measurements."""
 from copy import deepcopy
+from contextlib import redirect_stdout
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -82,6 +84,35 @@ class LifecycleTests(unittest.TestCase):
                 patch.object(cli,'upload_json',return_value={'snapshot_id':'c'*64,'current':True,'bindings':[]}) as send:
             self.assertEqual(cli.plan_jobs(None,None,'https://crucible.invalid'),[])
         send.assert_called_once_with(empty,'https://crucible.invalid')
+
+    def test_explicit_all_planner_queues_each_binding_once_after_full_snapshot(self):
+        env={'GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'2'}
+        with patch.dict(os.environ,env),patch.object(cli,'github_json',return_value={'object':{'sha':'a'*40}}),\
+                patch.object(cli,'upload_json',side_effect=[self.receipt()]+[{'accepted':True}]*14) as send:
+            result=cli.plan_jobs(None,'all','https://crucible.invalid')
+        self.assertEqual(len(result),14)
+        self.assertEqual(len(send.call_args_list),15)
+        self.assertEqual(send.call_args_list[0].args[0]['format'],'crucible-resource-desired-v1')
+        queued=[call.args[0] for call in send.call_args_list[1:]]
+        self.assertEqual({row['scheme_id']+'@'+row['version'] for row in queued},{job['key'] for job in result})
+        self.assertTrue(all(row['phase']=='queued' for row in queued))
+        with patch.object(cli,'upload_json') as send,self.assertRaisesRegex(ValueError,'No approved'):
+            cli.plan_jobs(None,'ALL','https://crucible.invalid')
+        send.assert_not_called()
+
+    def test_explicit_all_cli_emits_complete_github_matrix_without_network(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/'github-output'
+            with patch.dict(os.environ,{'GITHUB_OUTPUT':str(output)}),\
+                    patch.object(sys,'argv',['publish_resources.py','plan','--only','all']),\
+                    patch.object(cli,'upload_json',side_effect=AssertionError('collection-only plan must not publish')),\
+                    redirect_stdout(io.StringIO()):
+                self.assertEqual(cli.main(),0)
+            values=dict(line.split('=',1) for line in output.read_text().splitlines())
+        jobs=json.loads(values['matrix'])['include']
+        self.assertEqual(values['count'],'14')
+        self.assertEqual(len(jobs),14)
+        self.assertEqual({job['key'] for job in jobs},{row['website_scheme']+'@'+row['website_version'] for row in p.registry()})
 
     def test_job_evidence_is_exact_attempt_binding_and_source_not_matrix_aggregate(self):
         observed={**self.job,'id':99,'run_id':123,'head_sha':'a'*40}
@@ -234,6 +265,8 @@ class LifecycleTests(unittest.TestCase):
             self.assertNotIn('\n  '+trigger,triggers)
         self.assertIn("if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'",text)
         self.assertIn('default: false',triggers.split('      publish:',1)[1])
+        self.assertIn('default: dhkem-x25519@1',triggers.split('      binding:',1)[1].split('      publish:',1)[0])
+        self.assertIn('enter all for every approved release',triggers)
         self.assertEqual(text.count('PUBLISH: ${{ inputs.publish }}'),2)
         self.assertNotIn("github.event_name == 'push'",text)
 
