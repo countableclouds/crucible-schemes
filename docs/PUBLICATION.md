@@ -20,7 +20,9 @@ existing admission, security and correctness processes remain authoritative.
 2. Change the binding's `implementation` to the revision chosen as main. A new
    construction also needs an admitted website release and exact profile mapping.
 3. Review and merge. Relevant main-branch changes trigger **Measure and publish
-   approved website resources**. Documentation-only changes do not benchmark.
+   approved website resources**. Its clean planner first announces the complete
+   desired catalogue, then queues selected measurements. Documentation-only
+   commits do not benchmark or invalidate unchanged reports.
 4. The workflow builds pinned dependencies, measures the whole declared route
    with full memory instruments, and uploads the evidence. A separate clean job
    downloads and numerically audits it without executing adapter code, then sends
@@ -33,16 +35,25 @@ use at most three concurrent measurement runners and a 120-minute limit per
 binding. Hosted-runner conditions remain visible; matching methods do not make
 GitHub a controlled reference machine. Compare only matching instrument profiles.
 
+Measurement policy profiles under `profiles/` participate in both scheduling and
+the desired-input fingerprint. Source commit identity is separate from the
+construction, implementation and measurement inputs that define compatibility.
+The planner checks current main before announcing desired resources; an old
+workflow rerun cannot announce a stale catalogue.
+
 The manual workflow can select `scheme@release`, a whole scheme, or all bindings.
 Its default is a collection-only DHKEM(X25519) run. The `publish` input explicitly
 requests transfer. Push-triggered runs transfer automatically once activated.
 
 ## Publication and retention
 
-The publication ZIP contains `publication.json` and the complete portable evaluation
-bundle. It pins the construction, implementation, profile mapping, source commit,
+The versioned publication ZIP is the authoritative machine report. A completed
+report contains `publication.json` and the complete portable evaluation bundle,
+including compact `resources.json`. It pins the construction, implementation,
+profile mapping, desired activation, measurement-input fingerprint, source commit,
 GitHub run/attempt, resource projection and every evidence file. Compiled binaries
-are excluded; the original runner artifact can retain them locally. Readers can
+are excluded. Generated reports are not committed back into Git, so publishing
+does not recursively trigger another benchmark. Readers can
 download the ZIP from the website and rebuild `bundle/` with `report-evaluation`
 using its source checkout.
 
@@ -51,7 +62,7 @@ to repository ID `1435154180`, owner ID `24554788`, `refs/heads/main`, and the e
 `publish-resources.yml` workflow. Its audience is the destination site's exact
 `/api/resource-publications` URL. PRs, forks, other workflows, other branches and
 expired credentials cannot publish. The measurement job has no OIDC publishing
-permission; only the clean publication job does. There is no long-lived website
+permission; only the clean planner and publication jobs do. There is no long-lived website
 API secret in the repository. This follows GitHub's [OIDC identity model](https://docs.github.com/en/actions/reference/security/oidc).
 
 The website checks the complete inventory, bindings, plan and measurement coverage
@@ -59,26 +70,50 @@ before committing a publication. It stores immutable projections and ZIP evidenc
 in PostgreSQL (SQLite in local development), not the app's ephemeral filesystem.
 It never executes uploaded code or serves uploaded HTML inline. Participant access
 rules also protect the downloadable evidence. The same run can retry identical
-bytes; conflicting evidence from the same run is rejected. Current means the
-largest authenticated run ID and then attempt for that release, never fastest.
-An older run finishing late cannot roll back the displayed result.
+bytes; conflicting evidence from the same run/attempt/release is rejected. Current
+requires the active desired binding, exact activation and matching measurement
+inputs. Among compatible completed reports, authenticated run/attempt orders the
+evidence; it never selects the fastest observation. An older run finishing late
+cannot roll back a newer binding or reactivate a removed binding.
 
-Failed, incomplete or oversized uploads leave the last successful publication in
-place. The website shows the received date, source commit and workflow link; failure
-logs remain in Actions. It does not yet display pending jobs or failed-update
-notifications on the website. Removing a binding stops future automatic updates;
-it does not erase an earlier publication. Roll back by selecting an earlier
-implementation in a new reviewed commit and measuring it again.
+Unchanged desired bindings retain their activation. Changes, removal/readdition
+and rollback create a new activation and require a new measurement. Historical
+reports remain retained; they are not relabeled as a newly executed report.
 
-The initial limits are 64 MiB compressed and 128 MiB expanded per construction
-publication. Retained publications are not automatically deleted. Monitor database
+Queued events are explicit; the site does not infer that a job is running. The
+clean publisher checks the exact measurement job through GitHub's
+[run-attempt jobs API](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run-attempt).
+Incomplete, failed, cancelled and timed-out executions produce a durable terminal
+report with `failure.json` and available partial evidence. Numeric fragments are
+inert historical evidence and cannot populate a complete graph. If no artifact
+was uploaded, the report says `unavailable`. Over-capacity partial evidence says
+`omitted_capacity`; no observations are invented. If cancellation prevents the
+clean finalizer from executing, no terminal state is fabricated: queued remains
+the last known event until a later execution supplies evidence.
+
+Missing current measurements display **Resources not calculated**; results for an
+older binding remain explicitly historical. A failed refresh of the same binding
+does not erase its prior compatible completed report. Machine/instrument profiles
+remain distinct and cannot be combined into a single comparable curve.
+
+Artifact names include the attempt number. For a new attempt, rerun **all jobs**
+or dispatch a fresh workflow: rerunning only the publisher cannot relabel an old
+attempt's measurements. An interrupted transfer can retry the same immutable
+archive while its matching workflow identity is available.
+
+The initial limits are 128 MiB compressed and 192 MiB expanded per construction
+publication. Packaging and upload preflight enforce both limits before requesting
+credentials or transferring data. These limits allow for evidence from long stage
+routes; they are not a promise that every future route fits in one publication.
+Retained publications are not automatically deleted. Monitor database
 and backup growth; large evidence archives can later move to content-addressed
 object storage without changing the projection or binding contract. GitHub's
 30-day artifact retention is supplemental, not the website's evidence store.
 
 ## One-time activation
 
-The website integration adds migration `0026`, the data endpoint, the bounded OIDC
+The website integration adds migration `0026` for reports and `0027` for desired
+bindings/lifecycle evidence, the data endpoint, the bounded OIDC
 upload endpoint and the chart client. Deploy that application build and migrate
 its database using the existing deployment procedure first. Set
 `CRUCIBLE_RESOURCE_PUBLISHING=true` on that application. Read access uses the
@@ -90,7 +125,8 @@ not a secret. The website must use the same canonical origin. An empty variable
 keeps automatic push measurement/transfer disabled while allowing manual dry runs.
 Do not configure an endpoint before the receiving application is ready.
 
-Dispatch one approved binding with `publish=true`, verify its chart and evidence
+Dispatch one approved binding with `publish=true`, verify its desired activation,
+chart and evidence
 download, then dispatch the remaining bindings to initialize their reports.
 Subsequent relevant merges are automatic. New schemes with a new external build
 dependency still need a reviewed builder; self-contained standard adapters use

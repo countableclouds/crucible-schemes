@@ -1,8 +1,11 @@
 """The main website binding must be complete, explicit and reproducible."""
 from copy import deepcopy
 import json
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 from crucible_schemes import publication as p
 
 
@@ -41,6 +44,19 @@ class PublicationTests(unittest.TestCase):
         for name in ('schemes/teaching-dh-kem/constructions/7/README.md', 'scripts/reproduce_hqc_attack.py'):
             with patch.object(p.subprocess, 'check_output', return_value=name + '\n'):
                 self.assertEqual(p.changed_jobs('a' * 40), [])
+
+    def test_archive_capacity_is_checked_without_expanding_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'report.zip'
+            with zipfile.ZipFile(path, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr('large.json', b'x' * 10000)
+            p.check_archive_limits(path)
+            with patch.object(p, 'MAX_UPLOAD', 1):
+                with self.assertRaisesRegex(ValueError, 'compressed limit'):
+                    p.check_archive_limits(path)
+            with patch.object(p, 'MAX_EXPANDED', 100):
+                with self.assertRaisesRegex(ValueError, 'expanded'):
+                    p.check_archive_limits(path)
 
 
 if __name__ == '__main__': unittest.main()
