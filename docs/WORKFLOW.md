@@ -118,7 +118,13 @@ selects the full stage route, which can be substantially more expensive.
 
 The dispatch helper understands the dependency recipes of the current families
 and self-contained native adapters. A new external dependency needs its own reviewed
-build step and then the generic `evaluate` command. GitHub-hosted timings have their
+build step and then the generic `evaluate` command. After the liboqs checks pass,
+the helper retains the original `library-kats.json` under the evaluation's `support/`
+directory. The plan and portable manifest bind its exact bytes and hash; read-only
+report rebuilding and final publication packaging preserve that receipt. It is
+upstream library KAT evidence, not an adapter audit or mathematical correctness
+proof. Evaluations that did not run that check do not manufacture a receipt.
+GitHub-hosted timings have their
 own recorded host profile; they are not substituted for a controlled reference
 machine. Downloads expire after 30 days; retain valuable evidence in the repository
 or durable hashed storage before expiry. This manual workflow does not deploy the

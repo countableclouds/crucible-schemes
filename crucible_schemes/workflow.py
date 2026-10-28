@@ -92,7 +92,7 @@ def _record_error(out, relative, error):
 
 def evaluate(scheme, output, *, release=None, implementation=None, configurations=None,
              parameters=None, dependency=None, dependency_map=None, memory_mode="auto",
-             progress=None):
+             progress=None, supporting_evidence=None):
     definition=c.construction(scheme,release)
     rows,route=choose(definition,configurations,parameters)
     snapshot=implementations.select(definition,implementation)
@@ -103,12 +103,21 @@ def evaluate(scheme, output, *, release=None, implementation=None, configuration
             raise ValueError("This workflow requires fixed KEM encodings without separately delivered setup; use evaluate-protocol for an explicit flow package")
     paths,dependency_ids=dependencies(rows,snapshot,dependency,dependency_map)
     probes=instruments(memory_mode)
+    # Capture original supporting receipts before collection. Retention is not
+    # a new verification claim, and never regenerates missing test outcomes.
+    support={}
+    for name,path in (supporting_evidence or {}).items():
+        c.slug(name)
+        support["support/"+name]=Path(path).read_bytes()
     plan={"format":FORMAT,"scheme":scheme,"release":definition["release"],
           "definition_sha256":c.digest(definition),"implementation":snapshot,
           "configurations":rows,"route":route,"dependencies":dependency_ids,
           "profile":"serialized-native-honest-v2","sampling":SAMPLING,
           "memory_mode":memory_mode,"instruments":probes,
           "producer_sha256":sha(__file__)}
+    if support:
+        plan["supporting_evidence"]=[{"path":name,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw)}
+                                    for name,raw in sorted(support.items())]
     plan["sha256"]=c.digest(plan)
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
     declaration=out/"declaration";declaration.mkdir()
@@ -117,6 +126,9 @@ def evaluate(scheme, output, *, release=None, implementation=None, configuration
     dest=declaration/definition["specification_source"];dest.parent.mkdir(parents=True,exist_ok=True)
     if dest.exists():raise ValueError("Specification path collides with the archived declaration")
     shutil.copyfile(source,dest)
+    for name,raw in support.items():
+        target=out/name;target.parent.mkdir(exist_ok=True)
+        with target.open("xb") as stream:stream.write(raw)
     write(out/"plan.json",plan)
     state={"format":"crucible-evaluation-outcomes-v1","plan_sha256":plan["sha256"],
            "started_utc":datetime.now(timezone.utc).isoformat(),"status":"running","outcomes":[]}
@@ -179,6 +191,17 @@ def reports(out):
     definition=c.read(out/"declaration/definition.json")
     if c.digest(definition)!=plan["definition_sha256"] or state["plan_sha256"]!=plan["sha256"]:
         raise ValueError("Evaluation declaration/outcome binding mismatch")
+    support=set()
+    for item in plan.get("supporting_evidence",[]):
+        name=item["path"]
+        if name!="support/"+c.slug(Path(name).name) or name in support:
+            raise ValueError("Invalid supporting evidence path")
+        path=c.local_file(out,name)
+        if path.stat().st_size!=item["bytes"] or sha(path)!=item["sha256"]:
+            raise ValueError("Supporting evidence differs from the evaluation plan")
+        support.add(name)
+    if {str(path.relative_to(out)) for path in (out/"support").rglob("*") if path.is_file()}!=support:
+        raise ValueError("Unexpected or missing supporting evidence")
     expected=[x["id"] for x in plan["configurations"]]
     if [x["configuration"] for x in state["outcomes"]]!=expected or state["status"]=="running":
         raise ValueError("Evaluation stopped before its complete planned schedule; retain the partial directory and use a new output for a new run")
