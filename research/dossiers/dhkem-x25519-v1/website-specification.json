@@ -1,0 +1,64 @@
+{
+  "format": "crucible-kem-spec-v1",
+  "name": "DHKEM (X25519)",
+  "version": "1",
+  "summary": "Recover the shared secret of an RFC 9180 X25519 encapsulation.",
+  "algorithms": {
+    "setup": "Choose an exact published parameter set from the mapping. No interpolation or reduced-entropy variants are permitted.",
+    "keygen": "DHKEM(X25519, HKDF-SHA256): RFC 9180 DeriveKeyPair(random(32)) for KEM 0x0020.",
+    "encapsulate": "DHKEM(X25519, HKDF-SHA256): Generate ephemeral key; enc=SerializePublicKey(pkE); dh=X25519(skE,pkR); K=ExtractAndExpand(dh,enc||pkR). Reject a null DH result.",
+    "decapsulate": "DHKEM(X25519, HKDF-SHA256): dh=X25519(skR,DeserializePublicKey(enc)); K=ExtractAndExpand(dh,enc||SerializePublicKey(pk(skR))). Reject a null DH result."
+  },
+  "parameters": {
+    "tier_meaning": "Compatibility ordinals for named published parameter sets only; not challenge tiers, security bits, or comparable difficulty.",
+    "supported_tiers": {
+      "kind": "list",
+      "values": [
+        1
+      ]
+    },
+    "mapping": "1: dhkem-x25519-v1-rfc9180 — DHKEM(X25519, HKDF-SHA256); {\"curve\": \"X25519\", \"kdf\": \"HKDF-SHA256\", \"kem_id\": \"0x0020\"}",
+    "distribution": "Fresh independent 32-byte OS-random input to RFC 9180 DeriveKeyPair for recipient and ephemeral keys; X25519 clamping follows RFC 7748. No reuse of private keys across issued instances and no correctness-conditioned retries. The service records each draw and withholds any failed agreement check without resampling. Thus issued challenges are conditioned on honest agreement; this service policy is separate from the published algorithm's distribution.",
+    "reuse": "Only the published scheme definition and fixed parameters are reused. Fresh private keys and encapsulation randomness are generated for each issued instance. Re-fetching an issued challenge returns that same instance. Each named set has independent records; no cross-profile recovery inheritance."
+  },
+  "encoding": {
+    "public_key": "DHKEM(X25519, HKDF-SHA256): RFC 7748 X25519 u-coordinate, 32-byte little-endian encoding (32 bytes)",
+    "ciphertext": "DHKEM(X25519, HKDF-SHA256): RFC 9180 enc: serialized ephemeral X25519 public key (32 bytes)",
+    "shared_secret": "DHKEM(X25519, HKDF-SHA256): RFC 9180 KEM shared_secret; 64 hexadecimal characters (32 bytes). Recover the complete published KEM output, with no application-level shortening. KDF details: {\"context\": \"enc || pkR\", \"name\": \"RFC 9180 LabeledExtract/LabeledExpand with HKDF-SHA256\", \"output\": \"KEM shared_secret\", \"suite_id_hex\": \"4b454d0020\"}",
+    "shared_secret_bytes": 32
+  },
+  "correctness": {
+    "kind": "perfect",
+    "failure_bound": "0",
+    "argument": "For honestly generated X25519 keys, both DH operations agree. Both sides use identical enc||pkR and RFC labeled HKDF, hence identical 32-byte KEM shared secrets.",
+    "scope": "The fixed published profile and honest successful generation, assuming faithful primitive and encoding implementation; malformed inputs are outside honest correctness.",
+    "evidence": "RFC vector and local conformance tests; independent implementation audit not claimed. tests/test_dhkem_x25519.py: all pinned unauthenticated RFC vectors, malformed/low-order inputs, freshness and target preservation."
+  },
+  "security": {
+    "notion": "This challenge measures recovery of the entire encapsulated KEM shared secret from one honest public transcript.",
+    "model": "Passive public-input recovery with no decapsulation oracle; self-reported compute and preparation. This narrower experiment neither proves nor exhaustively tests IND-CCA security or implementation side channels.",
+    "claim": "Exact RFC 9180 base DHKEM construction. This challenge tests one honest KEM shared-secret recovery, not the whole HPKE stack or an IND-CCA experiment. X25519 is not post-quantum secure. No measured security level is asserted.",
+    "assumptions": "Elliptic-curve Diffie–Hellman on X25519, with the RFC 9180 DHKEM analysis and HKDF assumptions; not finite-field DH and not raw X25519 output."
+  },
+  "implementation": {
+    "url": "/api/protocol/source?scheme_id=dhkem-x25519&version=1",
+    "sha256": "16585340676503f3496900466820655d0161a1f7f2896483ff54dbe947347663",
+    "artifact_sha256": "a73facde5a8e497d03e16af2b0bc39330afab24252ac6df241ca90923be375db",
+    "runtime": "cryptography==50.0.2 X25519; Python SHA-256/HMAC labeled HKDF",
+    "entrypoint": "generate(profile_id) in the registered adapter; complete dependency/source closure is pinned separately in each profile's implementation.artifact_sha256 and available from /api/protocol/artifacts."
+  },
+  "references": [
+    {
+      "title": "Exact registered adapter source",
+      "url": "/api/protocol/source?scheme_id=dhkem-x25519&version=1"
+    },
+    {
+      "title": "RFC 9180 sections 4.1 and 7.1",
+      "url": "https://www.rfc-editor.org/rfc/rfc9180.html"
+    },
+    {
+      "title": "RFC 7748 X25519",
+      "url": "https://www.rfc-editor.org/rfc/rfc7748.html"
+    }
+  ]
+}

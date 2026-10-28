@@ -1,0 +1,90 @@
+ELEMENTARY CIRCUIT RECIPES — version 1
+
+Status: supplied mathematical derivation and executable reference recipes.
+Independent review is pending. Tests check implementations on finite examples;
+the identities and induction arguments below support the general count.
+
+Machine: AND and XOR have two input bits, NOT has one; each costs one. Constants,
+fixed wires and fanout cost zero. Word operations are expanded into gates. There
+is no constant-cost RAM lookup. The recipes intentionally do not optimize gates
+with constant inputs; their counts are upper bounds on realizable circuits.
+All loops below have public fixed bounds and can be unrolled.
+
+Addition and selection
+
+A width-w ripple adder uses, at each bit, t=a XOR b; s=t XOR carry;
+carry'=(a AND b) XOR (t AND carry). The two carry terms cannot both be 1,
+so XOR implements their union. This gives exactly 5w gates, including the
+final carry even when discarded. Induction on bit position proves addition.
+Subtraction a-b uses a+(NOT b)+1 and negates the carry for the borrow:
+6w+1 gates. For width-w unsigned operands, borrow=1 iff a<b.
+
+A selector with output a XOR (select AND (a XOR b)) costs 3w gates.
+Equality uses w XNORs and a chain of w-1 ANDs: 3w-1 gates.
+
+Modular multiplication
+
+Represent 0<=a,b<p<2^w, p>=2. Extend operands to w+1 bits, add, subtract p,
+and select the unsubtracted sum iff the subtraction borrowed. Since a+b<2p,
+this computes (a+b) mod p, without overflow. Count:
+  5(w+1) + 6(w+1)+1 + 3(w+1) = 14(w+1)+1.
+
+Double-and-add multiplication scans all w bits of b. Each step computes a
+candidate residue sum, selects it with the current bit, and doubles the running
+residue. Induction gives the partial product after each step. Each step uses
+two modular additions and one width-w selector, even at the last bit:
+  C_mul(w) = w * [2*(14(w+1)+1) + 3w] = w*(31w+30).
+This holds for composite as well as prime p; no field or hardness assumption.
+
+Fixed-exponent binary powering does one square per exponent bit and one multiply
+per 1 bit, starting from 1. For e=65537 it uses 17+2=19 modular multiplications.
+
+Unsigned multiplication and division
+
+For a width-w product modulo 2^w, compute w bit-selected partial products and
+add their fixed shifts. Each step uses w ANDs and a 5w-gate adder, for 6w^2
+gates. If the true product fits w bits, this is also the exact integer product.
+
+Restoring unsigned division by a positive v-bit divisor processes all u numerator
+bits. The current remainder is smaller than the divisor. Shift it left and append
+the next numerator bit, producing v+1 bits; the value is below twice the divisor.
+Subtract the divisor and select by the borrow. Negating the borrow supplies the
+next quotient bit. The per-bit cost is 6(v+1)+1 + 3(v+1) + 1, giving
+  C_div(u,v)=u*(9(v+1)+2).
+Induction maintains the usual quotient/remainder invariant, with remainder below
+the divisor. All loops and bit widths are public. Division by zero is outside
+this recipe; every caller must prove its divisor is positive.
+
+SHA-256
+
+The executable recipe follows FIPS 180-4 sections 4.1.2, 4.2.2, 5 and 6.2.
+Rotations, shifts, message-byte wiring, padding and fixed constants are free
+wires in this model. The implementation uses ripple addition, with no constant
+folding. Every 32-bit addition costs 160 gates. Each three-way bitwise XOR costs
+64 gates. Choose costs 128 and majority costs 160 gates.
+
+For one compression block:
+  message expansion: 48 * (2*64 + 3*160) = 29184
+  rounds: 64 * (64+128+4*160 + 64+160+160 + 2*160) = 98304
+  feed-forward: 8*160 = 1280
+  total: 128768 gates.
+
+A fixed L-byte message, L<2^61, requires ceil((L+9)/64) blocks. Every transcript
+field length is known at the selected configuration, so length-prefix framing
+and SHA padding are fixed wiring. This is an explicit upper bound for our
+recipe, not an assertion about the smallest SHA-256 circuit.
+
+Memory and depth
+
+Retaining every gate output plus every input/constant bit is a conservative live
+bit bound. A serial schedule has depth at most the total number of gates. The
+initial attack records use these intentionally loose bounds. They are sufficient
+for a model without memory/depth caps; future capped models should use tighter
+liveness schedules. They must not be confused with process RSS or physical area.
+
+Reproduction: python3 -m unittest discover -s tests -p 'test_security*.py' -v
+Source: crucible_security/circuits.py. Python evaluates the recipes; Python
+instruction counts, wall-clock time and memory allocation are not gate costs.
+
+Primary specification:
+https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf

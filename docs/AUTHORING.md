@@ -78,3 +78,16 @@ The interface is assumption-independent for ordinary finite byte-oriented KEMs.
 It is not a promise that every proposed protocol, every arbitrary parameter value
 or every hardware target fits one execution profile. Stateful, interactive,
 distributed and unusual setup models need explicit extensions.
+
+For the new security evidence contract, see [SECURITY-MODEL.txt](SECURITY-MODEL.txt).
+`python3 -m crucible_security build --output .local/security-preview` derives a
+separate graph of supplied attack bounds, with exact gate costs and visible proof
+review status. An unassessed construction remains a gap. Resource publication
+does not grant authority to approve these mathematical claims.
+
+`python3 -m crucible_security proposal-bundle SCHEME --release RELEASE --output
+.local/dossier.json` assembles the exact specification, parameters, selected
+implementation and available attack evidence without executing code. Add
+`--specification path/to/authored-proposal.json` to connect an existing website
+proposal. [PROPOSAL-REPOSITORY.txt](PROPOSAL-REPOSITORY.txt) describes immutable
+commit references and export to the existing website intake format.

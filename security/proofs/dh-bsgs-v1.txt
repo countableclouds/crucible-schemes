@@ -1,0 +1,57 @@
+DH BABY-STEP/GIANT-STEP WITH A SORTING CIRCUIT
+
+Target: teaching-dh-kem construction 7, exact profiles. Proof supplied, pending
+independent review. This improves the supplied linear fallback without heuristic
+collision-time assumptions or a constant-cost lookup in an exponential memory.
+
+For 1<=x<=M, X=g^x, C=g^r in the declared multiplicative group, let
+  m=ceil(sqrt(M)), J=ceil(M/m), h=g^(q-(m mod q)).
+The specified group has g^q=1, so h=g^-m. Make baby rows (g^(i+1), baby, i)
+for 0<=i<m and giant rows (X*h^j, giant, j) for 0<=j<J. Include a padding bit
+in each key, zero for real rows and one for padding. Pad to N, the next power
+of two at least m+J. A bitonic sorting network sorts on padding-bit||value.
+
+The actual x has x-1=j*m+i for one such pair. Hence both row types share at
+least one value. Every run of equal keys containing both types has adjacent
+rows of opposite type, regardless of how equal elements are ordered. Scan all
+adjacent pairs, retaining the indices of any opposite-type equality. Padding
+cannot create a match. A retained pair satisfies g^(i+1)=X*g^(-jm), hence
+g^(jm+i+1)=X. Set x'=jm+i+1 and compute Z=C^x'. The true exponent need not be
+unique; every such x' gives Z=X^r, so this always recovers the full KEM key after
+the exact transcript hash. Pr[IND-CCA win]=1-2^-257 with zero oracle queries.
+
+Circuit costs, with w=8*public_key_bytes, b=bit_length(m), d=2b+1, l=log2(N):
+
+  C = w*(31w+30), the modular multiplication recipe.
+  e = q-(m mod q).
+  preprocessing = (bit_length(e)+popcount(e)+m-1)*C.
+    This pays for h and every baby step; they are not free precomputed advice.
+  giant steps = (J-1)*C.
+  record width v = w+2+b (value, padding bit, type, index).
+  comparators = N*l*(l+1)/4, an integer for N>=2.
+  comparator = 6*(w+1)+1 + 6*v.
+    Compare by subtraction, then two complete record selectors.
+  scan = (N-1)*(3*(w+1)-1 + 2 + 12*b).
+    Equality, opposite type, AND, and four b-bit selectors per adjacent pair.
+  exponent assembly = 5*d*(b+1).
+    b fixed shift/add steps for j*m, then add i with carry-in 1.
+  C^x' = d*(2*C+3*w).
+    Square, multiply and select for every exponent bit, including leading zeros.
+  hash/equality = 128768*ceil((L+9)/64)+767,
+    with the same transcript L as dh-enumeration-v1.txt.
+
+Total W is the sum of all terms. Arithmetic uses integer ceil-sqrt and exact
+integer evaluation; no asymptotic constants are dropped. Memory and depth use
+the deliberately loose all-intermediates bounds in circuit-recipes-v1.txt.
+
+The bitonic network consists of log2(N) merging stages of lengths 1..log2(N),
+each with N/2 compare/swap units. The usual induction constructs a bitonic
+sequence from oppositely sorted halves, then merges it by compare/splitting
+and recursively merging the halves. The numeric comparison and payload swaps
+preserve whole rows. Executable network tests exhaust all binary inputs up to
+N=8 and check random integer/payload inputs; the induction is the general
+argument, not a claim that these tests enumerate all full-size circuits.
+
+This is one proved algorithmic upper bound. In particular, finite-field
+number-field-sieve estimates are not certified by this proof. Faster reviewed
+attacks can replace its graph envelope without changing the protocol identity.

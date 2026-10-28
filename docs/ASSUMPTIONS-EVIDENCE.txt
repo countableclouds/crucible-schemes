@@ -1,0 +1,40 @@
+ASSUMPTIONS PAGE: CONNECT CLAIMS TO THEIR SUPPORT
+
+Keep the page readable, with a precise record behind each item:
+  stable ID and version; exact statement and quantifiers; parameter/distribution
+  scope; kind; supporting notes/proof references; review state; dependencies.
+
+The kinds should distinguish a hardness hypothesis, a computational/idealization
+model, a mathematical fact/theorem, an implementation-conformance obligation and
+an unresolved proof obligation. A reduction is an implication with explicit
+premises, conclusion and quantitative losses. Its status says whether an argument
+has been supplied/reviewed or the implication is still an open obligation.
+
+The existing website sheets are curated partial explanations. Their current
+"reduction" role denotes an outstanding obligation, and "supports: security"
+is a topic label, not a machine-checked implication. Preserve those meanings
+until an explicit reviewed conversion is made. Do not relabel old entries as
+established reductions merely to fill a new graph.
+
+From a plotted attack bound, the reader should be able to open:
+  - the exact attack statement, proof and cost derivation;
+  - premises used for success, for cost, and for target applicability;
+  - unresolved conditions, reviews and counterarguments;
+  - the originating research note and versioned repository files.
+
+From an assumption, show the affected claims/configurations, not a universal
+confidence percentage. A proof under an ideal hash model and a proof for a
+concrete hash are separate records. An attack on a mathematical premise is not
+automatically an attack on every scheme that mentions it: apply the actual
+direction of the dependency/reduction. Similarly, failure to prove a premise is
+not a disproof. Record quantitative losses before transferring numeric bounds.
+
+For the original goal of finding independent sources of hardness, record known
+reductions and distribution-preserving connections with direction and scope.
+"No connection recorded" is a research gap, not a proof of independence.
+
+The first security record format already supplies stable dependency IDs,
+statements, status and proof links. It deliberately does not produce a trust
+score or recursively certify claims. A later website attachment can bind those
+records to the existing readable sheet and notes without requiring everyone to
+use a proof assistant or forcing judgment into a misleading single number.

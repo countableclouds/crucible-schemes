@@ -1,0 +1,98 @@
+PROPOSALS, REPOSITORY PACKAGES AND EVIDENCE
+
+The proposed arrangement keeps one mathematical construction at the center.
+
+  authored specification + exact parameter domain/configurations
+                 |                     |
+        native implementations    correctness/assumption claims
+                 |                     |
+        resource measurements     attack proofs + gate calculations
+                 |                     |
+             matching configuration identities
+                            |
+                website views and research notes
+
+A proposal is an entry into this structure, not a separate prose-only object that
+must later be manually reinterpreted. The website remains the place for notes,
+discussion, authorship, review and challenge admission. Git holds exact algorithms,
+parameter declarations, implementations, proof artifacts and reproducible tools.
+Large measured evidence retains the resource pipeline's durable publication model.
+
+Implemented bridge
+
+`python3 -m crucible_security proposal-bundle SCHEME --release RELEASE --output
+PATH` creates a data-only dossier of an existing package. Optional --specification
+is the path of an author's existing crucible-kem-spec-v1 document; --implementation
+selects a specific registered implementation; repeated --note adds explicit local
+research artifacts. Paths are relative to the repository. It includes:
+
+  - specification/configuration/protocol identities and parameter domain;
+  - the separate stage route and route identity;
+  - selected implementation identity and source inventory, or explicit absence;
+  - retained correctness claims without inventing verification status;
+  - exact supplied attack records and their pinned proofs, or an empty set;
+  - a hash-pinned inventory of relevant local files and optional research notes.
+
+`check-proposal-bundle PATH` checks it against the local package. Changed files,
+parameters, route or selected implementation require a refreshed dossier. A new
+family created through the existing `crucible_schemes init` command can produce
+a dossier immediately with unknown measurements and no security claims. Supplying
+an implementation or numeric security bound is not required to discuss an idea.
+
+For a proposal that should appear on the current website:
+
+1. Author and validate the ordinary website specification; keep its substantive
+   claims, failure bounds and unresolved obligations explicit. The exact release
+   string must match the repository construction. If it is incomplete, keep it a
+   draft rather than inventing missing algorithms or proof claims.
+2. Generate a dossier with --specification. Commit the dossier and its referenced
+   files through the normal repository contribution process. The dossier does not
+   contain its own Git commit or hash, avoiding a circular identity requirement.
+3. Run:
+   python3 -m crucible_security export-proposal PATH \
+     --repository OWNER/REPO --commit FULL_COMMIT --output .local/website-proposal.json
+   The exporter checks that the dossier and every pinned file actually exist with
+   matching bytes at that local commit. It adds a reference to the exact GitHub
+   commit/path and dossier SHA-256 using the existing website reference format.
+   A floating branch name is rejected. Remote availability is not assumed.
+4. Validate the exported JSON through the website's existing schema/API, inspect
+   it, then submit through the existing authenticated proposal flow when intended.
+   No tool in this bridge submits, sends messages, activates challenges, fetches
+   external content or executes uploaded code automatically.
+
+The exporter preserves the author's security/correctness claims and implementation
+artifact fields. A measurement adapter is not automatically the website challenge
+adapter. A dossier hash must not replace the implementation closure hash expected
+by existing admission. In particular, a GitHub URL provides a source reference;
+it does not let an author claim an existing website scheme's identity.
+
+What the current bridge does not yet automate
+
+The current website displays the dossier through an ordinary proposal reference.
+It does not yet have a dedicated repository-status UI, pull/import endpoint,
+two-way revision synchronization or reviewer binding of a dossier to an admitted
+adapter. These need an additional website change, distinct from the resource
+deployment already in progress. GitHub publication/access for a private repository
+also remains an operator/author action.
+
+The structured next step should be one optional, versioned repository attachment
+on a proposal revision: repository identity, immutable commit, dossier path and
+SHA-256. Validate and retain it as inert data. A separate trusted importer can
+retrieve bounded data-only artifacts and verify their hashes. Review then records
+the exact mapping between proposal revision, construction, configuration IDs,
+challenge adapter and main resource implementation. None of those authorities is
+granted by passing JSON validation or importing an archive.
+
+On edits
+
+Changed mathematics, distributions, encodings or KDF: new construction/protocol
+identity and explicit reassessment of claim applicability. Faithful implementation
+optimization: new implementation identity and new resource measurements, retaining
+mathematical claims through conformance evidence. New attack/proof: new evidence
+record; no relabeling of the underlying scheme. Route curation: new route identity,
+preserving configurations and historical receipts. Website discussion can link any
+of those immutable objects while staying editable according to the notes policy.
+
+Existing proposal/admission rules, including the declared correctness target,
+remain unchanged. This work supplies a bridge and a future attachment contract;
+it does not retroactively approve preserved research drafts.

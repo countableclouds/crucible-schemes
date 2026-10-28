@@ -48,6 +48,17 @@ are stored with exact games and configuration identities; the small-stage HQC
 example has a local three-instance reproduction. No global best-attack claim is
 made. Notes and future investigations live alongside their code and evidence.
 
+The [known-attack-bound preview](reports/security/dashboard.html) supplies a common
+classical IND-CCA experiment, exact elementary-gate budgets and linked arguments.
+Its 200 proof records cover 100 configurations; all 14 constructions have an
+assessment of the remaining proof obligations. Independent review is pending.
+Run `python3 -m crucible_security build --output .local/security-preview` to
+regenerate it. [SECURITY-MODEL.txt](docs/SECURITY-MODEL.txt) specifies the model,
+and [PROPOSAL-REPOSITORY.txt](docs/PROPOSAL-REPOSITORY.txt) explains how a proposal
+can reference a committed package containing its implementation, proofs and notes.
+These tools produce local artifacts and CI previews; hosted security integration
+is described in [SECURITY-WEBSITE.txt](docs/SECURITY-WEBSITE.txt).
+
 Run commands from a source checkout with Python 3.12 or newer. The Python layer
 orchestrates measurement; cryptographic timings come from compiled native code.
 

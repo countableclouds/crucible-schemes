@@ -1,0 +1,47 @@
+RSA PREIMAGE ENUMERATION — full-KEM attack upper bound
+
+Target: rsa-kem construction 4, each exact registered configuration.
+Status: proof supplied; independent review pending. Deliberately elementary
+fallback; this is not a factoring estimate or a best-known-attack claim.
+
+For an n-bit honestly generated N=p*q, p and q are distinct primes and
+gcd(e,(p-1)(q-1))=1, e=65537. The encapsulation samples z uniformly in [0,N-1],
+sets C=z^e mod N, and hashes the prescribed profile,N,e,C,z transcript.
+
+The map z -> z^e is a permutation of Z_N: exponentiation is a permutation on
+each of F_p and F_q (including zero) and the Chinese remainder theorem combines
+the two. Hence C has exactly one preimage in [0,N-1], the honest z. This is a
+mathematical property of valid generated keys, not a factoring assumption.
+
+Attack and cost
+
+Set w=8*integer_bytes. For each fixed candidate i=0..2^n-1:
+  inside = (i<N)
+  base = i if inside else 0
+  encrypted = base^65537 mod N
+  if inside AND encrypted==C: selected=i
+The fixed schedule has 2^n iterations; the input-dependent range check prevents
+an out-of-range representative from replacing z. Powering always gets a residue.
+Hash the exact transcript with selected, then compare to the 256-bit test key.
+
+Each candidate costs:
+  range subtraction/borrow: 6w+1
+  residue selector: 3w
+  powering: 19*C_mul(w)
+  equality and AND: (3w-1)+1
+  selected-preimage selector: 3w
+  total: 19*C_mul(w)+15w+1.
+
+All true candidates are covered, since N<2^n. The transcript length is
+L=|DOMAIN|+20+|profile_id|+3*(w/8)+3; the three-byte exponent is included.
+  W = 2^n*(19*w*(31*w+30)+15*w+1)
+      +128768*ceil((L+9)/64)+767.
+There is no attack-specific preprocessing. Recovery is certain on every valid
+honest transcript, so the equality distinguisher wins with 1-2^-257 and uses
+zero Decaps queries. No SHA-256 collision/preimage hardness is assumed.
+
+Key-generation aborts are treated exactly as declared by the common experiment;
+no honest agreement or attack success is selected after seeing results. Counts
+refer to the mathematical circuit, not the Python or native KEM implementation.
+See circuit-recipes-v1.txt for elementary gates and the conservative storage/depth
+bounds. Full-size budgets are calculated, never purported to have been executed.

@@ -1,0 +1,124 @@
+{
+  "configurations": [
+    {
+      "correctness": {
+        "claim": {
+          "argument": "For honestly generated X25519 keys, both DH operations agree. Both sides use identical enc||pkR and RFC labeled HKDF, hence identical 32-byte KEM shared secrets.",
+          "assumptions": "Correct X25519 arithmetic, RFC encodings and deterministic SHA-256/HMAC. Confidentiality assumptions are separate.",
+          "evidence_status": "RFC vector and local conformance tests; independent implementation audit not claimed.",
+          "failure_bound": "0",
+          "implementation_checks": "tests/test_dhkem_x25519.py: all pinned unauthenticated RFC vectors, malformed/low-order inputs, freshness and target preservation.",
+          "kind": "perfect",
+          "scope": "The fixed published profile and honest successful generation, assuming faithful primitive and encoding implementation; malformed inputs are outside honest correctness."
+        },
+        "status": "imported-claim-not-new-verification"
+      },
+      "id": "db7e73604bde582c9eac1c27f2461100fd0483450ed14b06e646a8a5fbb5793d",
+      "parameters": {
+        "curve": "X25519",
+        "kdf": "HKDF-SHA256",
+        "kem_id": "0x0020"
+      },
+      "protocol_sha256": "bfa0b977a5faad2654c6f1ed68f4a5dcad8e3dec260543f820866970772fa5de"
+    }
+  ],
+  "format": "crucible-proposal-dossier-v1",
+  "implementation": {
+    "id": "reference-v1",
+    "sha256": "9023e10c8c87434b9cc6a0fdfa38bffeb251145fc7f8d77e77d1f00a9b58313a",
+    "supported_configurations": null
+  },
+  "inventory": [
+    {
+      "path": "evaluation/examples/dhkem/adapter.c",
+      "sha256": "6d333d1cf11796cba7fb29ff07958aa0939822a89211ea4282e17ebf0fa1e014"
+    },
+    {
+      "path": "research/dossiers/dhkem-x25519-v1/README.txt",
+      "sha256": "20219f374c70d08a95bea06822137fbb5c48a7deb76bf1a4adef09c4266e50fd"
+    },
+    {
+      "path": "research/dossiers/dhkem-x25519-v1/website-specification.json",
+      "sha256": "89d656f85663d87d4aaec7fd394f3582cd33063f2e913f706934b3a3b775fc2c"
+    },
+    {
+      "path": "schemes/dhkem-x25519/constructions/1/definition.json",
+      "sha256": "28e047017d8b31a2246eb276a10b952cb848e60d282ee730924e8e2a344b9ca4"
+    },
+    {
+      "path": "schemes/dhkem-x25519/constructions/1/implementations.json",
+      "sha256": "c4398895ffaa8a4400a39a8d92ebbbb260c8eb1995d984516025af9739472c73"
+    },
+    {
+      "path": "schemes/dhkem-x25519/constructions/1/implementations/reference-v1.json",
+      "sha256": "eafb1beb01ee637df129b42bd73771027a068a445581cfa17cbe874158c5a6d7"
+    },
+    {
+      "path": "schemes/dhkem-x25519/constructions/1/stages.json",
+      "sha256": "2d8c8eecfb981961b8f074f61f555d040c4454102a58513bbd110ff228818c8e"
+    },
+    {
+      "path": "schemes/dhkem-x25519/constructions/1/upstream-manifests.json",
+      "sha256": "2d980ca1e137f8db7406e4f7f984eb62413fc6b982cc2572c8b4d09d78105a7e"
+    },
+    {
+      "path": "schemes/dhkem-x25519/package.json",
+      "sha256": "fd26718afbd18c01d7d5aa644e98c509f151cde8f835443bbcee827e3b84d88c"
+    }
+  ],
+  "notes": [
+    "research/dossiers/dhkem-x25519-v1/README.txt"
+  ],
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "Exact tuples admitted by this frozen construction release; not an assertion of security or correctness"
+  },
+  "release": "1",
+  "resource_reports": "Use the resource publication channel for exact matching implementation/profile receipts; absence stays uncalculated.",
+  "route": {
+    "sha256": "46af7b026e5a8e94daf69e1ef46a1562f50159f3c335caddbc5873a7656da5e8",
+    "stages": [
+      {
+        "configuration": "db7e73604bde582c9eac1c27f2461100fd0483450ed14b06e646a8a5fbb5793d",
+        "label": "Stage 1",
+        "upstream_alias": "dhkem-x25519-v1-rfc9180"
+      }
+    ]
+  },
+  "scheme": "dhkem-x25519",
+  "security_model": {
+    "challenge_bit": "uniform; success is Pr[guess equals bit]",
+    "challenge_distribution": "b=1 supplies the honest encapsulated key; b=0 supplies an independent uniform key; both supply the same honest ciphertext",
+    "depth_limit": null,
+    "game": "single-user-single-challenge-IND-CCA2",
+    "id": "classical-circuit-cca-single-target-v1",
+    "machine": "unrolled classical Boolean circuits with AND, XOR and NOT each costing one gate",
+    "memory": "live circuit bits; record an upper bound, distinct from measured process RAM",
+    "memory_limit_bits": null,
+    "oracle": "classical adaptive Decaps queries, before and after the challenge; post-challenge queries equal to the challenge ciphertext are forbidden",
+    "oracle_cost": "oracle internals excluded; adversary request/response processing counted",
+    "oracle_query_limit": "18446744073709551616",
+    "oracle_response": "the pinned mathematical Decaps output, including its specified rejection behavior; no implementation side channels",
+    "preprocessing_reuse_targets": "1",
+    "public_information": "declared public setup, exact configuration and recipient public key; no honest secret key or encapsulation randomness",
+    "quantum": false,
+    "random_key": "independent uniform bit string of the configuration's fixed shared-secret length",
+    "randomness": "independent random input bits; sampling transformations counted",
+    "side_channels": "outside this mathematical protocol experiment",
+    "target_sampling": "specified honest Setup, KeyGen and Encaps; conditioned only on their declared success",
+    "win_probability_target": {
+      "denominator": "4",
+      "numerator": "3"
+    },
+    "wires": "constants, fixed routing and fanout free; addressed lookup requires an explicit circuit",
+    "work": "total gate count at the declared finite cutoff, including attack preprocessing for one target"
+  },
+  "security_model_sha256": "14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af",
+  "security_records": [],
+  "specification_sha256": "64279fe49119ff437e505b7ccf4e06d8ed573ae1ed8d124d5202ebad98d37025",
+  "status": "author-package; website review, implementation conformance and activation remain separate",
+  "website_specification": {
+    "path": "research/dossiers/dhkem-x25519-v1/website-specification.json",
+    "sha256": "89d656f85663d87d4aaec7fd394f3582cd33063f2e913f706934b3a3b775fc2c"
+  }
+}

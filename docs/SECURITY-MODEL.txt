@@ -1,0 +1,159 @@
+CRUCIBLE KNOWN ATTACK BOUNDS — proposed version 1
+
+Purpose
+
+The security graph records what we can currently justify about attacks. Its
+first layer is proof-supplied finite upper bounds; heuristic estimates and
+measured attack runs are future, separately identified layers. It shares exact
+configuration identities with resource measurements. It never changes a scheme's
+parameters to manufacture an easier challenge or a smoother curve.
+
+The new code lives in crucible_security/, separate from the existing resource
+producer. Run:
+  python3 -m crucible_security validate
+  python3 -m crucible_security build --output .local/security-preview
+  python3 -m unittest discover -s tests -p 'test_security*.py' -v
+
+The generated dashboard is a standalone design preview, not a hosted deployment.
+Its data-only bounds.json is the proposed graph interface. security/coverage.json
+audits every current construction. The initial examples supply linear DH, sorted
+BSGS DH, exhaustive RSA and trial-division RSA proofs: 200 records over 100
+configurations. They are not claims
+to have completed the attack literature for either family. Other points are gaps.
+No independent mathematical review has been recorded. The initial registry is
+empty by design; the preview can separately show supplied and reviewed proofs.
+
+One precise comparison profile
+
+The full profile and its content hash are emitted by `python3 -m crucible_security
+model`. Version 1 fixes a classical, single-user, single-challenge IND-CCA2 game,
+the exact specified successful honest sampling experiment, a uniform independent
+test key of the configuration's fixed output length, and classical Decaps oracle
+access before and after the challenge. The challenger supplies the encapsulated
+key when b=1 and the independent random key when b=0. Only post-challenge queries
+equal to the challenge ciphertext are forbidden; earlier queries are not
+retroactively excluded. The oracle returns the exact specified Decaps output,
+including rejection. Oracle queries have a common 2^64 cap;
+their internal honest computation is outside adversary work, while request and
+response processing is inside it. Every initial supplied attack uses zero queries.
+CPA/passive attacks can therefore be lifted into this stronger common experiment.
+
+The headline requires Pr[correct challenge-bit guess]>=3/4, with prior 1/2.
+This is a Crucible display choice, not a NIST-mandated success threshold. Keep
+the original exact success bound as well: attacks on weak subsets and small-bias
+distinguishers must remain inspectable even if they do not qualify for this slice.
+Do not automatically amplify by restarting: the weak subset may depend on the
+same fixed target key. Other advantage thresholds need explicit views/conversions.
+
+Count literal AND/XOR/NOT gates. No arbitrary-size integer multiply, SHA call,
+group operation or CPU instruction costs one gate. Fixed wiring and fanout are
+free; memory lookup must be realized by a charged circuit. This is a classical
+Boolean circuit model. It is deliberately distinct from the also-common RAM
+model with constant-price memory accesses, even when that model reports
+"gate-equivalent" work. Convert models only through a supplied argument.
+
+Use a finite work cutoff, and prove success by that cutoff. An expected-work
+bound is not an interchangeable quantity; derive a cutoff/probability tradeoff
+first. Count all attack-specific preprocessing plus online work for one target.
+Do not import free advice or amortize a table over an unstated population. The
+official public setup constants and the fixed algorithm description are available
+as specified; computing an attack-specific table is work even if done before the
+challenge. Quantum gates, physical hardware time, energy and dollars are separate
+models. No current quantum or side-channel score is generated.
+
+The first profile has no memory or depth cap. Each record can give a live-bit
+and depth upper bound; initial examples use loose all-intermediates/serial bounds.
+These are not the honest implementation's measured RAM metrics. Future constrained
+profiles must reject missing bounds and recompute the envelope under common caps.
+The work/storage/depth tradeoff should remain data, not be collapsed through an
+unexplained conversion to gate count.
+
+Each record and graph point
+
+A record pins the mathematical specification, configuration and implementation-
+independent protocol hash; a complete full-game success statement; exact integer
+cost expressions; a proof file and supporting artifact hashes; and named premises.
+Decimal strings preserve integers too large for JavaScript. Only log2 display
+coordinates are floating point. Structural validation checks bounded expressions,
+references and identities, not the truth of the proof. It never executes a
+submitted solver. `check` and `compare` expose these boundaries explicitly.
+
+Protocol identity is separate from an implementation revision. Existing imported
+configuration hashes are preserved even though their older source identity also
+contains implementation metadata; the additional protocol hash uses the same
+semantic fields as resource publication. New authored specifications have their
+own explicit document/parameter identity. Reordering stages does not rewrite
+configurations, proofs or recoveries.
+
+For each exact configuration, take the minimum qualifying gate budget among
+the selected evidence records. The graph axis is "Attack work (log2 gates)".
+128 means a documented attack budget of 2^128 gates under this exact model,
+at the fixed success target. Use an upper-bound label in the details. This is
+not automatically an AES-equivalent security category. Neither an absent attack
+nor a failed measurement means infinite work; display an explicit gap.
+
+Supplied and independently reviewed proof envelopes are separate. A trusted
+review registry binds its decision to the complete canonical record hash. Editing
+the proof, algorithm, target or cost creates a new record and needs a fresh review.
+Record rejected/withdrawn decisions and retain their history in Git; do not leave
+withdrawn proofs in the active envelope. Accepted proofs with unproved applicability
+premises cannot silently enter the unconditional proof layer. They need a distinct
+conditional layer with those premises visible. Formal-machine-checked proofs can
+later have a stronger evidence label; currently the arguments are readable math.
+
+An equal numeric upper bound is an equal documented attack budget in this model.
+It does not demonstrate equal resistance to every attack. Different scrutiny or
+loose analyses can change the evidence envelope. The UI should say this once,
+then let researchers examine and improve the records. Never derive a claim that
+construction A is securely superior solely from a larger attack upper bound.
+
+What is universal, and what still needs mathematics
+
+The experiment and accounting can describe attacks on ordinary finite byte-based
+KEMs regardless of their hardness assumption. Each concrete attack needs a proof
+and costs specialized to the construction. A general enumeration theorem appears
+in security/proofs/generic-enumeration.txt. Statistical correctness requires a
+careful selection rule; a matching ciphertext or public key is not automatically
+a certificate that a candidate yields the actual shared secret.
+
+An encapsulation with unbounded rejection needs a proven cutoff/loss or a different
+cost statement. Separate setup, shared public parameters and setup-dependent
+preprocessing must remain part of the experiment. Stateful, distributed or
+interactive objects need explicit game extensions. Variable-length encodings
+fit when their lengths and processing are accounted for; a variable shared-key
+space needs its own precisely specified random-key distribution. Do not force
+such a proposal into the fixed-output profile by inventing padding or semantics.
+
+The calculator currently caps exact integers at 4096 bits and expression depth
+at 24. These are validation limits, not cryptographic restrictions on all KEMs.
+An otherwise valid larger claim needs a bounded symbolic/interval extension and
+remains unevaluated until supported. Membership in the repo never creates a
+security number automatically.
+
+Website integration
+
+Publish the model, records, reviewed decisions and derived per-configuration
+projection through a separate authenticated security-evidence channel. Do not
+reuse the resource publisher's authority to alter cryptographic claims. An upload
+may prove provenance and reproduce arithmetic without proving mathematical truth.
+Site approval determines which review registry is trusted. Preserve old models,
+record hashes, withdrawals, notes and provenance; choose an explicit current model.
+
+The initial UX fits in the existing security card: construction, evidence layer,
+cost curve, exact values/proof, and coverage. A pairwise comparison fixes the same
+profile and success target. More detailed cost/success and memory-constrained
+views can live under that card. Resource and security joins use exact configuration
+identities, not matching stage ordinals or approximate interpolated security.
+
+NIST alignment and its limits
+
+NIST SP 800-227 defines KEM indistinguishability experiments, including adaptive
+chosen-ciphertext access. The PQC evaluation criteria use IND-CCA for general use,
+explicit query limits and multiple resource metrics. Their broad strength
+categories do not require a unique scalar gate score. NIST also describes Boolean
+circuits using small gates. These sources motivate the experiment and transparent
+accounting; the exact profile and review workflow above are Crucible design choices.
+
+https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf
+https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-%28evaluation-criteria%29
+https://csrc.nist.gov/Projects/circuit-complexity
