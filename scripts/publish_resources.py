@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Plan, audit/package and publish approved resource measurements to Crucible."""
 import argparse
+import base64
 import json
 import os
 from pathlib import Path
@@ -28,6 +29,65 @@ def endpoint_for(origin):
     return origin + "/api/resource-publications"
 
 
+def identity_diagnostics(token, endpoint):
+    """Boolean-only hints about an unverified token; never authenticate with this.
+
+    GitHub tokens must stay ephemeral. Do not log their bytes, arbitrary claims,
+    response bodies or headers, even when a publisher rejects a request.
+    """
+    try:
+        if not isinstance(token, str) or len(token) > 16384:
+            return {"decodable": False}
+        head, body, _ = token.split('.')
+        def decode(part):
+            value = json.loads(base64.urlsafe_b64decode(part + '=' * (-len(part) % 4)))
+            if not isinstance(value, dict): raise ValueError('Expected an object')
+            return value
+        header, claims = decode(head), decode(body)
+        workflow = publication.REPOSITORY + '/.github/workflows/publish-resources.yml@refs/heads/main'
+        expected = {
+            'iss': 'https://token.actions.githubusercontent.com', 'aud': endpoint,
+            'repository': publication.REPOSITORY, 'repository_id': '1435154180',
+            'repository_owner_id': '24554788', 'ref': 'refs/heads/main',
+            'ref_type': 'branch', 'workflow_ref': workflow,
+            'sha': os.environ.get('GITHUB_SHA'), 'workflow_sha': os.environ.get('GITHUB_SHA'),
+            'run_id': os.environ.get('GITHUB_RUN_ID'), 'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
+        }
+        result = {key + '_matches': claims.get(key) == value for key, value in expected.items()}
+        result.update(decodable=True, algorithm_matches=header.get('alg') == 'RS256',
+            type_matches=header.get('typ') == 'JWT',
+            subject_matches=claims.get('sub') in {
+                'repo:' + publication.REPOSITORY + ':ref:refs/heads/main',
+                'repo:countableclouds@24554788/crucible-schemes@1435154180:ref:refs/heads/main'},
+            event_matches=claims.get('event_name') == 'workflow_dispatch',
+            reusable_workflow_present=bool(claims.get('job_workflow_ref')),
+            reusable_workflow_matches=claims.get('job_workflow_ref') == workflow,
+            environment_present=bool(claims.get('environment')))
+        now = time.time()
+        result['time_claims_valid'] = (all(type(claims.get(k)) is int for k in ('iat','nbf','exp'))
+            and claims['nbf'] <= now + 30 and now < claims['exp']
+            and now - 600 <= claims['iat'] <= now + 30 and 0 < claims['exp'] - claims['iat'] <= 900)
+        return result
+    except Exception:
+        return {"decodable": False}
+
+
+def rejection_reason(exc):
+    """Classify only known public error text, with a bounded response read."""
+    known = {
+        'A resource publisher credential is required.': 'credential_missing_or_browser_headers',
+        'Invalid or expired resource publication identity.': 'identity_rejected',
+    }
+    try:
+        raw = exc.read(2049)
+        if len(raw) > 2048: return 'unclassified'
+        return known.get(json.loads(raw).get('detail'), 'unclassified')
+    except Exception:
+        return 'unclassified'
+    finally:
+        exc.close()
+
+
 def transfer(raw, origin, content_type):
     endpoint = endpoint_for(origin)
     opener = urllib.request.build_opener(NoRedirect)
@@ -48,6 +108,10 @@ def transfer(raw, origin, content_type):
                 return json.load(response)
         except urllib.error.HTTPError as exc:
             if exc.code not in {429, 502, 503, 504} or attempt == 2:
+                if exc.code == 401:
+                    diagnostic = {'reason': rejection_reason(exc),
+                        'unverified_claim_checks': identity_diagnostics(token, endpoint)}
+                    print('Resource identity diagnostic: ' + json.dumps(diagnostic, sort_keys=True), file=sys.stderr)
                 raise RuntimeError(f"Resource publication rejected (HTTP {exc.code}); inspect the retained report before retrying") from None
         except urllib.error.URLError:
             if attempt == 2:
