@@ -6,7 +6,7 @@ Do not conflate it with the separate resource-publication deployment.
 
 Inputs already available
 
-  reports/security/bounds.json   crucible-security-projection-v1
+  reports/security/bounds.json   crucible-security-projection-v2
   reports/security/manifest.json  SHA-256 of bounds.json and dashboard.html
   reports/security/dashboard.html  working self-contained preview
 
@@ -19,6 +19,9 @@ their exact arithmetic results and review states; readable proof documents;
 and one series per exact construction release. Each series contains its route
 hash and exact configurations, with nullable supplied_bound and reviewed_bound.
 These two fields are derived caches, not author-controlled security claims.
+Version 2 names the display metric explicitly. The default is the classical
+RAM-gate profile; the old circuit profile is available as a separate projection.
+The 75% game-win threshold is unchanged.
 
 Identity and arithmetic
 
@@ -35,6 +38,16 @@ Use bounded arbitrary-precision arithmetic for the cost expressions. The Python
 validator is the current executable reference. Its grammar permits add, mul,
 pow2, nonnegative sub, ceil_div and named constants, with explicit size/depth
 limits. Only log2 coordinates are floating point; compare exact budgets first.
+Version-2 records require four memory-transfer counters alongside preprocessing
+and online elementary computation. Sum all six terms; adding only *_gates would
+undercount a RAM attack. Display memory upper bounds separately. Version-1 circuit
+records retain their original schema and model; do not silently reinterpret them.
+
+Model conversions are explicit. The implemented circuit embedding carries its
+source record/hash and pinned conversion proof. It preserves source premises and
+cannot improve success or reduce inherited cost/storage/depth bounds. A changed
+model needs a new review, and source rejection/withdrawal excludes its conversion.
+Never compare or minimize records with different model hashes in one envelope.
 
 Bind review decisions to the complete canonical record hash. The canonical JSON
 encoding is the repository's catalogue.canonical: sorted keys, compact separators,
@@ -78,7 +91,7 @@ Use the existing security entry for:
   - compatible two-configuration comparisons and coverage across constructions.
 
 Keep the current heuristic security model identifiable alongside the new layer.
-Do not relabel old rho/NFS/lattice estimates as proved circuit bounds or merge
+Do not relabel old rho/NFS/lattice estimates as proved RAM-gate bounds or merge
 their minimum into this envelope. Future heuristic/measured/quantum layers need
 their own cost-model and experiment bindings. The existing correctness claim
 remains a scoped assertion linked to its support; implementation conformance
@@ -104,7 +117,9 @@ Acceptance checks before deployment
 Exercise a valid supplied record, accepted review, changed proof hash, withdrawal,
 wrong protocol/model, altered budget, a conditional premise, an unlisted admitted
 tuple and a construction with no records. Confirm stale imports cannot reactivate
-a withdrawn record. Confirm the old heuristic graph remains distinguishable,
+a withdrawn record, including through a model conversion. Check nonzero RAM reads
+and writes enter the total and require a storage bound. Confirm the historical
+circuit and heuristic graphs remain distinguishable,
 mobile labels remain readable, exact values survive JSON/SQL round trips and
 no uploaded text executes as code. Verify public/author/reviewer permissions
 and immutable provenance before activating any new evidence channel.

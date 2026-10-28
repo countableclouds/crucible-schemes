@@ -39,9 +39,12 @@ class ProposalDossierTests(unittest.TestCase):
             'statement':'Synthetic pending statement for a new family, not a proven bound.',
             'success':{'kind':'IND-CCA-game-win-probability','probability_lower_bound':{'numerator':'3','denominator':'4'}},
             'cost':{'kind':'finite-cutoff-upper-bound','constants':{},'preprocessing_gates':'0','online_gates':'100',
-                    'live_bits_upper_bound':None,'depth_upper_bound':'100','decapsulation_queries':'0'},
+                    'preprocessing_read_bits':'0','preprocessing_write_bits':'16','online_read_bits':'8','online_write_bits':'0',
+                    'live_bits_upper_bound':'256','depth_upper_bound':'124','decapsulation_queries':'0'},
+            'derivation':None,
             'proof':pin,'artifacts':[pin],'dependencies':[{'id':'fixture','status':'unproved','statement':'Test data, not an actual mathematical proof.'}]}
         self.assertTrue(model.validate(record,self.root)['meets_success_target'])
+        self.assertEqual(model.validate(record,self.root)['total_gates_upper_bound'],'124')
         folder=self.root/'security/claims';folder.mkdir(parents=True)
         (folder/'fixture.json').write_text(json.dumps(record))
         (self.root/'security/reviews.json').write_text(json.dumps({'format':'crucible-attack-reviews-v1','reviews':[]}))

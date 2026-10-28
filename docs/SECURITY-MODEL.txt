@@ -1,4 +1,4 @@
-CRUCIBLE KNOWN ATTACK BOUNDS — proposed version 1
+CRUCIBLE KNOWN ATTACK BOUNDS — RAM gate baseline
 
 Purpose
 
@@ -18,15 +18,18 @@ The generated dashboard is a standalone design preview, not a hosted deployment.
 Its data-only bounds.json is the proposed graph interface. security/coverage.json
 audits every current construction. The initial examples supply linear DH, sorted
 BSGS DH, exhaustive RSA and trial-division RSA proofs: 200 records over 100
-configurations. They are not claims
-to have completed the attack literature for either family. Other points are gaps.
+configurations. Their circuit implementations are explicitly embedded in the RAM
+profile, with the original records and conversion proof retained. This preserves
+valid budgets; it does not automatically optimize the attack algorithms. Stronger
+attack analysis remains to be supplied for both families. Other points are gaps.
 No independent mathematical review has been recorded. The initial registry is
 empty by design; the preview can separately show supplied and reviewed proofs.
 
 One precise comparison profile
 
 The full profile and its content hash are emitted by `python3 -m crucible_security
-model`. Version 1 fixes a classical, single-user, single-challenge IND-CCA2 game,
+model`. The default is classical-ram-gates-cca-single-target-v1. It fixes a
+classical, single-user, single-challenge IND-CCA2 game,
 the exact specified successful honest sampling experiment, a uniform independent
 test key of the configuration's fixed output length, and classical Decaps oracle
 access before and after the challenge. The challenger supplies the encapsulated
@@ -45,12 +48,27 @@ distinguishers must remain inspectable even if they do not qualify for this slic
 Do not automatically amplify by restarting: the weak subset may depend on the
 same fixed target key. Other advantage thresholds need explicit views/conversions.
 
-Count literal AND/XOR/NOT gates. No arbitrary-size integer multiply, SHA call,
-group operation or CPU instruction costs one gate. Fixed wiring and fanout are
-free; memory lookup must be realized by a charged circuit. This is a classical
-Boolean circuit model. It is deliberately distinct from the also-common RAM
-model with constant-price memory accesses, even when that model reports
-"gate-equivalent" work. Convert models only through a supplied argument.
+Use elementary gate accounting in a classical RAM model. AND/XOR/NOT bit
+operations and a one-bit conditional branch each cost one unit. A bit read or
+written through an addressed memory port costs one further unit, independent
+of the memory size or location. Address arithmetic and comparisons are charged;
+the memory port's internal routing is included in its idealized access price.
+No arbitrary-size integer multiply, SHA call, group operation, word transfer or
+CPU instruction costs one gate. Fixed local wiring and fanout remain free.
+
+Each record separately reports preprocessing/online elementary computation,
+bits read and bits written. Add all six quantities for the displayed RAM-gate
+budget. A w-bit RAM-to-RAM copy costs 2w transfers; a w-bit XOR costs w bit
+operations when its operands are already on local wires. Loading/storing those
+operands through addressed RAM adds the corresponding transfers. See
+RAM-GATE-MODEL.txt for the complete operational convention and examples.
+
+The previous literal Boolean-circuit profile is preserved with its original hash.
+It charges explicit circuitry for addressed lookup. `model --model circuit` and
+`build --model circuit --output .local/circuit-preview` reproduce that distinct
+view. Records in different profiles are never directly compared or minimized
+together. The implemented circuit embedding retains the source record, proof
+and premises, and creates a new record that requires its own review.
 
 Use a finite work cutoff, and prove success by that cutoff. An expected-work
 bound is not an interchangeable quantity; derive a cutoff/probability tradeoff
@@ -61,8 +79,9 @@ as specified; computing an attack-specific table is work even if done before the
 challenge. Quantum gates, physical hardware time, energy and dollars are separate
 models. No current quantum or side-channel score is generated.
 
-The first profile has no memory or depth cap. Each record can give a live-bit
-and depth upper bound; initial examples use loose all-intermediates/serial bounds.
+The RAM baseline has no memory or depth cap. Any record using addressed memory
+must give a positive finite live-bit bound; pure circuit embeddings preserve
+their existing bounds. Initial examples use loose all-intermediates/serial bounds.
 These are not the honest implementation's measured RAM metrics. Future constrained
 profiles must reject missing bounds and recompute the envelope under common caps.
 The work/storage/depth tradeoff should remain data, not be collapsed through an
@@ -73,6 +92,8 @@ Each record and graph point
 A record pins the mathematical specification, configuration and implementation-
 independent protocol hash; a complete full-game success statement; exact integer
 cost expressions; a proof file and supporting artifact hashes; and named premises.
+Version-2 records add explicit memory-transfer counters and an optional pinned
+conversion derivation; version-1 circuit records retain their original schema.
 Decimal strings preserve integers too large for JavaScript. Only log2 display
 coordinates are floating point. Structural validation checks bounded expressions,
 references and identities, not the truth of the proof. It never executes a
@@ -86,8 +107,8 @@ own explicit document/parameter identity. Reordering stages does not rewrite
 configurations, proofs or recoveries.
 
 For each exact configuration, take the minimum qualifying gate budget among
-the selected evidence records. The graph axis is "Attack work (log2 gates)".
-128 means a documented attack budget of 2^128 gates under this exact model,
+the selected evidence records. The default graph axis is "log2 RAM gates".
+128 means a documented attack budget of 2^128 RAM-gate equivalents under this model,
 at the fixed success target. Use an upper-bound label in the details. This is
 not automatically an AES-equivalent security category. Neither an absent attack
 nor a failed measurement means infinite work; display an explicit gap.
@@ -100,6 +121,8 @@ withdrawn proofs in the active envelope. Accepted proofs with unproved applicabi
 premises cannot silently enter the unconditional proof layer. They need a distinct
 conditional layer with those premises visible. Formal-machine-checked proofs can
 later have a stronger evidence label; currently the arguments are readable math.
+An embedding does not inherit its source's acceptance. A rejected or withdrawn
+source also excludes the converted record, even if that record was accepted.
 
 An equal numeric upper bound is an equal documented attack budget in this model.
 It does not demonstrate equal resistance to every attack. Different scrutiny or
@@ -150,10 +173,15 @@ NIST alignment and its limits
 NIST SP 800-227 defines KEM indistinguishability experiments, including adaptive
 chosen-ciphertext access. The PQC evaluation criteria use IND-CCA for general use,
 explicit query limits and multiple resource metrics. Their broad strength
-categories do not require a unique scalar gate score. NIST also describes Boolean
-circuits using small gates. These sources motivate the experiment and transparent
-accounting; the exact profile and review workflow above are Crucible design choices.
+categories do not require a unique scalar gate score. NIST's Kyber512 FAQ describes
+classical gate counts as generally using a RAM model with access cost independent
+of memory size and location. This motivates our default model family. The exact
+instruction prices, finite-cutoff convention and review workflow above are explicit
+Crucible choices, not a claim that NIST mandates this exact instruction set.
+Published estimates still need their primitive prices, memory conventions and
+success assumptions checked before being compared in this profile.
 
 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-227.pdf
 https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-%28evaluation-criteria%29
 https://csrc.nist.gov/Projects/circuit-complexity
+https://csrc.nist.gov/csrc/media/Projects/post-quantum-cryptography/documents/faq/Kyber-512-FAQ.pdf

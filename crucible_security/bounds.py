@@ -29,12 +29,12 @@ def record(definition, config, attack, constants, prep, online, root=c.ROOT):
     key_bits = 8 * config["sizes"]["shared_secret"]
     success = model.recovery_to_win(Fraction(1), key_bits)
     result = {
-        "format": model.FORMAT, "id": attack + "-" + config["id"][:20],
+        "format": model.CIRCUIT_FORMAT, "id": attack + "-" + config["id"][:20],
         "label": {"dh-enumeration-v1":"Exhaustive DH interval search (baseline)",
                   "dh-bsgs-v1":"Deterministic DH baby-step/giant-step with charged sorting",
                   "rsa-enumeration-v1":"Exhaustive RSA preimage search (loose baseline)",
                   "rsa-trial-division-v1":"Deterministic trial division and RSA inversion (baseline)"}[attack],
-        "target": target, "comparison_model_sha256": model.MODEL_SHA256,
+        "target": target, "comparison_model_sha256": model.CIRCUIT_MODEL_SHA256,
         "evidence_kind": "proof-supplied",
         "statement": "The supplied fixed-schedule public-input attack recovers the complete honest KEM secret and yields the stated IND-CCA win probability within the calculated gate budget.",
         "success": {"kind": "IND-CCA-game-win-probability", "probability_lower_bound": model.rational(success)},
@@ -120,3 +120,11 @@ def instantiate(definition, config, root=c.ROOT):
                  {"add":[{"mul":[ref("trial_count"),ref("trial_gates")]},*[ref(k) for k in
                            ("other_factor_gates","totient_gates","private_exponent_gates","decryption_gates","hash_and_key_equality")]]},root)
     return [linear,trial]
+
+
+def for_model(definition, config, root=c.ROOT, model_name="ram"):
+    model.profile(model_name)
+    records=instantiate(definition,config,root)
+    if model_name == "circuit": return records
+    from .ram import from_circuit
+    return [from_circuit(record,root) for record in records]

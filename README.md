@@ -50,6 +50,9 @@ made. Notes and future investigations live alongside their code and evidence.
 
 The [known-attack-bound preview](reports/security/dashboard.html) supplies a common
 classical IND-CCA experiment, exact elementary-gate budgets and linked arguments.
+The default uses RAM gate accounting, with separate computation and bit-transfer
+counts; see [the precise model](docs/RAM-GATE-MODEL.txt). The 75% win threshold is
+fixed. Historical circuit bounds transfer only through an explicit argument.
 Its 200 proof records cover 100 configurations; all 14 constructions have an
 assessment of the remaining proof obligations. Independent review is pending.
 Run `python3 -m crucible_security build --output .local/security-preview` to

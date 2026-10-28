@@ -7,7 +7,9 @@ from crucible_schemes import catalogue as c
 from . import bounds, model
 
 
-def project(root=c.ROOT):
+def project(root=c.ROOT, model_name="ram"):
+    selected_model=model.profile(model_name)
+    selected_sha=c.digest(selected_model)
     reviews = c.read(root/"security/reviews.json")
     assessments = c.read(root/"security/coverage.json")
     if set(assessments) != {"format", "assessments"} or assessments["format"] != "crucible-security-coverage-v1":
@@ -20,6 +22,9 @@ def project(root=c.ROOT):
     supplemental = [c.read(p) for p in sorted((root/"security/claims").glob("*.json"))]
     for record in supplemental:
         model.validate(record,root)
+    other_models=[{"record_id":r["id"],"model_sha256":r["comparison_model_sha256"]}
+                  for r in supplemental if r["comparison_model_sha256"] != selected_sha]
+    supplemental=[r for r in supplemental if r["comparison_model_sha256"] == selected_sha]
     all_records, series, seen_ids = [], [], set()
     seen_targets = set()
     for family in c.read(root/"catalogue.json")["packages"]:
@@ -37,7 +42,7 @@ def project(root=c.ROOT):
                 if (t["scheme"],t["release"]) == identity and t["configuration"] not in available:
                     available[t["configuration"]] = c.select(definition,parameters=t["parameters"])
             for config in available.values():
-                records = bounds.instantiate(definition,config,root)
+                records = bounds.for_model(definition,config,root,model_name)
                 records.extend(r for r in supplemental if r.get("target",{}).get("configuration") == config["id"])
                 candidates, accepted = [], []
                 for record in records:
@@ -72,7 +77,8 @@ def project(root=c.ROOT):
         record = entry["record"]
         for pin in [record["proof"],*[p for p in record["artifacts"] if p["path"].endswith(".txt")]]:
             proof_documents[pin["sha256"]] = {"path":pin["path"],"text":c.local_file(root,pin["path"]).read_text()}
-    return {"format":"crucible-security-projection-v1","model":model.MODEL,"model_sha256":model.MODEL_SHA256,
+    return {"format":"crucible-security-projection-v2","model":selected_model,"model_sha256":selected_sha,
+            "metric":model.metric(selected_sha),"other_model_records":other_models,
             "meaning":"Lowest documented finite attack-work upper bounds under one common model.",
             "records":all_records,"series":series,"proof_documents":proof_documents,
             "summary":{"constructions":len(series),"configurations":sum(len(s["configurations"]) for s in series),
@@ -80,9 +86,9 @@ def project(root=c.ROOT):
                        "reviewed_coverage":sum(x["reviewed_bound"] is not None for s in series for x in s["configurations"])}}
 
 
-def build(output, root=c.ROOT):
+def build(output, root=c.ROOT, model_name="ram"):
     from .dashboard import render
-    projection = project(root)
+    projection = project(root,model_name)
     output = Path(output)
     output.mkdir(parents=True,exist_ok=True)
     (output/"bounds.json").write_text(json.dumps(projection,indent=2,sort_keys=True,allow_nan=False)+"\n")

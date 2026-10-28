@@ -35,7 +35,7 @@ def dossier(scheme, release=None, *, specification=None, implementation=None, no
         paths.add(specification)
     for name in notes:
         c.local_file(root,name);paths.add(name)
-    claims = [r for config in d["configurations"] for r in bounds.instantiate(d,config,root)]
+    claims = [r for config in d["configurations"] for r in bounds.for_model(d,config,root)]
     for p in sorted((root/"security/claims").glob("*.json")):
         r = c.read(p)
         if (r.get("target",{}).get("scheme"),r.get("target",{}).get("release")) == (d["scheme"],d["release"]):
@@ -50,6 +50,11 @@ def dossier(scheme, release=None, *, specification=None, implementation=None, no
         target = claim["target"]
         if target["configuration"] not in configs:
             configs[target["configuration"]] = c.select(d,parameters=target["parameters"])
+    model_hashes={model.MODEL_SHA256}
+    for claim in claims:
+        model_hashes.add(claim["comparison_model_sha256"])
+        if claim.get("derivation"):
+            model_hashes.add(claim["derivation"]["source_record"]["comparison_model_sha256"])
     return {
         "format":FORMAT,"scheme":d["scheme"],"release":d["release"],
         "specification_sha256":d["specification_sha256"],
@@ -61,6 +66,7 @@ def dossier(scheme, release=None, *, specification=None, implementation=None, no
                           for x in configs.values()],
         "route":{"sha256":c.digest(route),"stages":route["stages"]},
         "security_model":model.MODEL,"security_model_sha256":model.MODEL_SHA256,"security_records":claims,
+        "security_models":{sha:model.MODELS[sha] for sha in sorted(model_hashes)},
         "notes":list(notes),"inventory":[model.file_pin(p,root) for p in sorted(paths)],
         "status":"author-package; website review, implementation conformance and activation remain separate",
         "resource_reports":"Use the resource publication channel for exact matching implementation/profile receipts; absence stays uncalculated.",

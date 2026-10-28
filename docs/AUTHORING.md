@@ -84,6 +84,9 @@ For the new security evidence contract, see [SECURITY-MODEL.txt](SECURITY-MODEL.
 separate graph of supplied attack bounds, with exact gate costs and visible proof
 review status. An unassessed construction remains a gap. Resource publication
 does not grant authority to approve these mathematical claims.
+The default [RAM gate model](RAM-GATE-MODEL.txt) requires separate computation,
+memory-read and memory-write counts. Use `build --model circuit` for the preserved
+literal-circuit view; evidence in the two profiles is not directly interchangeable.
 
 `python3 -m crucible_security proposal-bundle SCHEME --release RELEASE --output
 .local/dossier.json` assembles the exact specification, parameters, selected

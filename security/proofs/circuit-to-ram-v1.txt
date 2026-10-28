@@ -1,0 +1,37 @@
+FIXED BOOLEAN CIRCUITS AS RAM-GATE ATTACKS
+
+Status: supplied conversion argument; independent review pending.
+Source model: classical-circuit-cca-single-target-v1.
+Destination: classical-ram-gates-cca-single-target-v1.
+
+The destination charges each AND, XOR and NOT bit operation one unit, allows
+the same fixed local wiring/fanout, and additionally permits ideal addressed
+RAM ports with one unit per bit read or written. A data-dependent branch costs
+one bit operation; no such branch is introduced when embedding a fixed circuit.
+This is a logical operation-count convention, not a transistor-level machine.
+
+Execute every gate of a finite source circuit in its original dependency order,
+using the same local wires. Every bit has the same value by induction over gates.
+No addressed RAM port is needed. All source preprocessing remains charged.
+Therefore the source's preprocessing and online Boolean budgets remain valid,
+with zero addressed read/write bits in both phases. Its conservative live-bit
+and dependency-depth bounds remain valid. The honest experiment, success event,
+oracle usage and all mathematical premises are unchanged.
+
+This includes only source circuits whose full attack work was counted. It does
+not turn an ideal hash query, uncharged integer operation, implicit table lookup
+or precomputed advice into a gate. The source profile and proof already rule
+those shortcuts out. In particular, retaining the explicit sorting circuit of
+the initial DH bound is allowed; treating that circuit's result as a free table
+or silently replacing it with another algorithm is not this conversion.
+
+The destination record embeds the complete source record and its canonical hash,
+retains its proof artifacts and premises, and pins this conversion. Validation
+rejects changed targets, improved success or smaller inherited cost/storage/depth
+bounds under this rule. Any new tighter algorithm needs its own argument.
+
+The converted record has a new model and record identity. A review of the source
+does not by itself approve the destination record. Rejected or withdrawn source
+records must also be excluded from converted graph envelopes. Changing to the
+RAM profile alone need not lower a plotted curve: it changes which future attack
+implementations and costs the common model can express.
