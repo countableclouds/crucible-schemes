@@ -1,0 +1,259 @@
+CAN EVERY CURRENT SCHEME HAVE A USEFUL RIGOROUS SECURITY CURVE?
+Investigation: 28 October 2026. Exact current catalogue: 14 releases, 395 configurations.
+
+Finding
+
+The fixed attack game and cost convention are useful and should remain. Requiring
+every informative numerical estimate to be an unconditional proved attack bound
+would exclude consequential evidence and would produce very misleadingly loose
+ceilings for some families. Retain proof-supplied bounds, independent reviews,
+explicit conditional arguments, heuristic estimates and measured attacks as
+different evidence kinds. A precise experiment does not require every claim
+about it to have the same epistemic status.
+
+We tested this by constructing actual additional curves, not just a taxonomy.
+The builder now generates 306 attack-bound records over 206 configurations.
+106 configurations are newly covered: 50 custom EC points, the exact RFC 9180
+X25519 KEM, 50 research McEliece lengths and five published McEliece profiles.
+The 189 remaining configurations have no supplied qualifying bound. All supplied
+mathematical arguments still await independent review. These are repeated
+instantiations of a small collection of arguments, not 306 independent proofs.
+
+The new bounds use deterministic finite recovery attacks, complete bit-operation
+recipes, the actual hashes/KDFs and the common 75% IND-CCA slice. Recovery is
+certain for honest inputs, giving win probability 1-2^-257. The arguments do
+not need a random oracle or a heuristic success probability. Their explicit
+circuit embeddings enter the current RAM model with preserved costs/storage.
+
+What this experiment says quantitatively
+
+  Custom EC, 50 curves: roughly 28.48 to 158.98 log2 RAM gates.
+  Published DHKEM(X25519,HKDF-SHA256): roughly 157.04 log2 RAM gates.
+  Research McEliece, 50 lengths: roughly 89.25 to 484.65 log2 RAM gates.
+  Published McEliece-348864: roughly 484.65 log2 RAM gates.
+  Published McEliece-8192128: roughly 977.94 log2 RAM gates.
+
+These are budgets for the supplied algorithms, rounded only for display. The EC
+algorithm retains square-root group-search scaling, with substantial overhead
+from deliberately simple field arithmetic and sorting. The code-search numbers
+demonstrate that a valid complete bound can still be an extremely poor estimate
+of the best attack. In particular, 484.65 must not become a claim that McEliece
+provides 484.65 bits of security. Existing RSA trial division similarly gives a
+3072-bit-endpoint ceiling near 1562.34, which is unsuitable as a practical estimate.
+
+The proof-backed curve is an envelope of known supplied attack ceilings. It is
+not a rigorously guaranteed lower bound on the work of every attacker. Conditional
+security reductions concern the latter direction and must have their own statement
+type. A reduction does not itself certify numerical hardness of its premise.
+
+Scheme-by-scheme results
+
+1. teaching-dh-kem / 7 (50 configurations)
+   Existing exhaustive and sorted BSGS arguments bind the exact exponent interval,
+   public subgroup and transcript hash. They provide actual finite curves.
+   BSGS's group-search scaling is rigorous. A realistic attack envelope must also
+   examine finite-field index calculus/NFS, preprocessing and the particular
+   modulus generation. Standard NFS running-time predictions use heuristics;
+   an asymptotic expression is not a finite gate certificate. Verdict: a rigorous
+   baseline is available, but proof-only coverage is not a sufficient best-attack
+   estimate throughout this ladder.
+
+2. rsa-kem / 4 (50 configurations)
+   Existing trial division followed by exact private-exponent construction and
+   transcript hashing provides a certain-success bound. Its looseness is severe
+   at the large endpoint. Stronger provable factoring algorithms are worth
+   considering, but their asymptotic results still need concrete finite costs.
+   Practical NFS estimates, smoothness assumptions and relation-collection/linear-
+   algebra budgets belong in a separate qualified layer. Verdict: formal attack
+   bounds are possible; requiring them exclusively sacrifices useful estimates.
+
+3. dhkem-x25519 / curve-compressed-v2 (50 configurations)
+   NEW: complete affine BSGS, including infinity, doubling, inverse points,
+   compressed-input lifting, charged sorting and concrete SHA-256. Existing
+   public parameter certificates establish applicability. No generic-group
+   hardness assumption is needed to run or cost this explicit attack.
+   This is a good proof-of-concept for reusable rigorous curve generation.
+   Efficient projective arithmetic and better proved table handling could reduce
+   the overhead. Curve-specific attacks and scrutiny of the parameter search
+   remain separate. These are custom curves, not X25519 parameter variations.
+
+4. dhkem-x25519 / 1 (one published configuration)
+   NEW: lift X25519 u-coordinates to the RFC prime-order subgroup, account for
+   sign ambiguity and clamping, run the same deterministic BSGS, and evaluate
+   the exact labeled HMAC-SHA256 KDF. The sign ambiguity cancels upon taking u;
+   there is no missing cofactor multiplier. This gives a published-KEM point
+   under the same model. It is a conservative BSGS ceiling, not an optimized
+   rho estimate or a quantum-security statement. The RFC's conditional security
+   analysis of the construction is a separate kind of evidence.
+
+5. ml-kem / compressed-research-v4 (six configurations)
+   Message lengths vary from 8 to 256 bits. The small configurations' deterministic
+   support-based correctness arguments should not be conflated with larger
+   configurations' probabilistic models. Message enumeration with an exact
+   matching/key-selection rule is plausible. For message space M and k-bit
+   key space, testing membership in the set of matching candidate keys gives
+   win >=1-M/2^(k+1), without hash-independence assumptions, provided every
+   candidate evaluation has the claimed cutoff. This becomes uninformative
+   when M=2^k; the posterior-selection lemma can use a justified correctness
+   bound instead. Exact SHAKE matrix rejection loops still need a finite cutoff
+   and a justified loss, even though a seed length is finite. No numeric gate
+   bound has been instantiated here. A lattice estimator's calibration for
+   ordinary dimensions cannot silently certify tiny modified rings.
+
+6. ml-kem / fips203-oqs016-v1 (three published configurations)
+   Same generic route with the exact FIPS transform and full message space,
+   rather than automatic inheritance from a reduced ring. The informative
+   specialized estimates need lattice reduction cost/shape assumptions and
+   attack-success analysis. A theorem about an SVP subroutine does not remove
+   every heuristic in its use as a KEM attack. No claim is made that rigorous
+   lattice attacks are impossible; this investigation has not supplied one with
+   competitive concrete costs and the full experiment binding.
+
+7. frodokem / anchor-research-v3 (80 configurations)
+   Public salt is visible, so enumeration can condition on it and need not
+   search its 256 bits again. All 128-bit messages remain in the search.
+   With statistical correctness, choosing the first matching ciphertext may
+   select the wrong key: use posterior weights, or prove a suitable uniqueness
+   property. The existing generic-enumeration note provides that lemma.
+   At n=8, the deterministic noise-support inequality 2*n*12^2+12=2316<4096
+   actually gives agreement without noise independence; the inherited broad
+   ideal-XOF label is unnecessarily strong for that particular algebraic fact.
+   This observation does not settle other dimensions or finish an attack circuit.
+   Specialized LWE estimates remain important and usually model-dependent.
+
+8. frodokem / salted-oqs016-v1 (three published configurations)
+   Bind each exact message length, CDF, SHAKE variant and salted transform.
+   The n-sweep's 128-bit message argument cannot be copied to every published
+   profile. A conditional maximum-posterior fallback is technically feasible
+   once its correctness statement and finite arithmetic costs are bound.
+   It is unlikely to substitute for useful specialized LWE analysis.
+
+9. sntrup / 3 (27 research configurations)
+   This is the best next complete-enumeration target. The declared ring,
+   invertibility and support inequalities provide an algebraic perfect-correctness
+   route. Enumerate binomial(p,w)*2^w signed fixed-weight encapsulation polynomials,
+   reconstruct the full confirmed ciphertext and use its exact session hash.
+   Perfect correctness justifies selecting a match. Remaining engineering:
+   charged generation of supports/signs, polynomial rounding/arithmetic, mixed-
+   radix encodings and SHA-512. The enumeration will become very loose at large
+   parameters. Competitive NTRU/hybrid estimates still carry modeling assumptions.
+
+10. sntrup / 1 (one published sntrup761 configuration)
+   The same proof structure needs a fresh exact binding to p=761,q=4591,w=286
+   and the published samplers/encodings. The correctness algebra is promising;
+   the existing small research solver is not a full-size gate certificate.
+   No automatic generic-lattice estimator is assumed to capture all NTRU Prime
+   ring structure or all relevant attacks.
+
+11. hqc / modeled-research-v3 (66 configurations)
+   The stored correctness claim explicitly contains a conjectural bridge from
+   an independent-coordinate surrogate to correlated ring-product errors.
+   Exact rational evaluation of that surrogate is not an unconditional theorem
+   about the actual decoder. Also, an alternative sparse secret satisfying a
+   public equation is not automatically an equivalent decapsulation key.
+   A useful proof must establish actual full-KEM recovery, perhaps first for
+   small weights using deterministic error-support bounds, and then charge the
+   decoder and transform. The retained three weight-one recoveries are empirical
+   evidence, not an average 75% success proof. Do not hide this evidence gap by
+   attaching exact arithmetic to a conjectured success claim.
+
+12. hqc / 20250822-oqs016-v1 (three published configurations)
+   The target is the August 2025 algorithm, including its salted transform and
+   sampling choices. Later specifications and failure models are separate
+   objects. ISD or message-search attacks need exact success, rank/distribution
+   premises, finite cutoffs and full-KEM conversion. A key-distribution
+   distinguisher is not itself a real-vs-random encapsulated-key distinguisher.
+
+13. classic-mceliece / length-research-v1 (50 configurations)
+   NEW: the binary square-free Goppa distance argument supplies uniqueness of
+   the honest weight-t error, including shortened lengths. Two completely
+   enumerative syndrome algorithms are costed; each configuration chooses the
+   smaller budget. Pascal-table generation and indexed selection are charged,
+   and the actual SHAKE256 KDF is included. Small k can make systematic-tail
+   enumeration better than full weight enumeration. The resulting curve is
+   rigorous in scope but quickly becomes too loose for a practical security estimate.
+
+14. classic-mceliece / 20221023-oqs016-v1 (five published configurations)
+   NEW: the same distance argument and complete search apply with separate
+   target bindings and all bit-padding cases. Better ISD analyses need explicit
+   success/rank assumptions: repeating attempts cannot automatically average
+   away a fixed set of bad keys. Recent structural key-recovery work must also
+   be assessed. The inspected 2026 mccost artifact explicitly has unquantified
+   structural premises and excludes address generation/memory traffic. Its
+   bit-operation figures therefore do not yet constitute our unconditional
+   finite-cutoff RAM-gate/75%-success records. This is a concrete reason to
+   retain conditional and heuristic evidence rather than omit it.
+
+How to make qualified estimates standardized
+
+Keep experiment, exact target, cost units, success target and evidence provenance
+fixed. Separate four questions on every record:
+
+  - What is claimed: attack upper bound, conditional resistance statement,
+    heuristic attack estimate, or measured result?
+  - Which part is established: algorithm correctness, success distribution,
+    applicability to this construction, and finite resource accounting?
+  - Which premises remain: exact statements and scope, not a confidence number?
+  - Who reviewed which immutable record, and with what decision?
+
+For an informative conditional example, an argument may prove a solver succeeds
+with probability p conditional on a structural event E. To enter the unconditional
+75% game-win slice it needs a justified probability of E in the actual key
+distribution. If that probability is unknown, do not replace it by one. Repeated
+runs on the same key may never escape failure of E. Keep the conditional result
+visible with its missing probability.
+
+Expected work is also different from a finite cutoff. A proved nonnegative
+expected-work bound W permits a Markov cutoff tradeoff, but a heuristic expected
+work estimate does not become a theorem by multiplying it by a safety factor.
+Likewise, asymptotic O()/o() terms and counts of SVP/group/field operations require
+finite recipes before becoming concrete gate budgets.
+
+For heuristic curves, name the predictor version, optimization range, success
+assumptions, cost/shape model, primitive-to-gate translation, memory policy and
+extrapolation range. A sensitivity band across named models is useful; it is not
+a statistical confidence interval. Preserve incompatible native units separately
+until an explicit translation is supplied. A bare 'bits' field is insufficient.
+
+Changing a curve's evidence class must not change the scheme or its parameters.
+Heuristics used to choose parameters do not make a precisely specified algorithm
+ill-defined. Truly unspecified distributions or encodings are specification
+defects and cannot be repaired by tagging a security estimate 'heuristic'.
+
+Implementation state
+
+Proof-supplied and independently reviewed layers already work. The current
+validator excludes unproved premises from the unconditional envelope. This
+investigation adds complete EC/McEliece recipes and coverage, not a hidden
+promotion of heuristic estimates. Conditional/heuristic ingestion and its
+separate website presentation remain follow-up work. The recipe tests and
+mathematical review boundary remain explicit. No security curve was deployed
+to the hosted website by this investigation.
+
+Primary sources inspected (scope, not automatic numerical imports)
+
+NIST's 2023 explanation of classical RAM gate counts and estimate uncertainties:
+https://csrc.nist.gov/csrc/media/Projects/post-quantum-cryptography/documents/faq/Kyber-512-FAQ.pdf
+The estimator authors explicitly describe cost/shape heuristics:
+https://github.com/malb/lattice-estimator
+The number field sieve's original heuristic running-time analysis:
+https://www.cs.umd.edu/~gasarch/TOPICS/factoring/1993_Book_TheDevelopmentOfTheNumberField.pdf
+RFC 7748 domain and scalar rules; RFC 9180 exact KEM and conditional analysis:
+https://www.rfc-editor.org/rfc/rfc7748.html
+https://www.rfc-editor.org/rfc/rfc9180.html
+FrodoKEM September 2025 specification, analyses and salted transform:
+https://frodokem.org/files/FrodoKEM_standard_proposal_20250929.pdf
+NTRU Prime 2020 specification, correctness and concrete-cost discussion:
+https://ntruprime.cr.yp.to/nist/ntruprime-20201007/Supporting_Documentation/doc.pdf
+HQC August 2025 specification; target revision must remain explicit:
+https://pqc-hqc.org/doc/hqc_specifications_2025_08_22.pdf
+Classic McEliece target specification and pinned implementation:
+https://classic.mceliece.org/mceliece-spec-20221023.pdf
+https://github.com/open-quantum-safe/liboqs/tree/5a1a854b0dc9f2141bdc771c555ee60c37950183/src/kem/classic_mceliece
+2026 structural attack cost artifact and its explicit limitations:
+https://github.com/mjosaarinen/mccost
+
+Some author-hosted PDFs were accessible only through indexed excerpts; exact
+McEliece KDF details were additionally checked against the pinned implementation
+through GitHub's content API. This is a scoped feasibility investigation, not
+an exhaustive literature review or a current best-attack survey.

@@ -1,4 +1,4 @@
-"""Instantiate four concrete attack bounds at exact DH and RSA targets.
+"""Instantiate exact DH/RSA bounds and dispatch other exact target bindings.
 
 The accepted source identities are deliberate: a new construction cannot inherit
 an old proof merely by having similarly named parameters.
@@ -59,7 +59,8 @@ def record(definition, config, attack, constants, prep, online, root=c.ROOT):
 def instantiate(definition, config, root=c.ROOT):
     identity = definition["scheme"], definition["release"]
     if identity not in PINNED:
-        return []
+        from .family_bounds import instantiate as instantiate_family
+        return instantiate_family(definition, config, root)
     if definition["specification_sha256"] != PINNED[identity]:
         raise ValueError("The supplied theorem has not been bound to this changed specification")
     if config["sizes"]["shared_secret"] != 32:

@@ -16,12 +16,14 @@ producer. Run:
 
 The generated dashboard is a standalone design preview, not a hosted deployment.
 Its data-only bounds.json is the proposed graph interface. security/coverage.json
-audits every current construction. The initial examples supply linear DH, sorted
-BSGS DH, exhaustive RSA and trial-division RSA proofs: 200 records over 100
-configurations. Their circuit implementations are explicitly embedded in the RAM
-profile, with the original records and conversion proof retained. This preserves
-valid budgets; it does not automatically optimize the attack algorithms. Stronger
-attack analysis remains to be supplied for both families. Other points are gaps.
+audits every current construction. The supplied examples include linear/BSGS DH, exhaustive/trial-division RSA,
+complete-point EC BSGS, the exact X25519/HKDF wrapper, and two complete McEliece
+syndrome searches: 306 records over 206 configurations. Their circuit
+implementations are explicitly embedded in the RAM profile, with the original
+records and conversion proof retained. Stronger attack analysis remains to be
+supplied; in particular the RSA and McEliece ceilings are very loose. Other
+points remain gaps. SECURITY-FEASIBILITY.txt records the scheme-by-scheme audit
+and explains the need for distinct conditional and heuristic evidence layers.
 No independent mathematical review has been recorded. The initial registry is
 empty by design; the preview can separately show supplied and reviewed proofs.
 

@@ -101,7 +101,8 @@ class ProposalDossierTests(unittest.TestCase):
         value=proposals.dossier('dhkem-x25519','1')
         self.assertEqual(value['implementation']['id'],'reference-v1')
         self.assertEqual(len(value['configurations']),1)
-        self.assertEqual(value['security_records'],[])
+        self.assertEqual(len(value['security_records']),1)
+        self.assertTrue(value['security_records'][0]['id'].startswith('ram-x25519-bsgs-v1-'))
         self.assertEqual(proposals.validate_dossier(value)['configurations'],1)
 
 

@@ -1,0 +1,77 @@
+RFC 9180 DHKEM(X25519, HKDF-SHA256): COMPLETE GROUP ATTACK WRAPPER
+
+Supplied attack argument, pending independent review. Applies only to the pinned
+dhkem-x25519 release 1, base KEM 0x0020. It recovers the full KEM shared_secret,
+not an HPKE traffic key, exporter value or authenticated-mode secret.
+
+Domain and signs
+
+RFC 7748 fixes p=2^255-19, Montgomery coefficient A=486662, and a base point
+with u=9 and the specified v, of prime order
+q=2^252+27742317777372353535851937790883648493. The curve has cofactor eight,
+but the stated base point itself has order q. The test suite independently
+checks its curve equation and qG=infinity using ordinary field arithmetic.
+Primality and the standardized domain are the mathematical facts specified by
+RFC 7748; they are distinct from conjectured discrete-log hardness.
+
+Every clamped scalar is 8*s with 2^251<=s<2^252<q, so it is nonzero modulo q.
+This holds for every output of the actual DeriveKeyPair HKDF; uniformity of its
+outputs is not needed. Both honest public inputs lie in the nonidentity subgroup.
+
+Put h=A/3 in the field, x=u+h, a=1-A*h, b=2*h^3-h. Substitution changes
+v^2=u^3+A*u^2+u into y^2=x^3+a*x+b, preserving the group and infinity.
+Lift each honest u-coordinate by taking a square root of the Montgomery right
+hand side. Since p=5 mod8, y=z^((p+3)/8) is a root or becomes one when multiplied
+by sqrt(-1)=2^((p-1)/4). A charged equality and selection choose the valid root.
+This chooses either sign of the original point, which is enough.
+
+Apply the complete deterministic BSGS argument in ec-bsgs-v1.txt to the lifted
+recipient point, searching every scalar 1..q-1 relative to the transformed RFC
+base point. If the recipient's clamped scalar is k, the result is +k or -k
+modulo q. The lifted ephemeral point similarly differs from its honest point
+by at most a sign. Multiplying and subtracting h from its x-coordinate thus
+gives exactly the honest raw X25519 shared u-coordinate: negation changes y,
+not x or u. No cofactor factor is silently dropped or added. The scalar is
+recovered relative to the original prime-order RFC base point, not to 8G.
+
+For this honest experiment the resulting point is nonidentity. Encode u into
+32 little-endian bytes and evaluate the exact labeled HKDF. Preserve the original
+serialized enc and pkR in the KEM context, including their order enc||pkR.
+
+Costs and concrete KDF
+
+The BSGS budget is the existing complete affine recipe with w=256 and order q.
+One Montgomery lift costs
+  (L((p+3)/8)+5)*C + 3*(14w+15) + 6w-1,
+where L(e)=bit_length(e)+popcount(e), C=w*(31w+30).
+Two lifts are charged, plus 14w+1 to convert the shared x back to u.
+
+Although these public transformed parameters could be built into a fixed
+algorithm, the record also charges a derivation: inverse(3) by exponent p-2,
+four modular multiplications to derive h,a,b, two modular additions and two
+subtractions, and the fixed exponentiation for sqrt(-1). This adds
+  (L(p-2)+L((p-1)/4)+4)*C + 2*(14w+15)+2*(14w+1)
+to preprocessing. The supplied standard base ordinate is a public constant.
+
+For keys of at most 64 bytes, the concrete HMAC-SHA256 circuit costs
+  1024 + SHA256_gates(64+message_bytes) + SHA256_gates(96).
+This charges both 512-bit pad XORs and both hash evaluations. LabeledExtract
+has a 51-byte input: HPKE-v1, KEM suite 0x0020, eae_prk, raw DH. LabeledExpand
+uses a 92-byte HMAC input: output length, version, suite, shared_secret label,
+the 64-byte context and the single HKDF counter byte. The exact values are
+constructed in x25519.py, and tested against the separately implemented pinned
+HKDF wrapper. No random-oracle, PRF or collision-resistance premise is needed
+to evaluate these concrete functions after recovery.
+
+Add 767 equality gates. With zero decapsulation queries and certain recovery,
+the finite-cutoff IND-CCA win probability is 1-2^-257. Store all gate outputs
+for the conservative storage bound. The existing explicit circuit-to-RAM rule
+preserves this argument and budget, without silently optimizing the algorithm.
+
+This is a conservative BSGS ceiling; it is not a tight estimate of the best
+attack, proof of a hardness lower bound, or evidence about quantum resistance.
+
+Normative domain and clamping: RFC 7748, sections 4.1 and 5:
+https://www.rfc-editor.org/rfc/rfc7748.html
+Exact KEM and labels: RFC 9180, section 4.1:
+https://www.rfc-editor.org/rfc/rfc9180.html

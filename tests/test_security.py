@@ -167,10 +167,10 @@ class BoundTests(unittest.TestCase):
 
     def test_full_catalogue_coverage_and_honest_review_gaps(self):
         projection=report.project()
-        self.assertEqual(projection['summary'],{'constructions':14,'configurations':395,'proof_records':200,'supplied_coverage':100,'reviewed_coverage':0})
+        self.assertEqual(projection['summary'],{'constructions':14,'configurations':395,'proof_records':306,'supplied_coverage':206,'reviewed_coverage':0})
         self.assertTrue(all(x['reviewed_bound'] is None for s in projection['series'] for x in s['configurations']))
         for s in projection['series']:
-            if s['scheme'] not in {'teaching-dh-kem','rsa-kem'}:
+            if s['scheme'] not in {'teaching-dh-kem','rsa-kem','classic-mceliece','dhkem-x25519'}:
                 self.assertTrue(all(x['supplied_bound'] is None for x in s['configurations']))
 
     def test_dashboard_escapes_untrusted_text(self):

@@ -7,9 +7,11 @@ copied without modification from builtin_spec('dhkem-x25519','1') in the website
 integration checkout and validated through its ProtocolSpec/canonical_spec code.
 
 The package dossier points to the exact measurement-repository configuration and
-reference implementation, with an explicit empty attack-proof set. An existing
-website challenge implementation artifact is a separate identity; the exporter
-preserves it. This fixture supplies no new X25519 security theorem.
+reference implementation, with the supplied X25519 BSGS/HKDF attack argument.
+The argument awaits independent review and is a conservative attack-work ceiling.
+An existing website challenge implementation artifact is a separate identity; the exporter
+preserves it. The existing website specification's claims are unchanged; including
+an attack argument does not assert a hardness lower bound or website approval.
 
 Rebuild the dossier after an intentional dependency change:
   python3 -m crucible_security proposal-bundle dhkem-x25519 --release 1 \

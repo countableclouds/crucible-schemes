@@ -1,0 +1,112 @@
+COMPLETE SYNDROME SEARCH FOR TWO PINNED CLASSIC MCELIECE RELEASES
+
+Status and scope
+
+Supplied mathematical attack argument, pending independent review. Applies to
+the five pinned 20221023-oqs016-v1 non-pc, non-f configurations and the 50 pinned
+length-research-v1 configurations. family_bounds.py pins both specification
+hashes, binds n,m,t and checks the serialized dimensions. It does not transfer
+this result to a changed transform, a different code family or future revision.
+
+This is intentionally a conservative attack-cost ceiling. It is not a useful
+claim that a code has this many bits of resistance, and it does not incorporate
+the strongest known ISD or recent structural attacks. Such estimates must remain
+visible in a distinct evidence layer even when their assumptions are unproved.
+
+Why the recovered error is unique
+
+Successful pinned key generation constructs a binary Goppa code from distinct
+support points alpha_i and an irreducible degree-t polynomial g over GF(2^m),
+with no support point a root of g. In particular g is square-free. A binary
+codeword with nonempty support S satisfies sum_{i in S} 1/(X-alpha_i)=0 mod g.
+Put P(X)=product_{i in S}(X-alpha_i). Since gcd(P,g)=1, this implies g divides P'.
+In characteristic two P' has only even powers and is a square Q^2 over the finite
+field. Square-free g dividing Q^2 implies g divides Q. If |S|<=2t then
+deg(Q)<=t-1, impossible unless P'=0. But P has distinct roots, so P' is not zero.
+Hence the binary code has minimum distance at least 2t+1.
+
+This argument uses any subset of the distinct support, so it also covers the
+research shortening. Row-equivalent systematic parity checks preserve the code.
+If two weight-t errors have the same syndrome, their difference is a codeword
+of weight at most 2t, contradicting this distance. Every honest ciphertext
+therefore identifies exactly one weight-t error e. No decoding-failure estimate,
+random-code hypothesis, public-key indistinguishability assumption or hash
+collision argument is needed for this uniqueness statement.
+
+Two complete algorithms
+
+Write the public parity-check matrix as H=[I_r|T], r=mt, k=n-r, and ciphertext
+syndrome as c. The first algorithm enumerates all binomial(n,t) weight-t vectors,
+computes He, and retains the unique match. The second enumerates all 2^k possible
+tails v, sets the left part to c+Tv, and retains the vector (c+Tv,v) exactly when
+its weight is t. This second search automatically satisfies the syndrome equation.
+Both algorithms recover e for every honest transcript. The evaluator chooses
+the smaller complete budget for each fixed configuration; this is selection
+between proved algorithms, not an estimate of an unknown success probability.
+
+Candidate generation is charged
+
+For the weight search put B=binomial(n,t), b=bit_length(B), u=bit_length(t).
+All admitted targets have 1<=t<=n/2. Construct Pascal's table with n*t additions
+of width b, costing 5*b*n*t gates. Its entries all fit this width. They are attack
+preprocessing and are not free constants or a free table supplied by the model.
+
+To unrank a candidate, track its remaining weight and its rank. At each of n
+positions select binomial(n-position-1,remaining-1) by a fully charged scan and
+multiplex of t+1 Pascal entries. Compare rank with that threshold. Include the
+position if rank is smaller; otherwise subtract the threshold. Decrement the
+remaining weight when including a position. The resulting partition of ranks
+into include/exclude blocks proves by induction that ranks 0..B-1 enumerate
+exactly all weight-t vectors, once each. Every comparison, subtraction, selection
+and rank increment is present in decoding.py. No host-language secret-dependent
+lookup, conditional or combinatorial primitive is priced as a free operation.
+
+The exact gates per candidate, before syndrome testing, are
+  U = n*((t+1)*(3u-1+3b)+9b+9u+2) + 5b.
+The final 5b is the rank increment, including the last unused increment.
+Computing the syndrome uses 2*r*k gates: AND and XOR for every T entry.
+Comparing it to c uses 3r-1 gates, and retaining e uses 3n gates. Thus
+  G_weight = 5*b*n*t + B*(U+2*r*k+3r-1+3n).
+
+For the tail search set vbits=bit_length(n). Each iteration computes c+Tv with
+2*r*k gates, sums the n error bits using n width-vbits additions, compares the
+weight to t and selects the result. A k-bit counter generates the next tail.
+Therefore
+  G_tail = 2^k*(2*r*k+5*n*vbits+3*vbits-1+3n+5k).
+Fixed-schedule circuitry implements all loops. Padding and fixed wiring are free;
+all data-dependent selections are charged. The formulas deliberately retain
+operations with constant operands and do not claim optimal circuitry.
+
+Full KEM and full game
+
+The pinned non-pc transform uses K=SHAKE256(0x01 || e || C,32), with the specified
+least-significant-bit-first vector encodings. Public matrix row padding and
+syndrome padding are handled separately: the search uses exactly r syndrome
+bits, and the hash uses the complete original ceil(r/8)-byte ciphertext. The
+6960119 parameters have r=1547 and require this distinction.
+
+The n-bit error is packed into ceil(n/8) bytes. Add the concrete SHAKE256 budget
+from keccak-circuit-v1.txt for L=1+ceil(n/8)+ceil(r/8), then add 767 gates to compare
+the recovered key to the IND test key. All attacks use zero decapsulation queries.
+Certain honest recovery gives game win probability 1-2^-257. Finite work is the
+selected complete search plus this hash/equality budget. Hash pseudorandomness
+or a random oracle is unnecessary for evaluating the actual known e and C.
+
+Keeping every circuit output and public input gives the supplied conservative
+storage bound; depth is at most total gates. Circuit-to-RAM embedding retains
+these quantities. No claim is made that an efficient software implementation has
+zero memory traffic or that the loose storage bound is a realistic attack design.
+
+Verification and remaining review
+
+Tests exhaust both searches on a small code of distance three, test unranking
+for all small weights/ranks, verify exact gate formulas, check concrete SHAKE
+against hashlib and bind all current target dimensions. They also reject altered
+specification identities. The algebraic distance argument and the binding from
+the declared successful key generator to its Goppa construction remain part of
+the independent mathematical review. Finite tests are not formal certification.
+
+Exact target specification, sections 2 and 5:
+https://classic.mceliece.org/mceliece-spec-20221023.pdf
+Pinned implementation:
+https://github.com/open-quantum-safe/liboqs/tree/5a1a854b0dc9f2141bdc771c555ee60c37950183/src/kem/classic_mceliece

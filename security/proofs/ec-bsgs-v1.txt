@@ -1,0 +1,111 @@
+DETERMINISTIC COMPLETE-POINT BSGS FOR THE PINNED EC RESEARCH KEM
+
+Status and target
+
+Supplied mathematical argument, pending independent review. This is an upper
+bound for a specified attack, not a hardness lower bound. It applies only to
+dhkem-x25519 / curve-compressed-v2, whose specification hash is pinned in
+family_bounds.py. Despite its package name, this release is a custom compressed
+short-Weierstrass KEM. No conclusion is transferred to RFC 9180 X25519.
+
+The supplied ec_parameters.json and ec_compressed.py certificate checker bind
+each p,q,a,b,G. They establish prime p>3, p=3 mod4, nonsingularity, nonidentity G,
+prime q, and qG=infinity. Thus G has order q. Honest X=xG and C=rG use nonzero
+scalars below q. Parameter verification is part of the mathematical applicability
+argument; the attack runs against one fixed public parameter set. This proof
+does not require the curve to look random or assume any hardness property.
+
+Recovery argument
+
+Put M=q-1, m=ceil(sqrt(M)), J=ceil(M/m). Construct baby points (i+1)G for
+0<=i<m, and giant points X-jmG for 0<=j<J. The actual x has a representation
+x=i+1+jm in these ranges, so a cross-list collision exists. Every such collision
+gives i+1+jm = x mod q. Computing (i+1+jm)C therefore gives exactly xrG.
+
+Each list has distinct points: m<q and J<q, and m is nonzero modulo prime q.
+Use full affine coordinates and a canonical infinity flag as sorting keys.
+A second flag distinguishes padding rows. The fixed bitonic network sorts the
+combined lists, placing each genuine cross-list collision adjacently. A scan
+retains its two indices. Equal padding rows have the same list tag and cannot
+produce a match. Keeping the last match is harmless because every match yields
+the same shared point. This argument includes wraparound and giant-step infinity.
+
+The algorithm then uses the exact pinned point compression and transcript
+framing, and the supplied concrete SHA-256 circuit. It obtains the actual KEM
+key without a random-oracle, collision-resistance or pseudorandomness premise.
+No decapsulation queries are made.
+
+Total affine formulas
+
+Represent a point by x,y and an infinity bit, with zero coordinates for infinity.
+For finite points compute the ordinary secant slope if x1 differs from x2,
+and the doubling numerator 3*x1^2+a and denominator 2*y1 otherwise. Compute a
+field inverse as z^(p-2), even when z=0; mask the result to infinity when the
+denominator is zero or when x1=x2 and y1 differs from y2. The latter condition
+is essential: selecting the doubling formula for an inverse pair alone would
+be wrong. Select the other input if either input is infinity. These formulas
+cover distinct points, doubling, order-two points, verticals, and both infinities.
+All selections and comparisons are charged gates, not host-language shortcuts.
+
+For honest compressed points, x and the parity bit determine y. Compute
+y=(x^3+a*x+b)^((p+1)/4), then select y or -y to match parity. Since the honest
+input is on the curve, this is a square-root computation, not a search. The
+attack does not need to validate arbitrary malformed points: its inputs in the
+experiment are honest. Subsequent point arithmetic remains valid including infinity.
+
+Circuit budget
+
+Let w be the byte-aligned field width; L(e)=bit_length(e)+popcount(e).
+The existing recipes give modular multiplication C=w*(31w+30), modular addition
+A=14w+15 and field subtraction S=14w+1. Field subtraction computes a-b, adds p
+to its low w bits and selects the correction on borrow.
+
+One complete point addition uses
+  P = (L(p-2)+4)*C + 4*A + 6*S + 33w+8.
+The final term includes coordinate equality, all exceptional-case predicates,
+and all selections. Fixed-scalar multiplication by s uses L(s)*P. A d-bit
+variable scalar uses d*(2P+6w+3), retaining leading-zero operations.
+
+One honest point decompression uses
+  D = (3+L((p+1)/4))*C + 2*A + S + 3w+1.
+
+Set b=bit_length(m), d=2b+1, h=2w+1, N=the least power of two >=m+J,
+and ell=log2(N). Each sorted row has h+2+b bits and its key has h+1 bits.
+The exact recipe costs are:
+  preprocessing: (L(m)+m-1)*P + S
+  giant list: (J-1)*P
+  sorting: N*ell*(ell+1)/4 * (6*(h+1)+1+6*(h+2+b))
+  scan: (N-1)*(3*(h+1)-1+2+12b)
+  scalar assembly: 5*d*(b+1)
+  shared point: d*(2P+6w+3)
+  input decompression: 2D.
+
+Preprocessing includes generating -mG and the baby table. It is charged for this
+single target. There are no free precomputed group tables or addressed lookups.
+Fixed schedules, constant indices and encoding permutations are circuit wiring.
+
+Add the concrete SHA-256 budget for the exact framed byte length and 767 gates
+for equality of the 256-bit key. The framing length includes the domain, five
+four-byte lengths, profile identifier, canonical parameter JSON and three
+compressed points. family_bounds.py calculates it from the pinned manifest.
+Retaining every gate output plus input wires gives the deliberately loose live
+storage bound. Depth is bounded by total gates; no claim of an optimized layout
+or low-memory implementation is made.
+
+Full game and verification
+
+Recover first without seeing the test key, then guess real exactly on equality.
+The real branch is always correct. An independent uniform 256-bit random test
+key equals the recovered key with probability 2^-256. Win probability is
+1-2^-257, exceeding the common 75% threshold with a deterministic finite cutoff.
+
+The executable recipe is elliptic.py, with circuits.py supplying the gate basis.
+Finite tests exhaust point pairs on small curves, including order-two points;
+exercise both signs and BSGS wraparound; and compare concrete hashes and exact
+counts. Certificate checks bind the actual 50 configurations. Finite tests help
+audit the derivation; they are not a proof-assistant certificate or independent review.
+
+The explicit circuit embedding into the default RAM profile is described in
+circuit-to-ram-v1.txt. It executes these same local datapaths, retaining the
+budget and storage bounds, with no addressed-memory transfers. A software
+hash-table implementation or an optimized rho method requires its own analysis.

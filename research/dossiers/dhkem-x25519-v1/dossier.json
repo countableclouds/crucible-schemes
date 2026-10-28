@@ -30,12 +30,32 @@
   },
   "inventory": [
     {
+      "path": "crucible_security/circuits.py",
+      "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+    },
+    {
+      "path": "crucible_security/elliptic.py",
+      "sha256": "e104e600f1e8facf8fa1b37725472c1ba291a69587c5421aff1a2385390e2c16"
+    },
+    {
+      "path": "crucible_security/family_bounds.py",
+      "sha256": "71d524bf6f31a0a37625b8d03f3c5f8b38b0c4519702efd25fa73be2ac88405b"
+    },
+    {
+      "path": "crucible_security/ram.py",
+      "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+    },
+    {
+      "path": "crucible_security/x25519.py",
+      "sha256": "07b9001492d992cc27943d0611ba7ff318c75f2ab1a179191216a812ac591b7e"
+    },
+    {
       "path": "evaluation/examples/dhkem/adapter.c",
       "sha256": "6d333d1cf11796cba7fb29ff07958aa0939822a89211ea4282e17ebf0fa1e014"
     },
     {
       "path": "research/dossiers/dhkem-x25519-v1/README.txt",
-      "sha256": "20219f374c70d08a95bea06822137fbb5c48a7deb76bf1a4adef09c4266e50fd"
+      "sha256": "00ccf329515eb37393ee537a4bfa4bdcd4ac06189b65ebd4732520030dc51a8b"
     },
     {
       "path": "research/dossiers/dhkem-x25519-v1/website-specification.json",
@@ -64,6 +84,26 @@
     {
       "path": "schemes/dhkem-x25519/package.json",
       "sha256": "fd26718afbd18c01d7d5aa644e98c509f151cde8f835443bbcee827e3b84d88c"
+    },
+    {
+      "path": "security/proofs/circuit-recipes-v1.txt",
+      "sha256": "3aaa34709d2674a2c27b0c52689a1eafe4a95eb59fe25afce8a43cc95b49843a"
+    },
+    {
+      "path": "security/proofs/circuit-to-ram-v1.txt",
+      "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+    },
+    {
+      "path": "security/proofs/ec-bsgs-v1.txt",
+      "sha256": "f167e21bbd3de45c96514fb2e5d7e712ae72e9d47cafacf01a2bc455d38b65dd"
+    },
+    {
+      "path": "security/proofs/x25519-bsgs-v1.txt",
+      "sha256": "e709543d107ce7aa2bf1d883ce85e2ae8acd12603f44e79d9136f8f3a2d59092"
+    },
+    {
+      "path": "upstream/crucible/dhkem_x25519.py",
+      "sha256": "a03adc5035dbd7b3719b9a22e055418cc995a7c65649c404eaec1c3506a09199"
     }
   ],
   "notes": [
@@ -122,6 +162,33 @@
   },
   "security_model_sha256": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
   "security_models": {
+    "14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af": {
+      "challenge_bit": "uniform; success is Pr[guess equals bit]",
+      "challenge_distribution": "b=1 supplies the honest encapsulated key; b=0 supplies an independent uniform key; both supply the same honest ciphertext",
+      "depth_limit": null,
+      "game": "single-user-single-challenge-IND-CCA2",
+      "id": "classical-circuit-cca-single-target-v1",
+      "machine": "unrolled classical Boolean circuits with AND, XOR and NOT each costing one gate",
+      "memory": "live circuit bits; record an upper bound, distinct from measured process RAM",
+      "memory_limit_bits": null,
+      "oracle": "classical adaptive Decaps queries, before and after the challenge; post-challenge queries equal to the challenge ciphertext are forbidden",
+      "oracle_cost": "oracle internals excluded; adversary request/response processing counted",
+      "oracle_query_limit": "18446744073709551616",
+      "oracle_response": "the pinned mathematical Decaps output, including its specified rejection behavior; no implementation side channels",
+      "preprocessing_reuse_targets": "1",
+      "public_information": "declared public setup, exact configuration and recipient public key; no honest secret key or encapsulation randomness",
+      "quantum": false,
+      "random_key": "independent uniform bit string of the configuration's fixed shared-secret length",
+      "randomness": "independent random input bits; sampling transformations counted",
+      "side_channels": "outside this mathematical protocol experiment",
+      "target_sampling": "specified honest Setup, KeyGen and Encaps; conditioned only on their declared success",
+      "win_probability_target": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "wires": "constants, fixed routing and fanout free; addressed lookup requires an explicit circuit",
+      "work": "total gate count at the declared finite cutoff, including attack preprocessing for one target"
+    },
     "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd": {
       "addressing": "address computation, comparisons and data-dependent selection are charged Boolean computation; ideal memory-port decoding is included in the access price",
       "challenge_bit": "uniform; success is Pr[guess equals bit]",
@@ -157,7 +224,291 @@
       "work": "elementary bit operations plus bits read plus bits written by the finite cutoff, including attack preprocessing for one target"
     }
   },
-  "security_records": [],
+  "security_records": [
+    {
+      "artifacts": [
+        {
+          "path": "security/proofs/x25519-bsgs-v1.txt",
+          "sha256": "e709543d107ce7aa2bf1d883ce85e2ae8acd12603f44e79d9136f8f3a2d59092"
+        },
+        {
+          "path": "crucible_security/family_bounds.py",
+          "sha256": "71d524bf6f31a0a37625b8d03f3c5f8b38b0c4519702efd25fa73be2ac88405b"
+        },
+        {
+          "path": "crucible_security/circuits.py",
+          "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+        },
+        {
+          "path": "security/proofs/circuit-recipes-v1.txt",
+          "sha256": "3aaa34709d2674a2c27b0c52689a1eafe4a95eb59fe25afce8a43cc95b49843a"
+        },
+        {
+          "path": "crucible_security/elliptic.py",
+          "sha256": "e104e600f1e8facf8fa1b37725472c1ba291a69587c5421aff1a2385390e2c16"
+        },
+        {
+          "path": "crucible_security/x25519.py",
+          "sha256": "07b9001492d992cc27943d0611ba7ff318c75f2ab1a179191216a812ac591b7e"
+        },
+        {
+          "path": "security/proofs/ec-bsgs-v1.txt",
+          "sha256": "f167e21bbd3de45c96514fb2e5d7e712ae72e9d47cafacf01a2bc455d38b65dd"
+        },
+        {
+          "path": "upstream/crucible/dhkem_x25519.py",
+          "sha256": "a03adc5035dbd7b3719b9a22e055418cc995a7c65649c404eaec1c3506a09199"
+        },
+        {
+          "path": "crucible_security/ram.py",
+          "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+        }
+      ],
+      "comparison_model_sha256": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
+      "cost": {
+        "constants": {
+          "assemble_scalar": "163200",
+          "decode_inputs": "2071949400",
+          "encode_shared_u": "3585",
+          "giant_steps": "88827642027337808640765806436042145902624985782",
+          "hash_and_key_equality": "1161727",
+          "preprocessing": "88827642027337808640765806436042146040440276587",
+          "scan": "1043646019346518267442169920993233104532485",
+          "shared_point": "532523988585",
+          "sorting": "9744304081076510899675533602441238870088482816"
+        },
+        "decapsulation_queries": "0",
+        "depth_upper_bound": "187400631781771474699474588644446524580855544167",
+        "kind": "finite-cutoff-upper-bound",
+        "live_bits_upper_bound": "187400631781771474699474588644446524580855561319",
+        "online_gates": {
+          "add": [
+            {
+              "ref": "giant_steps"
+            },
+            {
+              "ref": "sorting"
+            },
+            {
+              "ref": "scan"
+            },
+            {
+              "ref": "assemble_scalar"
+            },
+            {
+              "ref": "shared_point"
+            },
+            {
+              "ref": "decode_inputs"
+            },
+            {
+              "ref": "encode_shared_u"
+            },
+            {
+              "ref": "hash_and_key_equality"
+            }
+          ]
+        },
+        "online_read_bits": "0",
+        "online_write_bits": "0",
+        "preprocessing_gates": {
+          "ref": "preprocessing"
+        },
+        "preprocessing_read_bits": "0",
+        "preprocessing_write_bits": "0"
+      },
+      "dependencies": [
+        {
+          "id": "honest-experiment",
+          "statement": "The exact pinned successful honest key-generation and encapsulation distribution; the full 256-bit KEM output.",
+          "status": "specified"
+        },
+        {
+          "id": "standard-group",
+          "statement": "RFC 7748 fixes the prime field, prime-order base point and subgroup; honest clamped scalars are nonzero modulo that order.",
+          "status": "proved-in-supplied-argument"
+        },
+        {
+          "id": "sign-and-cofactor",
+          "statement": "Lifting each honest u-coordinate chooses a point up to sign. BSGS recovers a scalar for that lift; the final u-coordinate is invariant under the remaining signs.",
+          "status": "proved-in-supplied-argument"
+        },
+        {
+          "id": "exact-hkdf",
+          "statement": "The supplied circuit evaluates the actual RFC 9180 base KEM labeled HKDF and context. It does not assume HKDF or X25519 hardness.",
+          "status": "proved-in-supplied-argument"
+        },
+        {
+          "id": "machine-embedding",
+          "statement": "The pinned conversion executes the same fixed circuit in the RAM-gate profile, preserving all source premises and adding no addressed-memory operations.",
+          "status": "proved-in-supplied-argument"
+        }
+      ],
+      "derivation": {
+        "rule": "circuit-embedding-v1",
+        "source_record": {
+          "artifacts": [
+            {
+              "path": "crucible_security/family_bounds.py",
+              "sha256": "71d524bf6f31a0a37625b8d03f3c5f8b38b0c4519702efd25fa73be2ac88405b"
+            },
+            {
+              "path": "crucible_security/circuits.py",
+              "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+            },
+            {
+              "path": "security/proofs/circuit-recipes-v1.txt",
+              "sha256": "3aaa34709d2674a2c27b0c52689a1eafe4a95eb59fe25afce8a43cc95b49843a"
+            },
+            {
+              "path": "crucible_security/elliptic.py",
+              "sha256": "e104e600f1e8facf8fa1b37725472c1ba291a69587c5421aff1a2385390e2c16"
+            },
+            {
+              "path": "crucible_security/x25519.py",
+              "sha256": "07b9001492d992cc27943d0611ba7ff318c75f2ab1a179191216a812ac591b7e"
+            },
+            {
+              "path": "security/proofs/ec-bsgs-v1.txt",
+              "sha256": "f167e21bbd3de45c96514fb2e5d7e712ae72e9d47cafacf01a2bc455d38b65dd"
+            },
+            {
+              "path": "upstream/crucible/dhkem_x25519.py",
+              "sha256": "a03adc5035dbd7b3719b9a22e055418cc995a7c65649c404eaec1c3506a09199"
+            }
+          ],
+          "comparison_model_sha256": "14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af",
+          "cost": {
+            "constants": {
+              "assemble_scalar": "163200",
+              "decode_inputs": "2071949400",
+              "encode_shared_u": "3585",
+              "giant_steps": "88827642027337808640765806436042145902624985782",
+              "hash_and_key_equality": "1161727",
+              "preprocessing": "88827642027337808640765806436042146040440276587",
+              "scan": "1043646019346518267442169920993233104532485",
+              "shared_point": "532523988585",
+              "sorting": "9744304081076510899675533602441238870088482816"
+            },
+            "decapsulation_queries": "0",
+            "depth_upper_bound": "187400631781771474699474588644446524580855544167",
+            "kind": "finite-cutoff-upper-bound",
+            "live_bits_upper_bound": "187400631781771474699474588644446524580855561319",
+            "online_gates": {
+              "add": [
+                {
+                  "ref": "giant_steps"
+                },
+                {
+                  "ref": "sorting"
+                },
+                {
+                  "ref": "scan"
+                },
+                {
+                  "ref": "assemble_scalar"
+                },
+                {
+                  "ref": "shared_point"
+                },
+                {
+                  "ref": "decode_inputs"
+                },
+                {
+                  "ref": "encode_shared_u"
+                },
+                {
+                  "ref": "hash_and_key_equality"
+                }
+              ]
+            },
+            "preprocessing_gates": {
+              "ref": "preprocessing"
+            }
+          },
+          "dependencies": [
+            {
+              "id": "honest-experiment",
+              "statement": "The exact pinned successful honest key-generation and encapsulation distribution; the full 256-bit KEM output.",
+              "status": "specified"
+            },
+            {
+              "id": "standard-group",
+              "statement": "RFC 7748 fixes the prime field, prime-order base point and subgroup; honest clamped scalars are nonzero modulo that order.",
+              "status": "proved-in-supplied-argument"
+            },
+            {
+              "id": "sign-and-cofactor",
+              "statement": "Lifting each honest u-coordinate chooses a point up to sign. BSGS recovers a scalar for that lift; the final u-coordinate is invariant under the remaining signs.",
+              "status": "proved-in-supplied-argument"
+            },
+            {
+              "id": "exact-hkdf",
+              "statement": "The supplied circuit evaluates the actual RFC 9180 base KEM labeled HKDF and context. It does not assume HKDF or X25519 hardness.",
+              "status": "proved-in-supplied-argument"
+            }
+          ],
+          "evidence_kind": "proof-supplied",
+          "format": "crucible-known-attack-bound-v1",
+          "id": "x25519-bsgs-v1-db7e73604bde582c9eac",
+          "label": "Deterministic X25519 BSGS and exact labeled HKDF",
+          "proof": {
+            "path": "security/proofs/x25519-bsgs-v1.txt",
+            "sha256": "e709543d107ce7aa2bf1d883ce85e2ae8acd12603f44e79d9136f8f3a2d59092"
+          },
+          "statement": "The supplied finite public-input attack recovers the honest KEM secret with certainty under the pinned construction, then distinguishes by key equality within this budget. Independent mathematical review is pending.",
+          "success": {
+            "kind": "IND-CCA-game-win-probability",
+            "probability_lower_bound": {
+              "denominator": "231584178474632390847141970017375815706539969331281128078915168015826259279872",
+              "numerator": "231584178474632390847141970017375815706539969331281128078915168015826259279871"
+            }
+          },
+          "target": {
+            "configuration": "db7e73604bde582c9eac1c27f2461100fd0483450ed14b06e646a8a5fbb5793d",
+            "parameters": {
+              "curve": "X25519",
+              "kdf": "HKDF-SHA256",
+              "kem_id": "0x0020"
+            },
+            "protocol_sha256": "bfa0b977a5faad2654c6f1ed68f4a5dcad8e3dec260543f820866970772fa5de",
+            "release": "1",
+            "scheme": "dhkem-x25519",
+            "specification_sha256": "64279fe49119ff437e505b7ccf4e06d8ed573ae1ed8d124d5202ebad98d37025"
+          }
+        },
+        "source_record_sha256": "a85fc1738683be6ceabe39a82c2ba649a3b950acfb697085ae1cd1d9ad433255"
+      },
+      "evidence_kind": "proof-supplied",
+      "format": "crucible-known-attack-bound-v2",
+      "id": "ram-x25519-bsgs-v1-db7e73604bde582c9eac",
+      "label": "Deterministic X25519 BSGS and exact labeled HKDF",
+      "proof": {
+        "path": "security/proofs/circuit-to-ram-v1.txt",
+        "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+      },
+      "statement": "The source attack, implemented as the same fixed Boolean computation in the RAM-gate model, has the stated full-game success and finite budget. Its addressed RAM transfer counts are zero.",
+      "success": {
+        "kind": "IND-CCA-game-win-probability",
+        "probability_lower_bound": {
+          "denominator": "231584178474632390847141970017375815706539969331281128078915168015826259279872",
+          "numerator": "231584178474632390847141970017375815706539969331281128078915168015826259279871"
+        }
+      },
+      "target": {
+        "configuration": "db7e73604bde582c9eac1c27f2461100fd0483450ed14b06e646a8a5fbb5793d",
+        "parameters": {
+          "curve": "X25519",
+          "kdf": "HKDF-SHA256",
+          "kem_id": "0x0020"
+        },
+        "protocol_sha256": "bfa0b977a5faad2654c6f1ed68f4a5dcad8e3dec260543f820866970772fa5de",
+        "release": "1",
+        "scheme": "dhkem-x25519",
+        "specification_sha256": "64279fe49119ff437e505b7ccf4e06d8ed573ae1ed8d124d5202ebad98d37025"
+      }
+    }
+  ],
   "specification_sha256": "64279fe49119ff437e505b7ccf4e06d8ed573ae1ed8d124d5202ebad98d37025",
   "status": "author-package; website review, implementation conformance and activation remain separate",
   "website_specification": {

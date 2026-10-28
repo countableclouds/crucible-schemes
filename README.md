@@ -53,8 +53,10 @@ classical IND-CCA experiment, exact elementary-gate budgets and linked arguments
 The default uses RAM gate accounting, with separate computation and bit-transfer
 counts; see [the precise model](docs/RAM-GATE-MODEL.txt). The 75% win threshold is
 fixed. Historical circuit bounds transfer only through an explicit argument.
-Its 200 proof records cover 100 configurations; all 14 constructions have an
+Its 306 proof records cover 206 configurations; all 14 constructions have an
 assessment of the remaining proof obligations. Independent review is pending.
+The [feasibility investigation](docs/SECURITY-FEASIBILITY.txt) explains where
+rigorous curves are useful and why practical estimates also need qualified evidence.
 Run `python3 -m crucible_security build --output .local/security-preview` to
 regenerate it. [SECURITY-MODEL.txt](docs/SECURITY-MODEL.txt) specifies the model,
 and [PROPOSAL-REPOSITORY.txt](docs/PROPOSAL-REPOSITORY.txt) explains how a proposal

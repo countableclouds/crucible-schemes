@@ -105,7 +105,7 @@ class RamBoundTests(unittest.TestCase):
         for name,sha in [('ram',model.MODEL_SHA256),('circuit',model.CIRCUIT_MODEL_SHA256)]:
             projection=report.project(model_name=name)
             self.assertEqual(projection['model_sha256'],sha)
-            self.assertEqual(projection['summary']['proof_records'],200)
+            self.assertEqual(projection['summary']['proof_records'],306)
             self.assertTrue(all(x['record']['comparison_model_sha256']==sha for x in projection['records']))
 
     def test_proposal_retains_conversion_sources_and_both_model_definitions(self):
