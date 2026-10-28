@@ -23,7 +23,7 @@ that ABI. Python orchestrates processes and audits receipts, not timed arithmeti
 | Memory detail | Stack watermark; coherent tracked heap + stack peak where available | Instrument-specific scope. Never add maxima from different executions or subtract unrelated RSS baselines. |
 | Storage | Complete serialized private key and linked executable file bytes | Neither is working RAM; executable includes the harness and linked dependencies. |
 
-The primary memory view is usable for every current native configuration. It
+The primary memory view is supported for native configurations on the named platforms. It
 answers how large this single-operation process became on this platform. It
 does not predict a microcontroller's RAM requirement or the incremental cost of
 an extra session in a persistent server. Those require their own target and
@@ -42,6 +42,30 @@ CPU identifiers, and uses this explicit default plan:
 - Twenty measured fresh-key exchanges per worker: 100 observations per operation.
 - Five separate fresh-input memory trials per operation for RSS, baseline and stack.
 - Two additional trials per operation for the separate Linux Massif profile.
+
+New evaluations use `serialized-native-honest-v3`, preserving v1/v2 sources and
+receipts unchanged. Timing boundaries and the sampling plan above are unchanged.
+On Linux, v3 reads `/proc/self/status` `VmHWM` in bytes: the kernel-accounted
+resident high-water of the **current executable memory map**, through the
+operation. Linux `getrusage` can carry a pre-exec Python launcher's high-water,
+which can swamp a small native worker; archived v1/v2 Linux RSS is therefore
+not a clean native-executable footprint and must not be relabeled as v3.
+Missing, zero, malformed or overflowing `VmHWM` fails the memory attempt; there
+is no getrusage/zero fallback. Kernel RSS accounting is approximate and includes
+the collector's small stack/stdio overhead. The baseline uses the same collector
+without the operation and remains alongside it, never subtracted.
+
+Darwin retains `getrusage(RUSAGE_SELF).ru_maxrss` in bytes, explicitly identified
+as Darwin task resident high-water. Each receipt's environment binds the selected
+platform method; Linux and Darwin quantities are not assumed interchangeable.
+The new `native-stack-watermark-8m-v2` companion is derived from the v3 runner
+with only the same 1-to-8 MiB probe-capacity change. Its diagnostic RSS is never
+used as the uninstrumented RSS result. Old stack profiles remain auditable.
+
+The Linux distinction follows the kernel's [`VmHWM` documentation](https://docs.kernel.org/filesystems/proc.html),
+[`exec` accounting](https://github.com/torvalds/linux/blob/v6.8/fs/exec.c) and
+[current-mm status reporting](https://github.com/torvalds/linux/blob/v6.8/fs/proc/task_mmu.c).
+This is a correction to measurement scope, not an improvement to the schemes.
 
 The complete matrix also uses five trials per operation with the separately
 versioned 8 MiB stack probe. This accommodates the largest current McEliece stack

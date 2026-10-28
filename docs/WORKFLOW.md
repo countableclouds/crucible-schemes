@@ -53,7 +53,7 @@ execute build recipes from unreviewed package metadata.
 
 ## Measurement boundary
 
-The standard native v2 plan measures five workers, three warmups, twenty timed
+The standard native v3 plan measures five workers, three warmups, twenty timed
 sequences per worker (100 observations per operation), and five fresh-process
 memory trials per operation. Complete native KeyGen, Encaps and Decaps operations
 are timed; Python orchestration is outside those intervals. Initialization and

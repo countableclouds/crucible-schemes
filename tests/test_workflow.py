@@ -7,7 +7,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from crucible_schemes import catalogue as c, implementations as impl, workflow
+from crucible_schemes import catalogue as c, implementations as impl, workflow, stack
+from crucible_schemes.evidence import json_from
+from crucible_schemes.native_v3 import native as native_v3, receipts as receipts_v3
 from crucible_schemes.scaffold import create
 
 REPOSITORY=c.ROOT
@@ -60,6 +62,38 @@ class WorkflowTests(unittest.TestCase):
 
     def run_fixture(self,name="evaluation",**kwargs):
         return workflow.evaluate("workflow-fixture",self.root/name,memory_mode="rss",**kwargs)
+
+    def test_current_rss_method_and_companion_stack_are_audited_and_preserved(self):
+        # Exercise the actual compiled v3 worker, not synthetic measurement values.
+        with patch.object(workflow.shutil,"which",return_value=None):
+            result=workflow.evaluate("workflow-fixture",self.root/"v3-stack",memory_mode="auto")
+        out=Path(result["output"]);plan=c.read(out/"plan.json")
+        self.assertEqual(plan["profile"],"serialized-native-honest-v3")
+        record=out/"runs"/plan["configurations"][0]["id"]
+        receipt=json_from(record/"receipt.json")
+        self.assertEqual(receipt["environment"]["rss_method"],native_v3.rss_method(receipt["environment"]["os"]))
+        for method in ("rss", "rss-baseline", "stack"):
+            observations=[a for a in receipt["memory_attempts"] if a["method"]==method]
+            self.assertEqual(len(observations),15)
+            self.assertTrue(all(a["outcome"]["status"]=="complete" and a["events"][0]["process_peak_rss_bytes"]>0 for a in observations))
+        data=c.read(out/"resources.json",limit=128_000_000)
+        self.assertEqual(data["coverage"][0]["standard_native_configurations_measured"],int(data["configurations"][0]["native_evidence"][0]["platform_identified"]))
+        self.assertIn("v2/v3",(out/"COVERAGE.md").read_text())
+        self.assertEqual(stack.audit(record/"stack8m/stack.json")["measured"],15)
+        probe=json_from(record/"stack8m/stack.json")
+        self.assertEqual(probe["profile"]["id"],"native-stack-watermark-8m-v2")
+        self.assertEqual(probe["environment"]["rss_method"],receipt["environment"]["rss_method"])
+        rebuilt=workflow.rebuild(out,self.root/"v3-rebuilt")
+        self.assertEqual((Path(rebuilt["output"])/"resources.json").read_bytes(),(out/"resources.json").read_bytes())
+        invalid=copy.deepcopy(receipt)
+        invalid["memory_attempts"][0]["events"][0]["process_peak_rss_bytes"]=0
+        invalid["sha256"]=c.digest({k:v for k,v in invalid.items() if k!="sha256"})
+        with self.assertRaisesRegex(ValueError,"Invalid memory"):
+            receipts_v3.validate(invalid)
+        receipt["environment"]["rss_method"]="old-or-invented-counter"
+        receipt["sha256"]=c.digest({k:v for k,v in receipt.items() if k!="sha256"})
+        with self.assertRaisesRegex(ValueError,"RSS method"):
+            receipts_v3.validate(receipt)
 
     def test_unlisted_tuple_compiles_measures_and_rebuilds_without_execution(self):
         result=self.run_fixture(parameters=[{"n":3}])

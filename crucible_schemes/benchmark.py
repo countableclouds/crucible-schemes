@@ -14,7 +14,7 @@ def dependency_inputs(dependency, config, backend):
             raise ValueError("Compiled parameters require a configuration-bound dependency")
         return [], [], []
     from .runners import kit
-    contract,_,_=kit("serialized-native-honest-v2")
+    contract,_,_=kit("serialized-native-honest-v3")
     dep=c.read(dependency)
     if "configuration" in dep and dep["configuration"]!=config["id"]:
         raise ValueError("Dependency compiled for a different configuration")
@@ -31,7 +31,7 @@ def dependency_inputs(dependency, config, backend):
 
 
 def run(definition, config, output, dependency=None, *, workers=5, warmups=3, trials=20, memory_trials=5,
-        profile="serialized-native-honest-v2", implementation=None):
+        profile="serialized-native-honest-v3", implementation=None):
     from .runners import kit
     contract,native,receipts=kit(profile)
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)

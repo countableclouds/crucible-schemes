@@ -154,7 +154,7 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
             point["stack_evidence"]=stacks.get(config["id"],[])
             point["definition"]=selection["definition_path"]
             observed+=any(x["status"]=="measured" for x in point["native_evidence"])
-            standard+=any(x["status"]=="measured" and x["platform_identified"] and x["profile"]["method"]["id"]=="serialized-native-honest-v2"
+            standard+=any(x["status"]=="measured" and x["platform_identified"] and x["profile"]["method"]["id"] in ("serialized-native-honest-v2","serialized-native-honest-v3")
                 and x["profile"]["sampling"]=={"workers":5,"warmups":3,"trials":20,"memory_trials":5} for x in point["native_evidence"])
             rss+=any(all(x["memory_components"][op+":rss"]["complete"] for op in ("keygen","encapsulate","decapsulate")) for x in point["native_evidence"])
             mem_attempted+=bool(point["memory_evidence"])
@@ -182,5 +182,7 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
               "The standard v2 plan uses five workers, three warmups, twenty measured sequences per worker (100 per operation), and five separate native memory trials. Platform conditions remain part of each comparison. Failed or incomplete instrumented attempts are retained and do not count as complete heap + stack coverage.","",
               "Heap + stack results use the separately identified Linux Massif profile. Static storage, mappings, allocator effects and snapshot limits prevent labeling this an exact total-RAM requirement. Whole-process RSS and stack-watermark observations remain available in native receipts.","",
               "Correctness claims and their assumptions are preserved. No numerical security estimate or negligible correctness-failure bound is inferred from these runs."]
+    if any(x["profile"]["method"]["id"]=="serialized-native-honest-v3" for values in timings.values() for x in values):
+        lines=[line.replace("Standard v2 plan", "Standard v2/v3 plan").replace("The standard v2 plan", "The standard v2/v3 sampling plan") for line in lines]
     (output/"COVERAGE.md").write_text("\n".join(lines)+"\n")
     return {"configurations":len(rows),"native_runs":len(runs),"native_configurations":sum(x["native_configurations_measured"] for x in table),"massif_configurations":len(memory),"output":str(output)}

@@ -50,7 +50,7 @@ parameters and stages. New packages have an empty implementation registry until
 code is supplied. See [COMPARISON.md](COMPARISON.md) for the full iteration and
 comparison contract. Side-channel resistance is outside this evaluation baseline.
 
-The default benchmark profile is now `serialized-native-honest-v2`: five workers,
+The default benchmark profile is now `serialized-native-honest-v3`: five workers,
 three warmups, twenty measured exchanges per worker and five memory trials. See
 [measurement profiles](MEASUREMENT-PROFILES.md) for boundaries and interpretation.
 The original v1 runner remains available for reproduction of older records.
