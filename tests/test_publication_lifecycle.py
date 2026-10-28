@@ -216,8 +216,18 @@ class LifecycleTests(unittest.TestCase):
         self.assertIn('name: Measure ${{ matrix.key }}',measure)
         self.assertIn('timeout-minutes: 120',measure)
         self.assertIn('resource-${{ matrix.scheme }}-${{ matrix.release }}-${{ github.run_attempt }}',measure)
-        self.assertIn("'profiles/**'",text)
         self.assertEqual(p.workflow.SAMPLING,{'workers':5,'warmups':3,'trials':20,'memory_trials':5})
+
+    def test_benchmark_publication_requires_an_explicit_main_branch_dispatch(self):
+        text=(p.c.ROOT/'.github/workflows/publish-resources.yml').read_text()
+        triggers=text.split('on:',1)[1].split('\npermissions:',1)[0]
+        self.assertIn('\n  workflow_dispatch:',triggers)
+        for trigger in ('push:', 'schedule:', 'pull_request:', 'workflow_run:'):
+            self.assertNotIn('\n  '+trigger,triggers)
+        self.assertIn("if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'",text)
+        self.assertIn('default: false',triggers.split('      publish:',1)[1])
+        self.assertEqual(text.count('PUBLISH: ${{ inputs.publish }}'),2)
+        self.assertNotIn("github.event_name == 'push'",text)
 
 
 if __name__=='__main__':unittest.main()

@@ -1,4 +1,4 @@
-# Automatic resource updates on Crucible
+# Deliberate resource measurements for Crucible
 
 A reviewed entry in `publication/registry.json` connects one construction release
 to its existing website scheme and profiles. It chooses exactly one main
@@ -19,17 +19,21 @@ existing admission, security and correctness processes remain authoritative.
    authoring guide. Source changes require a new revision and fresh source hashes.
 2. Change the binding's `implementation` to the revision chosen as main. A new
    construction also needs an admitted website release and exact profile mapping.
-3. Review and merge. Relevant main-branch changes trigger **Measure and publish
-   approved website resources**. Its clean planner first announces the complete
-   desired catalogue, then queues selected measurements. Documentation-only
-   commits do not benchmark or invalidate unchanged reports.
+3. Review and merge, then deliberately run **Measure and publish approved website
+   resources** from `main`. Choose one approved release, a scheme, or leave the
+   binding blank for all releases. Its clean planner announces the complete
+   desired catalogue, then queues the selected measurements. Pushes and schedules
+   do not run this workflow.
 4. The workflow builds pinned dependencies, measures the whole declared route
    with full memory instruments, and uploads the evidence. A separate clean job
    downloads and numerically audits it without executing adapter code, then sends
    the data to Crucible. Website charts use the resulting main publication.
 
-A source change for a construction reruns that construction; a change to shared
-measurement/build code reruns approved bindings. Bindings are processed separately,
+After changing a construction, deliberately select its release for a new run.
+After changing shared measurement/build code, select all bindings. Until a new
+run announces the desired inputs, the site has no evidence of that change; its
+current report describes the last announced binding. It is not a live comparison
+to every Git commit. Bindings are processed separately,
 so one failed family does not invalidate another family's completed run. Workflows
 use at most three concurrent measurement runners and a 120-minute limit per
 binding. Hosted-runner conditions remain visible; matching methods do not make
@@ -43,7 +47,8 @@ workflow rerun cannot announce a stale catalogue.
 
 The manual workflow can select `scheme@release`, a whole scheme, or all bindings.
 Its default is a collection-only DHKEM(X25519) run. The `publish` input explicitly
-requests transfer. Push-triggered runs transfer automatically once activated.
+requests transfer for that run. Configuring a destination and enabling the receiver
+permit authenticated transfer; neither starts or schedules measurement jobs.
 
 ## Publication and retention
 
@@ -122,13 +127,14 @@ existing private-beta membership boundary.
 Set the measurement repository's Actions variable `CRUCIBLE_RESOURCE_ORIGIN` to
 its canonical HTTPS origin, with no trailing slash. This is a public destination,
 not a secret. The website must use the same canonical origin. An empty variable
-keeps automatic push measurement/transfer disabled while allowing manual dry runs.
+allows collection-only runs but cannot publish. With the variable configured,
+publication still requires an explicit main-branch dispatch with `publish=true`.
 Do not configure an endpoint before the receiving application is ready.
 
 Dispatch one approved binding with `publish=true`, verify its desired activation,
 chart and evidence
 download, then dispatch the remaining bindings to initialize their reports.
-Subsequent relevant merges are automatic. New schemes with a new external build
+Later measurements require another explicit dispatch. New schemes with a new external build
 dependency still need a reviewed builder; self-contained standard adapters use
 the generic path. Explicit variable-length/setup protocols remain on their
 separate evaluation path and are not silently coerced into this baseline.
