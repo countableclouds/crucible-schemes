@@ -42,8 +42,16 @@ class IdentityDiagnosticsTests(unittest.TestCase):
         with patch.dict(os.environ, {'GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'1'}):
             result = cli.identity_diagnostics(token(claims), claims['aud'])
         self.assertTrue(all(value for key,value in result.items() if key not in {
-            'reusable_workflow_present','reusable_workflow_matches','environment_present'}))
+            'reusable_workflow_present','reusable_workflow_matches','environment_present','job_source_present','job_source_matches'}))
         self.assertFalse(result['reusable_workflow_present'])
+        self.assertFalse(result['job_source_present'])
+        self.assertFalse(result['job_source_matches'])
+        claims['job_workflow_ref'] = workflow
+        claims['job_workflow_sha'] = 'a'*40
+        with patch.dict(os.environ, {'GITHUB_SHA':'a'*40}):
+            result = cli.identity_diagnostics(token(claims), claims['aud'])
+        self.assertTrue(result['job_source_present'])
+        self.assertTrue(result['job_source_matches'])
         claims['iat'] = str(now)
         self.assertFalse(cli.identity_diagnostics(token(claims), claims['aud'])['time_claims_valid'])
 

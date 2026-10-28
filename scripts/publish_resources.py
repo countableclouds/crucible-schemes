@@ -62,6 +62,8 @@ def identity_diagnostics(token, endpoint):
             event_matches=claims.get('event_name') == 'workflow_dispatch',
             reusable_workflow_present=bool(claims.get('job_workflow_ref')),
             reusable_workflow_matches=claims.get('job_workflow_ref') == workflow,
+            job_source_present=bool(claims.get('job_workflow_sha')),
+            job_source_matches=bool(claims.get('job_workflow_sha')) and claims.get('job_workflow_sha') == os.environ.get('GITHUB_SHA'),
             environment_present=bool(claims.get('environment')))
         now = time.time()
         result['time_claims_valid'] = (all(type(claims.get(k)) is int for k in ('iat','nbf','exp'))
