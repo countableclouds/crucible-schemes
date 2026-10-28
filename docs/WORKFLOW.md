@@ -118,7 +118,10 @@ selects the full stage route, which can be substantially more expensive.
 
 The dispatch helper understands the dependency recipes of the current families
 and self-contained native adapters. A new external dependency needs its own reviewed
-build step and then the generic `evaluate` command. After the liboqs checks pass,
+build step and then the generic `evaluate` command. Recipes follow the selected
+release's implementation backend: standard sntrup uses liboqs, while its research
+native implementation uses the pinned NTRU Prime/OpenSSL recipe. A scheme name
+alone does not select that research dependency. After the liboqs checks pass,
 the helper retains the original `library-kats.json` under the evaluation's `support/`
 directory. The plan and portable manifest bind its exact bytes and hash; read-only
 report rebuilding and final publication packaging preserve that receipt. It is
