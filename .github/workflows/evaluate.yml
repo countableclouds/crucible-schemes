@@ -17,12 +17,80 @@ on:
         description: Comma-separated aliases or hashes (blank measures the full stage route)
         required: false
         default: dh-v7-tier-1
+      shared_dependency_check:
+        description: Check four independent consumers (two per dependency), one configuration each; never publishes
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          SCHEME: ${{ inputs.scheme }}
+          RELEASE: ${{ inputs.release }}
+          IMPLEMENTATION: ${{ inputs.implementation }}
+          CONFIGURATIONS: ${{ inputs.configurations }}
+          SHARED_CHECK: ${{ inputs.shared_dependency_check }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from crucible_schemes import catalogue as c, workflow
+          if os.environ['SHARED_CHECK'] == 'true':
+              selections = [('dhkem-x25519', '1'), ('dhkem-x25519', 'curve-compressed-v2'),
+                            ('ml-kem', 'fips203-oqs016-v1'), ('frodokem', 'anchor-research-v3')]
+              rows = [{'scheme': s, 'release': r, 'implementation': '',
+                       'configurations': workflow.choose(c.construction(s, r))[0][0]['id']} for s,r in selections]
+          else:
+              rows = [{key.lower(): os.environ[key] for key in ('SCHEME','RELEASE','IMPLEMENTATION','CONFIGURATIONS')}]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('matrix=' + json.dumps({'include': rows}) + '\n')
+          PY
+  dependencies:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      openssl: ${{ steps.prepare.outputs.openssl }}
+      liboqs: ${{ steps.prepare.outputs.liboqs }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install the same toolchain as consumers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y valgrind cmake
+          sudo update-alternatives --install /usr/bin/cc cc "$(command -v clang)" 100
+      - id: prepare
+        env:
+          MEASUREMENT_MATRIX: ${{ needs.plan.outputs.matrix }}
+        run: python3 scripts/prepare_shared_dependencies.py
+      - name: Retain dependencies and preparation failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: shared-dependencies-${{ github.run_attempt }}
+          path: .local/shared-dependency-preparation/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
   evaluate:
+    needs: [plan, dependencies]
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -32,21 +100,37 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y valgrind cmake
           sudo update-alternatives --install /usr/bin/cc cc "$(command -v clang)" 100
-      - name: Build pinned dependencies, measure and render
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: shared-dependencies-${{ github.run_attempt }}
+          path: .local/shared-dependency-download
+      - name: Verify shared dependencies, check, measure and render
         env:
-          SCHEME: ${{ inputs.scheme }}
-          RELEASE: ${{ inputs.release }}
-          IMPLEMENTATION: ${{ inputs.implementation }}
-          CONFIGURATIONS: ${{ inputs.configurations }}
+          SCHEME: ${{ matrix.scheme }}
+          RELEASE: ${{ matrix.release }}
+          IMPLEMENTATION: ${{ matrix.implementation }}
+          CONFIGURATIONS: ${{ matrix.configurations }}
+          SHARED_DEPENDENCIES: .local/shared-dependency-download
+          SHARED_OPENSSL_SHA256: ${{ needs.dependencies.outputs.openssl }}
+          SHARED_LIBOQS_SHA256: ${{ needs.dependencies.outputs.liboqs }}
         run: python3 scripts/evaluate_on_ci.py
       - name: Preserve the portable dashboard and every completed outcome
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: resource-evaluation
+          name: resource-evaluation-${{ matrix.scheme }}-${{ matrix.release }}-${{ github.run_attempt }}
           include-hidden-files: true
           path: |
             .local/resource-evaluation/
             !.local/resource-evaluation/**/build/**
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Retain preparation, restore and KAT failures before evaluation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: preparation-${{ matrix.scheme }}-${{ matrix.release }}-${{ github.run_attempt }}
+          path: .local/dispatch-dependencies/*.json
+          include-hidden-files: true
           if-no-files-found: warn
           retention-days: 30

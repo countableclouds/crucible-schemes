@@ -22,6 +22,7 @@ MAX_UPLOAD = 128 * 1024 * 1024
 MAX_EXPANDED = 192 * 1024 * 1024
 SHARED_PREFIXES = ("crucible_schemes/", "evaluation/kemkit/", "evaluation/protocolkit/", "instruments/", "profiles/", "website/")
 SHARED_FILES = {".github/workflows/publish-resources.yml", "scripts/evaluate_on_ci.py", "scripts/publish_resources.py",
+                "scripts/prepare_shared_dependencies.py",
                 "scripts/build_openssl.py", "scripts/build_liboqs.py", "scripts/check_liboqs.py",
                 "scripts/build_frodo_research.py", "scripts/build_code_research.py", "scripts/build_sntrup_research.py"}
 

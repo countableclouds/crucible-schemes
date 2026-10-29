@@ -29,6 +29,14 @@ existing admission, security and correctness processes remain authoritative.
    downloads and numerically audits it without executing adapter code, then sends
    the data to Crucible. Website charts use the resulting main publication.
 
+Common OpenSSL/liboqs preparation is shared only within that exact run/attempt;
+it has no publishing permission. [The handoff contract](SHARED-DEPENDENCIES.md)
+checks the trusted job-output digest, complete restored inventory, exact source
+and compiler/system compatibility. Every consumer performs its own liboqs KATs
+and exact configuration-specific builds. A preparation failure produces failed
+measurement jobs without starting measurements; the finalizer can retain their
+terminal failure and cannot turn missing observations into a complete report.
+
 After changing a construction, deliberately select its release for a new run.
 After changing shared measurement/build code, select all bindings. Until a new
 run announces the desired inputs, the site has no evidence of that change; its

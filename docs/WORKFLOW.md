@@ -124,7 +124,7 @@ read-only reporting step.
 The manually dispatched **Implementation to resource graphs** workflow accepts a
 scheme, release, implementation revision and comma-separated configurations. It
 builds the repository's pinned dependencies, measures on Linux with the full
-memory instruments, and uploads `resource-evaluation`, including failed outcomes.
+memory instruments, and uploads `resource-evaluation-SCHEME-RELEASE-ATTEMPT`, including failed outcomes.
 Open `dashboard.html` after extracting the artifact. A blank configuration input
 selects the full stage route, which can be substantially more expensive.
 
@@ -139,14 +139,27 @@ directory. The plan and portable manifest bind its exact bytes and hash; read-on
 report rebuilding and final publication packaging preserve that receipt. It is
 upstream library KAT evidence, not an adapter audit or mathematical correctness
 proof. Evaluations that did not run that check do not manufacture a receipt.
-The dispatch helper also retains dependency-download, build and KAT phase durations
-in `support/preparation-timings.json`. Before evaluation begins, failed preparation
-leaves that file in the local dispatch-dependencies directory; the current GitHub
-artifact only contains the evaluation directory and does not claim to retain such
-pre-evaluation failures. OpenSSL preparation generates its mandatory headers and
+The dispatch helper also retains dependency-download, build, restore and KAT phase
+durations in `support/preparation-timings.json`. Both manual workflows now build
+each required common library once per exact run/attempt, then restore verified
+artifacts at their unchanged absolute paths. Each liboqs consumer still runs all
+15 fresh KATs. Configuration-specific derived libraries are still built locally.
+See [the shared dependency contract](SHARED-DEPENDENCIES.md) for source, ABI,
+inventory and failure checks. Local CLI use without `--shared-dependencies`
+continues to build fresh dependencies.
+
+Preparation and pre-evaluation failure JSON is retained in a separate
+`preparation-SCHEME-RELEASE-ATTEMPT` artifact; common build logs and timing/status
+records live in `shared-dependencies-ATTEMPT`. This is supplemental GitHub retention,
+not a claim that a failed preparation produced a complete portable evaluation.
+OpenSSL preparation generates its mandatory headers and
 builds the required `libcrypto.a`, without compiling unused `libssl.a`. This does
 not remove library or adapter checks, reuse prior measurements, or enable an
-automatic cross-run dependency cache.
+automatic cross-run dependency cache. The collection-only workflow's optional
+`shared_dependency_check` selects four real consumers: standard and research EC,
+standard ML-KEM, and research Frodo, one configuration each. It overrides the
+individual selection inputs, exercises both common libraries twice and never
+publishes. Its normal mode retains the requested single selection.
 GitHub-hosted timings have their
 own recorded host profile; they are not substituted for a controlled reference
 machine. Downloads expire after 30 days; retain valuable evidence in the repository

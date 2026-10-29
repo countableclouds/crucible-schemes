@@ -257,6 +257,27 @@ class LifecycleTests(unittest.TestCase):
         self.assertIn('resource-${{ matrix.scheme }}-${{ matrix.release }}-${{ github.run_attempt }}',measure)
         self.assertEqual(p.workflow.SAMPLING,{'workers':5,'warmups':3,'trials':20,'memory_trials':5})
 
+    def test_failed_shared_preparation_becomes_failure_not_a_completed_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);job={**self.job,'conclusion':'failure'}
+            with patch.object(cli,'workflow_source',return_value=self.source),\
+                    patch.object(cli,'measurement_job',return_value=job),\
+                    patch.object(cli,'upload_json',return_value={'accepted':True}) as event,\
+                    patch.object(cli,'upload',return_value={'current':False}):
+                result=cli.finalize(root/'no-measurement',root/'report.zip',self.key,self.expected,origin='https://crucible.invalid')
+            self.assertEqual(result['outcome'],'failed')
+            self.assertEqual(event.call_args.args[0]['phase'],'failed')
+            with zipfile.ZipFile(root/'report.zip') as archive:
+                self.assertNotIn('bundle/resources.json',archive.namelist())
+                failure=json.loads(archive.read('failure.json'))
+                self.assertEqual(failure['reason'],'measurement_failed')
+        text=(p.c.ROOT/'.github/workflows/publish-resources.yml').read_text()
+        preparation=text.split('  dependencies:',1)[1].split('  measure:',1)[0]
+        self.assertNotIn('id-token:',preparation)
+        measure=text.split('  measure:',1)[1].split('  publish:',1)[0]
+        self.assertIn("if: always() && needs.plan.result == 'success'",measure)
+        self.assertIn("'measurements_started': False",measure)
+
     def test_benchmark_publication_requires_an_explicit_main_branch_dispatch(self):
         text=(p.c.ROOT/'.github/workflows/publish-resources.yml').read_text()
         triggers=text.split('on:',1)[1].split('\npermissions:',1)[0]
