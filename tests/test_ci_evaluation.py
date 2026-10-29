@@ -16,7 +16,7 @@ cli=importlib.util.module_from_spec(spec);spec.loader.exec_module(cli)
 
 
 class CIEvaluationTests(unittest.TestCase):
-    def run_dispatch(self,root,kind,*,fail=False):
+    def run_dispatch(self,root,kind,*,fail=False,write_fail=False):
         # Dependency builds/downloads are plumbing stubs. The retained bytes
         # come from an actual archived receipt, not this test's KAT execution.
         raw=(c.ROOT/"evidence/liboqs-library-kats-v1.json").read_bytes()
@@ -24,22 +24,38 @@ class CIEvaluationTests(unittest.TestCase):
             if Path(args[1]).name=="check_liboqs.py":
                 if fail:raise subprocess.CalledProcessError(1,args)
                 Path(args[-1]).write_bytes(raw)
+        original_write=cli.workflow.write
+        def write(path,value,**kwargs):
+            if write_fail and value.get("phases") and value["phases"][-1]["status"]=="failed":
+                raise OSError("Synthetic metadata storage failure")
+            return original_write(path,value,**kwargs)
         with patch.object(cli,"ROOT",root),patch.object(cli.c,"construction",return_value={"scheme":"fixture"}),\
                 patch.object(cli.workflow,"choose",return_value=([{"id":"configuration"}],{})),\
                 patch.object(cli.implementations,"select",return_value={"id":"fixture","backend":{"kind":kind}}),\
                 patch.object(cli.urllib.request,"urlopen",return_value=io.BytesIO(b"unused download fixture")),\
                 patch.object(cli.subprocess,"run",side_effect=command),\
+                patch.object(cli.workflow,"write",side_effect=write),\
                 patch.object(cli.workflow,"evaluate",return_value={"status":"complete"}) as evaluate,\
                 patch.object(sys,"argv",["evaluate_on_ci.py","--scheme","fixture","--output",str(root/"evaluation")]),\
-                patch("builtins.print"):
+                patch("builtins.print") as printed:
             if fail:
                 with self.assertRaises(subprocess.CalledProcessError):cli.main()
                 evaluate.assert_not_called()
+                if write_fail:
+                    self.assertTrue(any("original failure" in str(call) for call in printed.call_args_list))
+                    return
+                timings=json.loads((root/".local/dispatch-dependencies/preparation-timings.json").read_text())
+                self.assertEqual([(x["phase"],x["status"]) for x in timings["phases"]],
+                    [("download_liboqs","complete"),("build_liboqs.py","complete"),("check_liboqs.py","failed")])
                 return
             cli.main()
             support=evaluate.call_args.kwargs["supporting_evidence"]
-            self.assertEqual(set(support),{"library-kats.json"} if kind=="oqs" else set())
-            if support:self.assertEqual(support["library-kats.json"].read_bytes(),raw)
+            self.assertEqual(set(support),{"library-kats.json","preparation-timings.json"} if kind=="oqs" else {"preparation-timings.json"})
+            if kind=="oqs":self.assertEqual(support["library-kats.json"].read_bytes(),raw)
+            timings=json.loads(support["preparation-timings.json"].read_text())
+            self.assertEqual([x["phase"] for x in timings["phases"]],
+                ["download_liboqs","build_liboqs.py","check_liboqs.py"] if kind=="oqs" else [])
+            self.assertTrue(all(type(x["elapsed_ns"]) is int and x["elapsed_ns"]>=0 and x["status"]=="complete" for x in timings["phases"]))
 
     def test_liboqs_dispatch_passes_the_original_receipt_to_evaluation(self):
         with tempfile.TemporaryDirectory() as directory:self.run_dispatch(Path(directory),"oqs")
@@ -49,6 +65,9 @@ class CIEvaluationTests(unittest.TestCase):
 
     def test_failed_upstream_check_never_starts_measurement(self):
         with tempfile.TemporaryDirectory() as directory:self.run_dispatch(Path(directory),"oqs",fail=True)
+
+    def test_timing_storage_failure_does_not_replace_failed_upstream_check(self):
+        with tempfile.TemporaryDirectory() as directory:self.run_dispatch(Path(directory),"oqs",fail=True,write_fail=True)
 
     def run_sntrup_dispatch(self,root,release,expected_kind,expected_scripts,dependency):
         # Resolve the actual release, implementation and complete stage route.
@@ -82,12 +101,12 @@ class CIEvaluationTests(unittest.TestCase):
             {row["id"]:str(cache/dependency/"artifact.json") for row in rows})
         support=options["supporting_evidence"]
         if expected_kind=="oqs":
-            self.assertEqual(set(support),{"library-kats.json"})
+            self.assertEqual(set(support),{"library-kats.json","preparation-timings.json"})
             self.assertEqual(support["library-kats.json"].read_bytes(),raw)
             self.assertFalse((cache/"openssl.tar.gz").exists())
             self.assertFalse((cache/"ntruprime.tar.gz").exists())
         else:
-            self.assertEqual(support,{})
+            self.assertEqual(set(support),{"preparation-timings.json"})
             self.assertFalse((cache/"liboqs.tar.gz").exists())
             builder=commands[-1]
             self.assertEqual(builder[builder.index("--dependency")+1],str(cache/"openssl/artifact.json"))

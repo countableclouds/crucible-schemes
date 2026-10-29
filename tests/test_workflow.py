@@ -83,6 +83,13 @@ class WorkflowTests(unittest.TestCase):
         probe=json_from(record/"stack8m/stack.json")
         self.assertEqual(probe["profile"]["id"],"native-stack-watermark-8m-v2")
         self.assertEqual(probe["environment"]["rss_method"],receipt["environment"]["rss_method"])
+        outcome=c.read(out/"workflow.json")["outcomes"][0]
+        self.assertEqual([p["phase"] for p in outcome["native_phases"]["phases"]],
+            ["materialize_and_validate","native_build","native_collection"])
+        self.assertEqual([p["phase"] for p in outcome["orchestration"]["phases"]],
+            ["native_total","native_audit","stack_collection","stack_audit_and_compress"])
+        for group in (outcome["native_phases"],outcome["orchestration"]):
+            self.assertTrue(all(type(p["elapsed_ns"]) is int and p["elapsed_ns"]>0 and p["status"]=="complete" for p in group["phases"]))
         rebuilt=workflow.rebuild(out,self.root/"v3-rebuilt")
         self.assertEqual((Path(rebuilt["output"])/"resources.json").read_bytes(),(out/"resources.json").read_bytes())
         invalid=copy.deepcopy(receipt)
@@ -118,13 +125,19 @@ class WorkflowTests(unittest.TestCase):
         self.assertFalse((self.root/"tampered").exists())
 
     def test_compiler_failure_preserves_declarations_and_explicit_gaps(self):
-        with patch.object(workflow.benchmark,"run",side_effect=ValueError("Fixture compiler rejection")):
+        with patch.object(native_v3,"build",side_effect=ValueError("Fixture compiler rejection")):
             result=self.run_fixture()
         self.assertEqual(result["status"],"incomplete")
         out=Path(result["output"]);data=c.read(out/"resources.json")
         self.assertEqual(data["configurations"][0]["native_evidence"],[])
         self.assertEqual(data["configurations"][0]["sizes_bytes"]["public_key"],2)
         self.assertEqual(data["workflow"]["outcomes"][0]["native"]["status"],"failed")
+        phases=data["workflow"]["outcomes"][0]["orchestration"]["phases"]
+        self.assertEqual([(p["phase"],p["status"]) for p in phases],[("native_total","failed")])
+        self.assertGreaterEqual(phases[0]["elapsed_ns"],0)
+        native_phases=data["workflow"]["outcomes"][0]["native_phases"]["phases"]
+        self.assertEqual([(p["phase"],p["status"]) for p in native_phases],
+            [("materialize_and_validate","complete"),("native_build","failed")])
         self.assertTrue((out/"dashboard.html").is_file())
         self.assertNotIn("supporting_evidence",c.read(out/"plan.json"))
         self.assertFalse((out/"support").exists())

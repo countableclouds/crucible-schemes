@@ -5,6 +5,7 @@ import subprocess
 import sys
 from . import catalogue as c
 from .materialize import prepare
+from . import orchestration
 
 
 def dependency_inputs(dependency, config, backend):
@@ -31,16 +32,20 @@ def dependency_inputs(dependency, config, backend):
 
 
 def run(definition, config, output, dependency=None, *, workers=5, warmups=3, trials=20, memory_trials=5,
-        profile="serialized-native-honest-v3", implementation=None):
+        profile="serialized-native-honest-v3", implementation=None, phase_timings=None):
     from .runners import kit
     contract,native,receipts=kit(profile)
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
-    prepared=prepare(definition,config,out/"package",implementation=implementation)
-    backend=c.read(out/"package/implementation.json")["backend"]
-    includes,libraries,evidence=dependency_inputs(dependency,config,backend)
-    package=contract.load(out/"package")
-    build=native.build(package,out/"build",includes,libraries,evidence)
-    receipt=native.collect(package,build,native.sampling(workers,warmups,trials,memory_trials))
+    timings=phase_timings if phase_timings is not None else orchestration.record()
+    with orchestration.phase(timings,"materialize_and_validate"):
+        prepared=prepare(definition,config,out/"package",implementation=implementation)
+        backend=c.read(out/"package/implementation.json")["backend"]
+        includes,libraries,evidence=dependency_inputs(dependency,config,backend)
+        package=contract.load(out/"package")
+    with orchestration.phase(timings,"native_build"):
+        build=native.build(package,out/"build",includes,libraries,evidence)
+    with orchestration.phase(timings,"native_collection"):
+        receipt=native.collect(package,build,native.sampling(workers,warmups,trials,memory_trials))
     with (out/"receipt.json").open("x") as f:json.dump(receipt,f,indent=2,sort_keys=True);f.write("\n")
     summary=receipts.validate(receipt,True)
     all_complete=all(y["complete"] for x in summary.values() for y in x["computation"].values())
@@ -59,4 +64,5 @@ def run(definition, config, output, dependency=None, *, workers=5, warmups=3, tr
     with (out/"record.json").open("x") as f:json.dump(record,f,indent=2,sort_keys=True);f.write("\n")
     from .evidence import compress
     compress(out/"receipt.json")
-    return {"record":str(out/"record.json"),"status":record["status"],"configuration":config["id"]}
+    return {"record":str(out/"record.json"),"status":record["status"],"configuration":config["id"],
+            "orchestration":timings}

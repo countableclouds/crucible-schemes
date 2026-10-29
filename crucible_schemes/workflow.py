@@ -14,6 +14,7 @@ import subprocess
 from . import catalogue as c, benchmark, implementations, projection, dashboard
 from .evidence import audit_run, compress, json_from
 from . import memory, stack
+from . import orchestration
 
 FORMAT = "crucible-evaluation-plan-v1"
 SAMPLING = {"workers": 5, "warmups": 3, "trials": 20, "memory_trials": 5}
@@ -136,14 +137,18 @@ def evaluate(scheme, output, *, release=None, implementation=None, configuration
     errors=(ValueError,KeyError,TypeError,OSError,subprocess.SubprocessError)
     for row in rows:
         key=row["id"];folder=out/"runs"/key
-        result={"configuration":key,"implementation_sha256":c.digest(snapshot)}
+        result={"configuration":key,"implementation_sha256":c.digest(snapshot),
+                "orchestration":orchestration.record(),"native_phases":orchestration.record()}
         try:
             if c.digest(implementations.select(definition,snapshot["id"],configuration=key))!=c.digest(snapshot):
                 raise ValueError("Implementation changed after the evaluation plan was fixed")
             _,now=dependencies([row],snapshot,paths[key])
             if now[key]!=dependency_ids[key]:raise ValueError("Dependency changed after planning")
-            benchmark.run(definition,row,folder,paths[key],implementation=snapshot["id"],profile=plan["profile"],**SAMPLING)
-            checked=audit_run(folder/"record.json",True)
+            with orchestration.phase(result["orchestration"],"native_total"):
+                benchmark.run(definition,row,folder,paths[key],implementation=snapshot["id"],profile=plan["profile"],
+                    phase_timings=result["native_phases"],**SAMPLING)
+            with orchestration.phase(result["orchestration"],"native_audit"):
+                checked=audit_run(folder/"record.json",True)
             result["native"]={"status":checked["status"],"record":str((folder/"record.json").relative_to(out))}
             native_record=c.read(folder/"record.json")
             complete=all(native_record["summary"][key]["memory"][op+":rss"]["complete"] for op in ("keygen","encapsulate","decapsulate"))
@@ -161,12 +166,14 @@ def evaluate(scheme, output, *, release=None, implementation=None, configuration
                 try:
                     options={"trials":probes[name]["trials"]}
                     if name=="massif":options["profile_id"]="linux-massif-worker-v2"
-                    collector(folder/"package",folder/"build/build.json",target,**options)
+                    with orchestration.phase(result["orchestration"],name+"_collection"):
+                        collector(folder/"package",folder/"build/build.json",target,**options)
                     receipt=target/("memory.json" if name=="massif" else "stack.json")
-                    checked=auditor(receipt)
-                    if name=="massif":
-                        for path in sorted(target.glob("*.massif")):compress(path)
-                    compressed=compress(receipt)
+                    with orchestration.phase(result["orchestration"],name+"_audit_and_compress"):
+                        checked=auditor(receipt)
+                        if name=="massif":
+                            for path in sorted(target.glob("*.massif")):compress(path)
+                        compressed=compress(receipt)
                     result[name]={"status":"measured" if checked["measured"]==checked["attempts"] else "incomplete",
                                   "record":str(compressed.relative_to(out))}
                 except errors as error:

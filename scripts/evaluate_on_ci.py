@@ -13,7 +13,7 @@ import sys
 import urllib.request
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-from crucible_schemes import catalogue as c,implementations,workflow
+from crucible_schemes import catalogue as c,implementations,workflow,orchestration
 
 
 def main():
@@ -33,13 +33,31 @@ def main():
     # release. Only the selected native implementation uses the NTRU recipe.
     native_sntrup=definition["scheme"]=="sntrup" and kind=="native"
     cache=ROOT/".local/dispatch-dependencies";cache.mkdir(parents=True,exist_ok=False)
+    timings=orchestration.record()
+    timing_path=cache/"preparation-timings.json"
+    def save_timings():
+        # Keep a failed build/check as the primary error even if storage also
+        # fails while trying to retain its timing metadata.
+        primary=sys.exception()
+        try:workflow.write(timing_path,timings,exclusive=False)
+        except OSError:
+            if primary is None:raise
+            print("Could not save preparation timing metadata after the original failure.",file=sys.stderr)
     def run(script,*arguments):
-        subprocess.run([sys.executable,str(ROOT/"scripts"/script),*map(str,arguments)],check=True)
+        try:
+            with orchestration.phase(timings,script):
+                subprocess.run([sys.executable,str(ROOT/"scripts"/script),*map(str,arguments)],check=True)
+        finally:
+            save_timings()
     def download(name,url):
         archive=cache/(name+".tar.gz")
-        with urllib.request.urlopen(url,timeout=120) as response,archive.open("xb") as stream:
-            import shutil
-            shutil.copyfileobj(response,stream)
+        try:
+            with orchestration.phase(timings,"download_"+name):
+                with urllib.request.urlopen(url,timeout=120) as response,archive.open("xb") as stream:
+                    import shutil
+                    shutil.copyfileobj(response,stream)
+        finally:
+            save_timings()
         return archive
     dependencies={};openssl=None;oqs=None;supporting_evidence={}
     if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or native_sntrup:
@@ -67,6 +85,8 @@ def main():
             dependency=output/"artifact.json"
         dependencies[row["id"]]=str(dependency) if dependency else None
     mapping=cache/"selected-dependencies.json";workflow.write(mapping,dependencies)
+    workflow.write(timing_path,timings,exclusive=False)
+    supporting_evidence["preparation-timings.json"]=timing_path
     result=workflow.evaluate(args.scheme,args.output,release=args.release,implementation=snapshot["id"],
         configurations=selected or None,dependency_map=mapping,memory_mode="full",
         supporting_evidence=supporting_evidence,

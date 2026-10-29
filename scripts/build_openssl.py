@@ -21,8 +21,11 @@ def main():
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
     with tarfile.open(a.archive) as archive:archive.extractall(out/"source",filter="data")
     source=out/"source/openssl-3.6.3";build=out/"build";build.mkdir()
+    # Consumers link only libcrypto.a. Keep OpenSSL's mandatory generation step,
+    # but avoid build_libs, which also compiles the unused TLS/SSL library.
     commands=[["perl",str(source/"Configure"),target,"no-shared","no-module","no-tests","no-autoload-config","-O3","--prefix="+str(out/"uninstalled")],
-              ["make","-j4","build_libs"]]
+              ["make","-j4","build_generated"],
+              ["make","-j4","libcrypto.a"]]
     for command in commands:subprocess.run(command,cwd=build,check=True)
     lib=build/"libcrypto.a"
     record={"format":"crucible-dependency-build-v1","source_version":"3.6.3","source_archive_sha256":ARCHIVE_SHA256,
