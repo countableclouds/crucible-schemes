@@ -75,6 +75,17 @@ security bounds. See [the experiment notes](research/runs/cat-v1/NOTES.txt) and
 Run `python3 -m crucible_security build-evidence --output .local/evidence-preview`
 to rebuild the saved-data projection without running third-party code.
 
+The [conditional assurance contract](docs/CONDITIONAL-ASSURANCE.txt) adds
+versioned premises, transitive dependencies and separate review decisions.
+Its [interactive preview](reports/assurance/dashboard.html) includes 119
+instantiated correctness records and five new qualifying gate-count bounds
+for reduced-message ML-KEM research stages. The 66 HQC correctness bounds
+require two visible model-transfer conjectures; CAT predictions remain native
+evidence until a complete KEM conversion is supplied. Rebuild with
+`python3 -m crucible_security.assurance_report --output .local/assurance-preview`.
+These supplied arguments await independent review. Proposal annexes preserve
+the complete premise/claim closure without changing resource measurements.
+
 Run commands from a source checkout with Python 3.12 or newer. The Python layer
 orchestrates measurement; cryptographic timings come from compiled native code.
 

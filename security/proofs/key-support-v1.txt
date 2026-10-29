@@ -1,0 +1,41 @@
+Full-KEM derived-key membership, version 1
+========================================
+
+Scope: only the pinned ml-kem/compressed-research-v4 protocol, exact
+configuration and concrete SHA3 domains in keyspace.py. Smaller dimensions
+are research constructions, not standardized ML-KEM parameter sets.
+
+For a public key pk, let S(pk)={G(domain||m||H(domain'||pk))[:32]:
+m in {0,1}^n}. The adversary computes H once, enumerates every m, computes
+each candidate, and returns 1 iff the challenge test key equals any candidate.
+It need not use the ciphertext or a decapsulation oracle. Its fixed schedule
+does not stop after a match. It uses no secret or challenge coins.
+
+On the real-key branch the key lies in S(pk), even when the actual KEM
+decapsulates incorrectly. On the random-key branch the probability of a
+match, conditional on pk and the ciphertext, is |S(pk)|/2^256 <=2^(n-256).
+Thus Pr[win] >=1-2^(n-257). This holds pointwise for every successful public
+key and honest encapsulation. There is no independence, collision-resistance,
+correctness, or uniform-hash assumption. Collisions only reduce the set size.
+At n=256 this lower bound is only 1/2: that row DOES NOT qualify for the
+common 3/4-win graph. No extrapolation of the smaller-stage result is valid.
+
+SHA3-256 uses rate 136 bytes; SHA3-512 uses rate 72 bytes. Domain separation
+uses suffix 0x06 followed by pad10*1 as implemented in sponge.py. Both outputs
+fit in one squeeze block. Each absorbed block costs 8*rate XOR gates and
+24*8064 gates for Keccak-f. Fixed rotations, routing and truncation are free.
+The existing keccak-circuit-v1.txt argument supplies the permutation count.
+Equality of 256 bits costs 3*256-1 gates. Each accumulated OR costs 3 gates
+(a XOR b) XOR (a AND b). All these counts are independent of input values.
+
+Preprocessing is the full public-key hash; online cost is 2^n times the full
+SHA3-512 input-hash cost, equality and OR. Message enumeration is an unrolled
+public schedule: there is no hidden RAM table or free computed lookup.
+Retaining all input/intermediate wires gives the recorded conservative live
+bit bound; sequential gate order gives the depth bound. The explicit circuit
+embedding converts this into the existing RAM-gate profile with zero memory
+port operations. This is a baseline, not a claim to the best known attack.
+
+Validation checks identities, exact arithmetic and small executable circuits.
+This supplied mathematical argument is not machine-checked or independently
+reviewed, and says nothing about the constant-time safety of an implementation.
