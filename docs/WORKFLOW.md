@@ -86,6 +86,18 @@ structurally invalid or inconsistent receipt blocks projection instead of being
 treated as trustworthy evidence. A killed process leaves its partial directory;
 use a new directory for a new experiment.
 
+Elapsed pipeline phases are retained separately as
+`crucible-orchestration-timings-v1` records, using `time.monotonic_ns`. Per-configuration
+outcomes distinguish the native build and collection from auditing, companion stack
+collection and Massif collection. Native subphases are nested within `native_total`;
+do not add that total to its own subphases. Each executed Massif process also retains
+its wall-clock duration, distinct from the allocation-byte clock in its trace.
+These measurements describe preparation/profiling overhead, not cryptographic
+operation speed. The existing 100 native observations per operation are unchanged.
+An exception records a failed phase; a completed phase does not itself certify a
+successful cryptographic or numerical result. Older evidence need not contain
+these optional timing records and is not backfilled with invented durations.
+
 Security, negligible correctness failure probabilities and side-channel resistance
 are outside this automatic resource evaluation. Honest exchanges and adapter checks
 are test evidence. Constant-time or deployment-readiness claims are not inferred.
@@ -127,6 +139,14 @@ directory. The plan and portable manifest bind its exact bytes and hash; read-on
 report rebuilding and final publication packaging preserve that receipt. It is
 upstream library KAT evidence, not an adapter audit or mathematical correctness
 proof. Evaluations that did not run that check do not manufacture a receipt.
+The dispatch helper also retains dependency-download, build and KAT phase durations
+in `support/preparation-timings.json`. Before evaluation begins, failed preparation
+leaves that file in the local dispatch-dependencies directory; the current GitHub
+artifact only contains the evaluation directory and does not claim to retain such
+pre-evaluation failures. OpenSSL preparation generates its mandatory headers and
+builds the required `libcrypto.a`, without compiling unused `libssl.a`. This does
+not remove library or adapter checks, reuse prior measurements, or enable an
+automatic cross-run dependency cache.
 GitHub-hosted timings have their
 own recorded host profile; they are not substituted for a controlled reference
 machine. Downloads expire after 30 days; retain valuable evidence in the repository

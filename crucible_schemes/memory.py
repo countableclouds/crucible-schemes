@@ -5,6 +5,7 @@ from pathlib import Path
 import platform
 import shutil
 import subprocess
+from . import orchestration
 import sys
 from . import catalogue as c
 
@@ -71,9 +72,11 @@ def collect(package_path,build_path,output,trials=2,profile_id="linux-massif-wor
                 if state["status"]=="complete":
                     name=f"{config['id']}-{operation}-{trial}.massif";path=out/name
                     command=[tool,*profile["options"],"--massif-out-file="+str(path),"--log-file=/dev/null",build["binary"],"rss",config["id"],operation]
+                    row["orchestration"]=orchestration.record()
                     try:
-                        result=subprocess.run(command,input=payload,capture_output=True,cwd=package["root"],env=native.ENV,timeout=180,
-                            preexec_fn=file_limit if "artifact_limit_bytes" in profile else None)
+                        with orchestration.phase(row["orchestration"],"massif_process"):
+                            result=subprocess.run(command,input=payload,capture_output=True,cwd=package["root"],env=native.ENV,timeout=180,
+                                preexec_fn=file_limit if "artifact_limit_bytes" in profile else None)
                         events,invalid=native.parse_output(result.stdout)
                         good=result.returncode==0 and not invalid and len(events)==1 and events[0]["status"]==0 and events[0]["lengths_valid"] and events[0]["agreement"] is not False
                         row.update({"status":"measured" if good else "error","exit_code":result.returncode,
