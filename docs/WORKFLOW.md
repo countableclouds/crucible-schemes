@@ -144,6 +144,8 @@ durations in `support/preparation-timings.json`. Both manual workflows now build
 each required common library once per exact run/attempt, then restore verified
 artifacts at their unchanged absolute paths. Each liboqs consumer still runs all
 15 fresh KATs. Configuration-specific derived libraries are still built locally.
+Only libraries used by at least two selected jobs are shared; singleton consumers
+keep fresh inline preparation, and single-binding runs skip the preparation job.
 See [the shared dependency contract](SHARED-DEPENDENCIES.md) for source, ABI,
 inventory and failure checks. Local CLI use without `--shared-dependencies`
 continues to build fresh dependencies.

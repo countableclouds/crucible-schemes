@@ -24,6 +24,7 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
+      shared_count: ${{ steps.plan.outputs.shared_count }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -43,7 +44,7 @@ jobs:
           fi
   dependencies:
     needs: plan
-    if: needs.plan.outputs.count != '0'
+    if: needs.plan.outputs.shared_count != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     outputs:
@@ -89,6 +90,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Require completed shared preparation
+        if: matrix.shared_dependency != ''
         env:
           PREPARATION_RESULT: ${{ needs.dependencies.result }}
         run: |
@@ -109,6 +111,7 @@ jobs:
           sudo apt-get install -y valgrind cmake
           sudo update-alternatives --install /usr/bin/cc cc "$(command -v clang)" 100
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: matrix.shared_dependency != ''
         with:
           name: shared-dependencies-${{ github.run_attempt }}
           path: .local/shared-dependency-download
@@ -118,7 +121,7 @@ jobs:
           RELEASE: ${{ matrix.release }}
           IMPLEMENTATION: ${{ matrix.implementation }}
           CONFIGURATIONS: ''
-          SHARED_DEPENDENCIES: .local/shared-dependency-download
+          SHARED_DEPENDENCIES: ${{ matrix.shared_dependency && '.local/shared-dependency-download' || '' }}
           SHARED_OPENSSL_SHA256: ${{ needs.dependencies.outputs.openssl }}
           SHARED_LIBOQS_SHA256: ${{ needs.dependencies.outputs.liboqs }}
         run: python3 scripts/evaluate_on_ci.py

@@ -10,18 +10,14 @@ import sys
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1];sys.path.insert(0, str(ROOT))
-from crucible_schemes import catalogue as c, implementations, orchestration, workflow
+from crucible_schemes import orchestration, workflow
 from crucible_schemes import shared_dependencies as shared
 
 
 def required(matrix):
-    names = set()
-    for row in matrix["include"]:
-        definition = c.construction(row["scheme"], row["release"])
-        selected = implementations.select(definition, row.get("implementation") or None)
-        name = shared.required(row["scheme"], selected["backend"]["kind"])
-        if name:names.add(name)
-    return sorted(names)
+    # Recompute from exact implementations; a matrix flag cannot introduce an
+    # unrelated dependency or turn a singleton into a shared build.
+    return sorted({row["shared_dependency"] for row in shared.selections(matrix["include"])} - {""})
 
 
 def main():

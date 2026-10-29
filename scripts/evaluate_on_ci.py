@@ -23,7 +23,7 @@ def main():
     parser.add_argument("--implementation",default=os.environ.get("IMPLEMENTATION") or None)
     parser.add_argument("--configurations",default=os.environ.get("CONFIGURATIONS","dh-v7-tier-1"))
     parser.add_argument("--output",type=Path,default=ROOT/".local/resource-evaluation")
-    parser.add_argument("--shared-dependencies",type=Path,default=os.environ.get("SHARED_DEPENDENCIES"),
+    parser.add_argument("--shared-dependencies",type=Path,default=os.environ.get("SHARED_DEPENDENCIES") or None,
         help="Run-scoped archives; never fall back to rebuilding on a failed handoff")
     args=parser.parse_args()
     definition=c.construction(args.scheme,args.release)

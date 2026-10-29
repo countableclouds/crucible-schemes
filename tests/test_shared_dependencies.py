@@ -181,6 +181,35 @@ class SharedDependencyTests(unittest.TestCase):
         self.assertEqual(shared.required("sntrup", "oqs"), "liboqs")
         self.assertIsNone(shared.required("self-contained", "native"))
 
+    def test_sharing_counts_consumers_per_dependency_not_total_jobs(self):
+        single = {"scheme": "dhkem-x25519", "release": "1", "configurations": "keep exact choice"}
+        oqs = {"scheme": "sntrup", "release": "1"}
+        native = {"scheme": "sntrup", "release": "3"}
+        self.assertEqual(shared.selections([single])[0]["shared_dependency"], "")
+        self.assertEqual([row["shared_dependency"] for row in shared.selections([single, oqs])], ["", ""])
+        mixed = shared.selections([single, oqs, native])
+        self.assertEqual([row["shared_dependency"] for row in mixed], ["openssl", "", "openssl"])
+        self.assertEqual(mixed[0]["configurations"], single["configurations"])
+        self.assertNotIn("shared_dependency", single)
+        self.assertEqual(prepare.required({"include": mixed}), ["openssl"])
+        forged = [{**oqs, "shared_dependency": "liboqs"}]
+        self.assertEqual(prepare.required({"include": forged}), [])
+
+    def test_requested_shared_failure_never_falls_back_to_local_build(self):
+        consumer = self.base / "failed-consumer"
+        with patch.object(evaluate, "ROOT", consumer),\
+                patch.object(evaluate.shared_dependencies, "identity", return_value=self.source),\
+                patch.object(evaluate.shared_dependencies, "compatibility", return_value=self.abi),\
+                patch.object(evaluate.shared_dependencies, "destination", return_value=self.destination),\
+                patch.object(evaluate.shared_dependencies, "restore", side_effect=ValueError("wrong attempt")),\
+                patch.object(evaluate.subprocess, "run") as run,\
+                patch.object(evaluate.workflow, "evaluate") as collect,\
+                patch.object(sys, "argv", ["evaluate", "--scheme", "dhkem-x25519", "--release", "1", "--configurations", "", "--shared-dependencies", str(self.base)]):
+            with self.assertRaisesRegex(ValueError, "wrong attempt"):evaluate.main()
+            run.assert_not_called();collect.assert_not_called()
+        timings=json.loads((consumer / ".local/dispatch-dependencies/preparation-timings.json").read_text())
+        self.assertEqual(timings["phases"][-1]["status"], "failed")
+
     def test_each_consumer_runs_fresh_kats_and_derived_builds(self):
         for index, fail_kat in enumerate((False, False, True)):
             consumer = self.base / ("consumer" + str(index));commands = []

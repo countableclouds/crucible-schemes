@@ -2,6 +2,7 @@
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -62,6 +63,10 @@ class CIEvaluationTests(unittest.TestCase):
 
     def test_other_dispatches_do_not_manufacture_a_kat_receipt(self):
         with tempfile.TemporaryDirectory() as directory:self.run_dispatch(Path(directory),"native")
+
+    def test_empty_shared_environment_uses_original_inline_preparation(self):
+        with tempfile.TemporaryDirectory() as directory,patch.dict(os.environ,{"SHARED_DEPENDENCIES":""}):
+            self.run_dispatch(Path(directory),"oqs")
 
     def test_failed_upstream_check_never_starts_measurement(self):
         with tempfile.TemporaryDirectory() as directory:self.run_dispatch(Path(directory),"oqs",fail=True)

@@ -43,6 +43,20 @@ def required(scheme, kind):
     return None
 
 
+def selections(rows):
+    """Share only dependencies that have at least two actual consumers."""
+    from collections import Counter
+    from . import implementations
+    names = []
+    for row in rows:
+        definition = c.construction(row["scheme"], row["release"])
+        selected = implementations.select(definition, row.get("implementation") or None)
+        names.append(required(row["scheme"], selected["backend"]["kind"]))
+    counts = Counter(names)
+    return [{**row, "shared_dependency": name if name and counts[name] >= 2 else ""}
+            for row, name in zip(rows, names)]
+
+
 def identity():
     source = publication.source_identity(os.environ.get("GITHUB_SHA"), os.environ.get("GITHUB_RUN_ID"), os.environ.get("GITHUB_RUN_ATTEMPT"))
     if os.environ.get("GITHUB_REPOSITORY") != publication.REPOSITORY:

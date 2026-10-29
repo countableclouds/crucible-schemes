@@ -278,6 +278,22 @@ class LifecycleTests(unittest.TestCase):
         self.assertIn("if: always() && needs.plan.result == 'success'",measure)
         self.assertIn("'measurements_started': False",measure)
 
+    def test_single_binding_skips_shared_preparation_but_keeps_measurement(self):
+        rows=cli.plan_jobs(None,self.key)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['shared_dependency'],'')
+        rows=cli.plan_jobs(None,'all')
+        self.assertEqual(sum(row['shared_dependency']=='openssl' for row in rows),6)
+        self.assertEqual(sum(row['shared_dependency']=='liboqs' for row in rows),8)
+        for filename,jobname in [('publish-resources.yml','measure'),('evaluate.yml','evaluate')]:
+            text=(p.c.ROOT/'.github/workflows'/filename).read_text()
+            preparation=text.split('  dependencies:',1)[1].split('  '+jobname+':',1)[0]
+            self.assertIn("if: needs.plan.outputs.shared_count != '0'",preparation)
+            consumer=text.split('  '+jobname+':',1)[1]
+            self.assertIn("if: always() && needs.plan.result == 'success'",consumer)
+            self.assertIn("if: matrix.shared_dependency != ''",consumer)
+            self.assertIn("matrix.shared_dependency && '.local/shared-dependency-download' || ''",consumer)
+
     def test_benchmark_publication_requires_an_explicit_main_branch_dispatch(self):
         text=(p.c.ROOT/'.github/workflows/publish-resources.yml').read_text()
         triggers=text.split('on:',1)[1].split('\npermissions:',1)[0]

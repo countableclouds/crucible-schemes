@@ -6,6 +6,13 @@ eight liboqs preparations in a full 14-binding batch with one of each. It does n
 reuse measurements or KAT results. No persistent cache, push trigger, schedule,
 publishing credential or automatic fallback was added.
 
+Sharing applies only when at least two selected jobs actually use the same
+dependency. Singleton consumers use the original fresh inline build, without
+artifact or compatibility-check overhead. If no dependency repeats, preparation
+is skipped entirely. A mixed batch prepares only the repeated dependencies;
+singleton jobs still wait at that batch's preparation barrier. A failed requested
+shared handoff never falls back to an inline build.
+
 ## Trust and identity
 
 `scripts/prepare_shared_dependencies.py` resolves the selected implementations,

@@ -28,6 +28,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      shared_count: ${{ steps.plan.outputs.shared_count }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -42,7 +43,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os
-          from crucible_schemes import catalogue as c, workflow
+          from crucible_schemes import catalogue as c, workflow, shared_dependencies
           if os.environ['SHARED_CHECK'] == 'true':
               selections = [('dhkem-x25519', '1'), ('dhkem-x25519', 'curve-compressed-v2'),
                             ('ml-kem', 'fips203-oqs016-v1'), ('frodokem', 'anchor-research-v3')]
@@ -50,11 +51,14 @@ jobs:
                        'configurations': workflow.choose(c.construction(s, r))[0][0]['id']} for s,r in selections]
           else:
               rows = [{key.lower(): os.environ[key] for key in ('SCHEME','RELEASE','IMPLEMENTATION','CONFIGURATIONS')}]
+          rows = shared_dependencies.selections(rows)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('matrix=' + json.dumps({'include': rows}) + '\n')
+              output.write('shared_count=' + str(len({row['shared_dependency'] for row in rows} - {''})) + '\n')
           PY
   dependencies:
     needs: plan
+    if: needs.plan.outputs.shared_count != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     outputs:
@@ -85,6 +89,7 @@ jobs:
           compression-level: 0
   evaluate:
     needs: [plan, dependencies]
+    if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
@@ -95,12 +100,29 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - name: Require completed shared preparation
+        if: matrix.shared_dependency != ''
+        env:
+          PREPARATION_RESULT: ${{ needs.dependencies.result }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          if os.environ['PREPARATION_RESULT'] != 'success':
+              output = pathlib.Path('.local/dispatch-dependencies')
+              output.mkdir(parents=True)
+              (output / 'preparation-status.json').write_text(json.dumps({
+                  'status': 'failed', 'reason': 'shared_preparation_failed',
+                  'preparation_job_result': os.environ['PREPARATION_RESULT'],
+                  'measurements_started': False}) + '\n')
+              raise SystemExit('Shared preparation did not succeed; no measurements were started.')
+          PY
       - name: Install the declared measurement tools
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y valgrind cmake
           sudo update-alternatives --install /usr/bin/cc cc "$(command -v clang)" 100
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: matrix.shared_dependency != ''
         with:
           name: shared-dependencies-${{ github.run_attempt }}
           path: .local/shared-dependency-download
@@ -110,7 +132,7 @@ jobs:
           RELEASE: ${{ matrix.release }}
           IMPLEMENTATION: ${{ matrix.implementation }}
           CONFIGURATIONS: ${{ matrix.configurations }}
-          SHARED_DEPENDENCIES: .local/shared-dependency-download
+          SHARED_DEPENDENCIES: ${{ matrix.shared_dependency && '.local/shared-dependency-download' || '' }}
           SHARED_OPENSSL_SHA256: ${{ needs.dependencies.outputs.openssl }}
           SHARED_LIBOQS_SHA256: ${{ needs.dependencies.outputs.liboqs }}
         run: python3 scripts/evaluate_on_ci.py
