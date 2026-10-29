@@ -1,0 +1,121 @@
+<div id="crucible-three-cases" aria-label="Crucible model for assumptions across three uses">
+  <style>
+    #crucible-three-cases { --cm-paper:light-dark(#f6f9fd,#111e2d); --cm-surface:light-dark(#fff,#192a3d); --cm-ink:light-dark(#003470,#c5dfff); --cm-text:light-dark(#2d4563,#d0dae8); --cm-muted:light-dark(#596d85,#a6b7cb); --cm-link:light-dark(#0066c4,#8cc4ff); --cm-line:light-dark(#d9e3f0,#354b62); --cm-wash:light-dark(#eaf2fc,#20354d); --cm-alert:light-dark(#875020,#efbf8f); color:var(--cm-text); background:var(--cm-paper); font:14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; overflow-wrap:anywhere; }
+    #crucible-three-cases * { box-sizing:border-box; }
+    #crucible-three-cases [hidden] { display:none!important; }
+    #crucible-three-cases .cm-top { padding:17px 28px; border-bottom:1px solid var(--cm-line); display:flex; gap:15px; flex-wrap:wrap; align-items:center; }
+    #crucible-three-cases .cm-brand { font:600 20px/1.4 'DIN Alternate','Arial Narrow',sans-serif; color:var(--cm-ink); }
+    #crucible-three-cases .cm-small { font-size:12px; color:var(--cm-muted); }
+    #crucible-three-cases .cm-shell { display:grid; grid-template-columns:180px minmax(0,1fr); }
+    #crucible-three-cases .cm-aside { padding:24px 18px; border-right:1px solid var(--cm-line); }
+    #crucible-three-cases .cm-aside p { margin:0 0 12px; }
+    #crucible-three-cases .cm-case-nav { display:flex; flex-direction:column; gap:6px; }
+    #crucible-three-cases button { font:inherit; color:var(--cm-link); background:transparent; padding:7px 0; border:0; text-align:left; white-space:normal; }
+    #crucible-three-cases button:hover { text-decoration:underline; text-underline-offset:3px; }
+    #crucible-three-cases button:focus-visible, #crucible-three-cases summary:focus-visible { outline:2px solid var(--cm-link); outline-offset:3px; }
+    #crucible-three-cases .cm-case-nav button { padding:9px 12px; border-radius:6px; color:var(--cm-text); }
+    #crucible-three-cases .cm-case-nav button[aria-pressed=true] { background:var(--cm-wash); color:var(--cm-ink); font-weight:600; }
+    #crucible-three-cases .cm-main { padding:26px 30px 30px; min-width:0; }
+    #crucible-three-cases h2 { font:600 30px/1.2 'Avenir Next Condensed','Arial Narrow',sans-serif; color:var(--cm-ink); margin:10px 0 12px; }
+    #crucible-three-cases h3 { color:var(--cm-ink); font-size:16px; font-weight:600; margin:20px 0 8px; }
+    #crucible-three-cases h4 { color:var(--cm-ink); font-size:14px; font-weight:600; margin:0 0 5px; }
+    #crucible-three-cases p { margin:7px 0; }
+    #crucible-three-cases .cm-path { color:var(--cm-muted); font-size:12px; }
+    #crucible-three-cases .cm-status { color:var(--cm-alert); font-size:12px; margin:12px 0 20px; }
+    #crucible-three-cases .cm-tabs { display:flex; gap:18px; flex-wrap:wrap; border-bottom:1px solid var(--cm-line); margin-top:20px; }
+    #crucible-three-cases .cm-tabs button { color:var(--cm-muted); border-bottom:2px solid transparent; padding:9px 0; }
+    #crucible-three-cases .cm-tabs button[aria-pressed=true] { color:var(--cm-ink); border-bottom-color:var(--cm-ink); }
+    #crucible-three-cases .cm-content { padding-top:20px; }
+    #crucible-three-cases .cm-result { padding:17px 20px; background:var(--cm-surface); border:1px solid var(--cm-line); border-radius:7px; margin-bottom:15px; }
+    #crucible-three-cases .cm-value { color:var(--cm-ink); font:500 21px/1.35 'Avenir Next Condensed','Arial Narrow',sans-serif; }
+    #crucible-three-cases .cm-row { padding:14px 0; border-bottom:1px solid var(--cm-line); }
+    #crucible-three-cases .cm-steps { margin:0; padding-left:21px; }
+    #crucible-three-cases .cm-steps li { padding:7px 0 7px 5px; }
+    #crucible-three-cases .cm-premise { border-bottom:1px solid var(--cm-line); padding:10px 0; }
+    #crucible-three-cases summary { color:var(--cm-link); padding:6px 0; }
+    #crucible-three-cases .cm-precise { background:var(--cm-surface); padding:12px 15px; border-left:3px solid var(--cm-line); }
+    #crucible-three-cases details { margin:10px 0; }
+    #crucible-three-cases pre { white-space:pre-wrap; overflow-wrap:anywhere; font:12px/1.6 ui-monospace,monospace; margin:12px 0; }
+    #crucible-three-cases code { font:12px/1.6 ui-monospace,monospace; overflow-wrap:anywhere; }
+    #crucible-three-cases .cm-footer { margin-top:23px; padding-top:13px; border-top:1px solid var(--cm-line); }
+    #crucible-three-cases .cm-stage { padding:14px 17px; background:var(--cm-surface); border:1px solid var(--cm-line); border-radius:7px; margin-top:16px; }
+    #crucible-three-cases .cm-stage-nav { display:flex; gap:10px 20px; flex-wrap:wrap; margin:14px 0; }
+    #crucible-three-cases .cm-stage-nav button[aria-pressed=true] { text-decoration:underline; color:var(--cm-ink); text-underline-offset:5px; }
+    #crucible-three-cases .cm-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    @media(max-width:740px) { #crucible-three-cases .cm-shell { grid-template-columns:minmax(0,1fr); } #crucible-three-cases .cm-aside { padding:15px 22px; border-right:0; border-bottom:1px solid var(--cm-line); } #crucible-three-cases .cm-case-nav { flex-direction:row; flex-wrap:wrap; } #crucible-three-cases .cm-aside > p { display:none; } }
+    @media(max-width:480px) { #crucible-three-cases .cm-main { padding:18px; } #crucible-three-cases .cm-top { padding:15px 18px; } #crucible-three-cases .cm-aside { padding:12px; } #crucible-three-cases .cm-case-nav { gap:3px; } #crucible-three-cases .cm-case-nav button { padding:7px; } #crucible-three-cases .cm-tabs { gap:14px; } #crucible-three-cases h2 { font-size:26px; } }
+    @media(pointer:coarse) { #crucible-three-cases button, #crucible-three-cases summary { min-height:44px; } }
+  </style>
+  <header class="cm-top"><span class="cm-brand">Crucible</span><span>Evidence &amp; assumptions</span><span class="cm-small">Architecture model · Design preview</span></header>
+  <div class="cm-shell">
+    <aside class="cm-aside"><p class="cm-small">THREE USE CASES</p><nav class="cm-case-nav" aria-label="Use case" data-case-nav></nav></aside>
+    <main class="cm-main">
+      <p class="cm-path" data-path></p><h2 data-title></h2><p data-intro></p><p class="cm-status" data-status></p>
+      <nav class="cm-tabs" aria-label="Ways to explore this case">
+        <button type="button" class="cursor-interaction" data-mode="reader" aria-pressed="true">Reader view</button>
+        <button type="button" class="cursor-interaction" data-mode="research" aria-pressed="false">Research record</button>
+        <button type="button" class="cursor-interaction" data-mode="challenge" aria-pressed="false">Challenge flow</button>
+      </nav>
+      <div class="cm-content" data-content></div>
+      <details class="cm-footer"><summary class="cursor-interaction">Shared architecture &amp; where CAT fits</summary><div data-shared></div></details>
+      <p class="cm-footer cm-small">This preview reads pinned repository evidence. Challenge scenarios are hypothetical; no objection, review, publication or deployment is performed here.</p>
+      <span class="cm-sr" aria-live="polite" data-announcement></span>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const data = /*__ASSUMPTIONS_MODEL__*/;
+      const root = document.getElementById('crucible-three-cases');
+      const contents = root.querySelector('[data-content]');
+      const stages = {draft:'Draft the objection',submitted:'Objection recorded',reviewed:'If review upholds it',revised:'Revised argument'};
+      let state = {caseId:data.cases[0].id,mode:'reader',stage:'draft'};
+      const el = (tag,text,cls) => { const e=document.createElement(tag); if(text!==undefined)e.textContent=text; if(cls)e.className=cls; return e; };
+      function button(label,kind,value) { const e=el('button',label,'cursor-interaction'); e.type='button'; e.dataset[kind]=value; return e; }
+      function details(label) { const d=el('details'); d.append(el('summary',label,'cursor-interaction')); return d; }
+      function paragraphs(parent,rows) { rows.forEach(row=>parent.append(el('p',row))); }
+      function rows(parent,items) { items.forEach(item=>{ const row=el('section',undefined,'cm-row'); row.append(el('h4',item.title),el('p',item.text)); parent.append(row); }); }
+      function source(c) { const d=details('Exact statement, scope & source'); d.append(el('p',c.technical_record.statement,'cm-precise')); const target=c.technical_record.target; paragraphs(d,[target.scheme+' / '+target.release,'Configuration: '+target.configuration,'Protocol: '+target.protocol_sha256,'Source record: '+c.record.id+' @ '+c.record.sha256,'Source note: '+c.source_note.path+' @ '+c.source_note.sha256]); return d; }
+      function showReader(c) {
+        const result=el('section',undefined,'cm-result'); result.append(el('p',c.value,'cm-value'),el('p',c.qualification,'cm-small')); contents.append(result,el('p',c.meaning),source(c));
+        contents.append(el('h3','The argument in three steps')); const list=el('ol',undefined,'cm-steps'); c.chain.forEach(step=>{const item=el('li');item.append(el('h4',step.title),el('p',step.text));list.append(item);}); contents.append(list);
+        contents.append(el('h3','Assumptions used by this argument'));
+        if(!c.premises.length) contents.append(el('p','No additional unproved premises are declared in this record. The supplied proof still awaits independent review.'));
+        c.premises.forEach(p=>{
+          const d=details(p.reading.title); d.className='cm-premise'; d.append(el('p',p.reading.introduction),el('h4','Exact assertion'),el('p',p.statement,'cm-precise'),el('h4','What could challenge it?'),el('p',p.challenge),el('p',p.direct_uses_in_source+' direct uses in the pinned source bundle · '+p.scope.experiment,'cm-small')); contents.append(d);
+        });
+        const obligations=details('Other steps open to scrutiny');rows(obligations,c.steps_to_inspect);contents.append(obligations);
+      }
+      function showResearch(c) {
+        contents.append(el('h3','What the contributor supplies')); rows(contents,c.author);
+        const raw=details('Inspect the exact machine-readable source record');raw.append(el('pre',JSON.stringify(c.technical_record,null,2)));contents.append(raw);
+        contents.append(el('h3','One record, several storage locations'));
+        data.shared.storage.forEach(item=>{const row=el('section',undefined,'cm-row');row.append(el('h4',item.place),el('p',item.contents));contents.append(row);});
+        const adding=details('How a new idea enters this system');const list=el('ol',undefined,'cm-steps');data.shared.new_contribution.forEach(text=>list.append(el('li',text)));adding.append(list);contents.append(adding);
+        contents.append(el('h3','Tool choice for this case'),el('p',c.cat));
+      }
+      function showChallenge(c) {
+        contents.append(el('p','Hypothetical workflow · No new finding or review','cm-status'),el('h3',c.challenge.title),el('p','Target: '+c.challenge.target));
+        const nav=el('nav',undefined,'cm-stage-nav');nav.setAttribute('aria-label','Challenge stage');Object.entries(stages).forEach(([id,label])=>{const b=button(label,'stage',id);b.setAttribute('aria-pressed',String(state.stage===id));nav.append(b);});contents.append(nav);
+        const panel=el('section',undefined,'cm-stage');panel.append(el('h4',stages[state.stage]),el('p',c.challenge[state.stage]));contents.append(panel,el('h3','Keep the conclusion scoped'),el('p',c.challenge.does_not_follow));
+        const links=details('How the records are connected');paragraphs(links,['The objection cites the exact statement or argument version it challenges. It does not assume that target is true.','If the objection relies on new assumptions, those become premises of the objection’s own argument, with their own statement pages.','Review assesses a specific version and scope. Applicable graph routes are then recomputed under the selected policy; alternative arguments are considered separately.']);contents.append(links);
+      }
+      function render() {
+        const c=data.cases.find(c=>c.id===state.caseId);root.querySelector('[data-title]').textContent=c.title;root.querySelector('[data-intro]').textContent=c.introduction;root.querySelector('[data-path]').textContent=c.entry;root.querySelector('[data-status]').textContent=c.example_status;
+        root.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===state.caseId)));root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode)));contents.replaceChildren();({reader:showReader,research:showResearch,challenge:showChallenge})[state.mode](c);
+      }
+      function restore(value) { const s=value?.privateContent;if(s?.version!==1)return;if(data.cases.some(c=>c.id===s.caseId))state.caseId=s.caseId;if(['reader','research','challenge'].includes(s.mode))state.mode=s.mode;if(Object.hasOwn(stages,s.stage))state.stage=s.stage; }
+      data.cases.forEach(c=>root.querySelector('[data-case-nav]').append(button(c.label,'case',c.id)));
+      const shared=root.querySelector('[data-shared]');data.shared.stored_objects.forEach(o=>{const row=el('section',undefined,'cm-row');row.append(el('h4',o.name),el('p',o.purpose));shared.append(row);});shared.append(el('h3','CAT'),el('p',data.shared.cat_decision),el('p','A premise belongs to an argument. A note can explain or challenge it. Alternative arguments keep separate premise sets.','cm-small'));
+      root.addEventListener('click',event=>{
+        const b=event.target.closest('button');if(!b||!root.contains(b))return;
+        if(b.dataset.case){state.caseId=b.dataset.case;state.mode='reader';state.stage='draft';}
+        if(b.dataset.mode)state.mode=b.dataset.mode;
+        if(b.dataset.stage)state.stage=b.dataset.stage;
+        render();root.querySelector('[data-announcement]').textContent=data.cases.find(c=>c.id===state.caseId).label+' · '+state.mode+(state.mode==='challenge'?' · '+stages[state.stage]:'');
+        if(b.dataset.stage)contents.querySelector('[data-stage="'+state.stage+'"]').focus({preventScroll:true});
+        if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{use_case:state.caseId,view:state.mode,challenge_stage:state.stage},privateContent:{version:1,...state}}).catch(()=>{});
+      });
+      restore(window.openai?.widgetState);render();window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState){restore(event.detail.globals.widgetState);render();}});
+    })();
+  </script>
+</div>

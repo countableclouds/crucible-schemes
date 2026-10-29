@@ -146,6 +146,11 @@ The [assumptions page design proposal](docs/ASSUMPTIONS-EXPERIENCE.txt) explains
 how individually citable statements inside research notes could connect scheme
 arguments, graph points and objections. An [interactive reading sketch](reports/assumptions-design/README.txt)
 uses existing conditional HQC evidence; it is a proposed interface, not a deployed change.
+The subsequent [three-use-case architecture model](docs/ASSUMPTIONS-MODEL.txt)
+covers attack-cost points, scheme security and honest correctness, including
+readable explanations, contributor records, challenges, scaling and CAT reuse.
+Its [source-bound interactive model](research/assumptions-model/README.txt) is
+generated from the existing evidence and clearly labelled hypothetical workflows.
 
 No project-wide redistribution license is granted by this initial private import.
 Retain upstream notices and review licensing before any public release.
