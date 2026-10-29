@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from crucible_schemes import catalogue as c
-from . import model, proposals, ram, report
+from . import cat, model, proposals, ram, report
 
 
 def main():
@@ -13,6 +13,8 @@ def main():
     model_command=commands.add_parser("model");model_command.add_argument("--model",choices=("ram","circuit"),default="ram")
     validate_command=commands.add_parser("validate");validate_command.add_argument("--model",choices=("ram","circuit"),default="ram")
     build=commands.add_parser("build");build.add_argument("--output",type=Path,required=True);build.add_argument("--model",choices=("ram","circuit"),default="ram")
+    evidence=commands.add_parser("build-evidence");evidence.add_argument("--output",type=Path,required=True)
+    commands.add_parser("cat-compatibility")
     check=commands.add_parser("check");check.add_argument("record",type=Path)
     convert=commands.add_parser("convert-circuit");convert.add_argument("record",type=Path);convert.add_argument("--output",type=Path,required=True)
     compare=commands.add_parser("compare");compare.add_argument("left",type=Path);compare.add_argument("right",type=Path)
@@ -25,6 +27,8 @@ def main():
         if args.command=="model": result={"model":model.profile(args.model),"sha256":c.digest(model.profile(args.model))}
         elif args.command=="validate": result=report.project(model_name=args.model)["summary"]
         elif args.command=="build": result=report.build(args.output,model_name=args.model)
+        elif args.command=="build-evidence": result=cat.build_report(args.output)
+        elif args.command=="cat-compatibility": result=cat.compatibility()
         elif args.command=="check": result=model.validate(c.read(args.record))
         elif args.command=="convert-circuit":
             value=ram.from_circuit(c.read(args.record));args.output.parent.mkdir(parents=True,exist_ok=True)

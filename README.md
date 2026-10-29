@@ -64,6 +64,17 @@ can reference a committed package containing its implementation, proofs and note
 These tools produce local artifacts and CI previews; hosted security integration
 is described in [SECURITY-WEBSITE.txt](docs/SECURITY-WEBSITE.txt).
 
+The [evidence architecture proposal](docs/EVIDENCE-ARCHITECTURE.txt) now has a
+working [CAT/correctness/assumptions preview](reports/security/evidence/dashboard.html).
+A pinned CryptAttackTester build produced 80 native decoding predictions across
+all 55 McEliece configurations and four small circuit calibrations. All 14
+releases have an explicit compatibility assessment. These qualified predictions
+remain separate from the common KEM proof graph; they add no unconditional
+security bounds. See [the experiment notes](research/runs/cat-v1/NOTES.txt) and
+[backend reproduction instructions](integrations/cryptattacktester/README.txt).
+Run `python3 -m crucible_security build-evidence --output .local/evidence-preview`
+to rebuild the saved-data projection without running third-party code.
+
 Run commands from a source checkout with Python 3.12 or newer. The Python layer
 orchestrates measurement; cryptographic timings come from compiled native code.
 

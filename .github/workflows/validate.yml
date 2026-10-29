@@ -51,6 +51,12 @@ jobs:
           cmp .local/ci-security/bounds.json reports/security/bounds.json
           cmp .local/ci-security/dashboard.html reports/security/dashboard.html
           cmp .local/ci-security/manifest.json reports/security/manifest.json
+      - name: Validate pinned CAT receipts and regenerate qualified evidence
+        run: |
+          python3 -m crucible_security build-evidence --output .local/ci-security/evidence
+          cmp .local/ci-security/evidence/evidence.json reports/security/evidence/evidence.json
+          cmp .local/ci-security/evidence/dashboard.html reports/security/evidence/dashboard.html
+          cmp .local/ci-security/evidence/manifest.json reports/security/evidence/manifest.json
       - name: Retain the known-attack-bound preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

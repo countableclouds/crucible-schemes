@@ -1,0 +1,129 @@
+CAT COMPATIBILITY EXPERIMENT — 2026-10-29
+
+Question: Can the existing CAT pipeline produce useful evidence for every KEM in
+the Crucible catalogue? We tested the pinned software, not a reimplementation.
+
+Answer: the architecture is broadly reusable; shipped attack support is not
+universal. All 14 releases (395 configurations) received a capability assessment.
+The two McEliece releases map conditionally to CAT decoding instances. All 55
+of their parameter tuples successfully ran the native predictor. The other 340
+configurations have no validated mapping to this CAT backend. Unsupported does
+not mean secure, broken or impossible to support in a future provider.
+
+Observed runs
+
+  55 fixed ISD0 baseline predictions: all 50 research lengths and 5 published sets.
+  10 recomputed seed predictions: ISD1 and ISD2 at each published set.
+  15 additional ISD2 points: native prob targets 0.25, 0.5001 and 0.75 per set.
+   3 toy circuit simulations, 1,024 deterministic inputs each.
+   1 follow-up simulation, 4,096 deterministic inputs (separate run folder).
+
+No planned call failed or timed out. For each requested native probability,
+CAT's returned interval lower endpoint met the request. This is a check of the
+predictor's output, not proof of its applicability or success probability.
+All software execution is local cryptographic research on synthetic instances,
+intended to improve cryptography and the accuracy of its evaluation tooling.
+
+At requested native prob 0.5001, the finite ISD2 cost predictions were:
+
+  Classic-McEliece       log2 native gates, rounded display
+  348864                150.056928
+  460896                189.974951
+  6688128               256.832525
+  6960119               256.614512
+  8192128               286.678196
+
+Exact integer costs and MPFI intervals are in results.json. Do not label these
+numbers "bits of KEM security". They exclude the KEM wrapper and circuit-generation
+precomputation, use CAT's gate basis, and rely on unproved success/applicability
+premises. They say nothing by themselves about quantum attacks or other classical
+attack families. The corresponding 348864 seed cost/prob ratio was approximately
+2^150.585264, reproducing the bundled native result. That ratio and the finite
+budget above are distinct quantities, even when numerically close.
+
+Small-instance observations, all on CAT's uniform systematic binary matrices:
+
+  attack      N/K/W      predicted = simulated gates    successes/trials
+  ISD0        48/36/2             12,325                    65 / 1,024
+  ISD1        48/36/2            112,366                     7 / 1,024
+  ISD2        48/36/4            407,800                     0 / 1,024
+  ISD2        24/12/4            953,707                    22 / 4,096
+
+Predicted expected success counts using the collision-adjusted prob2 were about
+59.4, 14.4, 0.021 and 23.6 respectively. The first ISD2 experiment is plainly
+underpowered for probability testing; the follow-up was chosen for more expected
+successes under the same simulation cap. The ISD1 observation is below its model
+mean and deserves larger, independently designed tests; do not hide it or call
+all four probability predictions validated. None of these deterministic-seed
+observations establishes a confidence guarantee at production parameters.
+The exact gate matches validate these four circuit instantiations only.
+
+Compatibility by family
+
+  McEliece (50+5): native predictors run, but uniform-matrix-to-Goppa transfer is
+    not proved here. Low-rate research shortenings particularly need scrutiny.
+    Small simulation instances were uniform matrices, NOT actual Goppa keys.
+  HQC (66+3): generic decoding circuits may be useful components. Its structured
+    keys, fixed-weight distributions and ciphertext noise are not interchangeable
+    with the CAT uniformmatrix experiment. No numeric HQC claim imported.
+  ML-KEM (6+3), FrodoKEM (80+3): no lattice attacks shipped in this CAT release.
+    A separately pinned LWE estimator and exact construction mapping are needed.
+  sntrup (27+1): no matching attack backend; x^p-x-1 and fixed-weight sampling need
+    explicit treatment, not a name-based mapping to a circulant NTRU preset.
+  teaching DH (50), RSA (50), custom EC (50), X25519 (1): no relevant CAT circuits
+    shipped. Existing proof-based Crucible algorithms remain separate evidence.
+
+Native model subtleties that the integration preserves
+
+The code calls the unmodified attack-list cost/probability functions. Native prob
+is before CAT's last-match collision adjustment; prob2 models recovery after that
+adjustment under the random input/output model. The program's scheduling field
+requested_recovery_probability refers to prob; normalized evidence calls it
+requested_native_probability and states the basis. Goppa unique decoding can
+remove one source of competing errors but does not establish the remaining
+uniform-matrix or independence premises. It cannot justify silently transplanting
+the entire prediction onto actual KEM keys.
+
+MPFI intervals enclose numerical rounding in a formula, not uncertainty about its
+model. The native Boolean basis gives every unary/binary Boolean function unit
+cost, mux cost 3 and conditional swap cost 4. Circuit generation/precomputation
+is excluded; RAM lookups inside the attack are implemented as circuits. Peak
+physical memory, depth, wire distance and execution seconds are not provided as
+comparable metrics by this adapter. The success model is classical and targets
+decoding, not the full KEM IND-CCA experiment.
+
+The main plan chose the lowest upper endpoint of the bundled cost/prob ratio
+for each matching published problem/attack as its seed. Only iterations vary in
+the extra probability points. This bounded selection does not find the global
+best circuit at those probabilities, and the 2023 software does not imply coverage
+of all cryptanalysis as of 2026. Every baseline, seed and unoptimized curve point
+remains available, rather than publishing only favorable values.
+
+Audit and reproduction
+
+Official software: https://cat.cr.yp.to/software.html
+Pinned archive: https://cat.cr.yp.to/cryptattacktester-20231020.tar.gz
+SHA-256: 691e21b9829bd49e715016b4a4e7988a56d4c5ebd46eb252029f5b9e754df812
+Methodology paper: https://cat.cr.yp.to/cryptattacktester-20240612.pdf
+The paper revision is newer than the pinned software release; keep both dates.
+
+See integrations/cryptattacktester/README.txt for complete commands. The local
+worker was the existing Debian 13 ARM64 resource VM (2 vCPU, 4 GiB). Exact compiler,
+library versions, binary hashes, commands and elapsed times are in results.json.
+CPU timings of the estimator are not attack runtime estimates. Archive source is
+not vendored because an explicit redistribution license was not found.
+
+crucible_security.cat.project() validates the exact plan, producer hashes, target
+bindings, parameter/output agreement and calibration counts without executing
+external code. The website preview is built only from validated saved data.
+It is still pending independent mathematical review. The old proof envelope is
+unchanged: this run contributes zero new reviewed or unconditional KEM bounds.
+
+The concrete design conclusion is provider-based evidence with typed dependencies.
+docs/EVIDENCE-ARCHITECTURE.txt covers the website/database contract, correctness,
+assumptions, proposal integration and other established tools worth adapting.
+
+Historical note: the earlier security-curves-v1 manifest describes the source
+snapshot in commit bd43aa090a60675f8567f0d5e73b846c8171064e. Its CLI source pin is
+historical, since this work adds new CLI commands. Reproduce that old run at its
+own commit; its proof JSON and dashboard remain byte-identical in this change.
