@@ -1,0 +1,773 @@
+{
+  "assumptions": [
+    {
+      "challenge": "Compare the exact concrete and ideal expansion experiments; investigate seed collisions and distribution structure. Sampling without a detected difference does not establish a tiny tail bound.",
+      "id": "hqc-finite-xof-transfer-v1",
+      "informativeness": "model-transfer",
+      "role": "distribution-transfer",
+      "scope": {
+        "experiment": "fresh-honest-kem-agreement-v1",
+        "protocols": [
+          "d637d48dec23d48cd346585f1451815754ffb16d3fbf0070cdd29eaedb9813eb",
+          "1e9efa622257415b870c1db5e12d16d9b6d4e1a57a83918689099d957100b7a5",
+          "1d74ff237fd4c362f705a0ce8681d4a75813319434a14a50239de516b6864e79",
+          "236d7fd95b32adc97ae1eee66f3629df898bc63327635ec49a9bd569257dd44e",
+          "4e3cfc97c5e7296d0b8de6df1beb53750776bca417c1899e6cfd6852bf73fce1",
+          "43b75b85060468c5b8ce62f8259e3b6d95e3973640ae8d57fba241b609d9b88c",
+          "0b6c51a169cb5fa8f6d51b2d2fa6607134c956a2abb0cdc3b3f8bb3c381d8918",
+          "4945c68a487c17bd0f81b5f773173fbde23f422681f874039d90e61298ed45e0",
+          "57ba330b8fc523183eb507b47aa4472026ab76c45476ea4cdc76131f641b210c",
+          "a4258f06145e9816b8d30e19c16808225663905f9af3ff3d616441c06e75821f",
+          "f3072fa240b9fe001b9c0ba7a3728e459d3fc42988ef19520e877bd32c8e5347",
+          "3a54560a97483cd9753387cbb3807224afead8de3ce755b2c5a8b24a278956b9",
+          "2fce0e3d3e97c354d15ceb0470ff70629c3be172f54f91cf34d4be585d945101",
+          "7d3233e9ed60df2a72e05e16e843ace2534ac5b15d27b0e3d6c1c3456ccd9151",
+          "bf9a32f4cb31461c018e5f993cdff3efd04e0365289273af26cd35814fa77e08",
+          "0abc977099ac622d7e48729b932a64c9af4a1f21cd96d9f077d24cdfc42a7f7c",
+          "2089424a6522f158f6e50b90209a20e3f44ab0dd04d5faf535eb32a21f7bd687",
+          "5b74c050350b81cc9090ccde63629b27b77e2050a9860e2f71cc64da6d5ef32f",
+          "428d93812dea7bf6df88f18d0badfeb8022da3c864d797d3b2243786effd1c2e",
+          "68953d6783a114f3cfbd1da95596777a3fb4e661148b22e8a094639ed6db0290",
+          "858a727001588079db0526e6f3b8e21fba11e96886fa338a57510c9db506ce13",
+          "5e630edc51ad4126e2dd1ed1b83867c183c54c7b1c90d25c737f87a4ade5d8b5",
+          "b8ff29e22da6a3dae16c040ee4dd580a5e38be19cbf809046567e4c4743b1c78",
+          "7c034781d639a211fedac10bac3ea8cea707182901f96bedf32fcc93dbc1bf01",
+          "64057b02fcf1d684befb46e7718b78a72b94ab274b8757a4dcf4f9e5b22ca5d0",
+          "cd470334efc7a294133e0eb50d5e5a6a761b8cc2edea260fb782e5afdadb1f9c",
+          "43b33bebfbb33dc1cbe80e89445252ff9207fbedebdf995a930a8d5b12d1a74f",
+          "da99d5069ce49d37414919c2194e3695d6b3952e8650312df89dfc6cfd4c1681",
+          "8d1d27b14724488a658b12f84bc0f078073d83d18ea07a3f6184ca2e2823cdf5",
+          "d61aa926614c6b0c3cd9b8048883a87e813cde23b4dac634f25972916357165c",
+          "b821008289f59a6a4f31d5a925eb650cfa2153e3bc3588f0c7594af6a56604a1",
+          "16eb40d4cbf1714736cdff3b842c6c42fa10041836616c092aae507721d669fb",
+          "a996f5f6184977ee3daf9567422648bbba47e6187e1e84d2a061681bf61789b5",
+          "c130f0d563f4d5b69389b2dc87c665fa1fb5bd7c21a986e7d77d3597f2163604",
+          "b5d54c67a42a5413dc2ff3cf9c088bf34ad0f6358df0e71d99e497aab826a552",
+          "62868ccb7e9d4c2fb301af6aba01642264305f972660887829f95eb22531bcac",
+          "2c7174f0693b0f914b37ee9b9e67e012bad5e6c9dcae6e9170c163d9be120716",
+          "b203f1497bd4ee65a36b600c807241d40fac4ab6707a6ab9d7400db26235debe",
+          "58dbbaef7681d839d7b82b4cc578d870e0292f6992cb14d9d919d9ead3a84592",
+          "4bfd8e9e2a999ac1bfd670d0ada2491699660df7f873328d0406582afb8b62c5",
+          "1db268bc349568987bd0856a5fb840870904645c1cfdfdb06647da0fce069247",
+          "7422a6cbc749ecfb03830892a057bee1a45e147547d15c167a4eddbc5a5db256",
+          "b67e330519ae7c70693f82a7cc64228fa4c58b631ecb92fd6720225967a4ccfc",
+          "a96e0cd69a17b11b0e48dfdf45fe2822cbbf7230a4c710cd84a1917e5824d8d7",
+          "c59b824f802e25feaeade8287ea40679762a64bccacb6d284f8f5a172d292745",
+          "012dd40f6b5df5d360eddf9c9a782050b5e2d80b789a14430ac78e7aa7d9a972",
+          "91a8a9a5ec77d42a7fba6a7d3ff461c9ea9a48dd24598adbabf48df6118e8059",
+          "140bf7a60ec40622f6b4ab493a1656f39703625e9372c28bd028e9ff0a9e01fe",
+          "fa2f14cc57d3201fd6f6e374cc79ce582cb7e2a8c36cc106eea01350287b9c5f",
+          "225fce844f69416f628846fdcf01e26a924ebdbc70072782bc95168c0ee60257",
+          "d2893ea69845cb6ff9f71ae7f7d59535ea4db2caf301a8616a6840f3e74d079a",
+          "a3f4c672fd61c8d834b97b2ed1bc6c9de3e657bd160239f4605b75fe4793ceb0",
+          "429b1546fbdf00283f9e31cd61e26bf5bd7aa9c01d1c22b9aa9a625adec5f264",
+          "a6d45a278534e9d4bafa6a4ced8540668913ed78a2d052c3fef1e6f882558034",
+          "f8dbcd8c7da472e8dae57d24fbed789b0ef5a44cb762cb3a84480167622d32b2",
+          "0bcd29672b3ffa52f92d84e154a04f039c4c9449d6e5dcf34479286da408a709",
+          "b490f14dbb2694b2dd5cf77ce3a2d48b51d418783e7652f8ec0704e41f93d26a",
+          "6639dc5fa818d0ed3139db01f3d2ae6f703272e6c4906ff053aec9768e1147f0",
+          "08a356f63c019ec281f40d3fe2bdc176397fbf5ee7125ebf022f984b5088f041",
+          "a50adbfac9635a375f0ea22d3d2582b4c18a4ab96fcb17ea966de9c1b84e4121",
+          "99fb470960bbc48c19cd74980402b0af0c3d9f77d988160cf2c49e6ee7f22ba2",
+          "cc4e6ad1d68172ed570636f83d3ed437772154c1b2fa50ddca5893df7e0b8edc",
+          "51f46616a1fc88399423e8010df9ee8e5f9bc5e7c365ff7fd18d70865452a75a",
+          "c121229ea2f85e5c278ada7d74866afa5eb3b468a3d9d706b4211f55203fa66e",
+          "1b972d77cbfb3dce7d046cabfd2141a42ae7c6c5e7c868783175404aabad4f64",
+          "e71b76339045b41fc47dd022c266cf4b5c305e963cf62bd3a8a4676a49effe01"
+        ]
+      },
+      "statement": "For each named protocol, the average honest disagreement probability with its concrete finite-seed SHAKE expansion is no greater than with independent ideal uniform expansion streams and the same bounded samplers. No additive computational term is included in this conjecture."
+    },
+    {
+      "challenge": "Seek a tuple and a rigorous lower bound exceeding its stated majorant, or a justified confidence test under the exact sampling experiment. Correlations alone refute an IID identity, not this domination conjecture.",
+      "id": "hqc-correlated-noise-domination-v1",
+      "informativeness": "model-transfer",
+      "role": "scheme-correctness",
+      "scope": {
+        "experiment": "fresh-honest-kem-agreement-v1",
+        "protocols": [
+          "d637d48dec23d48cd346585f1451815754ffb16d3fbf0070cdd29eaedb9813eb",
+          "1e9efa622257415b870c1db5e12d16d9b6d4e1a57a83918689099d957100b7a5",
+          "1d74ff237fd4c362f705a0ce8681d4a75813319434a14a50239de516b6864e79",
+          "236d7fd95b32adc97ae1eee66f3629df898bc63327635ec49a9bd569257dd44e",
+          "4e3cfc97c5e7296d0b8de6df1beb53750776bca417c1899e6cfd6852bf73fce1",
+          "43b75b85060468c5b8ce62f8259e3b6d95e3973640ae8d57fba241b609d9b88c",
+          "0b6c51a169cb5fa8f6d51b2d2fa6607134c956a2abb0cdc3b3f8bb3c381d8918",
+          "4945c68a487c17bd0f81b5f773173fbde23f422681f874039d90e61298ed45e0",
+          "57ba330b8fc523183eb507b47aa4472026ab76c45476ea4cdc76131f641b210c",
+          "a4258f06145e9816b8d30e19c16808225663905f9af3ff3d616441c06e75821f",
+          "f3072fa240b9fe001b9c0ba7a3728e459d3fc42988ef19520e877bd32c8e5347",
+          "3a54560a97483cd9753387cbb3807224afead8de3ce755b2c5a8b24a278956b9",
+          "2fce0e3d3e97c354d15ceb0470ff70629c3be172f54f91cf34d4be585d945101",
+          "7d3233e9ed60df2a72e05e16e843ace2534ac5b15d27b0e3d6c1c3456ccd9151",
+          "bf9a32f4cb31461c018e5f993cdff3efd04e0365289273af26cd35814fa77e08",
+          "0abc977099ac622d7e48729b932a64c9af4a1f21cd96d9f077d24cdfc42a7f7c",
+          "2089424a6522f158f6e50b90209a20e3f44ab0dd04d5faf535eb32a21f7bd687",
+          "5b74c050350b81cc9090ccde63629b27b77e2050a9860e2f71cc64da6d5ef32f",
+          "428d93812dea7bf6df88f18d0badfeb8022da3c864d797d3b2243786effd1c2e",
+          "68953d6783a114f3cfbd1da95596777a3fb4e661148b22e8a094639ed6db0290",
+          "858a727001588079db0526e6f3b8e21fba11e96886fa338a57510c9db506ce13",
+          "5e630edc51ad4126e2dd1ed1b83867c183c54c7b1c90d25c737f87a4ade5d8b5",
+          "b8ff29e22da6a3dae16c040ee4dd580a5e38be19cbf809046567e4c4743b1c78",
+          "7c034781d639a211fedac10bac3ea8cea707182901f96bedf32fcc93dbc1bf01",
+          "64057b02fcf1d684befb46e7718b78a72b94ab274b8757a4dcf4f9e5b22ca5d0",
+          "cd470334efc7a294133e0eb50d5e5a6a761b8cc2edea260fb782e5afdadb1f9c",
+          "43b33bebfbb33dc1cbe80e89445252ff9207fbedebdf995a930a8d5b12d1a74f",
+          "da99d5069ce49d37414919c2194e3695d6b3952e8650312df89dfc6cfd4c1681",
+          "8d1d27b14724488a658b12f84bc0f078073d83d18ea07a3f6184ca2e2823cdf5",
+          "d61aa926614c6b0c3cd9b8048883a87e813cde23b4dac634f25972916357165c",
+          "b821008289f59a6a4f31d5a925eb650cfa2153e3bc3588f0c7594af6a56604a1",
+          "16eb40d4cbf1714736cdff3b842c6c42fa10041836616c092aae507721d669fb",
+          "a996f5f6184977ee3daf9567422648bbba47e6187e1e84d2a061681bf61789b5",
+          "c130f0d563f4d5b69389b2dc87c665fa1fb5bd7c21a986e7d77d3597f2163604",
+          "b5d54c67a42a5413dc2ff3cf9c088bf34ad0f6358df0e71d99e497aab826a552",
+          "62868ccb7e9d4c2fb301af6aba01642264305f972660887829f95eb22531bcac",
+          "2c7174f0693b0f914b37ee9b9e67e012bad5e6c9dcae6e9170c163d9be120716",
+          "b203f1497bd4ee65a36b600c807241d40fac4ab6707a6ab9d7400db26235debe",
+          "58dbbaef7681d839d7b82b4cc578d870e0292f6992cb14d9d919d9ead3a84592",
+          "4bfd8e9e2a999ac1bfd670d0ada2491699660df7f873328d0406582afb8b62c5",
+          "1db268bc349568987bd0856a5fb840870904645c1cfdfdb06647da0fce069247",
+          "7422a6cbc749ecfb03830892a057bee1a45e147547d15c167a4eddbc5a5db256",
+          "b67e330519ae7c70693f82a7cc64228fa4c58b631ecb92fd6720225967a4ccfc",
+          "a96e0cd69a17b11b0e48dfdf45fe2822cbbf7230a4c710cd84a1917e5824d8d7",
+          "c59b824f802e25feaeade8287ea40679762a64bccacb6d284f8f5a172d292745",
+          "012dd40f6b5df5d360eddf9c9a782050b5e2d80b789a14430ac78e7aa7d9a972",
+          "91a8a9a5ec77d42a7fba6a7d3ff461c9ea9a48dd24598adbabf48df6118e8059",
+          "140bf7a60ec40622f6b4ab493a1656f39703625e9372c28bd028e9ff0a9e01fe",
+          "fa2f14cc57d3201fd6f6e374cc79ce582cb7e2a8c36cc106eea01350287b9c5f",
+          "225fce844f69416f628846fdcf01e26a924ebdbc70072782bc95168c0ee60257",
+          "d2893ea69845cb6ff9f71ae7f7d59535ea4db2caf301a8616a6840f3e74d079a",
+          "a3f4c672fd61c8d834b97b2ed1bc6c9de3e657bd160239f4605b75fe4793ceb0",
+          "429b1546fbdf00283f9e31cd61e26bf5bd7aa9c01d1c22b9aa9a625adec5f264",
+          "a6d45a278534e9d4bafa6a4ced8540668913ed78a2d052c3fef1e6f882558034",
+          "f8dbcd8c7da472e8dae57d24fbed789b0ef5a44cb762cb3a84480167622d32b2",
+          "0bcd29672b3ffa52f92d84e154a04f039c4c9449d6e5dcf34479286da408a709",
+          "b490f14dbb2694b2dd5cf77ce3a2d48b51d418783e7652f8ec0704e41f93d26a",
+          "6639dc5fa818d0ed3139db01f3d2ae6f703272e6c4906ff053aec9768e1147f0",
+          "08a356f63c019ec281f40d3fe2bdc176397fbf5ee7125ebf022f984b5088f041",
+          "a50adbfac9635a375f0ea22d3d2582b4c18a4ab96fcb17ea966de9c1b84e4121",
+          "99fb470960bbc48c19cd74980402b0af0c3d9f77d988160cf2c49e6ee7f22ba2",
+          "cc4e6ad1d68172ed570636f83d3ed437772154c1b2fa50ddca5893df7e0b8edc",
+          "51f46616a1fc88399423e8010df9ee8e5f9bc5e7c365ff7fd18d70865452a75a",
+          "c121229ea2f85e5c278ada7d74866afa5eb3b468a3d9d706b4211f55203fa66e",
+          "1b972d77cbfb3dce7d046cabfd2141a42ae7c6c5e7c868783175404aabad4f64",
+          "e71b76339045b41fc47dd022c266cf4b5c305e963cf62bd3a8a4676a49effe01"
+        ]
+      },
+      "statement": "For each named protocol in the ideal-expansion experiment, the average honest disagreement probability is bounded above by hqc_model_correctness.model_bound(n,w,wr,we,rs_length,repetitions), including its deterministic-tie correction and sampler-density factor. This is a tail-domination conjecture, not equality of the actual correlated noise distribution with independent Bernoulli noise."
+    },
+    {
+      "challenge": "Provide a complete attack meeting 3/4 win within the stated budget, or replace this restatement with simpler assumptions and an explicit reduction. This example is not an endorsed assessment.",
+      "id": "example-full-kem-hardness-restatement-v1",
+      "informativeness": "restatement",
+      "role": "scheme-security",
+      "scope": {
+        "experiment": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
+        "protocols": [
+          "5fc83faacb5c084adf6811dfb13c371e95cd24ba2e22343d7c0a6fefb4b3abc5"
+        ]
+      },
+      "statement": "Illustrative hypothesis only: every classical adversary in the pinned single-target IND-CCA game using at most 2^128 RAM-gate equivalents has game-win probability below 3/4 for this exact protocol. No proof or reduction is supplied."
+    }
+  ],
+  "claims": [
+    {
+      "derivation": {
+        "argument": {
+          "path": "security/proofs/circuit-to-ram-v1.txt",
+          "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+        },
+        "artifacts": [
+          {
+            "path": "security/proofs/key-support-v1.txt",
+            "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+          },
+          {
+            "path": "crucible_security/keyspace.py",
+            "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+          },
+          {
+            "path": "crucible_security/sponge.py",
+            "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+          },
+          {
+            "path": "crucible_security/keccak.py",
+            "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+          },
+          {
+            "path": "crucible_security/circuits.py",
+            "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+          },
+          {
+            "path": "upstream/crucible/module_compressed_v4_core.py",
+            "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+          },
+          {
+            "path": "security/proofs/keccak-circuit-v1.txt",
+            "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+          },
+          {
+            "path": "crucible_security/ram.py",
+            "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+          }
+        ],
+        "kind": "supplied-argument"
+      },
+      "id": "attack-ram-key-support-v1-e33d78b0483e04037233",
+      "kind": "attack-bound",
+      "payload": {
+        "bound": {
+          "artifacts": [
+            {
+              "path": "security/proofs/key-support-v1.txt",
+              "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+            },
+            {
+              "path": "crucible_security/keyspace.py",
+              "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+            },
+            {
+              "path": "crucible_security/sponge.py",
+              "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+            },
+            {
+              "path": "crucible_security/keccak.py",
+              "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+            },
+            {
+              "path": "crucible_security/circuits.py",
+              "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+            },
+            {
+              "path": "upstream/crucible/module_compressed_v4_core.py",
+              "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+            },
+            {
+              "path": "security/proofs/keccak-circuit-v1.txt",
+              "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+            },
+            {
+              "path": "crucible_security/ram.py",
+              "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+            }
+          ],
+          "comparison_model_sha256": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
+          "cost": {
+            "constants": {
+              "messages": "256",
+              "per_message": "388994"
+            },
+            "decapsulation_queries": "0",
+            "depth_upper_bound": "99777088",
+            "kind": "finite-cutoff-upper-bound",
+            "live_bits_upper_bound": "99779584",
+            "online_gates": {
+              "mul": [
+                {
+                  "ref": "messages"
+                },
+                {
+                  "ref": "per_message"
+                }
+              ]
+            },
+            "online_read_bits": "0",
+            "online_write_bits": "0",
+            "preprocessing_gates": "194624",
+            "preprocessing_read_bits": "0",
+            "preprocessing_write_bits": "0"
+          },
+          "dependencies": [
+            {
+              "id": "honest-experiment",
+              "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+              "status": "specified"
+            },
+            {
+              "id": "support-cardinality",
+              "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+              "status": "proved-in-supplied-argument"
+            },
+            {
+              "id": "gate-recipes",
+              "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+              "status": "proved-in-supplied-argument"
+            },
+            {
+              "id": "machine-embedding",
+              "statement": "The pinned conversion executes the same fixed circuit in the RAM-gate profile, preserving all source premises and adding no addressed-memory operations.",
+              "status": "proved-in-supplied-argument"
+            }
+          ],
+          "derivation": {
+            "rule": "circuit-embedding-v1",
+            "source_record": {
+              "artifacts": [
+                {
+                  "path": "crucible_security/keyspace.py",
+                  "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+                },
+                {
+                  "path": "crucible_security/sponge.py",
+                  "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+                },
+                {
+                  "path": "crucible_security/keccak.py",
+                  "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+                },
+                {
+                  "path": "crucible_security/circuits.py",
+                  "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+                },
+                {
+                  "path": "upstream/crucible/module_compressed_v4_core.py",
+                  "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+                },
+                {
+                  "path": "security/proofs/keccak-circuit-v1.txt",
+                  "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+                }
+              ],
+              "comparison_model_sha256": "14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af",
+              "cost": {
+                "constants": {
+                  "messages": "256",
+                  "per_message": "388994"
+                },
+                "decapsulation_queries": "0",
+                "depth_upper_bound": "99777088",
+                "kind": "finite-cutoff-upper-bound",
+                "live_bits_upper_bound": "99779584",
+                "online_gates": {
+                  "mul": [
+                    {
+                      "ref": "messages"
+                    },
+                    {
+                      "ref": "per_message"
+                    }
+                  ]
+                },
+                "preprocessing_gates": "194624"
+              },
+              "dependencies": [
+                {
+                  "id": "honest-experiment",
+                  "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                  "status": "specified"
+                },
+                {
+                  "id": "support-cardinality",
+                  "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                  "status": "proved-in-supplied-argument"
+                },
+                {
+                  "id": "gate-recipes",
+                  "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                  "status": "proved-in-supplied-argument"
+                }
+              ],
+              "evidence_kind": "proof-supplied",
+              "format": "crucible-known-attack-bound-v1",
+              "id": "key-support-v1-e33d78b0483e04037233",
+              "label": "Exhaustive derived-key membership (loose baseline)",
+              "proof": {
+                "path": "security/proofs/key-support-v1.txt",
+                "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+              },
+              "statement": "Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+              "success": {
+                "kind": "IND-CCA-game-win-probability",
+                "probability_lower_bound": {
+                  "denominator": "904625697166532776746648320380374280103671755200316906558262375061821325312",
+                  "numerator": "904625697166532776746648320380374280103671755200316906558262375061821325311"
+                }
+              },
+              "target": {
+                "configuration": "e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a",
+                "parameters": {
+                  "compression": "FIPS203 nearest-integer coefficient quantization",
+                  "du": 10,
+                  "dv": 4,
+                  "eta1": 3,
+                  "eta2": 2,
+                  "flattened_dimension": 16,
+                  "generic_message_search_bits": 8,
+                  "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                  "message_bits": 8,
+                  "message_bytes": 1,
+                  "n": 8,
+                  "q": "3329",
+                  "rank": 2
+                },
+                "protocol_sha256": "71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5",
+                "release": "compressed-research-v4",
+                "scheme": "ml-kem",
+                "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+              }
+            },
+            "source_record_sha256": "02aea69837b4a1c8c9d23215ab0caf440137e926386afe20f903f97993e8f6af"
+          },
+          "evidence_kind": "proof-supplied",
+          "format": "crucible-known-attack-bound-v2",
+          "id": "ram-key-support-v1-e33d78b0483e04037233",
+          "label": "Exhaustive derived-key membership (loose baseline)",
+          "proof": {
+            "path": "security/proofs/circuit-to-ram-v1.txt",
+            "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+          },
+          "statement": "The source attack, implemented as the same fixed Boolean computation in the RAM-gate model, has the stated full-game success and finite budget. Its addressed RAM transfer counts are zero.",
+          "success": {
+            "kind": "IND-CCA-game-win-probability",
+            "probability_lower_bound": {
+              "denominator": "904625697166532776746648320380374280103671755200316906558262375061821325312",
+              "numerator": "904625697166532776746648320380374280103671755200316906558262375061821325311"
+            }
+          },
+          "target": {
+            "configuration": "e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a",
+            "parameters": {
+              "compression": "FIPS203 nearest-integer coefficient quantization",
+              "du": 10,
+              "dv": 4,
+              "eta1": 3,
+              "eta2": 2,
+              "flattened_dimension": 16,
+              "generic_message_search_bits": 8,
+              "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+              "message_bits": 8,
+              "message_bytes": 1,
+              "n": 8,
+              "q": "3329",
+              "rank": 2
+            },
+            "protocol_sha256": "71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5",
+            "release": "compressed-research-v4",
+            "scheme": "ml-kem",
+            "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+          }
+        }
+      },
+      "requires": {
+        "assumptions": [],
+        "claims": []
+      },
+      "statement": "Exhaustive derived-key membership (loose baseline). Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+      "target": {
+        "configuration": "e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a",
+        "parameters": {
+          "compression": "FIPS203 nearest-integer coefficient quantization",
+          "du": 10,
+          "dv": 4,
+          "eta1": 3,
+          "eta2": 2,
+          "flattened_dimension": 16,
+          "generic_message_search_bits": 8,
+          "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+          "message_bits": 8,
+          "message_bytes": 1,
+          "n": 8,
+          "q": "3329",
+          "rank": 2
+        },
+        "protocol_sha256": "71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5",
+        "release": "compressed-research-v4",
+        "scheme": "ml-kem",
+        "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+      }
+    },
+    {
+      "derivation": {
+        "argument": {
+          "path": "security/proofs/honest-agreement-v1.txt",
+          "sha256": "e30921e63f4bfed8e620fbf6df5b3f21cdcb1f5ee24c5bb61463124870522e25"
+        },
+        "artifacts": [
+          {
+            "path": "crucible_security/correctness.py",
+            "sha256": "34753905f170c6158ddfd9290e8915286a66a8eb4838fc40a5f2005b4e37c586"
+          },
+          {
+            "path": "upstream/crucible/hqc_model_correctness.py",
+            "sha256": "5cca352647c324c68b08dc50a608c902a6c8403a6da11df2d90ecc90694c9bcf"
+          }
+        ],
+        "kind": "exact-calculation"
+      },
+      "id": "agreement-v1-6b80839ec2bfc4a630c6",
+      "kind": "correctness-bound",
+      "payload": {
+        "details": {
+          "bound_exponent": 407,
+          "calculator_model": "hqc-20261012-model1-ties-bias-v1",
+          "inner_bound": {
+            "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+            "numerator": "442127504609737"
+          },
+          "method": "conditional-exact-rational-calculation",
+          "rounded_marginal": {
+            "denominator": "18446744073709551616",
+            "numerator": "47851380543114743"
+          },
+          "rounding": "The exact rational majorant is rounded upward to 2^-b.",
+          "tie_bound": {
+            "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+            "numerator": "439903390602385"
+          }
+        },
+        "experiment": {
+          "abort": "Setup/KeyGen/Encaps abort probability is a separate upper bound, or explicitly unknown.",
+          "conditioning": "Condition only on successful Setup, KeyGen and Encaps; never retry because Decaps fails or disagrees.",
+          "event": "Decaps rejects, fails to return a key, or returns a key unequal to the Encaps key.",
+          "experiment": "Fresh honest Setup, KeyGen and Encaps under the exact pinned protocol, then one Decaps of that ciphertext.",
+          "id": "fresh-honest-kem-agreement-v1",
+          "implementation": "Mathematical protocol only. Functional refinement of a particular executable is separate evidence.",
+          "quantifiers": "Average over all declared honest randomness, including setup and keys; not a per-key or adversarial-ciphertext bound."
+        },
+        "experiment_sha256": "76fa0279095e1693926687beb05dc5684e912df4be5fd658045365d86d56f5b4",
+        "failure_upper_bound": {
+          "denominator": "330527984395124299475957654016385519914202341482140609642324397637202895618155672912594605219857642423795606012511679152128",
+          "numerator": "1"
+        },
+        "honest_abort_upper_bound": null
+      },
+      "requires": {
+        "assumptions": [
+          {
+            "id": "hqc-finite-xof-transfer-v1",
+            "sha256": "0b022427afda6a5768c579ed1d42d1823058ff2dcf07a6e71ef4a72e1a062a3a"
+          },
+          {
+            "id": "hqc-correlated-noise-domination-v1",
+            "sha256": "62c6955be0e2a8e4d1aacf770f09ba3c65de51d7071c04f892aaeb9b03dbadc6"
+          }
+        ],
+        "claims": []
+      },
+      "statement": "Under the exact stated experiment and every listed premise, honest disagreement is at most the supplied rational. This is a protocol claim; executable conformance, resource aborts and independent review are separate.",
+      "target": {
+        "configuration": "6b80839ec2bfc4a630c68f65186c81e9a6f8a44c019bf0c4e39e196eaed4b7d4",
+        "parameters": {
+          "code_length": 2304,
+          "encryption_weight": 2,
+          "error_weight": 2,
+          "n": 2309,
+          "rm_length": 128,
+          "rm_repetitions": 1,
+          "rs_delta": 1,
+          "rs_dimension": 16,
+          "rs_length": 18,
+          "secret_weight": 1
+        },
+        "protocol_sha256": "d637d48dec23d48cd346585f1451815754ffb16d3fbf0070cdd29eaedb9813eb",
+        "release": "modeled-research-v3",
+        "scheme": "hqc",
+        "specification_sha256": "94a3212679bea1202d07ddc2b721c8c275b6cb8e07ec636b966d5f5bce2d7eff"
+      }
+    },
+    {
+      "derivation": {
+        "argument": {
+          "path": "docs/CONDITIONAL-ASSURANCE.txt",
+          "sha256": "caa8501d8ef21b51cd2f26f9f4df2530ade9376f4a5cd62d57d6a7b4a52b8a0d"
+        },
+        "artifacts": [
+          {
+            "path": "crucible_security/assurance.py",
+            "sha256": "f607b0cb6f337977757308dfc76991f7840d066efe4a122b8db405d3e9c2cd65"
+          }
+        ],
+        "kind": "restatement"
+      },
+      "id": "example-security-thesis-v1",
+      "kind": "qualitative-claim",
+      "payload": {
+        "example_only": true,
+        "numeric_graph_eligible": false
+      },
+      "requires": {
+        "assumptions": [
+          {
+            "id": "example-full-kem-hardness-restatement-v1",
+            "sha256": "fb1ed6a5f314b7f2040a161332b943e5a8cb53dcbdb62799c77f1165a03a6f1d"
+          }
+        ],
+        "claims": []
+      },
+      "statement": "Illustrative security-thesis record; accepting the restated goal supplies no independent evidence and adds no point to a graph.",
+      "target": {
+        "configuration": "5c2dd90f8c8f2afbc7633ebf016401d09003588812c78a11fcb2b2614205e1f2",
+        "parameters": {
+          "parameter_set": "ML-KEM-512"
+        },
+        "protocol_sha256": "5fc83faacb5c084adf6811dfb13c371e95cd24ba2e22343d7c0a6fefb4b3abc5",
+        "release": "fips203-oqs016-v1",
+        "scheme": "ml-kem",
+        "specification_sha256": "82bb286fef37bce1d96aa49cd72dbcfaa1928c223cd46752c605accc17cbdb81"
+      }
+    },
+    {
+      "derivation": {
+        "argument": {
+          "path": "research/justifications/key-support-v1.txt",
+          "sha256": "4b242a6fbd5225c48647cde5b02ec81ebe9c1cf4cdde4a6f53b9a50aaa3dc075"
+        },
+        "artifacts": [
+          {
+            "path": "docs/JUSTIFICATION-WORKFLOW.txt",
+            "sha256": "fdc045fca823fd2c566763b404d040ec11cbbb1c33d11d734ea7ad9cfca364d1"
+          },
+          {
+            "path": "research/justifications/author-prompt-v1.txt",
+            "sha256": "120d0288a6304bb669d6932063d95a28a4e50a73cfe3dcfe691a7996b9a39f6b"
+          }
+        ],
+        "kind": "supplied-argument"
+      },
+      "id": "note-key-support-v1",
+      "kind": "qualitative-claim",
+      "payload": {
+        "adds_numeric_bound": false,
+        "authorship": "AI-assisted draft for human review",
+        "example_only": false,
+        "purpose": "human-readable-justification"
+      },
+      "requires": {
+        "assumptions": [],
+        "claims": [
+          {
+            "id": "attack-ram-key-support-v1-e33d78b0483e04037233",
+            "sha256": "6c5cee8094ab8b18722a08f3cef0859c4ceaf950da267244223d5013b7642a58"
+          }
+        ]
+      },
+      "statement": "Attack justification: a readable explanation of the referenced claim, its reasoning, limitations and possible challenges; not an additional numerical bound or independent review.",
+      "target": {
+        "configuration": "e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a",
+        "parameters": {
+          "compression": "FIPS203 nearest-integer coefficient quantization",
+          "du": 10,
+          "dv": 4,
+          "eta1": 3,
+          "eta2": 2,
+          "flattened_dimension": 16,
+          "generic_message_search_bits": 8,
+          "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+          "message_bits": 8,
+          "message_bytes": 1,
+          "n": 8,
+          "q": "3329",
+          "rank": 2
+        },
+        "protocol_sha256": "71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5",
+        "release": "compressed-research-v4",
+        "scheme": "ml-kem",
+        "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+      }
+    },
+    {
+      "derivation": {
+        "argument": {
+          "path": "research/justifications/hqc-agreement-v1.txt",
+          "sha256": "1ee8f3b33e9f0a70ee18c320bea0db892b69b47a0faf948eba46fa8f3d90f0fb"
+        },
+        "artifacts": [
+          {
+            "path": "docs/JUSTIFICATION-WORKFLOW.txt",
+            "sha256": "fdc045fca823fd2c566763b404d040ec11cbbb1c33d11d734ea7ad9cfca364d1"
+          },
+          {
+            "path": "research/justifications/author-prompt-v1.txt",
+            "sha256": "120d0288a6304bb669d6932063d95a28a4e50a73cfe3dcfe691a7996b9a39f6b"
+          }
+        ],
+        "kind": "supplied-argument"
+      },
+      "id": "note-hqc-agreement-v1",
+      "kind": "qualitative-claim",
+      "payload": {
+        "adds_numeric_bound": false,
+        "authorship": "AI-assisted draft for human review",
+        "example_only": false,
+        "purpose": "human-readable-justification"
+      },
+      "requires": {
+        "assumptions": [],
+        "claims": [
+          {
+            "id": "agreement-v1-6b80839ec2bfc4a630c6",
+            "sha256": "e687209300549cb082f1a29c9c1927a8839ba630c8cf27092ec4a0272d44c33a"
+          }
+        ]
+      },
+      "statement": "Conditional correctness justification: a readable explanation of the referenced claim, its reasoning, limitations and possible challenges; not an additional numerical bound or independent review.",
+      "target": {
+        "configuration": "6b80839ec2bfc4a630c68f65186c81e9a6f8a44c019bf0c4e39e196eaed4b7d4",
+        "parameters": {
+          "code_length": 2304,
+          "encryption_weight": 2,
+          "error_weight": 2,
+          "n": 2309,
+          "rm_length": 128,
+          "rm_repetitions": 1,
+          "rs_delta": 1,
+          "rs_dimension": 16,
+          "rs_length": 18,
+          "secret_weight": 1
+        },
+        "protocol_sha256": "d637d48dec23d48cd346585f1451815754ffb16d3fbf0070cdd29eaedb9813eb",
+        "release": "modeled-research-v3",
+        "scheme": "hqc",
+        "specification_sha256": "94a3212679bea1202d07ddc2b721c8c275b6cb8e07ec636b966d5f5bce2d7eff"
+      }
+    },
+    {
+      "derivation": {
+        "argument": {
+          "path": "research/justifications/security-hypothesis-v1.txt",
+          "sha256": "0d2c9656603903f4db1cd9851fbd4f8e3dffa4f104c1c2314d6c3bff661c44cb"
+        },
+        "artifacts": [
+          {
+            "path": "docs/JUSTIFICATION-WORKFLOW.txt",
+            "sha256": "fdc045fca823fd2c566763b404d040ec11cbbb1c33d11d734ea7ad9cfca364d1"
+          },
+          {
+            "path": "research/justifications/author-prompt-v1.txt",
+            "sha256": "120d0288a6304bb669d6932063d95a28a4e50a73cfe3dcfe691a7996b9a39f6b"
+          }
+        ],
+        "kind": "supplied-argument"
+      },
+      "id": "note-security-hypothesis-v1",
+      "kind": "qualitative-claim",
+      "payload": {
+        "adds_numeric_bound": false,
+        "authorship": "AI-assisted draft for human review",
+        "example_only": true,
+        "purpose": "human-readable-justification"
+      },
+      "requires": {
+        "assumptions": [],
+        "claims": [
+          {
+            "id": "example-security-thesis-v1",
+            "sha256": "a87cc3e39fd0464fecc11c4ea9bc24024ef79767b18932a73ce37f434d696058"
+          }
+        ]
+      },
+      "statement": "Illustrative security hypothesis: a readable explanation of the referenced claim, its reasoning, limitations and possible challenges; not an additional numerical bound or independent review.",
+      "target": {
+        "configuration": "5c2dd90f8c8f2afbc7633ebf016401d09003588812c78a11fcb2b2614205e1f2",
+        "parameters": {
+          "parameter_set": "ML-KEM-512"
+        },
+        "protocol_sha256": "5fc83faacb5c084adf6811dfb13c371e95cd24ba2e22343d7c0a6fefb4b3abc5",
+        "release": "fips203-oqs016-v1",
+        "scheme": "ml-kem",
+        "specification_sha256": "82bb286fef37bce1d96aa49cd72dbcfaa1928c223cd46752c605accc17cbdb81"
+      }
+    }
+  ],
+  "format": "crucible-assurance-bundle-v1"
+}

@@ -86,6 +86,15 @@ evidence until a complete KEM conversion is supplied. Rebuild with
 These supplied arguments await independent review. Proposal annexes preserve
 the complete premise/claim closure without changing resource measurements.
 
+The [justification workflow](docs/JUSTIFICATION-WORKFLOW.txt) makes readable
+partial arguments the central research contribution: state a claim, explain
+the reasoning, identify assumptions, and preserve supporting and opposing
+evidence. A reusable [AI authoring prompt](research/justifications/author-prompt-v1.txt)
+and three worked notes use the existing claim graph. Attack implementations
+remain flexible; neither a CAT port nor a formal proof is required to contribute
+a useful note. Comparable graph points still require explicit cost and success
+semantics.
+
 Run commands from a source checkout with Python 3.12 or newer. The Python layer
 orchestrates measurement; cryptographic timings come from compiled native code.
 

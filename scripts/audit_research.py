@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "evaluation")]
 from crucible_schemes import catalogue as c
 from crucible_schemes.evidence import audit_package_binding
+from crucible_security import assurance, model as security_model
 from kemkit import contract
 
 
@@ -85,8 +86,30 @@ def main():
                         raise ValueError("Missing public input")
                     attempts += 1
                 runs += 1
+    note_index = c.read(ROOT / "research/justifications/index.json")
+    if note_index["format"] != "crucible-justification-notes-v1":
+        raise ValueError("Unknown justification-note index")
+    note_bundle = c.read(c.local_file(ROOT, note_index["bundle"]))
+    checked = assurance.validate(note_bundle, ROOT)
+    if c.digest(note_bundle) != note_index["bundle_sha256"]:
+        raise ValueError("Changed justification-note bundle")
+    seen_notes = set()
+    for entry in note_index["notes"]:
+        if entry["id"] in seen_notes:
+            raise ValueError("Duplicate justification note")
+        seen_notes.add(entry["id"])
+        note = checked["claims"][entry["claim"]["id"]]
+        about = checked["claims"][entry["about"]["id"]]
+        if (assurance.ref(note) != entry["claim"] or assurance.ref(about) != entry["about"]
+                or note["id"] != entry["id"] or note["kind"] != "qualitative-claim"
+                or note["target"] != about["target"]
+                or note["requires"] != {"assumptions": [], "claims": [entry["about"]]}
+                or note["derivation"]["argument"] != entry["body"]):
+            raise ValueError("Justification note lost its exact claim binding")
+        security_model.check_pin(entry["body"], ROOT)
     print(json.dumps({"proposals": proposals, "attack_packages": attacks, "runs": runs, "recorded_attempts": attempts,
-                      "verification": "Read-only artifact consistency; no code executed and no undisclosed target checked"}))
+                      "justification_notes": len(seen_notes),
+                      "verification": "Read-only artifact consistency; no submitted code executed and no undisclosed target checked"}))
 
 
 if __name__ == "__main__":
