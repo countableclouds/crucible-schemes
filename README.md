@@ -142,5 +142,10 @@ and [remaining work](docs/ROADMAP.md). Measured, declared, claimed and missing
 evidence remain distinct. The resource export is ready for integration; this
 repository has not changed or deployed the Crucible website.
 
+The [assumptions page design proposal](docs/ASSUMPTIONS-EXPERIENCE.txt) explains
+how individually citable statements inside research notes could connect scheme
+arguments, graph points and objections. An [interactive reading sketch](reports/assumptions-design/README.txt)
+uses existing conditional HQC evidence; it is a proposed interface, not a deployed change.
+
 No project-wide redistribution license is granted by this initial private import.
 Retain upstream notices and review licensing before any public release.
