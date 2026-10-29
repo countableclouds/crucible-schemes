@@ -26,6 +26,36 @@ def inventory(base, entries):
         seen.add(entry["path"])
 
 
+def audit_justifications(root=ROOT):
+    note_index = c.read(root / "research/justifications/index.json")
+    if note_index["format"] != "crucible-justification-notes-v1":
+        raise ValueError("Unknown justification-note index")
+    note_bundle = c.read(c.local_file(root, note_index["bundle"]))
+    checked = assurance.validate(note_bundle, root)
+    if c.digest(note_bundle) != note_index["bundle_sha256"]:
+        raise ValueError("Changed justification-note bundle")
+    seen_notes = set()
+    for entry in note_index["notes"]:
+        if entry["id"] in seen_notes:
+            raise ValueError("Duplicate justification note")
+        seen_notes.add(entry["id"])
+        note = checked["claims"][entry["claim"]["id"]]
+        about = checked["nodes"][entry["about"]["id"]]
+        # An evidence-about link is not a logical premise. A critique need
+        # not assume its subject is true, and survives that subject's rejection.
+        same_scope = (note["target"] == about["target"] if "target" in about else
+                      note["target"]["protocol_sha256"] in about["scope"]["protocols"])
+        if (assurance.ref(note) != entry["claim"] or assurance.ref(about) != entry["about"]
+                or note["id"] != entry["id"] or note["kind"] != "qualitative-claim" or not same_scope
+                or entry["relation"] not in {"explains", "supports", "challenges", "reproduces"}
+                or note["payload"].get("about") != entry["about"]
+                or note["payload"].get("relation") != entry["relation"]
+                or note["derivation"]["argument"] != entry["body"]):
+            raise ValueError("Justification note lost its exact subject binding")
+        security_model.check_pin(entry["body"], root)
+    return len(seen_notes)
+
+
 def main():
     inventory(ROOT / "upstream", c.read(ROOT / "upstream/SNAPSHOT.json")["files"])
     proposals = 0
@@ -86,29 +116,9 @@ def main():
                         raise ValueError("Missing public input")
                     attempts += 1
                 runs += 1
-    note_index = c.read(ROOT / "research/justifications/index.json")
-    if note_index["format"] != "crucible-justification-notes-v1":
-        raise ValueError("Unknown justification-note index")
-    note_bundle = c.read(c.local_file(ROOT, note_index["bundle"]))
-    checked = assurance.validate(note_bundle, ROOT)
-    if c.digest(note_bundle) != note_index["bundle_sha256"]:
-        raise ValueError("Changed justification-note bundle")
-    seen_notes = set()
-    for entry in note_index["notes"]:
-        if entry["id"] in seen_notes:
-            raise ValueError("Duplicate justification note")
-        seen_notes.add(entry["id"])
-        note = checked["claims"][entry["claim"]["id"]]
-        about = checked["claims"][entry["about"]["id"]]
-        if (assurance.ref(note) != entry["claim"] or assurance.ref(about) != entry["about"]
-                or note["id"] != entry["id"] or note["kind"] != "qualitative-claim"
-                or note["target"] != about["target"]
-                or note["requires"] != {"assumptions": [], "claims": [entry["about"]]}
-                or note["derivation"]["argument"] != entry["body"]):
-            raise ValueError("Justification note lost its exact claim binding")
-        security_model.check_pin(entry["body"], ROOT)
+    notes = audit_justifications()
     print(json.dumps({"proposals": proposals, "attack_packages": attacks, "runs": runs, "recorded_attempts": attempts,
-                      "justification_notes": len(seen_notes),
+                      "justification_notes": notes,
                       "verification": "Read-only artifact consistency; no submitted code executed and no undisclosed target checked"}))
 
 
