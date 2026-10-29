@@ -14,7 +14,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from crucible_schemes import publication
+from crucible_schemes import publication, shared_dependencies
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -172,7 +172,7 @@ def plan_jobs(base, only, origin=None):
         result = publication.activated_jobs(result, snapshot, receipt)
         for job in result:
             upload_json(publication.event(job['key'], job['expected'], source, 'queued', 'scheduled'), origin)
-    return result
+    return shared_dependencies.selections(result)
 
 
 def measurement_job(key, source):
@@ -265,6 +265,7 @@ def main():
             with open(os.environ["GITHUB_OUTPUT"], "a") as out:
                 out.write("matrix=" + json.dumps({"include": result}, separators=(",", ":")) + "\n")
                 out.write("count=" + str(len(result)) + "\n")
+                out.write("shared_count=" + str(len({row['shared_dependency'] for row in result} - {''})) + "\n")
     elif args.command == "package":
         result = publication.package(args.bundle, args.output, key=args.key, commit=args.commit,
                                      run_id=args.run_id, run_attempt=args.run_attempt,

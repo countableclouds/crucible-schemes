@@ -13,7 +13,7 @@ import sys
 import urllib.request
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-from crucible_schemes import catalogue as c,implementations,workflow,orchestration
+from crucible_schemes import catalogue as c,implementations,workflow,orchestration,shared_dependencies
 
 
 def main():
@@ -23,6 +23,8 @@ def main():
     parser.add_argument("--implementation",default=os.environ.get("IMPLEMENTATION") or None)
     parser.add_argument("--configurations",default=os.environ.get("CONFIGURATIONS","dh-v7-tier-1"))
     parser.add_argument("--output",type=Path,default=ROOT/".local/resource-evaluation")
+    parser.add_argument("--shared-dependencies",type=Path,default=os.environ.get("SHARED_DEPENDENCIES") or None,
+        help="Run-scoped archives; never fall back to rebuilding on a failed handoff")
     args=parser.parse_args()
     definition=c.construction(args.scheme,args.release)
     selected=[x.strip() for x in args.configurations.split(",") if x.strip()]
@@ -60,16 +62,38 @@ def main():
             save_timings()
         return archive
     dependencies={};openssl=None;oqs=None;supporting_evidence={}
+    restored=None
+    required=shared_dependencies.required(definition["scheme"],kind)
+    if args.shared_dependencies and required:
+        try:
+            with orchestration.phase(timings,"shared_dependency_environment"):
+                source=shared_dependencies.identity()
+                abi=shared_dependencies.compatibility()
+            with orchestration.phase(timings,"restore_"+required):
+                restored,manifest=shared_dependencies.restore(args.shared_dependencies/(required+".tar.gz"),
+                    os.environ.get("SHARED_"+required.upper()+"_SHA256"),required,source,
+                    abi,shared_dependencies.destination(source))
+                receipt=cache/"shared-dependency.json"
+                workflow.write(receipt,{"format":"crucible-shared-dependency-consumption-v1",
+                    "archive_sha256":os.environ["SHARED_"+required.upper()+"_SHA256"],"manifest":manifest,
+                    "consumer_job":os.environ.get("GITHUB_JOB"),"scheme":args.scheme,"release":args.release,
+                    "scope":"Dependency preparation reused within this run/attempt. KATs, measurements and derived libraries are fresh."})
+                supporting_evidence[receipt.name]=receipt
+        finally:save_timings()
     if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or native_sntrup:
-        archive=download("openssl","https://github.com/openssl/openssl/releases/download/openssl-3.6.3/openssl-3.6.3.tar.gz")
-        run("build_openssl.py","--archive",archive,"--output",cache/"openssl")
-        openssl=cache/"openssl/artifact.json"
+        if restored:openssl=restored/"artifact.json"
+        else:
+            archive=download("openssl","https://github.com/openssl/openssl/releases/download/openssl-3.6.3/openssl-3.6.3.tar.gz")
+            run("build_openssl.py","--archive",archive,"--output",cache/"openssl")
+            openssl=cache/"openssl/artifact.json"
     if kind in ("oqs","frodo-research","code-research"):
-        archive=download("liboqs","https://codeload.github.com/open-quantum-safe/liboqs/tar.gz/5a1a854b0dc9f2141bdc771c555ee60c37950183")
-        run("build_liboqs.py","--archive",archive,"--output",cache/"oqs")
-        run("check_liboqs.py",cache/"oqs","--output",cache/"library-kats.json")
+        if not restored:
+            archive=download("liboqs","https://codeload.github.com/open-quantum-safe/liboqs/tar.gz/5a1a854b0dc9f2141bdc771c555ee60c37950183")
+            run("build_liboqs.py","--archive",archive,"--output",cache/"oqs")
+        oqs_root=restored or cache/"oqs"
+        run("check_liboqs.py",oqs_root,"--output",cache/"library-kats.json")
         supporting_evidence["library-kats.json"]=cache/"library-kats.json"
-        oqs=cache/"oqs/artifact.json"
+        oqs=oqs_root/"artifact.json"
     if native_sntrup:
         archive=download("ntruprime","https://ntruprime.cr.yp.to/nist/ntruprime-20201007.tar.gz")
         run("build_sntrup_research.py","--archive",archive,"--dependency",openssl,"--output",cache/"sntrup")
