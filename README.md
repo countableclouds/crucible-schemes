@@ -107,6 +107,13 @@ research records, not independent acceptance or a deployed website integration.
 Check generated outputs with `python3 -m crucible_security.assumptions_draft --check`;
 omit `--check` to rebuild them.
 
+The [website-context preview](reports/assumptions-integration/index.html) places
+these records inside the current Crucible scheme layout: graph point → argument,
+scheme → evidence hub, shared premise → dependent results, and statement or
+argument → research-note draft. It uses actual resource/evidence exports and
+copied website assets; its note actions are local demonstrations. See the
+[integration notes](research/assumptions-integration/README.txt).
+
 Run commands from a source checkout with Python 3.12 or newer. The Python layer
 orchestrates measurement; cryptographic timings come from compiled native code.
 
