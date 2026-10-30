@@ -69,6 +69,8 @@ jobs:
           python3 -m crucible_security.assurance_report --output .local/ci-assurance
           cmp .local/ci-assurance/manifest.json reports/assurance/manifest.json
           node scripts/check_assurance_dashboard.js .local/ci-assurance/dashboard.html
+      - name: Check the instantiated assumptions authoring draft
+        run: python3 -m crucible_security.assumptions_draft --check
       - name: Retain the conditional assurance preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

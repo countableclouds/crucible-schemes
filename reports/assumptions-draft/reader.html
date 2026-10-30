@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crucible — assumptions draft</title>
+<style>
+:root {color-scheme:light dark;font-family:system-ui,sans-serif;color:light-dark(#202b32,#e2e8ec);background:light-dark(#f8faf9,#172027)}
+body {max-width:850px;margin:40px auto;padding:0 22px 70px;line-height:1.65}
+h1,h2,h3 {line-height:1.25} h1 {font-size:2.1rem;max-width:650px} h2 {margin-top:0}
+a {color:light-dark(#126b69,#88d8cf)} .eyebrow {letter-spacing:.09em;text-transform:uppercase;font-size:.8rem}
+.lead {font-size:1.13rem} section {padding:32px 0;border-top:1px solid light-dark(#ccd8d8,#46565f)}
+nav {display:flex;gap:14px;flex-wrap:wrap;margin:26px 0} pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.5}
+summary {cursor:pointer} .formula {font-family:ui-monospace,monospace;padding:18px 0;overflow-wrap:anywhere}
+li {margin:8px 0} strong {font-weight:600}
+</style>
+<main><p class="eyebrow">Crucible · working draft · 30 October 2026</p>
+<h1>Assumptions that can be read, reused and challenged</h1>
+<p class="lead">One shared research formula, instantiated for attack estimates, scheme security and honest correctness.</p>
+<p class="formula">Exact statement + scope → named premises → supplied argument → conclusion</p>
+<p>A statement becomes an assumption when an argument uses it without a derivation. Another argument can prove that same statement. Notes explain or challenge either the statement or the argument; they do not automatically change its review status.</p>
+<nav aria-label="Examples"><a href="#attack">KEM curve</a><a href="#native">CAT assumptions</a><a href="#security">Security reduction</a><a href="#hqc">Conditional correctness</a><a href="#rsa_correctness">Perfect correctness</a></nav>
+<p>Without extra conjectures: <strong>55</strong> common-graph points in this draft. Selecting the explicitly stated conjectures adds <strong>66</strong> HQC correctness points and enables <strong>160</strong> native decoding views. Independently accepted arguments: <strong>0</strong>. No numerical security lower bound is inferred.</p>
+<section id="attack"><h2>A real point with no extra probabilistic assumption</h2><p class="lead">Enumerate every possible derived key for the reduced n=8 construction. The actual key always belongs to that set.</p><p><strong>Why it matters.</strong> This supplies a finite upper bound on attack cost for the common KEM graph.</p><p><strong>What is supported.</strong> 99,777,088 RAM-gate equivalents; game-win at least 1-2^-249, under the supplied support and cost arguments.</p><p><strong>What remains open.</strong> Independent review is pending. This is a reduced research construction, not standardized ML-KEM-512.</p><p><strong>How to challenge it.</strong> Challenge support membership, the concrete circuit count or the game conversion. Hash collisions do not defeat the upper bound: they only shrink the support.</p><h3>Direct premises</h3><ul><li>No additional assumed premise on this route.</li></ul><details><summary>Exact statement and application</summary><pre>{
+  &quot;statement&quot;: {
+    &quot;id&quot;: &quot;attack-ram-key-support-v1-e33d78b0483e04037233&quot;,
+    &quot;assertion&quot;: &quot;Exhaustive derived-key membership (loose baseline). Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.&quot;,
+    &quot;quantifiers&quot;: &quot;There exists the specified finite classical attacker; probability is over the exact KEM game.&quot;,
+    &quot;scope&quot;: {
+      &quot;protocols&quot;: [
+        &quot;71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5&quot;
+      ],
+      &quot;model&quot;: {
+        &quot;id&quot;: &quot;ram-kem-game&quot;,
+        &quot;sha256&quot;: &quot;f2a7439041535ee54daccc7d15b75b4ca0e66eb7841e50b2b884cf47f5c5d011&quot;
+      }
+    },
+    &quot;value&quot;: {
+      &quot;kind&quot;: &quot;kem-attack&quot;,
+      &quot;bound&quot;: {
+        &quot;artifacts&quot;: [
+          {
+            &quot;path&quot;: &quot;security/proofs/key-support-v1.txt&quot;,
+            &quot;sha256&quot;: &quot;6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464&quot;
+          },
+          {
+            &quot;path&quot;: &quot;crucible_security/keyspace.py&quot;,
+            &quot;sha256&quot;: &quot;e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742&quot;
+          },
+          {
+            &quot;path&quot;: &quot;crucible_security/sponge.py&quot;,
+            &quot;sha256&quot;: &quot;ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1&quot;
+          },
+          {
+            &quot;path&quot;: &quot;crucible_security/keccak.py&quot;,
+            &quot;sha256&quot;: &quot;ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514&quot;
+          },
+          {
+            &quot;path&quot;: &quot;crucible_security/circuits.py&quot;,
+            &quot;sha256&quot;: &quot;6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d&quot;
+          },
+          {
+            &quot;path&quot;: &quot;upstream/crucible/module_compressed_v4_core.py&quot;,
+            &quot;sha256&quot;: &quot;5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982&quot;
+          },
+          {
+            &quot;path&quot;: &quot;security/proofs/keccak-circuit-v1.txt&quot;,
+            &quot;sha256&quot;: &quot;ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9&quot;
+          },
+          {
+            &quot;path&quot;: &quot;crucible_security/ram.py&quot;,
+            &quot;sha256&quot;: &quot;e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa&quot;
+          }
+        ],
+        &quot;comparison_model_sha256&quot;: &quot;7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd&quot;,
+        &quot;cost&quot;: {
+          &quot;constants&quot;: {
+            &quot;messages&quot;: &quot;256&quot;,
+            &quot;per_message&quot;: &quot;388994&quot;
+          },
+          &quot;decapsulation_queries&quot;: &quot;0&quot;,
+          &quot;depth_upper_bound&quot;: &quot;99777088&quot;,
+          &quot;kind&quot;: &quot;finite-cutoff-upper-bound&quot;,
+          &quot;live_bits_upper_bound&quot;: &quot;99779584&quot;,
+          &quot;online_gates&quot;: {
+            &quot;mul&quot;: [
+              {
+                &quot;ref&quot;: &quot;messages&quot;
+              },
+              {
+                &quot;ref&quot;: &quot;per_message&quot;
+              }
+            ]
+          },
+          &quot;online_read_bits&quot;: &quot;0&quot;,
+          &quot;online_write_bits&quot;: &quot;0&quot;,
+          &quot;preprocessing_gates&quot;: &quot;194624&quot;,
+          &quot;preprocessing_read_bits&quot;: &quot;0&quot;,
+          &quot;preprocessing_write_bits&quot;: &quot;0&quot;
+        },
+        &quot;dependencies&quot;: [
+          {
+            &quot;id&quot;: &quot;honest-experiment&quot;,
+            &quot;statement&quot;: &quot;The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.&quot;,
+            &quot;status&quot;: &quot;specified&quot;
+          },
+          {
+            &quot;id&quot;: &quot;support-cardinality&quot;,
+            &quot;statement&quot;: &quot;For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.&quot;,
+            &quot;status&quot;: &quot;proved-in-supplied-argument&quot;
+          },
+          {
+            &quot;id&quot;: &quot;gate-recipes&quot;,
+            &quot;statement&quot;: &quot;The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.&quot;,
+            &quot;status&quot;: &quot;proved-in-supplied-argument&quot;
+          },
+          {
+            &quot;id&quot;: &quot;machine-embedding&quot;,
+            &quot;statement&quot;: &quot;The pinned conversion executes the same fixed circuit in the RAM-gate profile, preserving all source premises and adding no addressed-memory operations.&quot;,
+            &quot;status&quot;: &quot;proved-in-supplied-argument&quot;
+          }
+        ],
+        &quot;derivation&quot;: {
+          &quot;rule&quot;: &quot;circuit-embedding-v1&quot;,
+          &quot;source_record&quot;: {
+            &quot;artifacts&quot;: [
+              {
+                &quot;path&quot;: &quot;crucible_security/keyspace.py&quot;,
+                &quot;sha256&quot;: &quot;e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742&quot;
+              },
+              {
+                &quot;path&quot;: &quot;crucible_security/sponge.py&quot;,
+                &quot;sha256&quot;: &quot;ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1&quot;
+              },
+              {
+                &quot;path&quot;: &quot;crucible_security/keccak.py&quot;,
+                &quot;sha256&quot;: &quot;ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514&quot;
+              },
+              {
+                &quot;path&quot;: &quot;crucible_security/circuits.py&quot;,
+                &quot;sha256&quot;: &quot;6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d&quot;
+              },
+              {
+                &quot;path&quot;: &quot;upstream/crucible/module_compressed_v4_core.py&quot;,
+                &quot;sha256&quot;: &quot;5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982&quot;
+              },
+              {
+                &quot;path&quot;: &quot;security/proofs/keccak-circuit-v1.txt&quot;,
+                &quot;sha256&quot;: &quot;ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9&quot;
+              }
+            ],
+            &quot;comparison_model_sha256&quot;: &quot;14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af&quot;,
+            &quot;cost&quot;: {
+              &quot;constants&quot;: {
+                &quot;messages&quot;: &quot;256&quot;,
+                &quot;per_message&quot;: &quot;388994&quot;
+              },
+              &quot;decapsulation_queries&quot;: &quot;0&quot;,
+              &quot;depth_upper_bound&quot;: &quot;99777088&quot;,
+              &quot;kind&quot;: &quot;finite-cutoff-upper-bound&quot;,
+              &quot;live_bits_upper_bound&quot;: &quot;99779584&quot;,
+              &quot;online_gates&quot;: {
+                &quot;mul&quot;: [
+                  {
+                    &quot;ref&quot;: &quot;messages&quot;
+                  },
+                  {
+                    &quot;ref&quot;: &quot;per_message&quot;
+                  }
+                ]
+              },
+              &quot;preprocessing_gates&quot;: &quot;194624&quot;
+            },
+            &quot;dependencies&quot;: [
+              {
+                &quot;id&quot;: &quot;honest-experiment&quot;,
+                &quot;statement&quot;: &quot;The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.&quot;,
+                &quot;status&quot;: &quot;specified&quot;
+              },
+              {
+                &quot;id&quot;: &quot;support-cardinality&quot;,
+                &quot;statement&quot;: &quot;For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.&quot;,
+                &quot;status&quot;: &quot;proved-in-supplied-argument&quot;
+              },
+              {
+                &quot;id&quot;: &quot;gate-recipes&quot;,
+                &quot;statement&quot;: &quot;The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.&quot;,
+                &quot;status&quot;: &quot;proved-in-supplied-argument&quot;
+              }
+            ],
+            &quot;evidence_kind&quot;: &quot;proof-supplied&quot;,
+            &quot;format&quot;: &quot;crucible-known-attack-bound-v1&quot;,
+            &quot;id&quot;: &quot;key-support-v1-e33d78b0483e04037233&quot;,
+            &quot;label&quot;: &quot;Exhaustive derived-key membership (loose baseline)&quot;,
+            &quot;proof&quot;: {
+              &quot;path&quot;: &quot;security/proofs/key-support-v1.txt&quot;,
+              &quot;sha256&quot;: &quot;6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464&quot;
+            },
+            &quot;statement&quot;: &quot;Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.&quot;,
+            &quot;success&quot;: {
+              &quot;kind&quot;: &quot;IND-CCA-game-win-probability&quot;,
+              &quot;probability_lower_bound&quot;: {
+                &quot;denominator&quot;: &quot;904625697166532776746648320380374280103671755200316906558262375061821325312&quot;,
+                &quot;numerator&quot;: &quot;904625697166532776746648320380374280103671755200316906558262375061821325311&quot;
+              }
+            },
+            &quot;target&quot;: {
+              &quot;configuration&quot;: &quot;e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a&quot;,
+              &quot;parameters&quot;: {
+                &quot;compression&quot;: &quot;FIPS203 nearest-integer coefficient quantization&quot;,
+                &quot;du&quot;: 10,
+                &quot;dv&quot;: 4,
+                &quot;eta1&quot;: 3,
+                &quot;eta2&quot;: 2,
+                &quot;flattened_dimension&quot;: 16,
+                &quot;generic_message_search_bits&quot;: 8,
+                &quot;hash_domains&quot;: &quot;Crucible/module-compressed-v4 purpose and parameter prefix&quot;,
+                &quot;message_bits&quot;: 8,
+                &quot;message_bytes&quot;: 1,
+                &quot;n&quot;: 8,
+                &quot;q&quot;: &quot;3329&quot;,
+                &quot;rank&quot;: 2
+              },
+              &quot;protocol_sha256&quot;: &quot;71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5&quot;,
+              &quot;release&quot;: &quot;compressed-research-v4&quot;,
+              &quot;scheme&quot;: &quot;ml-kem&quot;,
+              &quot;specification_sha256&quot;: &quot;f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba&quot;
+            }
+          },
+          &quot;source_record_sha256&quot;: &quot;02aea69837b4a1c8c9d23215ab0caf440137e926386afe20f903f97993e8f6af&quot;
+        },
+        &quot;evidence_kind&quot;: &quot;proof-supplied&quot;,
+        &quot;format&quot;: &quot;crucible-known-attack-bound-v2&quot;,
+        &quot;id&quot;: &quot;ram-key-support-v1-e33d78b0483e04037233&quot;,
+        &quot;label&quot;: &quot;Exhaustive derived-key membership (loose baseline)&quot;,
+        &quot;proof&quot;: {
+          &quot;path&quot;: &quot;security/proofs/circuit-to-ram-v1.txt&quot;,
+          &quot;sha256&quot;: &quot;c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a&quot;
+        },
+        &quot;statement&quot;: &quot;The source attack, implemented as the same fixed Boolean computation in the RAM-gate model, has the stated full-game success and finite budget. Its addressed RAM transfer counts are zero.&quot;,
+        &quot;success&quot;: {
+          &quot;kind&quot;: &quot;IND-CCA-game-win-probability&quot;,
+          &quot;probability_lower_bound&quot;: {
+            &quot;denominator&quot;: &quot;904625697166532776746648320380374280103671755200316906558262375061821325312&quot;,
+            &quot;numerator&quot;: &quot;904625697166532776746648320380374280103671755200316906558262375061821325311&quot;
+          }
+        },
+        &quot;target&quot;: {
+          &quot;configuration&quot;: &quot;e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a&quot;,
+          &quot;parameters&quot;: {
+            &quot;compression&quot;: &quot;FIPS203 nearest-integer coefficient quantization&quot;,
+            &quot;du&quot;: 10,
+            &quot;dv&quot;: 4,
+            &quot;eta1&quot;: 3,
+            &quot;eta2&quot;: 2,
+            &quot;flattened_dimension&quot;: 16,
+            &quot;generic_message_search_bits&quot;: 8,
+            &quot;hash_domains&quot;: &quot;Crucible/module-compressed-v4 purpose and parameter prefix&quot;,
+            &quot;message_bits&quot;: 8,
+            &quot;message_bytes&quot;: 1,
+            &quot;n&quot;: 8,
+            &quot;q&quot;: &quot;3329&quot;,
+            &quot;rank&quot;: 2
+          },
+          &quot;protocol_sha256&quot;: &quot;71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5&quot;,
+          &quot;release&quot;: &quot;compressed-research-v4&quot;,
+          &quot;scheme&quot;: &quot;ml-kem&quot;,
+          &quot;specification_sha256&quot;: &quot;f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba&quot;
+        }
+      }
+    }
+  },
+  &quot;arguments&quot;: [
+    {
+      &quot;id&quot;: &quot;derive-attack-ram-key-support-v1-e33d78b0483e04037233&quot;,
+      &quot;conclusion&quot;: {
+        &quot;id&quot;: &quot;attack-ram-key-support-v1-e33d78b0483e04037233&quot;,
+        &quot;sha256&quot;: &quot;1a1ac7c1c245055626f876d719e6da463461c652986373ba1e5811ddfcfa63c4&quot;
+      },
+      &quot;premises&quot;: [],
+      &quot;reasoning&quot;: {
+        &quot;path&quot;: &quot;security/proofs/circuit-to-ram-v1.txt&quot;,
+        &quot;sha256&quot;: &quot;c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a&quot;
+      },
+      &quot;artifacts&quot;: [
+        {
+          &quot;path&quot;: &quot;reports/assurance/bundle.json&quot;,
+          &quot;sha256&quot;: &quot;dbdd52c409f3d09d0bfe18d15e0f25b482f5fb7a9314bbcb016fb711d22e3796&quot;
+        },
+        {
+          &quot;path&quot;: &quot;security/proofs/key-support-v1.txt&quot;,
+          &quot;sha256&quot;: &quot;6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464&quot;
+        }
+      ],
+      &quot;application&quot;: {
+        &quot;source&quot;: {
+          &quot;id&quot;: &quot;attack-ram-key-support-v1-e33d78b0483e04037233&quot;,
+          &quot;sha256&quot;: &quot;6c5cee8094ab8b18722a08f3cef0859c4ceaf950da267244223d5013b7642a58&quot;
+        },
+        &quot;message_bits&quot;: 8
+      }
+    }
+  ]
+}</pre></details></section>
+<section id="native"><h2>A conditional CAT point that stays in its native view</h2><p class="lead">This finite native decoding circuit costs at most 4053595 native gates and recovers the sampled error with probability at least 0.00277832048 if its three premises hold.</p><p><strong>Why it matters.</strong> Success, cost and applicability can be challenged independently. The assumptions are attached to this precise parameter record.</p><p><strong>What is supported.</strong> The pinned prediction uses the collision-adjusted prob2 lower endpoint. Four earlier toy calibrations are diagnostic evidence.</p><p><strong>What remains open.</strong> No complete KEM wrapper or preprocessing conversion exists here; accepting every premise still cannot admit this result to the common KEM graph.</p><p><strong>How to challenge it.</strong> A cost counterexample concerns COST; a statistically justified success shortfall concerns SUCCESS or TRANSFER in the exact sampled experiment.</p><h3>Direct premises</h3><ul><li>Conditional finite native recovery bound, retaining its exact success/cost pair. <em>(derived)</em></li><li>For the same finite attack in native record 3aabf0d0f729d8fa1efe5ca9fb65e67c03fd846b3b95dbc95d20a1981c3aba52, sampled-error recovery probability under this exact target Goppa distribution is no smaller than under the pinned uniform-systematic distribution. No additive loss is included. <em>(assumed)</em></li></ul><details><summary>Exact statement and application</summary><pre>{
+  &quot;statement&quot;: {
+    &quot;id&quot;: &quot;cat-target-result-3aabf0d0f729d8fa1efe5ca9&quot;,
+    &quot;assertion&quot;: &quot;Conditional native decoding bound for the target distribution; no complete KEM conversion supplied.&quot;,
+    &quot;quantifiers&quot;: &quot;There exists this specified attack on this exact conditioned Goppa target distribution.&quot;,
+    &quot;scope&quot;: {
+      &quot;protocols&quot;: [
+        &quot;534dfcdbf4110b487fdd3284b9aaa04c4081d7bceb738a8771931eb04aee2e69&quot;
+      ],
+      &quot;model&quot;: {
+        &quot;id&quot;: &quot;cat-target-native-model&quot;,
+        &quot;sha256&quot;: &quot;b642b561b76be09b29c5b67a2f6a4c9a7a4acf55f444d8e8340e4beefb03eb72&quot;
+      }
+    },
+    &quot;value&quot;: {
+      &quot;kind&quot;: &quot;native-attack&quot;,
+      &quot;target&quot;: {
+        &quot;configuration&quot;: &quot;724d384f1e9374b80770b1b95d8ab87597015ba11879c5ecc56ce46d8594cbb1&quot;,
+        &quot;parameters&quot;: {
+          &quot;base_field_polynomial&quot;: &quot;x^12+x^3+1&quot;,
+          &quot;code_dimension&quot;: 72,
+          &quot;extension_polynomial&quot;: &quot;y^64+y^3+y+z; z is encoded as 0x002&quot;,
+          &quot;fixed_weight_sampling_batch&quot;: 512,
+          &quot;m&quot;: 12,
+          &quot;n&quot;: 840,
+          &quot;t&quot;: 64
+        },
+        &quot;protocol_sha256&quot;: &quot;534dfcdbf4110b487fdd3284b9aaa04c4081d7bceb738a8771931eb04aee2e69&quot;,
+        &quot;release&quot;: &quot;length-research-v1&quot;,
+        &quot;scheme&quot;: &quot;classic-mceliece&quot;,
+        &quot;specification_sha256&quot;: &quot;1b4b6432b4e13b19f0be847b9968cc84b626ebe93b64f268202d07e3bd6c9aa2&quot;
+      },
+      &quot;distribution&quot;: &quot;target-goppa&quot;,
+      &quot;cost_gates_upper_bound&quot;: &quot;4053595&quot;,
+      &quot;recovery_probability_lower_bound&quot;: {
+        &quot;numerator&quot;: &quot;17364503&quot;,
+        &quot;denominator&quot;: &quot;6250000000&quot;
+      },
+      &quot;native_record_sha256&quot;: &quot;3aabf0d0f729d8fa1efe5ca9fb65e67c03fd846b3b95dbc95d20a1981c3aba52&quot;
+    }
+  },
+  &quot;arguments&quot;: [
+    {
+      &quot;id&quot;: &quot;derive-cat-target-3aabf0d0f729d8fa1efe5ca9&quot;,
+      &quot;conclusion&quot;: {
+        &quot;id&quot;: &quot;cat-target-result-3aabf0d0f729d8fa1efe5ca9&quot;,
+        &quot;sha256&quot;: &quot;48c68184e290b0fd0f5353e1787fc6bde61b1f08e419880ac52367ac068e2b2a&quot;
+      },
+      &quot;premises&quot;: [
+        {
+          &quot;statement&quot;: {
+            &quot;id&quot;: &quot;cat-uniform-result-3aabf0d0f729d8fa1efe5ca9&quot;,
+            &quot;sha256&quot;: &quot;fbac47c913d58503b3d90495a2d7d1a728246f65259c7e617c822e8b02a6c8f5&quot;
+          },
+          &quot;mode&quot;: &quot;derived&quot;,
+          &quot;via&quot;: {
+            &quot;id&quot;: &quot;derive-cat-uniform-3aabf0d0f729d8fa1efe5ca9&quot;,
+            &quot;sha256&quot;: &quot;ed8e6e1e2c539be355422e68ce92ab8e10aa722238416121aed17f80f6b1450e&quot;
+          }
+        },
+        {
+          &quot;statement&quot;: {
+            &quot;id&quot;: &quot;cat-transfer-3aabf0d0f729d8fa1efe5ca9&quot;,
+            &quot;sha256&quot;: &quot;b081f7f3a57d47e05cc9feb0a8ded3582c037f388bb1c798db6b6ad47f32b43d&quot;
+          },
+          &quot;mode&quot;: &quot;assumed&quot;,
+          &quot;via&quot;: null
+        }
+      ],
+      &quot;reasoning&quot;: {
+        &quot;path&quot;: &quot;research/assumptions-draft/cat-application.txt&quot;,
+        &quot;sha256&quot;: &quot;156ff4f05a4b883e02024e7db7cd8bb7d0e46457e41d92d7df4dd9ae84e59e96&quot;
+      },
+      &quot;artifacts&quot;: [
+        {
+          &quot;path&quot;: &quot;reports/security/evidence/evidence.json&quot;,
+          &quot;sha256&quot;: &quot;55126ac440ce907fd4414f2b1bf563df0161787b0dc985d9439223defc22517f&quot;
+        }
+      ],
+      &quot;application&quot;: {
+        &quot;target&quot;: {
+          &quot;configuration&quot;: &quot;724d384f1e9374b80770b1b95d8ab87597015ba11879c5ecc56ce46d8594cbb1&quot;,
+          &quot;parameters&quot;: {
+            &quot;base_field_polynomial&quot;: &quot;x^12+x^3+1&quot;,
+            &quot;code_dimension&quot;: 72,
+            &quot;extension_polynomial&quot;: &quot;y^64+y^3+y+z; z is encoded as 0x002&quot;,
+            &quot;fixed_weight_sampling_batch&quot;: 512,
+            &quot;m&quot;: 12,
+            &quot;n&quot;: 840,
+            &quot;t&quot;: 64
+          },
+          &quot;protocol_sha256&quot;: &quot;534dfcdbf4110b487fdd3284b9aaa04c4081d7bceb738a8771931eb04aee2e69&quot;,
+          &quot;release&quot;: &quot;length-research-v1&quot;,
+          &quot;scheme&quot;: &quot;classic-mceliece&quot;,
+          &quot;specification_sha256&quot;: &quot;1b4b6432b4e13b19f0be847b9968cc84b626ebe93b64f268202d07e3bd6c9aa2&quot;
+        },
+        &quot;missing_kem_bridge&quot;: [
+          &quot;key derivation and comparison&quot;,
+          &quot;gate-basis conversion&quot;,
+          &quot;preprocessing accounting&quot;,
+          &quot;complete game reduction&quot;
+        ]
+      }
+    }
+  ]
+}</pre></details></section>
+<section id="security"><h2>Scheme security from a simpler mathematical problem</h2><p class="lead">An idealized KEM distinguisher would give an RSA inverter. A bound on that inverter can bound the KEM adversary’s success.</p><p><strong>Why it matters.</strong> This expresses a reduction to an independent problem, instead of assuming the complete KEM is secure.</p><p><strong>What is supported.</strong> The query-loss formula, exact target and supplied simulator argument are explicit for all 50 configurations.</p><p><strong>What remains open.</strong> The inversion cap, distribution binding, full gate-overhead certificate and concrete-hash transfer are unfilled. No numerical security lower bound is claimed.</p><p><strong>How to challenge it.</strong> Challenge the simulator, the hardness hypothesis once instantiated, its target distribution or its resource applicability. These are distinct objections.</p><h3>Direct premises</h3><ul><li>For every bounded classical adversary A in the idealized KEM game there is the described inverter R(A) with Adv_KEM(A) &lt;= Pr[R(A) inverts] + min(1,q_pre/2^(n-1)). <em>(derived)</em></li><li>For the exact distribution D and solver/resource class, every inverter within total budget B recovers the sampled RSA root with probability at most epsilon. <em>(assumed)</em></li></ul><details><summary>Exact statement and application</summary><pre>{
+  &quot;statement&quot;: {
+    &quot;id&quot;: &quot;rsa-security-template-9b67292f08bc1ead8895a9de&quot;,
+    &quot;assertion&quot;: &quot;If the inversion cap applies to the complete reduction R(A), the idealized KEM game-win probability obeys the stated upper bound.&quot;,
+    &quot;quantifiers&quot;: &quot;For adversaries A whose whole reduction satisfies the specified inversion budget and whose q_pre is declared.&quot;,
+    &quot;scope&quot;: {
+      &quot;protocols&quot;: [
+        &quot;647ac7165b4ad82aaa4ea8f48d0041e3d7fc8d13b44c141e82d8d9da4e9fa387&quot;
+      ],
+      &quot;model&quot;: {
+        &quot;id&quot;: &quot;rsa-idealized-game&quot;,
+        &quot;sha256&quot;: &quot;9df5c73a35a5a7b3fe1764bea7d78f8b168c52b7edbbb5882084921e34c1958a&quot;
+      }
+    },
+    &quot;value&quot;: {
+      &quot;kind&quot;: &quot;security-template&quot;,
+      &quot;parameters&quot;: {
+        &quot;modulus_bits&quot;: 3072,
+        &quot;epsilon&quot;: null,
+        &quot;q_pre&quot;: null,
+        &quot;reduction_budget_certificate&quot;: null
+      },
+      &quot;formula&quot;: &quot;Pr[win] &lt;= min(1,(1+epsilon+min(1,q_pre/2^(n-1)))/2)&quot;
+    }
+  },
+  &quot;arguments&quot;: [
+    {
+      &quot;id&quot;: &quot;derive-rsa-security-template-9b67292f08bc1ead8895a9de&quot;,
+      &quot;conclusion&quot;: {
+        &quot;id&quot;: &quot;rsa-security-template-9b67292f08bc1ead8895a9de&quot;,
+        &quot;sha256&quot;: &quot;43d89eaae9612a3e08bde4ee9adc8e88c77f1b84ec63dd3f306ecdeb96b51c06&quot;
+      },
+      &quot;premises&quot;: [
+        {
+          &quot;statement&quot;: {
+            &quot;id&quot;: &quot;rsa-reduction-9b67292f08bc1ead8895a9de&quot;,
+            &quot;sha256&quot;: &quot;dfb17123ea56bfc65dcc5bc4ca82b401bb2bfe301d4281cf372915d68f42aab0&quot;
+          },
+          &quot;mode&quot;: &quot;derived&quot;,
+          &quot;via&quot;: {
+            &quot;id&quot;: &quot;derive-rsa-reduction-9b67292f08bc1ead8895a9de&quot;,
+            &quot;sha256&quot;: &quot;791f08c25f33436399b2f363781ba147aebc5fabeb4057cd9219460f980f5a58&quot;
+          }
+        },
+        {
+          &quot;statement&quot;: {
+            &quot;id&quot;: &quot;rsa-inversion-template-9b67292f08bc1ead8895a9de&quot;,
+            &quot;sha256&quot;: &quot;ce2ea85d9bf8604a8083a4429e2e2853fc114fc994d7186bbd46ac31f93914a5&quot;
+          },
+          &quot;mode&quot;: &quot;assumed&quot;,
+          &quot;via&quot;: null
+        }
+      ],
+      &quot;reasoning&quot;: {
+        &quot;path&quot;: &quot;research/assumptions-draft/rsa-argument.txt&quot;,
+        &quot;sha256&quot;: &quot;c5f0a7548e439a9a2dff1416eac9e5846e4fb69770856af1ec0b1c20cd21c1ce&quot;
+      },
+      &quot;artifacts&quot;: [
+        {
+          &quot;path&quot;: &quot;crucible_security/research_formula.py&quot;,
+          &quot;sha256&quot;: &quot;93c4511aab68c70e3bb1f9ebaddc4ad31b35f74c4e2677a9347083217b59fa3a&quot;
+        }
+      ],
+      &quot;application&quot;: {
+        &quot;target&quot;: {
+          &quot;scheme&quot;: &quot;rsa-kem&quot;,
+          &quot;release&quot;: &quot;4&quot;,
+          &quot;configuration&quot;: &quot;9b67292f08bc1ead8895a9debaa0c2efbcaad28a26c6d81b534e26919f40c964&quot;,
+          &quot;parameters&quot;: {
+            &quot;e&quot;: &quot;010001&quot;,
+            &quot;modulus_bits&quot;: 3072,
+            &quot;transcript_profile&quot;: &quot;rsa-v4-tier-50&quot;
+          },
+          &quot;specification_sha256&quot;: &quot;a507190de32f906b55ca8a83f0f7732c0302795b4e06ec3c738743d4edf07e6e&quot;,
+          &quot;protocol_sha256&quot;: &quot;647ac7165b4ad82aaa4ea8f48d0041e3d7fc8d13b44c141e82d8d9da4e9fa387&quot;
+        },
+        &quot;arithmetic&quot;: &quot;rsa_win_upper; evaluated only after an applicable inversion cap is supplied.&quot;,
+        &quot;concrete_SHA256_transfer&quot;: &quot;not supplied&quot;
+      }
+    }
+  ]
+}</pre></details></section>
+<section id="hqc"><h2>An honest failure bound with two visible conjectures</h2><p class="lead">For this HQC research configuration, the exact model calculation gives delta &lt;= 2^-407 if both listed transfer conjectures hold.</p><p><strong>Why it matters.</strong> Selecting both premises enables the conditional correctness point; withdrawing either removes this route.</p><p><strong>What is supported.</strong> The rounded-up rational bound and exact source configuration are inherited without changing their values.</p><p><strong>What remains open.</strong> The statement is average honest agreement, conditioned on successful generation. Generation abort probability and executable conformance remain separate.</p><p><strong>How to challenge it.</strong> A rigorously larger failure probability in this exact experiment contradicts the bound. A generic observation that noise is correlated does not refute tail domination.</p><h3>Direct premises</h3><ul><li>For each named protocol, the average honest disagreement probability with its concrete finite-seed SHAKE expansion is no greater than with independent ideal uniform expansion streams and the same bounded samplers. No additive computational term is included in this conjecture. <em>(assumed)</em></li><li>For each named protocol in the ideal-expansion experiment, the average honest disagreement probability is bounded above by hqc_model_correctness.model_bound(n,w,wr,we,rs_length,repetitions), including its deterministic-tie correction and sampler-density factor. This is a tail-domination conjecture, not equality of the actual correlated noise distribution with independent Bernoulli noise. <em>(assumed)</em></li></ul><details><summary>Exact statement and application</summary><pre>{
+  &quot;statement&quot;: {
+    &quot;id&quot;: &quot;agreement-v1-6b80839ec2bfc4a630c6&quot;,
+    &quot;assertion&quot;: &quot;Under the exact stated experiment and every listed premise, honest disagreement is at most the supplied rational. This is a protocol claim; executable conformance, resource aborts and independent review are separate.&quot;,
+    &quot;quantifiers&quot;: &quot;Average over all declared honest randomness, including setup and keys; not a per-key or adversarial-ciphertext bound.&quot;,
+    &quot;scope&quot;: {
+      &quot;protocols&quot;: [
+        &quot;d637d48dec23d48cd346585f1451815754ffb16d3fbf0070cdd29eaedb9813eb&quot;
+      ],
+      &quot;model&quot;: {
+        &quot;id&quot;: &quot;honest-agreement&quot;,
+        &quot;sha256&quot;: &quot;b16587a30af3938524ae4b9c57b72acece3f9c190febcc6ee7b6482e452fb55a&quot;
+      }
+    },
+    &quot;value&quot;: {
+      &quot;kind&quot;: &quot;correctness&quot;,
+      &quot;target&quot;: {
+        &quot;configuration&quot;: &quot;6b80839ec2bfc4a630c68f65186c81e9a6f8a44c019bf0c4e39e196eaed4b7d4&quot;,
+        &quot;parameters&quot;: {
+          &quot;code_length&quot;: 2304,
+          &quot;encryption_weight&quot;: 2,
+          &quot;error_weight&quot;: 2,
+          &quot;n&quot;: 2309,
+          &quot;rm_length&quot;: 128,
+          &quot;rm_repetitions&quot;: 1,
+          &quot;rs_delta&quot;: 1,
+          &quot;rs_dimension&quot;: 16,
+          &quot;rs_length&quot;: 18,
+          &quot;secret_weight&quot;: 1
+        },
+        &quot;protocol_sha256&quot;: &quot;d637d48dec23d48cd346585f1451815754ffb16d3fbf0070cdd29eaedb9813eb&quot;,
+        &quot;release&quot;: &quot;modeled-research-v3&quot;,
+        &quot;scheme&quot;: &quot;hqc&quot;,
+        &quot;specification_sha256&quot;: &quot;94a3212679bea1202d07ddc2b721c8c275b6cb8e07ec636b966d5f5bce2d7eff&quot;
+      },
+      &quot;experiment&quot;: {
+        &quot;abort&quot;: &quot;Setup/KeyGen/Encaps abort probability is a separate upper bound, or explicitly unknown.&quot;,
+        &quot;conditioning&quot;: &quot;Condition only on successful Setup, KeyGen and Encaps; never retry because Decaps fails or disagrees.&quot;,
+        &quot;event&quot;: &quot;Decaps rejects, fails to return a key, or returns a key unequal to the Encaps key.&quot;,
+        &quot;experiment&quot;: &quot;Fresh honest Setup, KeyGen and Encaps under the exact pinned protocol, then one Decaps of that ciphertext.&quot;,
+        &quot;id&quot;: &quot;fresh-honest-kem-agreement-v1&quot;,
+        &quot;implementation&quot;: &quot;Mathematical protocol only. Functional refinement of a particular executable is separate evidence.&quot;,
+        &quot;quantifiers&quot;: &quot;Average over all declared honest randomness, including setup and keys; not a per-key or adversarial-ciphertext bound.&quot;
+      },
+      &quot;failure_upper_bound&quot;: {
+        &quot;denominator&quot;: &quot;330527984395124299475957654016385519914202341482140609642324397637202895618155672912594605219857642423795606012511679152128&quot;,
+        &quot;numerator&quot;: &quot;1&quot;
+      },
+      &quot;honest_abort_upper_bound&quot;: null
+    }
+  },
+  &quot;arguments&quot;: [
+    {
+      &quot;id&quot;: &quot;derive-agreement-v1-6b80839ec2bfc4a630c6&quot;,
+      &quot;conclusion&quot;: {
+        &quot;id&quot;: &quot;agreement-v1-6b80839ec2bfc4a630c6&quot;,
+        &quot;sha256&quot;: &quot;de9dbe3c842e1f220e7c4824c87dc999e631a01392171eb8d5c2120e8ba7df72&quot;
+      },
+      &quot;premises&quot;: [
+        {
+          &quot;statement&quot;: {
+            &quot;id&quot;: &quot;hqc-finite-xof-transfer-v1&quot;,
+            &quot;sha256&quot;: &quot;c9c6d4d94d99c7d6e93ac197bd114aec203f4524ab65d5c67e5809936ccf0c47&quot;
+          },
+          &quot;mode&quot;: &quot;assumed&quot;,
+          &quot;via&quot;: null
+        },
+        {
+          &quot;statement&quot;: {
+            &quot;id&quot;: &quot;hqc-correlated-noise-domination-v1&quot;,
+            &quot;sha256&quot;: &quot;0c43468a502341942f8f93787afedad7d1a1b8f0e95b772e6de5051958b9c76d&quot;
+          },
+          &quot;mode&quot;: &quot;assumed&quot;,
+          &quot;via&quot;: null
+        }
+      ],
+      &quot;reasoning&quot;: {
+        &quot;path&quot;: &quot;security/proofs/honest-agreement-v1.txt&quot;,
+        &quot;sha256&quot;: &quot;e30921e63f4bfed8e620fbf6df5b3f21cdcb1f5ee24c5bb61463124870522e25&quot;
+      },
+      &quot;artifacts&quot;: [
+        {
+          &quot;path&quot;: &quot;reports/assurance/bundle.json&quot;,
+          &quot;sha256&quot;: &quot;dbdd52c409f3d09d0bfe18d15e0f25b482f5fb7a9314bbcb016fb711d22e3796&quot;
+        },
+        {
+          &quot;path&quot;: &quot;upstream/crucible/hqc_model_correctness.py&quot;,
+          &quot;sha256&quot;: &quot;5cca352647c324c68b08dc50a608c902a6c8403a6da11df2d90ecc90694c9bcf&quot;
+        }
+      ],
+      &quot;application&quot;: {
+        &quot;source&quot;: {
+          &quot;id&quot;: &quot;agreement-v1-6b80839ec2bfc4a630c6&quot;,
+          &quot;sha256&quot;: &quot;e687209300549cb082f1a29c9c1927a8839ba630c8cf27092ec4a0272d44c33a&quot;
+        },
+        &quot;calculation&quot;: {
+          &quot;bound_exponent&quot;: 407,
+          &quot;calculator_model&quot;: &quot;hqc-20261012-model1-ties-bias-v1&quot;,
+          &quot;inner_bound&quot;: {
+            &quot;denominator&quot;: &quot;115792089237316195423570985008687907853269984665640564039457584007913129639936&quot;,
+            &quot;numerator&quot;: &quot;442127504609737&quot;
+          },
+          &quot;method&quot;: &quot;conditional-exact-rational-calculation&quot;,
+          &quot;rounded_marginal&quot;: {
+            &quot;denominator&quot;: &quot;18446744073709551616&quot;,
+            &quot;numerator&quot;: &quot;47851380543114743&quot;
+          },
+          &quot;rounding&quot;: &quot;The exact rational majorant is rounded upward to 2^-b.&quot;,
+          &quot;tie_bound&quot;: {
+            &quot;denominator&quot;: &quot;57896044618658097711785492504343953926634992332820282019728792003956564819968&quot;,
+            &quot;numerator&quot;: &quot;439903390602385&quot;
+          }
+        }
+      }
+    }
+  ]
+}</pre></details></section>
+<section id="rsa_correctness"><h2>Perfect agreement, independent of a hash-security hypothesis</h2><p class="lead">The RSA identity restores exactly the encapsulated integer. Equal deterministic KDF inputs yield equal keys.</p><p><strong>Why it matters.</strong> Adds a supplied perfect-agreement argument for every one of the 50 RSA configurations.</p><p><strong>What is supported.</strong> The argument covers nonunits; the shared permutation lemma is explicitly reused.</p><p><strong>What remains open.</strong> Independent review and executable refinement remain separate; the generation-abort probability is unknown.</p><p><strong>How to challenge it.</strong> A valid honest mismatch would challenge the specification argument or implementation conformance; identify which.</p><h3>Direct premises</h3><ul><li>For every successfully generated valid key, z -&gt; z^65537 mod N is a permutation of all Z_N; raising to d is its inverse, including for nonunits. <em>(derived)</em></li></ul><details><summary>Exact statement and application</summary><pre>{
+  &quot;statement&quot;: {
+    &quot;id&quot;: &quot;rsa-agreement-9b67292f08bc1ead8895a9de&quot;,
+    &quot;assertion&quot;: &quot;Honest encapsulation and decapsulation agree exactly, conditioned on successful generation.&quot;,
+    &quot;quantifiers&quot;: &quot;Average over all declared honest randomness, including setup and keys; not a per-key or adversarial-ciphertext bound.&quot;,
+    &quot;scope&quot;: {
+      &quot;protocols&quot;: [
+        &quot;647ac7165b4ad82aaa4ea8f48d0041e3d7fc8d13b44c141e82d8d9da4e9fa387&quot;
+      ],
+      &quot;model&quot;: {
+        &quot;id&quot;: &quot;honest-agreement&quot;,
+        &quot;sha256&quot;: &quot;b16587a30af3938524ae4b9c57b72acece3f9c190febcc6ee7b6482e452fb55a&quot;
+      }
+    },
+    &quot;value&quot;: {
+      &quot;kind&quot;: &quot;correctness&quot;,
+      &quot;target&quot;: {
+        &quot;scheme&quot;: &quot;rsa-kem&quot;,
+        &quot;release&quot;: &quot;4&quot;,
+        &quot;configuration&quot;: &quot;9b67292f08bc1ead8895a9debaa0c2efbcaad28a26c6d81b534e26919f40c964&quot;,
+        &quot;parameters&quot;: {
+          &quot;e&quot;: &quot;010001&quot;,
+          &quot;modulus_bits&quot;: 3072,
+          &quot;transcript_profile&quot;: &quot;rsa-v4-tier-50&quot;
+        },
+        &quot;specification_sha256&quot;: &quot;a507190de32f906b55ca8a83f0f7732c0302795b4e06ec3c738743d4edf07e6e&quot;,
+        &quot;protocol_sha256&quot;: &quot;647ac7165b4ad82aaa4ea8f48d0041e3d7fc8d13b44c141e82d8d9da4e9fa387&quot;
+      },
+      &quot;experiment&quot;: {
+        &quot;id&quot;: &quot;fresh-honest-kem-agreement-v1&quot;,
+        &quot;experiment&quot;: &quot;Fresh honest Setup, KeyGen and Encaps under the exact pinned protocol, then one Decaps of that ciphertext.&quot;,
+        &quot;quantifiers&quot;: &quot;Average over all declared honest randomness, including setup and keys; not a per-key or adversarial-ciphertext bound.&quot;,
+        &quot;event&quot;: &quot;Decaps rejects, fails to return a key, or returns a key unequal to the Encaps key.&quot;,
+        &quot;conditioning&quot;: &quot;Condition only on successful Setup, KeyGen and Encaps; never retry because Decaps fails or disagrees.&quot;,
+        &quot;abort&quot;: &quot;Setup/KeyGen/Encaps abort probability is a separate upper bound, or explicitly unknown.&quot;,
+        &quot;implementation&quot;: &quot;Mathematical protocol only. Functional refinement of a particular executable is separate evidence.&quot;
+      },
+      &quot;failure_upper_bound&quot;: {
+        &quot;numerator&quot;: &quot;0&quot;,
+        &quot;denominator&quot;: &quot;1&quot;
+      },
+      &quot;honest_abort_upper_bound&quot;: null
+    }
+  },
+  &quot;arguments&quot;: [
+    {
+      &quot;id&quot;: &quot;derive-rsa-agreement-9b67292f08bc1ead8895a9de&quot;,
+      &quot;conclusion&quot;: {
+        &quot;id&quot;: &quot;rsa-agreement-9b67292f08bc1ead8895a9de&quot;,
+        &quot;sha256&quot;: &quot;e6cd97cf19b9eeef11294d05314e7f59e2f50630951a49a109830ce7bf734e61&quot;
+      },
+      &quot;premises&quot;: [
+        {
+          &quot;statement&quot;: {
+            &quot;id&quot;: &quot;rsa-v4-permutation&quot;,
+            &quot;sha256&quot;: &quot;f6bca3d79e6301cc67fb02f020e55c0a9d6e444b4792fac2589f61ac08234701&quot;
+          },
+          &quot;mode&quot;: &quot;derived&quot;,
+          &quot;via&quot;: {
+            &quot;id&quot;: &quot;derive-rsa-v4-permutation&quot;,
+            &quot;sha256&quot;: &quot;ebc2a8f9d310ed66ec44b1a4e93dc2fd2f249cd7750b9279ea5dba3453418ac7&quot;
+          }
+        }
+      ],
+      &quot;reasoning&quot;: {
+        &quot;path&quot;: &quot;research/assumptions-draft/rsa-argument.txt&quot;,
+        &quot;sha256&quot;: &quot;c5f0a7548e439a9a2dff1416eac9e5846e4fb69770856af1ec0b1c20cd21c1ce&quot;
+      },
+      &quot;artifacts&quot;: [
+        {
+          &quot;path&quot;: &quot;upstream/crucible/rsa_v4.py&quot;,
+          &quot;sha256&quot;: &quot;480a63ab827d6c575457ebd3aad8d577d20ceaded0555174329a5bd9c4e6a5d0&quot;
+        }
+      ],
+      &quot;application&quot;: {
+        &quot;target&quot;: {
+          &quot;scheme&quot;: &quot;rsa-kem&quot;,
+          &quot;release&quot;: &quot;4&quot;,
+          &quot;configuration&quot;: &quot;9b67292f08bc1ead8895a9debaa0c2efbcaad28a26c6d81b534e26919f40c964&quot;,
+          &quot;parameters&quot;: {
+            &quot;e&quot;: &quot;010001&quot;,
+            &quot;modulus_bits&quot;: 3072,
+            &quot;transcript_profile&quot;: &quot;rsa-v4-tier-50&quot;
+          },
+          &quot;specification_sha256&quot;: &quot;a507190de32f906b55ca8a83f0f7732c0302795b4e06ec3c738743d4edf07e6e&quot;,
+          &quot;protocol_sha256&quot;: &quot;647ac7165b4ad82aaa4ea8f48d0041e3d7fc8d13b44c141e82d8d9da4e9fa387&quot;
+        },
+        &quot;KDF&quot;: &quot;Identical deterministic framed SHA-256 inputs; no hash-security premise.&quot;
+      }
+    }
+  ]
+}</pre></details></section>
+<section><h2>What the software checks</h2><p>Exact references, source hashes, protocol and model scope, logical dependencies, finite quantities and missing premises. It does not prove prose mathematics. A new argument needs its own review; changing an explanation does not change the mathematical identity.</p><p>A hypothetical refutation of the shared HQC expansion premise removes all 66 dependent correctness routes and leaves unrelated results intact. This is a scenario test, not an actual refutation. Separate arguments for the same conclusion remain separate alternatives.</p><p><a href="../../docs/ASSUMPTIONS-DRAFT.txt">Authoring contract</a> · <a href="bundle.json">Machine-readable draft</a> · <a href="summary.json">Generated summary</a> · <a href="../../research/assumptions-draft/rsa-argument.txt">RSA argument</a> · <a href="../../research/assumptions-draft/cat-application.txt">CAT application</a></p></section>
+</main></html>

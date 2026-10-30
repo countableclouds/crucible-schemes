@@ -1,0 +1,77 @@
+CAT prediction -> explicit conditional native result
+30 October 2026. Supplied interpretation, independent review pending.
+
+For each pinned CAT 20231020 record r define C_r as its integer cost and p_r
+as the exact rational represented by the LOWER endpoint of prob2. This is the
+collision-adjusted prediction; prob, lgratio and lgcost are not substituted.
+The interval bounds arithmetic rounding within a predictor, not statistical
+uncertainty or correctness of its underlying model.
+
+Each record gets separately addressable statements:
+  COST_r: evaluation of this specified meta-circuit uses at most C_r native
+          gates for every admissible input and internal draw.
+  SUCCESS_r: in the exact uniform-systematic-matrix experiment, the attack
+          returns the sampled error with probability at least p_r by that
+          finite circuit's completion.
+  TRANSFER_r: in the exact target Goppa distribution, conditional on successful
+          honest generation, the SAME specified attack's sampled-error recovery
+          probability is at least its actual uniform-instance recovery
+          probability, with the same finite stopping budget and no additive loss.
+
+TRANSFER_r is a strong domination conjecture, not a theorem following from
+SUCCESS_r. There is no implication from random codes to Goppa codes merely
+because their dimensions match. A no-loss inequality is stronger than an informal
+claim of similar behavior and could fail. A later statement may explicitly allow
+a quantified loss; the resulting recovery bound must then subtract that loss.
+COST_r supplies the common cost assertion.
+
+The uniform result uses COST_r and SUCCESS_r. The target-native result derives
+the uniform result and assumes TRANSFER_r, giving p_target >= p_uniform >= p_r.
+A later direct target analysis may offer an alternative route omitting the
+uniform model and its transfer. Premises of alternatives must not be merged into
+one global checklist. The two experiments have distinct model identities.
+
+In both cases the full finite attack parameters (I, RE, queue widths, list sizes,
+etc.) are pinned by the native record. No independent-restart amplification is
+introduced here. An average per-instance success probability does not justify
+1-(1-p)^r for repeated attempts on the same instance. The stopping budget and
+success probability remain paired, even when two records have the same cost.
+
+Two native views are permitted: uniform-matrix and target-Goppa recovery cost
+versus success. Neither is the common KEM security graph. Four missing parts
+are explicit obligations, not accepted assumptions that turn a switch:
+  1. bind decoding output to the exact full KEM key;
+  2. add the exact KDF and challenge-key comparison;
+  3. justify gate-basis translation;
+  4. reconcile circuit generation/precomputation with the common cost boundary.
+Until an argument and values exist for all of these, common-graph eligibility
+is false even if a reader accepts every COST/SUCCESS/TRANSFER statement.
+
+An elementary basis observation can help a future bridge: a binary Boolean
+function has algebraic normal form c0 xor c1*x xor c2*y xor c3*x*y, requiring
+at most one AND, two XORs and one NOT. Thus a conservative factor four covers
+a CAT unary/binary gate in AND/XOR/NOT, and also covers its native mux/swap
+recipes. This does not account for the missing preprocessing or KEM work.
+No such partial conversion is displayed as a complete bound here.
+
+Challenges
+----------
+A circuit evaluation exceeding C_r is a cost counterexample in the exact model.
+A random failed attack trial is not a counterexample to a success lower bound.
+For statistical scrutiny, predeclare the exact instance sampler, repeated-trial
+unit, test threshold, sample size and multiple-testing policy. A rigorous upper
+bound on success below p_r also contradicts the conjecture. Uniform toy trials
+say nothing directly about a particular Goppa target or a huge-parameter tail.
+
+All three premises are pinned per record so an adverse review affects that
+application rather than silently invalidating every CAT output. Broader claims
+can be authored separately and explicitly reused. Four earlier toy calibrations
+remain supporting/diagnostic evidence, not independent acceptance of this draft.
+
+This is defensive cryptanalysis of research schemes for building better
+cryptography, with no real-world target or secret material.
+
+Source context: Bernstein and Chou, CryptAttackTester (CRYPTO 2024),
+https://cat.cr.yp.to/cryptattacktester-20240612.pdf
+The exact archive, receipts, adapter and original native records are pinned in
+the generated draft. This envelope is local; CAT is an optional evidence backend.

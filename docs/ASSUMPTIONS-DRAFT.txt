@@ -1,0 +1,229 @@
+ASSUMPTIONS: AN EXECUTABLE AUTHORING DRAFT
+30 October 2026 — draft v1, for iteration
+
+Start here
+==========
+Open reports/assumptions-draft/reader.html for five readable applications.
+The editable scientific records are generated into bundle.json. Reproduce with:
+
+  python3 -m crucible_security.assumptions_draft
+  python3 -m crucible_security.assumptions_draft --check
+
+This adds a working format and instantiated research to the earlier architecture
+and interface model. It is separate from production website ingestion. No hosted
+page, resource receipt, accepted review or existing security export is changed.
+
+The standardized formula
+========================
+An exact statement says WHAT is asserted. An argument says WHY its conclusion
+follows from its named premises. A reading explains it to a human. Evidence can
+support, explain, reproduce or challenge either statement or argument.
+
+  statement revisions P1, P2, ...
+       | assumed here OR derived via a particular argument
+       v
+  argument R, with a supplied reasoning note and exact application
+       v
+  conclusion statement C
+
+An assumption is a statement's role in a particular argument. We do not mark it
+as permanently unprovable or attach a single global "true" score. A later proof
+can give another route to the same statement. The old route and its review remain
+citable. Two arguments for C are alternatives; their premise lists are NOT merged.
+
+Every statement provides:
+  1. Assertion. A mathematical sentence, not just a name such as "LWE".
+  2. Quantifiers. Which algorithms, inputs, keys, randomness and parameters?
+  3. Scope. Exact protocol revisions and an exact model/experiment definition.
+  4. Value. A typed bound, symbolic formula, lemma or unfilled hypothesis.
+
+Its separate reading provides:
+  5. Meaning and purpose. What does this say, and what would it let us conclude?
+  6. Evidence and uncertainty. What supports it, and what is still conjectural?
+  7. Challenge. What observation, proof, counterexample or properly designed
+     statistical experiment could contradict the exact assertion?
+
+The last three fields do not change the mathematical statement hash when edited.
+Definitions/model choices are separate records: choosing a random-oracle model
+is not itself an empirical claim that concrete SHA-256 satisfies that model.
+
+Every argument provides:
+  - An exact conclusion reference: stable ID plus immutable mathematical hash.
+  - Each premise reference and its local role, assumed or derived.
+  - For a derived premise, the particular argument supporting it.
+  - A readable reasoning note, pinned artifacts and explicit application data.
+  - The parameter substitution and target binding needed to apply that reasoning.
+
+Review decisions live outside the author record and name the exact reviewed
+statement/argument revision. Permission to publish and permission to run code
+are separate. No contributor-controlled "proved" flag creates accepted evidence.
+
+Minimal shape
+=============
+The actual bundle format is crucible-research-formula-draft-v1. Its inventories
+are definitions, statements, arguments, readings and evidence. Examples below
+are abbreviated; the generated bundle is executable input to the validator.
+
+  statement = {
+    id,
+    assertion,
+    quantifiers,
+    scope: {protocols: [protocol_hash], model: {id, sha256}},
+    value: {kind, ... typed fields ...}
+  }
+  argument = {
+    id,
+    conclusion: {id, sha256},
+    premises: [{statement: {id, sha256}, mode: "assumed", via: null},
+               {statement: {id, sha256}, mode: "derived", via: {id, sha256}}],
+    reasoning: {path, sha256},
+    artifacts: [{path, sha256}],
+    application: {... explicit parameters, transfer, source bindings ...}
+  }
+  reading = {about: {id, sha256}, title, meaning, why, known, uncertainty, challenge}
+  evidence = {id, about: {id, sha256}, relation, scope, artifact: {path, sha256}}
+
+The Python validator is the executable draft contract; this is not an adopted
+public API or a universal formal-logic language. Contributors can write ordinary
+mathematics. Optional proof assistants, circuits, native predictors and exact
+calculators provide stronger artifacts without changing this envelope.
+
+Three uses, with genuinely different assertions
+===============================================
+Attack/security-curve upper bound:
+  EXISTS specified A: Pr[A wins game G by finite budget C] >= p.
+  Result: log2(C), only when p reaches the named comparison threshold.
+  Premises might concern success, cost, distributions or KEM applicability.
+
+Scheme-security hypothesis and reduction:
+  FOR ALL A in a resource class/budget, Pr[A wins G] <= p.
+  Often obtained from a reduction A -> problem solver R(A), together with a
+  precise hardness hypothesis for that solver class, distribution and budget.
+  Result: a conditional guarantee. It is not the same curve as an attack bound.
+
+Honest correctness:
+  Pr[Decaps(sk,c) != Encaps key, or honest Decaps rejects/fails] <= delta,
+  averaged over the declared honest experiment. Generation aborts are separate.
+  Result: delta, with delta=0 represented exactly, never as a finite log value.
+
+An attack success probability is not the scheme's honest failure probability.
+Neither can be replaced by the other, even if both are displayed as percentages.
+
+Worked applications
+===================
+A. Reduced ML-KEM key-support attack
+  Six configurations instantiate the existing support-enumeration argument.
+  Five reach the 3/4 game-win comparison target; n=256 does not. At n=8 the
+  cost is 99,777,088 RAM-gate equivalents and win >= 1-2^-249.
+  There are no extra unproved probabilistic premises. The support lemma and
+  operation count still have supplied arguments requiring independent review.
+  We do not invent a hash-independence hypothesis to fill a template field.
+
+B. CAT native attack curves
+  80 actual pinned predictions yield 80 uniform-matrix and 80 target-Goppa
+  conditional cost/success records. These are two experiments per prediction,
+  not 160 independently discovered attacks.
+  Every record has a crisp finite COST and SUCCESS premise; the Goppa route
+  adds an exact-distribution TRANSFER premise. Each is separately challengeable.
+  The recovery probability uses prob2's LOWER endpoint, as an exact rational.
+  There is no independent-restart amplification or replacement by cost/prob.
+  All remain outside the common KEM graph: the exact KEM wrapper, complete cost
+  boundary and model conversion are missing arguments, not optional checkboxes.
+  See research/assumptions-draft/cat-application.txt.
+
+C. RSA scheme-security reduction
+  50 exact target configurations instantiate a supplied idealized-KDF argument:
+
+    Adv_KEM(A) <= Pr[R(A) inverts RSA] + min(1,q_pre/2^(n-1)).
+
+  Thus a valid inversion-success cap epsilon for the WHOLE reduction gives
+
+    Pr[win] <= min(1,(1+epsilon+min(1,q_pre/2^(n-1)))/2).
+
+  The numerical inversion cap, complete reduction gate budget and generator
+  environment/distribution binding are left open. This is a usable hardness
+  template and a quantified reduction, not an invented 128-bit guarantee.
+  Concrete SHA-256 security is a separate unsupplied step. The model definition
+  explicitly describes an idealized variant; its reference protocol hash must
+  never make it appear to be a theorem about the concrete KDF.
+  See research/assumptions-draft/rsa-argument.txt and its primary references.
+
+D. HQC honest correctness
+  66 existing exact calculations retain both strong, unproved transfer premises:
+  concrete finite-seed expansion -> ideal streams, and correlated failure tail
+  -> the calculator's majorant. The first configuration gives delta <= 2^-407
+  conditionally. Acceptance is a reader's hypothesis selection, not a verdict.
+  A hypothetical rejection of either shared premise removes all 66 routes.
+  That scenario is generated for testing; no actual refutation is asserted.
+
+E. RSA perfect agreement
+  50 new instantiated correctness records use the shared RSA permutation lemma,
+  yielding delta=0 after successful generation. No hash-security premise is
+  needed for identical deterministic KDF inputs. That same lemma also supports
+  the security reduction, demonstrating reuse across two different models.
+  Breaking the computational inversion hypothesis would not refute this algebra.
+
+What choosing or challenging a premise actually does
+===================================================
+The default draft projection gives 55 common-graph points: five attack bounds
+and 50 RSA correctness bounds. Selecting all specified conjectures adds 66 HQC
+correctness points and enables 160 native decoding records in separate views.
+The reviewed-only projection currently gives zero: no independent acceptance is
+fabricated. These counts concern this draft's selected examples, not the entire
+existing catalogue's coverage.
+
+An unfilled hypothesis cannot enable a numerical result even if someone selects
+its hash. A native estimator result cannot be relabelled a KEM attack by accepting
+all assumptions. A challenge note alone cannot remove a graph point: an explicit
+review decision, or a chosen reader policy, determines display consequences.
+Disputes are visible separately from refutations. An upheld objection to one
+argument can leave a different argument for the same conclusion available.
+
+Hash changes invalidate old bindings. Review of an earlier argument does not
+transfer to a new argument, and selecting an old assumption revision does not
+select its replacement. Evidence-about links are nonlogical and survive the
+failure of the thing they criticize.
+
+How this fits the website and GitHub
+===================================
+An authored note contains a readable statement and an argument using the same
+fields. Individual statements and arguments receive stable URLs and revision
+hashes. The website indexes them; the repo stores the exact protocols, programs,
+calculators and reproducible artifacts. Neither location is a second competing
+scientific version.
+
+Security graph -> point -> Why this value? -> argument -> premises and evidence.
+Scheme page -> Evidence & assumptions -> reductions, open hypotheses and gaps.
+Correctness page -> exact experiment -> bound -> reasoning and premises.
+Statement page -> Used by -> every affected application, with exact revisions.
+
+Use the authored reading as the default. Expose exact quantifiers, code and full
+receipts through details. Authors should explain the mathematical gap, not paste
+an execution log into the main reading surface. The existing three-use-cases
+interface model is still the product prototype; this draft supplies richer data.
+
+Publishing a note is distinct from admitting a curve point or executing a script.
+To scale, index exact dependency edges and reverse uses in the database, keep
+larger artifacts in object storage/GitHub, and recompute only affected arguments.
+Do not enumerate all combinations of alternatives. Each route names the exact
+derived arguments it uses; optional alternatives remain separate routes.
+
+The current exporter is local and trusted. Production work still includes API
+permissions, quotas, moderation/review policy, immutable storage, reverse indexes,
+jobs, script isolation and accessible website integration. Arbitrary downloaded
+proof scripts are not run by the validator. CAT is one optional backend.
+
+What this draft settles, and what it leaves for iteration
+=======================================================
+Settles enough to exercise: human-readable premise statements, three distinct
+quantifier patterns, exact scope, reusable derivations, external evidence/review,
+separate alternatives, conditional projections and explicit incomplete research.
+
+Still open: whether the note editor exposes statement blocks directly or guides
+authors through a form; review/admission policy; a public API version; richer
+scope substitution with checked applicability; and actual research filling the
+security-reduction and CAT conversion gaps. These are visible research/product
+tasks, not hidden numeric defaults.
+
+All attack work here is defensive evaluation of research cryptography. The
+purpose is to improve constructions and the reliability of their public evidence.

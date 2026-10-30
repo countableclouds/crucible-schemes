@@ -95,6 +95,18 @@ remain flexible; neither a CAT port nor a formal proof is required to contribute
 a useful note. Comparable graph points still require explicit cost and success
 semantics.
 
+The [assumptions authoring draft](docs/ASSUMPTIONS-DRAFT.txt) now instantiates
+that formula across attack curves, scheme-security reductions and correctness.
+Open the [readable worked examples](reports/assumptions-draft/reader.html).
+The executable draft keeps statements, alternative arguments and evidence-about
+links separate; it includes explicit CAT cost/success/transfer premises, the
+existing conditional HQC bounds, and RSA agreement plus an idealized-KDF
+reduction sharing one algebraic lemma. Numerical RSA hardness, full reduction
+gate accounting and concrete-hash transfer remain open. These are supplied
+research records, not independent acceptance or a deployed website integration.
+Check generated outputs with `python3 -m crucible_security.assumptions_draft --check`;
+omit `--check` to rebuild them.
+
 Run commands from a source checkout with Python 3.12 or newer. The Python layer
 orchestrates measurement; cryptographic timings come from compiled native code.
 
