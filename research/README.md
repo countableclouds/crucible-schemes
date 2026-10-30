@@ -1,5 +1,15 @@
 # Research runs and attacks
 
+The [justification workflow](../docs/JUSTIFICATION-WORKFLOW.txt) describes how
+to write claims, reasoning, assumptions and evidence that others can challenge.
+Use the [AI authoring prompt](justifications/author-prompt-v1.txt) with any
+appropriate implementation language or mathematical notation. Worked notes
+cover an [attack](justifications/key-support-v1.txt),
+[conditional correctness](justifications/hqc-agreement-v1.txt) and a deliberately
+[illustrative security hypothesis](justifications/security-hypothesis-v1.txt).
+Their [index](justifications/index.json) links exact claim versions; the research
+audit checks those links without treating the notes as verified proofs.
+
 Store one directory per investigation under `research/runs/<id>/`, with a run
 manifest, notes, commands, source revisions, conclusions and artifact hashes.
 An hour of investigation can be one run; its duration is metadata, not a quality

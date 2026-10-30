@@ -1,0 +1,49 @@
+DETERMINISTIC TRIAL DIVISION AND RSA INVERSION
+
+Target: rsa-kem construction 4; proof supplied, independent review pending.
+This improves the exhaustive-preimage fallback. It remains a conservative
+baseline, not a claim to implement the strongest factoring algorithm.
+
+Let N=p*q be an n-bit valid generated modulus, p!=q prime, e=65537 and
+gcd(e,(p-1)(q-1))=1. Let w=8*integer_bytes, allowing encoding padding.
+
+Trial division
+
+For every i from 2 through 2^ceil(n/2)-1, compute N mod i with restoring
+division. Retain i when the remainder is zero. At least one prime factor is
+<=sqrt(N)<2^ceil(n/2), so a factor is found. Every candidate is smaller than N
+for n>=4. Since N has exactly two prime factors, any retained nontrivial divisor
+is p or q. Compute the other factor by exact division, then phi=(p-1)*(q-1).
+The product fits w bits because phi<N<2^w.
+
+Inverse exponent without an unspecified Euclidean-routine cost
+
+Let a=phi mod e, a!=0. The fixed integer 65537 is prime (trial division through
+256 verifies this small constant). Fermat gives a^-1=a^65535 mod 65537. Set
+k=e-a^-1, so 1<=k<e and 1+k*phi is divisible by e. Compute
+  d=(1+k*phi)/e.
+Then ed=1 mod phi and 0<d<phi. Products and the addition fit w+17 bits. Return
+z=C^d mod N. The CRT permutation argument in rsa-enumeration-v1.txt proves this
+is the unique honest preimage, including ciphertexts not coprime to N.
+
+Hash the exact pinned transcript and compare the 256-bit key to the test key.
+Recovery succeeds on every valid honest transcript. Pr[win]=1-2^-257, with no
+Decaps oracle queries or attack-specific preprocessing.
+
+Finite gate budget
+
+Let C=C_mul(w), D(u,v)=u*(9(v+1)+2), t=w+17. The exact recipe count is:
+  (2^ceil(n/2)-2) * [D(w,w)+6w-1]    trials, equality and retained-factor mux
+  +D(w,w)                           the other factor
+  +2*(6w+1)+6w^2                   subtractions and exact totient product
+  +D(w,17)                          phi mod e
+  +32*C_mul(17)                     power 65535 (16 squares +16 multiplies)
+  +103                              17-bit subtraction for k
+  +6t^2+5t+D(t,17)                  1+k*phi, then exact division by e
+  +w*(2*C+3w)                       variable-exponent C^d
+  +128768*ceil((L+9)/64)+767         full KDF and test-key equality.
+
+L is exactly the transcript length in rsa-enumeration-v1.txt. All quantities
+are finite exact integers. The division/multiplication recipes and invariants
+are supplied in circuit-recipes-v1.txt. No average factoring runtime, smoothness
+probability, integer-arithmetic unit cost or random-oracle premise is used.

@@ -1,0 +1,62 @@
+GENERAL FALLBACK: WHAT CAN BE SHARED ACROSS KEM FAMILIES?
+
+This is a theorem template, not an instantiated gate-cost record. It explains
+why the contract can extend across unrelated assumptions, and precisely which
+scheme-specific obligations remain. No graph point is generated from this note.
+
+Recovery-to-distinguishing conversion
+
+Let A(pk,c) output a k-bit key (or fail), without seeing the IND test key, and
+recover the honest encapsulated key with probability at least s. Guess real iff
+A's output equals the test key. In the real branch, equality probability is at
+least s; in the random branch it is at most 2^-k. Therefore:
+  Pr[win] >= 1/2 + (s-2^-k)/2.
+Count the final equality circuit and any recovery wrapper. This permits common
+CCA comparisons for attacks originally phrased as passive shared-key recovery.
+The original key-recovery claim itself is not relabeled as distinguishing success.
+
+Finite exhaustive encapsulation with perfect correctness
+
+Suppose deterministic Encaps(pk;r) uses a fixed r-bit uniform tape and has a
+proved finite circuit bound for every admissible pk and tape. With perfect
+correctness, every tape producing the challenge ciphertext produces the same
+key: deterministic Decaps(sk,c) agrees with each honest encapsulation. Exhaust
+the tapes, find a matching ciphertext, and output its key. This is certain
+recovery. First-match search is NOT justified by statistical correctness alone.
+
+Statistical correctness: maximum-posterior version
+
+Suppose instead honest agreement probability is at least 1-delta, under the exact
+joint Setup/KeyGen/Encaps experiment, with deterministic decapsulation. Exhaust
+all equally likely encapsulation tapes, collect keys for matching ciphertexts,
+and output a most frequent key. Multiplicity matters; count tapes, not distinct
+keys. This implements a maximum-posterior estimate of K conditional on pk,c.
+
+For fixed public setup, pk and c, SK is conditionally independent of (c,K),
+because Encaps sees pk and independent randomness. Write P(k)=Pr[K=k|pk,c]
+and Q(k)=Pr[Decaps(SK,c)=k|pk,c]. Honest conditional agreement is sum_k P(k)Q(k),
+which is at most max_k P(k). The most frequent-key estimate attains max_k P(k).
+Averaging over the actual public setup, keys and ciphertexts gives recovery
+success at least 1-delta. Thus the distinguishing win bound follows above.
+This argument requires no computational hardness assumption. Its applicability
+depends on the specified probability experiment and a valid correctness bound.
+
+For nonuniform finite coins use exact probability weights. For rejection or
+unbounded sampling, first prove an appropriate finite cutoff and success loss;
+do not pretend a seed length is the total entropy of a fresh-randomness loop.
+If a seed expands deterministically through a concrete hash, enumerate actual
+seeds and preserve their multiplicities. Do not replace a hash by a random oracle
+unless using an explicitly different model and proof dependency.
+
+Open obligations before this gives a numeric record
+
+  - Exact finite sampling representation and probability weights.
+  - Complete bounded Encaps circuit, including XOF rejection, checks and KDF.
+  - Selection/counting circuit and work/storage bounds; no free table lookup.
+  - Correctness theorem with the same sampling and conditioning, or a direct
+    successful attack proof that avoids reliance on correctness.
+  - Full-game conversion, exact target identity and review.
+
+This theorem is intentionally inefficient. Specialized algorithms should replace
+its bound whenever they can be justified. A universally applicable description
+and an automatically useful numerical estimate are different deliverables.

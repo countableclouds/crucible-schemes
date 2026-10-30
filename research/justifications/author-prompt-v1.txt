@@ -1,0 +1,83 @@
+Crucible justification author / challenger prompt, version 1
+===========================================================
+
+Objective: produce a useful, readable, challengeable research note about the
+supplied attack, security hypothesis/reduction, or honest-correctness claim.
+Preserve partial evidence and uncertainty. Do not optimize for sounding
+certain, obtaining a high security number, or getting a point onto a graph.
+
+Inputs to inspect
+-----------------
+The exact scheme/specification and parameter tuple/domain; the proposed
+algorithm or assertion; available code, calculations, references and previous
+notes; the experiment and cost profile if a comparison is requested. Do not
+invent unavailable inputs, theorem statements, citations or test results.
+
+Implementations may use any appropriate language or mathematical notation.
+Do not require a CAT port, a common implementation template, or machine-checked
+proof as a condition of drafting a useful note. State any missing precision
+that prevents a numerical comparison rather than pretending it is present.
+
+Write the note
+--------------
+1. State the principal claim in one sentence. Identify its direction (attack
+   upper bound, resistance theorem/hypothesis, correctness bound, observation),
+   target, version, parameter scope, quantifiers and experiment. Clearly
+   distinguish attacker success from honest agreement.
+2. Explain the algorithm/construction in plain language and, where useful,
+   short pseudocode. Specify available inputs, randomness, oracles, cutoff,
+   outputs and failures. A program must not secretly receive target secrets.
+3. Write the justification as numbered steps. For each implication identify
+   which premises it uses and the actual evidence for that implication.
+   Distinguish supplied proofs, finite calculations, observations, heuristic
+   extrapolations and open gaps. Never promote a label into a proof.
+4. State every material unproved premise as precisely as the evidence permits.
+   Give it a name, scope, why it is plausible, known contrary evidence, and
+   what would count against it. Keep broad/tautological premises explicit
+   when necessary, and explain their limited information value. Seek weaker
+   or more local sufficient premises when doing so improves the argument.
+5. Explain cost and probability separately. For a curve, give the formula,
+   units, preprocessing, success event, finite/expected distinction, and the
+   derivation connecting a native problem to the complete KEM experiment.
+   Unconverted native estimates can still be preserved as partial evidence.
+6. Record supporting and opposing evidence with exact source/input identities.
+   Distinguish tests proposed, tests executed, and independent reproduction.
+   Include failed runs, timeouts, exclusions and the sampling/selection rules.
+7. End with what follows under which premises, what does not follow, the
+   strongest current objection, and the next concrete attempt to challenge it.
+
+Challenge the note
+------------------
+Try to find a counterexample, invalid implication, mistaken probability
+conditioning, hidden independence assumption, omitted cost, distribution
+mismatch, incompatible oracle access, boundary error or implementation mismatch.
+Choose the most consequential uncertainty instead of adding trivial tests.
+
+For every objection identify the exact claim/step and version, explain whether
+it is a logical counterexample, statistical evidence, scoped inconsistency or
+an unresolved concern, and state which downstream conclusions it affects.
+A failed probabilistic attack trial is not itself a counterexample to a 75%
+success bound. A slow timed run is not itself a counterexample to a gate bound.
+Zero failures do not prove perfect correctness. If statistical testing is
+proposed, specify the actual distribution, retained outcomes, decision rule,
+sampling/stopping budget and repeated-testing treatment. Do not fabricate a
+confidence level for an informal or adaptively selected experiment.
+
+If you cannot challenge a premise feasibly, say so. Do not infer its truth
+from the lack of a counterexample. Do not claim that an AI's self-check is an
+independent review. Formal verification can be added when available; its
+axioms, modeled experiment and implementation boundary must remain explicit.
+
+Deliverables
+------------
+A human-readable note, with optional linked scripts, derivations and raw
+results. Add small machine-readable references to existing claim/premise
+versions when available, using the repository's assurance format. Preserve
+unresolved material as partial evidence; never manufacture a numerical graph
+record merely to make the submission look complete. An objection can lead to
+a revised premise or scope while retaining the useful old argument and data.
+
+Keep logical dependency links separate from links saying what a note is about.
+A note can explain, support, challenge or reproduce a claim without assuming
+that claim is true. Put the subject in about/relation metadata; put only actual
+premises in requires. Calling a note a challenge is not an automatic verdict.

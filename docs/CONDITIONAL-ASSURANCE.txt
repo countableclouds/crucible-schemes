@@ -1,0 +1,192 @@
+Conditional security, correctness and assumptions
+================================================
+
+Decision
+--------
+Use one evidence/dependency contract with multiple mathematical backends.
+CAT contributes an excellent attack-cost/prediction architecture; it is not
+a universal security estimator or a correctness checker. Correctness deserves
+the same discipline: an exact experiment, a bound, explicit premises, a
+reproducible derivation and a distinct implementation-conformance record.
+
+The implementation is in crucible_security/assurance.py. Rebuild its complete
+data export and interactive preview with:
+
+  python3 -m crucible_security.assurance_report --output reports/assurance
+
+Open reports/assurance/dashboard.html. No service or dependency installation
+is required. The preview starts with no additional assumptions selected and
+shows supplied arguments, explicitly pending independent review. Selecting
+"Independently reviewed only" currently removes all numeric points.
+
+What is shared
+--------------
+Every claim has an immutable hash, exact protocol/parameter identity, an
+experiment/model identity, its statement, artifact hashes, and references to
+the precise versions of all assumptions and upstream claims it uses. The
+validator checks references, transitive closure, arithmetic and acyclicity.
+It does not check mathematical proofs. Authors cannot give themselves a
+trusted review by putting a field in a submission: reviews are separate input.
+
+Assumptions may concern scheme security, honest correctness, attack success,
+attack cost, or transfer between distributions. The format permits structural
+statements, heuristic model transfers and even restatements of the desired
+goal. A restatement is labelled as such: representability is not independent
+evidence. The one full-KEM hardness example in this export is ILLUSTRATIVE,
+not an endorsed 128-bit assessment, and generates no numeric graph point.
+
+An assumption can be challenging to falsify; a good test target must state
+what would constitute evidence against it. Different premises need different
+checkers. The common interface cannot make every mathematical assertion
+efficiently testable. Scripts and natural-language arguments are evidence,
+not executable input to this read-only validation/publication path.
+
+Two numerical statements, not two meanings of "success"
+------------------------------------------------------
+ATTACK: under premises A, this particular program wins the pinned
+single-target IND-CCA game with probability >=3/4 by finite work G. Cost is
+the existing explicit Boolean/RAM-bit profile, including preprocessing.
+Expected cost/probability ratios and raw recovery probabilities do not enter
+this graph without a supplied conversion. Quantum models require their own
+profiles. Each point is an attack-cost UPPER bound; it is not evidence that
+all cheaper attacks fail. Native CAT outputs retain their native model.
+
+CORRECTNESS: under premises B, fresh honest Decaps disagrees or rejects with
+probability <=delta, averaged over honest setup/key/encapsulation randomness.
+This is conditional only on successful Setup/KeyGen/Encaps. Their abort rate
+is a separate bound, currently unknown in these records. A Decaps failure
+is not discarded or retried. Delta=0 remains exactly zero and is not plotted
+as a finite logarithm. The numeric ordinate for positive delta is -log2(delta).
+
+Other correctness games can be recorded by explicitly changing the experiment
+and its hash. Per-key, worst-key, adversarially chosen-message and stateful
+session claims must not be silently compared with the fresh honest average.
+The current KEM attack profile similarly has declared limits: fixed positive
+shared-key length, single target, classical attacker and no side channels.
+The envelope format is general; one frozen experiment does not describe every
+possible deployment. New profiles must appear separately or have a proved
+conversion. A standard API is not a proof of universal coverage.
+
+Correctness of the mathematical KEM is also distinct from correctness of a
+specific implementation. A hash of its source and round-trip tests are useful
+but do not prove refinement. An implementation can be swapped for another
+only while preserving the protocol, and with its own conformance evidence.
+This export does not certify implementations, side channels or production use.
+
+Concrete results in this iteration
+---------------------------------
+1. Existing DH/RSA/EC/McEliece supplied attack bounds are imported intact into
+   the common contract. Their proofs and machine conversions remain pinned.
+2. A new full-KEM attack enumerates the derived-key support for the reduced
+   ML-KEM research release. K is a deterministic function of the public key
+   and an n-bit message, so its support has at most2^n elements. Testing the
+   challenge key for membership wins with probability >=1-2^(n-257), without
+   any correctness or hash-randomness assumption. Explicit SHA3/equality/OR
+   circuits give finite costs for n=8,16,32,64,128. At n=256 this argument
+   gives only1/2 win and is excluded. It is a loose baseline, not an optimized
+   lattice attack or a claim about standardized ML-KEM security levels.
+3. New correctness records instantiate DH agreement for50 configurations,
+   deterministic reduced ML-KEM agreement for n=8,16, and Frodo n=8 agreement
+   from bounded supports. The Frodo argument does not require independent
+   hash outputs: its residual is at most2316, below decoding threshold4096.
+4. All66 HQC research configurations get newly evaluated, exact rational
+   surrogate bounds, conservatively rounded upward. Two explicit conjectures
+   transfer finite SHAKE to ideal expansion and actual correlated decoder
+   failures to the adjusted Model1 majorant. No infinitesimal probability
+   has been established by sampling, and these are not unconditional bounds.
+5. An exact fixed-parity witness demonstrates why IID-noise equality is false
+   in a toy fixed-weight ring experiment. It does not refute the weaker tail
+   domination conjecture. Refutations propagate only through actual argument
+   dependencies; a failed attack premise does not establish scheme security.
+
+Proof/calculation status is separate from assumption status. Even if an
+arithmetic calculation is formally verified, the bridge from its model to
+the scheme can remain conjectural. A claim with no extra premises is still
+a supplied argument pending review, not an automatically verified theorem.
+
+How CAT fits
+------------
+Our pinned CAT20231020 run has80 predictions over55 McEliece configurations
+and four synthetic calibration cases. This iteration exposes their premises
+through the same registry. Native predictor intervals express numerical
+rounding, not statistical confidence or correctness of the predictor.
+
+They remain outside the common KEM graph. Accepting all assumptions does not
+invent missing numerical terms. A future conversion must pin the exact
+algorithm, transfer its success to the Goppa/honest-error distribution,
+reconcile gate bases and excluded preprocessing, include complete KDF/key
+comparison work, and prove the finite game-win inequality. This is unfinished.
+Lattice-estimator, NTRU and HQC attacks need their own bindings; CAT's existing
+uniform-matrix attacks do not cover them merely because parameters can be
+entered. The useful universality is the record and proof-obligation interface.
+
+External correctness work worth integrating
+------------------------------------------
+Barbosa, Kannwischer, Lim, Schwabe and Strub, "Formally Verified Correctness
+Bounds for Lattice-Based Cryptography" (2025):
+https://kannwischer.eu/papers/2025_ec_lattice_bounds.pdf
+
+This work uses EasyCrypt and verified computations to certify probability
+calculations for the PKE components underlying ML-KEM and FrodoKEM. It
+explicitly separates heuristic rounding/noise models from their numerical
+evaluation. Its alternative ML-KEM bound has an MLWE-based justification;
+"provable" must not be read as assumption-free. Its formal framework does
+not cover arbitrary code-based constructions. We have studied the paper;
+we have NOT run its proof artifacts or inherited their certification here.
+Before import: pin the artifact/toolchain, match distributions and the exact
+construction version, enumerate axioms, and prove the PKE-to-full-KEM bridge.
+
+Related implementation/refinement work, "Formally verifying Kyber":
+https://eprint.iacr.org/2024/843
+EasyCrypt project: https://easycrypt.gitlab.io/easycrypt-web/
+CAT source/papers: https://cat.cr.yp.to/
+HQC calculator source cites the Model1 specification:
+https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf
+
+None of these references is an independent review of our adapters. Their
+values cannot be copied onto a changed research parameter ladder.
+
+Proposal and website workflow
+-----------------------------
+Keep the existing scheme package, implementation/resource workflow and
+proposal dossier. Add an assurance annex from proposal_annex(bundle,scheme,
+release); the generated ML-KEM research annex is a working example. It
+contains all transitive premise/claim dependencies, exact target identities
+and pinned derivation artifacts. These are compatible records, not new
+mandatory source languages for every mathematical field.
+
+A submission's trusted ingestion path validates the bundle against its
+checked-out package. Candidate scripts run separately in the protected
+execution environment, never during metadata ingestion. Store immutable
+claim/premise versions and a separate site-owned review log. The review
+argument and any protected-checker receipt must bind to the exact hash.
+Publication can attach the annex to the proposal after normal site review;
+this change prepares the export but does not modify or deploy the website.
+
+The site renders four navigable views: attack bounds, honest correctness,
+assumptions, and native evidence. Exact numbers, conditions and exclusions
+remain inspectable. A checkbox changes the reader's conditional premise
+selection; it does not write a global approval. The backend recomputes exact
+minima only within the same target and model, and exposes pending review,
+disputed dependencies and gaps. No unpublished/missing estimate becomes zero.
+
+When a premise version changes, dependent records must be updated and
+re-reviewed. Withdrawing/refuting a premise or an upstream claim disables
+dependent displayed conclusions. It does not invalidate unrelated arguments
+or show that their target scheme is broken. Disputed evidence remains
+visible with its status, and a reviewed-only policy excludes unaccepted
+derivations. A trusted reviewer is a separate authority, not a JSON field
+that a submitter is permitted to choose for the live site.
+
+Limits and next concrete work
+----------------------------
+The comparison contract now works across distinct families, with real
+attack/correctness arithmetic and an assumption-sensitive preview. It does
+not give tight estimates, complete correctness coverage, verified proofs,
+or generic automatic attacks for every KEM. The strongest next additions
+are a complete conditional CAT-to-KEM conversion and a pinned verified
+lattice-correctness artifact. Statistical stress-test confidence protocols,
+the full site-owned review database and protected execution service remain
+separate implementation work. A reported empirical failure can challenge
+a claimed zero rate immediately; no finite run with zero failures proves
+an extremely small nonzero rate or perfect agreement.

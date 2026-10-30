@@ -45,3 +45,40 @@ jobs:
           include-hidden-files: true
           path: .local/ci-resources/
           retention-days: 30
+      - name: Validate proof bindings and regenerate the security preview
+        run: |
+          python3 -m crucible_security build --output .local/ci-security
+          cmp .local/ci-security/bounds.json reports/security/bounds.json
+          cmp .local/ci-security/dashboard.html reports/security/dashboard.html
+          cmp .local/ci-security/manifest.json reports/security/manifest.json
+      - name: Validate pinned CAT receipts and regenerate qualified evidence
+        run: |
+          python3 -m crucible_security build-evidence --output .local/ci-security/evidence
+          cmp .local/ci-security/evidence/evidence.json reports/security/evidence/evidence.json
+          cmp .local/ci-security/evidence/dashboard.html reports/security/evidence/dashboard.html
+          cmp .local/ci-security/evidence/manifest.json reports/security/evidence/manifest.json
+      - name: Retain the known-attack-bound preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: security-dashboard
+          include-hidden-files: true
+          path: .local/ci-security/
+          retention-days: 30
+      - name: Rebuild conditional claims, correctness bounds and premise-sensitive graphs
+        run: |
+          python3 -m crucible_security.assurance_report --output .local/ci-assurance
+          cmp .local/ci-assurance/manifest.json reports/assurance/manifest.json
+          node scripts/check_assurance_dashboard.js .local/ci-assurance/dashboard.html
+      - name: Check the instantiated assumptions authoring draft
+        run: python3 -m crucible_security.assumptions_draft --check
+      - name: Check the website-context evidence preview
+        run: |
+          python3 scripts/build_assumptions_integration.py --check
+          node scripts/check_assumptions_integration.cjs
+      - name: Retain the conditional assurance preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: conditional-assurance-dashboard
+          include-hidden-files: true
+          path: .local/ci-assurance/
+          retention-days: 30

@@ -1,0 +1,30 @@
+CONCRETE SHAKE256 CIRCUIT
+
+keccak.py directly implements the byte-aligned SHAKE256 algorithm from FIPS 202:
+rate 1088 bits, capacity 512 bits, 24-round Keccak-f[1600], SHAKE domain suffix
+and pad10*1. Lanes are little endian. Rotation and lane permutation are wiring.
+
+The supplied deliberately unoptimized permutation charges every listed gate,
+including XOR against zero constants. Each round costs:
+  theta column parity: 5*64*4 = 1280 XOR gates;
+  theta corrections: 5*64 = 320 XOR gates;
+  theta state addition: 25*64 = 1600 XOR gates;
+  chi: 25*64*(NOT + AND + XOR) = 4800 gates;
+  iota: 64 XOR gates.
+Total: 8064 gates per round, 193536 per permutation.
+
+A message of L bytes absorbs B=floor(L/136)+1 padded blocks. Padding is fixed
+wiring at a fixed length, including the suffix/final-bit combination in the
+last-byte case. Each absorption uses 1088 XOR gates plus one permutation.
+For O positive output bytes, the exact implementation budget is
+  B*(1088+193536) + floor((O-1)/136)*193536.
+All current McEliece records use O=32. Output extraction/byte packing is wiring.
+
+Independent hashlib SHAKE256 comparisons cover empty input, known strings,
+padding boundaries and multiple squeeze blocks, with exact gate-counter checks.
+No cryptographic property of SHAKE is assumed to evaluate it as this circuit.
+This is a supplied recipe argument pending independent review, not formal
+verification or a claim of minimum possible gate cost.
+
+Normative algorithm: NIST FIPS 202, sections 3-6 (2015):
+https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf

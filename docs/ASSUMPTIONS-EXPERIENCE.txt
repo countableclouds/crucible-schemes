@@ -1,0 +1,296 @@
+CRUCIBLE: STATEMENTS, ASSUMPTIONS AND RESEARCH NOTES
+Design proposal — 29 October 2026
+
+Recommendation
+==============
+Keep notes as the place people write research. Let a note contain identifiable
+statements that can be cited individually. Give each statement a dedicated,
+readable page assembled from its definition, explanation, evidence and uses.
+Replace the scheme's generic "View assumptions" entry with an "Evidence &
+assumptions" overview. From a graph point, open the argument for that exact
+result; from that argument, open its particular premises.
+
+This is a product and data-design proposal, not a deployed website change.
+The accompanying interactive sketch uses existing HQC research evidence.
+It introduces no new security or correctness guarantee.
+
+The important conceptual choice
+===============================
+An assumption is a statement used as a premise in an argument. It need not
+be a permanently separate species of research object. A statement can be the
+conclusion of one argument and a premise of another; it may acquire a proof,
+be challenged, or be replaced by a weaker statement without losing its identity
+or its historical uses. "Unproved premise in this argument" is more informative
+than a permanent global "assumption" classification.
+
+Keep these distinctions:
+  Statement: exactly what is asserted, and under what scope.
+  Argument: why specified premises would imply a specified conclusion.
+  Note: an authored contribution explaining, proposing or examining these.
+  Evidence: a proof, calculation, observation, reproduction or objection.
+  Review: an attributed assessment of exact evidence and statement versions.
+
+These are conceptual distinctions; they do not require five disconnected
+publishing systems. The reader should experience a coherent research page.
+An ordinary note need not contain structured statements at all.
+
+Also distinguish definitions from hypotheses. Choosing a gate basis defines
+the comparison experiment; it is not an empirical assertion that might turn
+out false. The assertion that its cost predicts a physical machine is a separate,
+challengeable model claim. An open proof obligation is an unanswered question,
+not a theorem. "Uses SHAKE" is a specification detail, not a security assumption.
+
+Three plausible architectures
+============================
+1. Make every assumption an ordinary note.
+   Easy to author; reuses the existing editor, publication and revision system.
+   But a note may contain several statements, their proof and an objection.
+   Citing the whole note is ambiguous, and a prose edit can accidentally appear
+   to change every mathematical dependency. Reuse and affected-result lists
+   become unreliable without individually addressable statements.
+
+2. Create a separate assumption catalogue with its own authoring workflow.
+   Gives precise identities and reusable entries. But authors now maintain
+   the catalogue and their notes, which can disagree. It also wrongly suggests
+   every premise is a globally unproved hardness assumption. The authoring and
+   moderation burden grows before the research warrants it.
+
+3. Put structured statement blocks inside notes, and index them. RECOMMENDED.
+   Authors write in one place. A statement has a stable link and exact revision;
+   its page is a focused reading view with related notes and scoped uses. One
+   note can define several statements; many notes can discuss the same one.
+   The additional work is a small statement editor, an index and explicit
+   relationships. Start there, without a new proof language or graph editor.
+
+   Repository records can be another import source for the same index. The
+   repository remains authoritative for its pinned artifacts; a site import is
+   a source-attributed snapshot. It must not become a second editable copy that
+   silently changes the repository's mathematical claims.
+
+The reading experience
+======================
+Scheme overview
+  Keep the resource graphs central. Add a compact "Evidence & assumptions"
+  entry near them, with short, authored coverage text. Opening it shows the
+  exact scheme release and selected configuration, then Security, Honest
+  correctness, and Implementation evidence. Each section explains what is
+  claimed, which arguments exist, and which gaps remain. Distinguish security
+  reductions/hypotheses from upper bounds supplied by particular attacks.
+  Unknown coverage is visible. Empty data never means assumption-free.
+
+Graph point
+  "Why this value?" opens a result reader with the exact claim, game, model,
+  argument, version and conditions. For security, state attack-cost upper bound
+  prominently. List the premises actually used by that argument, grouped by
+  purpose when helpful: success, cost and applicability. Show a short direct
+  list and expandable inherited conditions, not an intimidating global graph.
+  A condition badge is visible before the reader opens the details.
+
+Statement page
+  A calm reading page with a short title and a plain-language explanation.
+  Keep the exact statement and its essential scope visible together. Put long
+  definitions, exact parameter manifests and provenance behind disclosure.
+  The default explanation should answer why the claim is plausible or useful
+  and where the uncertain step lies. Separate reading sections expose:
+    - Evidence: arguments, observations, objections and responses, each scoped.
+    - Used by: specific arguments and results that actually use this statement.
+    - History: definition revisions and superseding or narrower statements.
+  The page works from a permanent URL as well as a focused reader. Returning
+  to a graph restores the selected result. A copied citation pins its version;
+  a browsing URL can show the current editorial view with a revision notice.
+
+Do not make a large network diagram the default page. It hides the statement
+and creates visual complexity before it answers a research question. A local
+dependency view is useful later, after the reader chooses an argument.
+
+The minimum content that makes an assumption crisp
+==================================================
+Use a common set of questions, with optional fields appropriate to the claim:
+  1. What exactly is asserted? Include quantifiers and inequalities where useful.
+  2. Where does it apply? Definitions, inputs, parameter domain, distribution,
+     conditioning, algorithm/release and experiment/model, as relevant.
+  3. Why use it? A readable motivation or the exact argument step it enables.
+  4. What evidence bears on it? Separate supplied reasoning, actual observations,
+     independent checks and unresolved work. Sources link to exact passages.
+  5. What would count against it? A counterexample, a probability lower bound,
+     an invalid inference, or a scoped statistical test; explain limitations.
+
+Plain text plus rendered mathematics is sufficient. Optional pseudocode,
+executable games, calculators and proof-assistant artifacts improve particular
+statements. Do not require a universal mathematical JSON language, runnable
+checker, cheap falsification experiment, or formal proof before a note exists.
+Missing scope can be an explicit draft gap. It must be resolved or exposed as
+an explicit premise before a numeric result can qualify for a common graph.
+
+The core is uniform; details vary. A hardness claim needs an adversary class,
+budget, game and probability quantifiers. A correctness claim needs honest
+sampling, failure event and conditioning. An attack-success claim identifies
+the algorithm and instances. A cost claim distinguishes finite worst-case work
+from expected work. All are readable statements with evidence and exact uses.
+
+Status without a misleading confidence score
+============================================
+Display facts separately: "Unproved premise", "Argument supplied", "Independent
+review pending", "Objection recorded", or a named review with its scope.
+These are not exclusive maturity levels. A checked calculation can rest on
+an unproved distributional bridge. A note challenging a claim is not itself
+an adjudicated refutation. A highly rated note is not a proof.
+
+Never show "three assumptions" as three independent risks, multiply confidence
+percentages, or treat fewer premises as automatically stronger research. One
+broad restatement may conceal more than ten precise local premises. Label a
+restatement of the desired conclusion so its lack of independent support is
+obvious. Keep publication, mathematical review and scheme admission separate.
+
+How changes should propagate
+============================
+Logical premises and evidence links have different meanings. An argument uses
+premises; an objection is about its target. Refuting a target must not invalidate
+the objection. "Related to", "cites", "supports" and "challenges" are not logical
+implications. None should automatically transfer truth, attack results or review.
+
+Each argument is a separate route to a conclusion. Its premises are jointly
+required, but two alternative arguments need not both hold. If one route loses
+support, check whether another still qualifies. Do not combine all premises of
+all arguments into one giant AND, nor let one weak route taint an unrelated one.
+The current v1 export can preserve alternatives as separate result/argument
+records; a future shared conclusion index can group them without changing it.
+
+If a premise is challenged, show the objection and retain the conditional
+argument. If a trusted review refutes that premise for the relevant scope,
+exclude that route from the applicable curve policy. Preserve its historical
+result and any valid calculation in the ideal model. This loses justification
+for applying that argument; it need not refute its conclusion or break the KEM.
+Recompute only affected, version-pinned uses under the chosen review policy.
+
+A newer premise does not silently replace an older one. A weaker variant,
+changed distribution or restricted domain needs a new definition revision and
+an explicit updated application. "Equivalent to" and reduction arrows need
+their own scoped justification, including quantitative losses where relevant.
+No recorded connection is not evidence of independent hardness.
+
+Concrete HQC example
+====================
+Our research release has an exact model calculation B <= 2^-407 for its first
+configuration. The proposed application to honest agreement uses:
+  X: concrete finite-seed SHAKE disagreement <= ideal-expansion disagreement.
+  T: ideal-expansion disagreement <= the adjusted Model1 majorant B.
+The conditional conclusion is delta_concrete <= delta_ideal <= B <= 2^-407.
+
+X and T are unproved. X has no additive error term: that is a strong claim,
+and the page should say so near its precise statement. The exact calculation
+of B does not establish either premise. Each premise is used by 66 current
+configuration results, which can be grouped in "Used by" rather than copied
+into 66 notes. The default view shows the selected configuration's application.
+
+The existing toy parity witness refutes an exact IID-noise distribution identity
+in its toy setting. It does not refute T's weaker decoder-tail inequality for
+the named research protocols. Display it as related model evidence with that
+scope limitation, not as a red "refuted" badge on T. A justified replacement for
+X might instead yield delta_concrete <= delta_ideal + epsilon; the old B remains
+useful and the new result must explicitly include epsilon.
+
+This example is about the pinned Crucible research construction. It is not a
+new statement about the standardized HQC scheme or a measured 2^-407 rate.
+
+Fit with the existing website and repository
+============================================
+Inspected website checkout: 8c4da286c1226168866adf0fd9363bfff5341cb2.
+Inspected evidence checkout: de5b8e233faec810d32edddc0d3fe219393a8626.
+
+Already present:
+  - web/assumptions.js and crucible/assumption_sheets.py: readable, exact-release
+    curated sheets, focused statement reader and explicit partial coverage.
+  - crucible/notebook.py: immutable note revisions, content hashes, extensions,
+    private drafts and separate publication decisions.
+  - crucible/notebook_graph.py: indexed exact-note references and evidence
+    relations. These do not grant access or constitute logical implication.
+  - crucible_security/assurance.py: pinned claims, premise closure, review input
+    and graph projections; research/justifications/ gives readable explanations.
+
+Needed, not yet implemented:
+  - Individually addressable statement blocks and an index from exact source
+    revisions. A note remains the authoring/publication unit.
+  - Typed argument applications and a visible-source reverse-use index.
+  - A statement page joining definition, explanation, evidence, uses and history.
+  - A selected-result reader and a scheme evidence overview using the same data.
+  - A curated import/mapping from existing sheets and repository snapshots.
+
+A minimal logical record set (not a frozen wire schema):
+  statement_revision:
+    stable ID, exact definition hash, title, plain summary, statement, scope,
+    definition references; exact note revision/block or repository source pin.
+  argument_revision:
+    exact conclusion reference, exact premise references, argument note/artifact,
+    protocol/configuration/experiment binding, parameter substitution if any.
+  evidence_link:
+    exact source revision, exact subject, relation, scope, explanation.
+  review:
+    exact assessed object, decision, reviewer, evidence, scope, date.
+
+The definition hash includes the statement, scope and referenced definitions.
+A source note hash also pins the full explanation. An explanatory prose edit
+can produce a new note revision without rewriting the logical proposition;
+changing a quantifier or parameter domain changes the proposition revision.
+Do not assert equivalence just because an author labels an edit "cosmetic".
+Definitions may name a family, but a graph application must pin actual bindings;
+no fuzzy tag match or shared scheme name transfers applicability.
+
+Use an optional note extension for the initial authoring format, then index it
+through a validated, versioned parser. Unrecognized extensions stay inert prose;
+they cannot grant graph eligibility, review authority or public visibility.
+The existing notebook references parser accepts exact note URLs, not block URLs;
+add a separate explicit statement-reference contract rather than changing the
+meaning of already published references. Keep approved protocol hashes intact.
+
+Visibility is part of every join. Public pages must not reveal private note
+titles, statement bodies, snippets, reverse-use counts or review material.
+Only show material visible to the viewer. A public graph needs a public-visible
+justification closure, or an explicit missing-public-evidence status under its
+policy. A private author's link never grants permission to publish its target.
+Publication withdrawal may remove public evidence without making it false.
+
+Keep canonical research artifacts in their current home. Store notes, relation
+indexes and attributed assessments on the platform; link pinned repository
+artifacts for reproducibility. Do not require a pull request for every explanatory
+note. Importing a repo statement does not authorize executing its code in the
+web process or publishing a private source. Preserve the current access policy.
+
+Incremental delivery
+====================
+First: implement the statement reader and source pins with one correctness
+example, one attack-bound example and one clearly labelled security hypothesis.
+Reuse notes and existing prose/math rendering. Keep every old assumptions URL
+working; show the curated text until a reviewed mapping is available. Existing
+"supports" labels are topics and "depends_on" links are reading links: do not
+upgrade them to proven implications during migration.
+
+Second: add note-level statement authoring, exact evidence links and "Used by".
+Import the current repository assurance/justification records, retaining their
+pending review state and source identity. A machine can propose extraction from
+old prose, but the mapping itself needs explicit acceptance.
+
+Third: wire point-specific arguments into graphs and evaluate argument routes
+under a declared premise/review policy. Add alternative arguments and scoped
+review effects. A checked UI can say "calculated under X and T" while review
+is pending; it cannot claim the premises were proved by a successful import.
+
+Later, if useful: compare definition revisions, expose a local dependency map,
+integrate formal artifacts and provide assisted challenge drafting. None is
+needed to make the first page useful and substantially clearer.
+
+Acceptance cases
+================
+The same statement can serve a scheme argument and an attack argument without
+duplicate text. A note can challenge a premise without assuming it. An edited
+premise does not change an old graph citation. A false premise disables only
+the affected argument route. A surviving alternative remains usable. A toy
+counterexample retains its scope. Zero observed failures does not prove a tiny
+failure probability. Empty evidence does not mean secure. A private source
+cannot leak through backlinks. A reader can reach the exact assertion, its
+uncertain step, an actual evidence item and the affected result within a few
+clicks, without interpreting a global dependency graph.
+
+The design is successful when the reader can tell what is being assumed,
+why, where, and with what evidence. A beautiful page alone cannot make an
+underspecified hypothesis or an unreviewed argument mathematically sound.

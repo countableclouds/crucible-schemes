@@ -1,0 +1,86 @@
+Attack justification: enumerate the possible shared keys
+========================================================
+
+Claim being explained
+---------------------
+For ml-kem/compressed-research-v4 at n=8, the specified membership adversary
+wins the classical single-target KEM real-or-random game with probability at
+least 1-2^-249 using at most 99,777,088 operations in the pinned RAM-gate model.
+This is a loose attack-cost upper bound with a supplied argument, pending
+independent mathematical review. It is not a security lower bound.
+
+The exact existing record, target and hash are in this directory's index and
+bundle. The underlying attack record is:
+  attack-ram-key-support-v1-e33d78b0483e04037233
+Source context: repository commit a231ac96edacf79859203835dae544fc22289ad5.
+This is a reduced research KEM, not the standardized ML-KEM-512 parameter set.
+
+The algorithm
+-------------
+Inputs: public key pk and the game's 256-bit test key T. The challenge
+ciphertext is available but unused. No secret key, encapsulation coins or
+decapsulation oracle is used. The attacker returns a guess of the challenge
+bit after a fixed finite schedule, with no early stopping.
+
+  h = SHA3-256(public-key-domain || pk)
+  found = false
+  for every 8-bit string m:
+      candidate = SHA3-512(encapsulation-domain || m || h)[first 32 bytes]
+      found = found OR (candidate equals T)
+  return 1 if found, otherwise 0
+
+The domain strings and encodings are those of the exact pinned construction.
+Pseudocode suffices to understand the attack. keyspace.py and sponge.py are
+one instrumented realization, not a mandatory language for future attacks.
+These experiments concern our own research constructions and are conducted
+to build and evaluate cryptography; they do not target a deployed service.
+
+Why the success statement follows
+--------------------------------
+S1. For each fixed valid public key, honest Encaps derives its shared key from
+    an 8-bit message and the public-key hash exactly as above. This is a fact
+    to check against the pinned mathematical construction and its encoding.
+S2. Therefore the set S(pk) of possible derived keys has at most 256 elements.
+    This elementary cardinality bound needs no assumption about SHA3 behaving
+    randomly. Hash collisions can only make S smaller.
+S3. On the real-key branch, T belongs to S(pk), so the guess is always 1.
+S4. On the random-key branch, T is an independent uniform 256-bit string even
+    conditional on pk and the ciphertext. Hence Pr[T in S(pk)] <=256/2^256.
+S5. Averaging the two equally likely branches gives
+        Pr[win] >=(1 + 1-256/2^256)/2 =1-2^-249.
+    This argument does not require honest Decaps to work, because the real
+    test key is the one returned by Encaps itself.
+
+Why the cost statement follows
+-----------------------------
+C1. The explicit fixed-schedule SHA3-256 circuit for the public-key hash costs
+    194,624 gates. Padding and every absorption/permutation are charged.
+C2. Each candidate costs 388,224 gates for its two SHA3-512 absorption blocks,
+    plus 767 for 256-bit equality and 3 for the accumulated OR: 388,994 gates.
+    All 256 candidates are processed.
+C3. Total =194,624 +256*388,994 =99,777,088. The RAM embedding runs the same
+    fixed circuit with no addressed-memory transfers. This is a model count,
+    not a claim that Python completes the attack in 99,777,088 CPU cycles.
+
+Evidence and challenge plan
+---------------------------
+The supplied circuit recipes, source and existing tests are the evidence.
+The complete tiny circuit was executed in the preceding investigation; its
+count matched the record. The test is retained in tests/test_assurance.py.
+Check padding boundaries against an independent hash implementation; compare
+the complete tiny attack's counted work with the finite formula; inspect any
+inputs or data-dependent operations omitted by the model.
+
+For success, a valid real transcript with T outside the enumerated support
+would contradict S1-S3. A random test key lying inside S is expected with
+small probability and does not refute S4. A mismatch in a particular program
+can be a program bug rather than a counterexample to the abstract argument.
+Checking a finite collection of public keys does not prove S1 universally.
+
+Boundary and interpretation
+---------------------------
+For message length n the argument gives Pr[win]>=1-2^(n-257). At n=256 it
+gives only 1/2 and does not establish the 75% threshold. The same family label
+does not justify extending a useful point past that boundary. A better attack
+or a sharper analysis can replace this loose ceiling while retaining the note
+as evidence of what was previously justified.

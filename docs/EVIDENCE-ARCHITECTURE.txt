@@ -1,0 +1,367 @@
+CRUCIBLE SECURITY, CORRECTNESS AND ASSUMPTIONS — PROPOSAL AND WORKING PILOT
+2026-10-29
+
+Recommendation
+
+Make Crucible an evidence registry with interchangeable analysis backends. Use
+CAT's circuit/predictor/simulator discipline where it fits; retain other tools'
+native models where translating them would invent precision. The universal part
+is the description of the experiment, target, evidence and dependencies. There
+is no universal automatic estimator that yields a credible security number for
+every KEM just from its implementation.
+
+This is now tested, not only an architectural suggestion. The pinned CAT backend
+produced 80 native predictions for all 55 McEliece configurations in the catalogue.
+Four small synthetic circuit experiments reproduce their predicted gate counts.
+The other 12 releases receive explicit compatibility assessments. A standalone
+preview includes native security curves, all 395 existing correctness assertions,
+and the CAT dependency view. Nothing here deploys or changes the hosted website.
+
+Read research/runs/cat-v1/NOTES.txt for the experiment and limitations. Open
+reports/security/evidence/dashboard.html for the working preview. Existing
+proof bounds remain in reports/security/dashboard.html and are not contaminated
+by the new model-based predictions.
+
+1. Options and why this one wins
+
+A. Translate every attack into one CAT circuit language immediately.
+   Attractive: a single gate basis and inspectable execution model.
+   Problem: CAT's shipped attacks cover only part of our catalogue. New factoring,
+   lattice, group and structured-code attacks would be research projects. Even
+   fully specified circuits do not automatically yield proved success formulas.
+   Do not make this the admission requirement for a new scheme.
+
+B. Import the most familiar "security bits" from each estimator into one chart.
+   Attractive: quick, broad coverage. Problem: mixes gates, reduction operations,
+   work/success ratios, finite budgets, preprocessing conventions and sometimes
+   quantum and classical attacks. A numerical ordering can then be meaningless.
+   Do not present that ordering as standardized comparison.
+
+C. Shared evidence contract, native backends, explicit conversions. Recommended.
+   Preserve useful estimates immediately, with named models and qualifications.
+   Add comparable projections only when the experiment and accounting match or
+   a reviewed conversion establishes the relationship. This accepts a new scheme
+   on day one, even when its honest answer is "security estimate missing".
+   Cost: more metadata and some initially incomparable graphs. That cost reflects
+   the actual scientific uncertainty and gives researchers concrete gaps to fill.
+
+2. What a security record means
+
+Use separate fields for target, claim direction, evidence kind and review:
+
+  target: exact construction/specification, parameters, configuration/protocol
+          hashes; implementation hash only if the claim depends on that program.
+  experiment: classical/quantum, IND-CPA/IND-CCA2/key recovery/decoding, single or
+          multiple targets, sample distributions, oracle rules and success event.
+  accounting: gates/basis or another native unit, finite/expected/quantile cost,
+          preprocessing, online work, memory/depth, parallelism and amortization.
+  claim direction: attack cost ceiling; conditional resistance theorem; success
+          prediction; empirical result. A reduction is an implication, not an
+          attack-cost record and not a resistance result by itself.
+  evidence kind: human proof supplied; machine-checked theorem; model prediction;
+          measured experiment; author assertion. These are not a single ladder.
+  review: pending, accepted, rejected, withdrawn, with exact record hash, reviewer,
+          scope and rationale. Reproducibility and review are separate outcomes.
+  provenance: tool commit/archive, dependencies, commands, inputs, raw outputs,
+          proof/source pins, run environment, timeout/selection policy and notes.
+
+Store counts as bounded decimal strings, probabilities as exact rationals or
+explicit intervals, and plotting coordinates separately. Unknown is null, never
+zero. Distinguish numerical rounding intervals, statistical confidence intervals,
+model alternatives and theorem bounds. Do not convert all four to error bars.
+
+For the current proof graph retain the exact 75%-win classical KEM experiment and
+its model hash. The lowest qualifying documented attack ceiling is an upper bound
+on the work needed by a known attack, not a lower bound on scheme resistance.
+Larger values are not evidence that all cheaper attacks fail. Independent proof
+review remains outstanding for the existing 306 records.
+
+For practical estimates add a separate view, initially the native provider's
+cost-success points. Minimize only among records with compatible experiments,
+cost semantics and declared premise policy. Show the winning attack and retain
+every source record. No interpolation between stage numbers; those are local
+labels, not comparable security levels across constructions.
+
+The CAT pilot intentionally adds zero records to the common KEM proof envelope.
+Native cost/probability ratios are not finite 75%-win budgets. CAT's broad Boolean
+gate basis and excluded circuit-generation costs also differ from the existing
+RAM profile. A coarse gate-basis conversion alone would leave other gaps.
+
+There is a useful future conversion target. If an explicit attack outputs the
+correct full l-bit KEM key with probability at least p, based on public inputs
+and its own randomness, key comparison in the balanced real-or-random game gives
+win probability at least 1/2 + (p - 2^-l)/2. The conversion must count the exact
+KDF/comparison, preserve all premises, and reconcile preprocessing and memory.
+At p just above 1/2, this can exceed 75% game win. It does not upgrade a heuristic
+p to a theorem. The CAT pilot's requested 0.5001 points are preparatory native
+predictions, not completed applications of that conversion.
+
+3. Provider interface and reproducibility
+
+Each provider should implement these conceptual steps:
+  capabilities -> bind exact target -> plan -> execute -> parse -> qualify.
+
+capabilities declares supported problem distributions and cost models, not a list
+of marketing names. bind returns a problem instance description and explicit
+applicability premises, or a reason it cannot. plan freezes attack parameters,
+selection/search budget and seeds. execute runs only in a worker. parse retains
+raw outputs and produces typed quantities. qualify decides which view the record
+can enter; it never silently promotes evidence because execution succeeded.
+
+The implemented first provider lives in integrations/cryptattacktester and
+crucible_security/cat.py. It downloads no code during website rendering. CAT's
+archive is separately obtained, hash-checked and built unchanged; our own small
+C++ bridge passes explicit parameters to its APIs. This bypasses an exploratory
+rate filter without pretending to extend CAT's mathematical attack model.
+No explicit redistribution license was found in the pinned archive, so upstream
+source and binaries are not committed. Resolve licensing before mirroring them
+or distributing a public prebuilt image; the own-source adapter and receipts
+do not require that step to make this research run reviewable.
+
+New provider admission requires one tiny reproducible example, parameter-domain
+boundaries, rejection of a nearby incompatible problem, exact source identities,
+output-parser tests, resource caps, and a written description of untested claims.
+A production worker should be disposable, without publication credentials or
+private data; deny network after dependencies are fetched. Approval of an adapter
+is distinct from approval of each submitted attack or its scientific claims.
+The local pilot uses the existing resource VM and per-call time/circuit caps;
+it is not a completed hostile-code execution service.
+
+Search quality needs its own record: candidate set, objective, budget, selected
+parameters and excluded/time-out candidates. "Best from this bounded search" is
+different from "best known attack" and from a proved global optimum. New attacks
+and new revisions append evidence; they do not overwrite historical predictions.
+
+4. Correctness: mathematical agreement, program conformance, observations
+
+Define the mathematical event before accepting a number:
+  Generate keys and encapsulate with the exact honest distributions.
+  Honest disagreement means the two resulting shared secrets differ.
+  Describe the handling of key-generation abort, encapsulation abort and decoder
+  errors; do not silently discard them from a rate's denominator.
+
+A mathematical failure-bound record should contain:
+  event and experiment ID; exact target; quantifiers over keys, messages and coins;
+  scope (average over keys, every valid key, or conditional population);
+  numerical bound and conditions; proof/model/artifact pins; evidence and review.
+
+Perfect correctness is a universal zero-failure assertion within its scope.
+A statistical assertion might be average over honest KeyGen and Encaps. Neither
+is interchangeable with a per-key bound. In particular repeated encapsulation
+under a bad key need not independently reduce its failure risk.
+
+Keep conformance records keyed to implementation, compiler and exact test suite:
+known-answer tests, differential checks, arithmetic/encoding tests, malformed-input
+behavior and, when available, a proof connecting code to the mathematical spec.
+These are useful evidence, but a KAT is not a proof of every path. Rejection of an
+invalid ciphertext is not an honest decryption failure. A hash collision-resistance
+assumption is usually unnecessary merely to show identical inputs hash identically.
+
+Failure experiments must retain every attempted sample and their sampling scheme.
+For genuinely IID Bernoulli draws, zero failures in n trials gives a one-sided
+(1-alpha) confidence upper limit 1-alpha^(1/n), not zero and not a 2^-128 guarantee.
+Fixed seeds, selected keys and correlated draws require their own interpretation.
+Display observations as observations; do not backfill a theoretical failure curve
+from a handful of successful benchmarks.
+
+The current catalogue includes perfect assertions, conditional exact calculations,
+historical published estimates and conjectural model bridges. For example, the HQC
+research correctness calculation is exact inside its surrogate model while the
+bridge to actual correlated ring errors is explicitly conjectural. The website
+must make both facts visible. The pilot preserves all 395 assertions verbatim as
+data and does not parse prose into numeric failure guarantees.
+
+Recommended migration: author one structured correctness claim per homogeneous
+parameter domain, instantiate exact tuples, attach the existing proofs/calculators,
+then review the scope and conditions. Migrate simple algebraic agreement claims
+first; migrate probabilistic claims individually. Site admission policy remains
+separate: Crucible's current 2^-128 threshold is a platform choice, not a general
+NIST rule. NIST's FAQ calls for analysis of failure's security impact and does not
+give a universal acceptable failure-rate cutoff [N2].
+
+5. Assumptions as a typed dependency graph, with room for research notes
+
+Keep readable notes central. Add stable versioned statement records with exact
+quantifiers, distributions and scope. Kinds include hardness hypothesis, theorem,
+idealization, predictor premise, implementation obligation and open obligation.
+A reduction record carries premises, conclusion, direction and quantitative loss.
+Edges distinguish "requires for success", "requires for cost", "applies through",
+"implies under this reduction", "supports", "disputes" and "supersedes".
+
+Only the first four can justify a numerical transfer, and only with an explicit
+derivation. A supportive note is not an implication. A disputed premise can mark
+dependent arguments contested; it does not prove every associated scheme broken.
+Unknown reduction connections do not prove independence of hardness. Conditions
+with different statements or distributions must not collapse into one name.
+
+The CAT preview demonstrates this with four linked obligations: probability model,
+Goppa distribution transfer, cost formula and completion of the KEM conversion.
+Each record retains its dependencies even after independent review. An accepted
+conditional proof remains conditional. Existing website "reduction" entries often
+mean outstanding obligations: import them with that meaning, not as established
+theorems. Permit counterarguments and alternative models without voting them into
+a synthetic confidence score.
+
+6. Website layout within the existing four entries
+
+Communication: exact codec lengths and scenario accounting as already implemented.
+Computation: runtime and the separately named memory quantities/profile filters.
+Correctness: claimed agreement/failure bound, scope/conditions and review; evidence
+  tabs for analysis, conformance and observations. Numeric plots only for typed,
+  compatible claims. A conditional bound must keep its condition badge on the plot.
+Security: "Documented attack bounds" and "Model-based estimates" as separate
+  subviews. Default to reviewed evidence when available and show an honest gap
+  otherwise, with an explicit option to inspect pending work. Distinguish an attack
+  prediction from a resistance theorem in both axis labels and comparison text.
+
+The Assumptions page remains a cross-cutting destination, linked from every point
+and claim. The point drawer shows: exact parameters; attack and target experiment;
+native cost/success; conditions; proof or run; review; source note and repository.
+Offer a model selector and named premise bundles, not a single trust slider.
+When two entries are incomparable say which experiment/accounting field differs.
+Do not rank an unknown-security proposal above an analyzed one because its known
+attack field is empty.
+
+The new HTML preview implements CAT native points, the release compatibility
+table, calibrated circuit counts, preserved correctness assertions and provider
+dependencies. It does not implement the production review editor, arbitrary
+provider ingestion, numeric correctness normalization or merged site navigation.
+
+7. Storage, APIs, authority and proposal workflow
+
+Keep the central notes system and website database. Use Git for executable
+specifications, implementations, estimators, proofs and reproducible run recipes.
+Use content-addressed object storage for bulky raw logs/proof artifacts; record
+their hashes in both places. External paper/repository URLs provide context, but
+an expiring Actions artifact cannot be the sole copy of accepted evidence.
+
+Suggested database entities:
+  construction_version and configuration (existing exact identities);
+  model_version (canonical definition/hash, experiment/accounting schema);
+  evidence_record (immutable payload/hash, kind, direction, target/model IDs);
+  artifact (byte hash, media type, size, durable location, external provenance);
+  statement_version and dependency_edge (typed, scoped, versioned);
+  review_event (actor, authority, record hash, decision/scope, supersedes-event);
+  import_run (authorized repo/commit/workflow, receipts, outcomes);
+  projection_revision (input hashes and selection-policy version).
+
+IDs/hashes are unique; imports idempotent. Reviews append, never mutate author
+evidence. Transactions publish a complete projection only after all pins and
+joins validate. Retraction/rejection invalidates dependent eligible projections,
+while old snapshots remain inspectable. Notes can evolve independently; a proof
+claim pins the exact revision it relies on. No automatic review credit from CI.
+
+Suggested endpoints (names are a design, not implemented routes):
+  POST /api/evidence/import     authenticated bounded data-only bundle
+  GET  /api/configurations/{id}/evidence?model=...&kind=...&review=...
+  GET  /api/evidence/{hash}     immutable claim and artifacts
+  GET  /api/statements/{id}/dependencies
+  POST /api/evidence/{hash}/reviews   site-authorized reviewer only
+  GET  /api/evidence/projection/{revision}
+
+An import authenticates provenance, not scientific truth. Review the exact target
+binding and provider; server-side parsing never loads arbitrary Python or HTML.
+Reuse the resource publication channel's transport pattern with a separate
+security-evidence permission. The CAT parser is a trusted-backend prototype,
+not a complete internet-facing admission/sandbox service.
+
+Proposal flow: scaffold a package -> specify the mathematical construction and
+parameter domain -> bind an implementation and conformance checks -> generate
+resources -> add correctness/security claims and notes -> run available providers
+-> export a pinned dossier -> site review -> publish the exact selected version.
+Missing estimates are admissible evidence gaps. An implementation-only change
+remeasures resources and conformance; it need not invalidate a theorem about the
+unchanged abstract scheme. A changed distribution, transform, encoding or parameter
+tuple triggers applicability review and new identities. Reordering stages does not.
+
+The existing dossier-v1 export remains compatible and unchanged. Initially attach
+the new projection as a pinned supporting artifact; a future dossier-v2 should
+explicitly list qualified evidence, statement versions and separate conformance
+records. Do not force a CAT prediction into dossier-v1's proof-record list.
+
+8. Reuse outside platforms without importing their claims blindly
+
+CAT [C1,C2]: implemented pilot for McEliece decoding; use the predictor/simulator
+  approach for future attacks. Need scientific review and a full KEM conversion.
+lattice-estimator [L1]: next high-value backend for exact ML-KEM and Frodo LWE
+  instances; NTRU needs scheme-specific bindings. Pin the commit, distributions,
+  cost/shape models and attack selection. Its native operations are not automatically
+  our gates; its README explicitly identifies heuristic reduction estimates.
+EasyCrypt [F1]: optional machine-checked game/reduction evidence. Import the exact
+  theorem, axioms, toolchain and code binding; do not require every researcher to
+  formalize an initial proposal before sharing it.
+Jasmin [F2]: optional implementation/conformance route for high-assurance code.
+  A verified component does not certify the surrounding KEM, build or deployment.
+PQClean [P1]: reuse KAT, differential/build/sanitizer/portability conventions where
+  they fit; existing implementations and suite versions still need exact pins.
+SUPERCOP [P2]: reference for broad native benchmarking and platform-labelled data;
+  separate machine/compiler profiles, not wholesale replacement of stored costs.
+pqm4 [P3]: useful additional Cortex-M4 cycle/stack profile for embedded comparison;
+  keep it separate from the current Linux ARM VM profile.
+liboqs speed_kem [P4]: cross-check timings for named published implementations,
+  with matching setup/batch/caching boundaries. Already use pinned liboqs code.
+Massif [P5]: already used for tracked heap/stack evidence. Retain tool options;
+  do not identify its tracked allocation peak with RSS or device-total RAM.
+
+These are integration candidates except where explicitly marked implemented.
+The pilot does not claim to have run all these tools or audited their current
+estimates. Prefer upstream tools over new home-grown calculators when the exact
+problem and model fit. Keep certificates, counterexamples and raw test evidence
+portable so a later backend can supersede one without rewriting every scheme.
+
+9. Alignment with the north star, and honest remaining gaps
+
+NIST's evaluation considers security analysis, sizes, computational costs,
+decryption failures and other implementation characteristics [N1]. SP 800-227
+also treats implementation assurance and secure application use [N3]. These support
+an evidence-rich evaluation, not a claim that four graphs establish deployment
+readiness. Classical curves do not answer post-quantum security; side channels,
+randomness quality, protocol composition, validation and maturity remain separate.
+
+Ready now: source-pinned CAT execution; every-release compatibility audit; native
+decoding curves; preserved outputs; explicit model/premise separation; preview and
+CI validation; concrete website data and migration plan.
+
+Next, in order: independently review the McEliece binding and CAT success premises;
+implement a qualified full-KEM/native-circuit conversion; add a pinned LWE estimator
+adapter; migrate typed correctness claims; connect the site import/review UI.
+For HQC and sntrup, complete distribution-specific mappings before plotting borrowed
+estimates. For factoring/group attacks, add appropriate providers or new CAT
+circuits rather than relabeling a generic-code prediction.
+
+The sustainable north star is that anyone can add an exact scheme, run every
+applicable provider, inspect all assumptions and reproduce each plotted result.
+It is not that every scheme receives an equally rigorous or equally informative
+security number automatically. The interface can be universal while coverage and
+strength of evidence improve through real cryptanalysis.
+
+Primary sources, checked 2026-10-29
+
+[C1] CAT official software page (archive release 20231020):
+https://cat.cr.yp.to/software.html
+[C2] Bernstein and Chou, CryptAttackTester, 2024-06-12 paper; especially circuit
+accounting, the predictor/simulator architecture and collision adjustments:
+https://cat.cr.yp.to/cryptattacktester-20240612.pdf
+[L1] lattice-estimator README and configuration (pin a commit before executing):
+https://github.com/malb/lattice-estimator/blob/main/README.rst
+https://github.com/malb/lattice-estimator/blob/main/estimator/conf.py
+[F1] EasyCrypt project documentation:
+https://easycrypt.gitlab.io/easycrypt-web/
+[F2] Jasmin project:
+https://github.com/jasmin-lang/jasmin
+[P1] PQClean test framework:
+https://github.com/PQClean/PQClean/wiki/Test-framework
+[P2] SUPERCOP benchmark methodology and software:
+https://bench.cr.yp.to/supercop.html
+[P3] pqm4:
+https://github.com/mupq/pqm4
+[P4] liboqs KEM benchmark program:
+https://github.com/open-quantum-safe/liboqs/blob/main/tests/speed_kem.c
+[P5] Massif manual:
+https://valgrind.org/docs/manual/ms-manual.html
+[N1] NIST PQC submission requirements and evaluation criteria, 2016:
+https://csrc.nist.gov/csrc/media/projects/post-quantum-cryptography/documents/call-for-proposals-final-dec-2016.pdf
+[N2] NIST PQC FAQ, acceptable decryption/decapsulation failure rate:
+https://csrc.nist.gov/projects/post-quantum-cryptography/faqs
+[N3] NIST SP 800-227, final September 2025:
+https://csrc.nist.gov/pubs/sp/800/227/final

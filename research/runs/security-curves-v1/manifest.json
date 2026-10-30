@@ -1,0 +1,312 @@
+{
+  "artifact_files": [
+    {
+      "path": "docs/SECURITY-FEASIBILITY.txt",
+      "sha256": "e01a00ee6c93bce9d9ef4d34c5cf58ccea6f7ea8fe7ee361a3c3a2321c351026"
+    },
+    {
+      "path": "reports/security/bounds.json",
+      "sha256": "611671e30cecc3559f0c7ea2411b0bb14d09a7e14b674cca771bfa30a6b272cc"
+    },
+    {
+      "path": "reports/security/dashboard.html",
+      "sha256": "20532aa95f5d9c3a082f89157b9eb7f5d0bcbf0b097028dba2160d49d94666ce"
+    },
+    {
+      "path": "reports/security/manifest.json",
+      "sha256": "2fba9a37f2db53a9130e359f48c5630ebf0c908d52202a6264da1dcaeec5735d"
+    },
+    {
+      "path": "research/dossiers/dhkem-x25519-v1/dossier.json",
+      "sha256": "1197f69c02010b43caa64436ea4021eec40cc2ff0099e42b79c9da3d4a13b2e9"
+    },
+    {
+      "path": "research/runs/security-curves-v1/curves.png",
+      "sha256": "6db91c668329c77ffebbd5016cce9712cc463e7df1900a6e1bd6f4e05963c9a7"
+    },
+    {
+      "path": "research/runs/security-curves-v1/curves.svg",
+      "sha256": "8e280cb2e4b9ebee5d5a407e0cfb5e9221ee797150e2427c3d6049b95d0e92f4"
+    },
+    {
+      "path": "research/runs/security-curves-v1/notes.txt",
+      "sha256": "533d98b40df6ad68f517d56b385b27f3f9876732b5d9d5868cfe49eb60952b7e"
+    },
+    {
+      "path": "research/runs/security-curves-v1/plot-requirements.txt",
+      "sha256": "9aa479fe9ad602674a8cb13e5c0ca63fd2e88ebcc2918666bfffecca448441ef"
+    },
+    {
+      "path": "research/runs/security-curves-v1/render_curves.py",
+      "sha256": "0259680952f874285cabfb85931044944da25c1e957e43b2a22f2e9b82caea8f"
+    }
+  ],
+  "commands": [
+    "python3 -m unittest discover -s tests -q",
+    "python3 -m crucible_security build --output .local/reproduced-security",
+    "python3 research/runs/security-curves-v1/render_curves.py",
+    "python3 -m crucible_security check-proposal-bundle research/dossiers/dhkem-x25519-v1/dossier.json"
+  ],
+  "comparison_model_sha256": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
+  "duration": {
+    "seconds": null,
+    "status": "unknown"
+  },
+  "environment": {
+    "architecture": "arm64",
+    "figure_dependencies": "research/runs/security-curves-v1/plot-requirements.txt",
+    "python": "3.14.6",
+    "system": "Darwin"
+  },
+  "format": "crucible-research-run-v1",
+  "id": "security-curves-v1",
+  "limitations": [
+    "No resistance lower bounds are established.",
+    "189 configurations have no supplied qualifying attack bound.",
+    "Mathematical arguments are supplied and tested, not independently reviewed or proof-assistant certified.",
+    "All records are classical; quantum attacks are absent.",
+    "This is a scoped feasibility investigation, not a best-known-attack survey."
+  ],
+  "newly_covered_configurations": 106,
+  "next_questions": [
+    "Independently review the finite success, arithmetic and target-binding arguments.",
+    "Improve EC field arithmetic and RAM table algorithms with explicit costs.",
+    "Instantiate the SNTRUP perfect-correctness enumeration route.",
+    "Add conditional and heuristic evidence types without promoting them into the unconditional layer."
+  ],
+  "outcome": "Reusable rigorous attack ceilings are feasible; proof-only curves are too loose to replace qualified best-attack estimates for several families.",
+  "question": "Can finite proof-supplied attack ceilings produce informative common-model curves across all current KEM releases?",
+  "recorded_at": "2026-10-28T22:55:13.992842+00:00",
+  "source_base_commit": "6cbb17ab24db31c074e1331e6cf84e9761d9a503",
+  "source_files": [
+    {
+      "path": "crucible_security/__init__.py",
+      "sha256": "da45bdf47d139cbe4d5972c09c744cf356bd8ca36167e39bb2ffc53d0be9de28"
+    },
+    {
+      "path": "crucible_security/__main__.py",
+      "sha256": "bc76f4022885f54e828e02d7bef56526b812edbd25a609f6bbbcfaa530ebfaf0"
+    },
+    {
+      "path": "crucible_security/bounds.py",
+      "sha256": "a8b82e06180dac8d8ed1274a197189589a6975f4b394d7116e216b2bcd1f25fc"
+    },
+    {
+      "path": "crucible_security/circuits.py",
+      "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+    },
+    {
+      "path": "crucible_security/dashboard.py",
+      "sha256": "f3058fe44c372beb64387ffdedf146353faa5030d3719f78b3df83e6e5a75e2a"
+    },
+    {
+      "path": "crucible_security/decoding.py",
+      "sha256": "f911b6fa4497f78e01f71d7d602728c2b4c5639d0f4f7fd716103eedadeacced"
+    },
+    {
+      "path": "crucible_security/elliptic.py",
+      "sha256": "e104e600f1e8facf8fa1b37725472c1ba291a69587c5421aff1a2385390e2c16"
+    },
+    {
+      "path": "crucible_security/family_bounds.py",
+      "sha256": "71d524bf6f31a0a37625b8d03f3c5f8b38b0c4519702efd25fa73be2ac88405b"
+    },
+    {
+      "path": "crucible_security/keccak.py",
+      "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+    },
+    {
+      "path": "crucible_security/model.py",
+      "sha256": "90190c8d72c5c14952f3c9958300c04676e317971e13e9b754a62491fd7dfe4f"
+    },
+    {
+      "path": "crucible_security/proposals.py",
+      "sha256": "fbb3e5ff9f04693aab82e6219831e574d5198b8b8e05a732669050f16f7a259c"
+    },
+    {
+      "path": "crucible_security/ram.py",
+      "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+    },
+    {
+      "path": "crucible_security/report.py",
+      "sha256": "948b196b270be9ba4beb9225c87fe1be3f42724c4f383c80930dbaee4c5926f5"
+    },
+    {
+      "path": "crucible_security/x25519.py",
+      "sha256": "07b9001492d992cc27943d0611ba7ff318c75f2ab1a179191216a812ac591b7e"
+    },
+    {
+      "path": "security/coverage.json",
+      "sha256": "8233848dd6af9635d4fd413e172ae25224aec689baff5d20df5fd4b4e568b3a1"
+    },
+    {
+      "path": "security/proofs/circuit-recipes-v1.txt",
+      "sha256": "3aaa34709d2674a2c27b0c52689a1eafe4a95eb59fe25afce8a43cc95b49843a"
+    },
+    {
+      "path": "security/proofs/circuit-to-ram-v1.txt",
+      "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+    },
+    {
+      "path": "security/proofs/dh-bsgs-v1.txt",
+      "sha256": "02955e9f665d0e4782cdf723370bbadca2643d11e718d28bf42fd6e3a00d167d"
+    },
+    {
+      "path": "security/proofs/dh-enumeration-v1.txt",
+      "sha256": "deace39d0f05f8c69bbd0e7e706e903e1c086f6e918350f9a3eb510552693844"
+    },
+    {
+      "path": "security/proofs/ec-bsgs-v1.txt",
+      "sha256": "f167e21bbd3de45c96514fb2e5d7e712ae72e9d47cafacf01a2bc455d38b65dd"
+    },
+    {
+      "path": "security/proofs/generic-enumeration.txt",
+      "sha256": "f252afb97dc049273911c43359017d0cc8823055fbd826ad5274c8965a2d52da"
+    },
+    {
+      "path": "security/proofs/keccak-circuit-v1.txt",
+      "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+    },
+    {
+      "path": "security/proofs/mceliece-complete-search-v1.txt",
+      "sha256": "6b939c6cb153a6da0a66443b3983e8773f516353fc20d752f890ee08d7a62e05"
+    },
+    {
+      "path": "security/proofs/rsa-enumeration-v1.txt",
+      "sha256": "472357cfb0693d14132d0fe7b5e3ddfe5937f3788f7a1904a9fa3ee0fae297ce"
+    },
+    {
+      "path": "security/proofs/rsa-trial-division-v1.txt",
+      "sha256": "584933940eebb46f1c599b26dd70de72bec86dff3f3b812d803c55a9854dd3af"
+    },
+    {
+      "path": "security/proofs/x25519-bsgs-v1.txt",
+      "sha256": "e709543d107ce7aa2bf1d883ce85e2ae8acd12603f44e79d9136f8f3a2d59092"
+    },
+    {
+      "path": "security/reviews.json",
+      "sha256": "d933c30267e509fd79224fb2f9eddbd4f60c18778131a20e59934ffab3f3ed25"
+    },
+    {
+      "path": "tests/test_security.py",
+      "sha256": "c64105f152f358d0f262573a6d489ee647975dc0c84154035156dd9a3d849bda"
+    },
+    {
+      "path": "tests/test_security_families.py",
+      "sha256": "3ea0287fae0cbdbd03dfc34edc41a928e0a7fc398a19cb50fc963d7b084aa129"
+    },
+    {
+      "path": "tests/test_security_proposals.py",
+      "sha256": "2a3120f601b0b2c632647aa938136969a26e1dcb8b8cb447ad0e587fd128c398"
+    },
+    {
+      "path": "tests/test_security_ram.py",
+      "sha256": "6adb5ab726bb770bd68f0953e034f6535612562f879a770b426fb24001ec6128"
+    }
+  ],
+  "source_revision": "The commit containing this manifest and the exact source hashes below.",
+  "summary": {
+    "configurations": 395,
+    "constructions": 14,
+    "proof_records": 306,
+    "reviewed_coverage": 0,
+    "supplied_coverage": 206
+  },
+  "targets": [
+    {
+      "configurations": 50,
+      "release": "7",
+      "scheme": "teaching-dh-kem",
+      "supplied": 50
+    },
+    {
+      "configurations": 50,
+      "release": "4",
+      "scheme": "rsa-kem",
+      "supplied": 50
+    },
+    {
+      "configurations": 50,
+      "release": "curve-compressed-v2",
+      "scheme": "dhkem-x25519",
+      "supplied": 50
+    },
+    {
+      "configurations": 1,
+      "release": "1",
+      "scheme": "dhkem-x25519",
+      "supplied": 1
+    },
+    {
+      "configurations": 6,
+      "release": "compressed-research-v4",
+      "scheme": "ml-kem",
+      "supplied": 0
+    },
+    {
+      "configurations": 3,
+      "release": "fips203-oqs016-v1",
+      "scheme": "ml-kem",
+      "supplied": 0
+    },
+    {
+      "configurations": 80,
+      "release": "anchor-research-v3",
+      "scheme": "frodokem",
+      "supplied": 0
+    },
+    {
+      "configurations": 3,
+      "release": "salted-oqs016-v1",
+      "scheme": "frodokem",
+      "supplied": 0
+    },
+    {
+      "configurations": 27,
+      "release": "3",
+      "scheme": "sntrup",
+      "supplied": 0
+    },
+    {
+      "configurations": 1,
+      "release": "1",
+      "scheme": "sntrup",
+      "supplied": 0
+    },
+    {
+      "configurations": 66,
+      "release": "modeled-research-v3",
+      "scheme": "hqc",
+      "supplied": 0
+    },
+    {
+      "configurations": 3,
+      "release": "20250822-oqs016-v1",
+      "scheme": "hqc",
+      "supplied": 0
+    },
+    {
+      "configurations": 50,
+      "release": "length-research-v1",
+      "scheme": "classic-mceliece",
+      "supplied": 50
+    },
+    {
+      "configurations": 5,
+      "release": "20221023-oqs016-v1",
+      "scheme": "classic-mceliece",
+      "supplied": 5
+    }
+  ],
+  "verification": {
+    "browser": "EC and published McEliece selectors, exact proof detail and empty reviewed-only layer checked",
+    "figure": "PNG and SVG byte-identical on repeated rendering in recorded environment",
+    "independent_mathematical_review": "pending",
+    "large_attack_execution": "not performed",
+    "repository_tests": {
+      "count": 116,
+      "status": "passed"
+    },
+    "security_reports": "bounds.json, dashboard.html and manifest.json byte-identical after fresh-directory build"
+  }
+}

@@ -1,0 +1,62 @@
+DH INTERVAL ENUMERATION — full-KEM attack upper bound
+
+Target: teaching-dh-kem construction 7, each exact registered configuration.
+Status: proof supplied; independent review pending. This elementary fallback
+is not advertised as the best known discrete-log algorithm.
+
+Let p,g,M be the specified public constants, X=g^x mod p the recipient public
+key and C=g^r mod p the ciphertext. Honest sampling has 1<=x,r<=M. The KEM key
+is the specified SHA-256 transcript hash of the profile, p,q,g,X,C,Z, where
+Z=X^r mod p. Work is conditioned on the declared successful honest experiment;
+the algorithm never sees x, r, a private key or the real challenge secret.
+
+Attack
+
+Start gx=cx=1 and selected=0. For every integer i=1..M, in a fixed schedule:
+  gx = gx*g mod p
+  cx = cx*C mod p
+  selected = cx if gx==X, otherwise selected
+After all M iterations, hash the exact transcript using selected as Z. Compare
+the resulting 256-bit key with the test key in the IND-CCA experiment. Guess
+"real" iff equal. The algorithm makes no decapsulation queries, so is also an
+admissible adversary in the specified CCA game.
+
+Success proof
+
+Induction gives gx=g^i and cx=C^i mod p at iteration i. At least i=x matches.
+Every matching i gives C^i=(g^r)^i=(g^i)^r=X^r mod p. Thus later matches cannot
+overwrite the correct shared element with a different value. This algebra does
+not require prime p, prime q, a generic-group model or a random-oracle model.
+It uses the exact honest relation and the full declared [1,M] search interval.
+
+SHA-256 is evaluated as its concrete deterministic function, with the same
+domain, byte widths and uint32 framing as the pinned specification. Therefore
+recovery succeeds with probability 1. In the real branch equality always holds;
+in the random branch it holds with probability exactly 2^-256. Consequently
+Pr[win]=1-2^-257, exceeding the common 3/4 display threshold.
+
+Cost proof
+
+Use w=8*public_key_bytes. Each fixed iteration uses two modular multiplication
+recipes, a w-bit equality and a w-bit selector:
+  C_iteration = 2*w*(31*w+30) + (3*w-1) + 3*w.
+No loop-control work is hidden: this is a fixed unrolled circuit of M copies.
+No attack-specific precomputed table is assumed.
+
+The transcript contains DOMAIN, seven 4-byte lengths, the ASCII profile ID and
+six w/8-byte fields. Thus L=|DOMAIN|+28+|profile_id|+6*(w/8).
+Hash cost is 128768*ceil((L+9)/64); final key equality costs 3*256-1=767 gates.
+The full online budget is:
+  W = M*C_iteration + 128768*ceil((L+9)/64) + 767.
+Preprocessing=0. Arbitrary-precision evaluation produces exact integers; only
+the graph's log2 display is rounded. The pinned gate-recipes proof supplies
+the arithmetic and SHA costs. Depth<=W; storing all intermediate gate values
+plus public inputs/constants is a valid, deliberately loose memory bound.
+
+Applicability is pinned to the actual interval, encodings and KDF in construction
+7. A different sampler, KDF, profile ID or construction needs another binding.
+The old rho/NFS calibration is not used anywhere in this derivation.
+
+Tiny exhaustive circuit tests check algebra, wire recipes and counts together.
+They are tests of this argument's implementation, not experiments purporting
+to execute the astronomically large final-stage attack.

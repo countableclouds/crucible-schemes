@@ -1,0 +1,131 @@
+SECURITY GRAPH INTEGRATION — IMPLEMENTATION HANDOFF
+
+Supplement: docs/EVIDENCE-ARCHITECTURE.txt now specifies qualified security
+estimates, correctness and assumptions together. The separate, implemented CAT
+pilot export is reports/security/evidence/evidence.json with its adjacent manifest
+and dashboard. Do not import those predictions into the proof-bound projection
+described below; their experiments, models and applicability premises differ.
+
+Status: repository calculator, proof records, CI regeneration and standalone
+preview are implemented. This document specifies the remaining website work.
+Do not conflate it with the separate resource-publication deployment.
+
+Inputs already available
+
+  reports/security/bounds.json   crucible-security-projection-v2
+  reports/security/manifest.json  SHA-256 of bounds.json and dashboard.html
+  reports/security/dashboard.html  working self-contained preview
+
+Reproduce using Python 3.12+:
+  python3 -m crucible_security build --output .local/security-preview
+  python3 -m unittest discover -s tests -p 'test_security*.py' -v
+
+The projection contains the complete model and its hash; raw evidence records;
+their exact arithmetic results and review states; readable proof documents;
+and one series per exact construction release. Each series contains its route
+hash and exact configurations, with nullable supplied_bound and reviewed_bound.
+These two fields are derived caches, not author-controlled security claims.
+Version 2 names the display metric explicitly. The default is the classical
+RAM-gate profile; the old circuit profile is available as a separate projection.
+The 75% game-win threshold is unchanged.
+
+Identity and arithmetic
+
+Join a website profile through its approved repository mapping: scheme, release,
+configuration ID, specification hash and implementation-independent protocol hash.
+The security protocol hash uses the same fields as resource publication. All 395
+current mappings have been checked. Never join by display name, tier number or
+an approximate security-bit label. Routes only supply display order; a valid
+configuration can have no stage and must still be inspectable/comparable.
+
+All counts are canonical decimal strings, including probabilities' numerators
+and denominators. Do not cast them to JavaScript Number or a fixed SQL integer.
+Use bounded arbitrary-precision arithmetic for the cost expressions. The Python
+validator is the current executable reference. Its grammar permits add, mul,
+pow2, nonnegative sub, ceil_div and named constants, with explicit size/depth
+limits. Only log2 coordinates are floating point; compare exact budgets first.
+Version-2 records require four memory-transfer counters alongside preprocessing
+and online elementary computation. Sum all six terms; adding only *_gates would
+undercount a RAM attack. Display memory upper bounds separately. Version-1 circuit
+records retain their original schema and model; do not silently reinterpret them.
+
+Model conversions are explicit. The implemented circuit embedding carries its
+source record/hash and pinned conversion proof. It preserves source premises and
+cannot improve success or reduce inherited cost/storage/depth bounds. A changed
+model needs a new review, and source rejection/withdrawal excludes its conversion.
+Never compare or minimize records with different model hashes in one envelope.
+
+Bind review decisions to the complete canonical record hash. The canonical JSON
+encoding is the repository's catalogue.canonical: sorted keys, compact separators,
+ASCII escaping and no nonfinite values. File pins instead hash the exact bytes.
+These are distinct hashes; don't substitute one for the other.
+
+Data and authority
+
+Retain immutable evidence records, model versions, proof/source file hashes and
+provenance. Maintain a separate site-controlled review history, with accepted,
+rejected and withdrawn decisions. Authors can supply proofs and dependencies;
+they cannot promote their records by attaching a reviewer flag. The empty
+repository registry currently means every proof is pending independent review.
+Use the decision for the exact current record, never a decision about an older
+argument with a similar name. Retain old records and decisions for audit.
+
+The trusted server calculates the projection after checking the approved target
+binding, exact model, expression limits, file pins and review authority. Supplied
+curves select pending or accepted records that reach the common success target
+and have no explicitly unproved applicability premise. Reviewed curves select
+accepted records with the same conditions. Reject/withdraw immediately removes
+a record from both active envelopes. Keep weaker-success and conditional claims
+as inspectable evidence even when they do not qualify for the selected graph.
+
+An authenticated upload proves who supplied an artifact; it does not establish
+the theorem. Use a separate security-evidence permission from resource publishing.
+Initially an operator-reviewed, pinned import is sufficient. A future automated
+channel should authenticate the repository and workflow, bound archive/JSON/text
+sizes, reject path escapes and symlinks, verify hashes, and treat all files as
+data. Do not import solver modules or render submitted HTML. No remote solver
+execution is needed to draw this graph. Retain accepted evidence durably rather
+than relying on GitHub Actions artifacts' retention period.
+
+First website view
+
+Use the existing security entry for:
+  - construction/configuration selection and a named comparison model;
+  - supplied versus independently reviewed evidence;
+  - log2 elementary-gate attack upper bounds, gaps and exact-value details;
+  - the winning attack name, full success statement, proof and dependencies;
+  - compatible two-configuration comparisons and coverage across constructions.
+
+Keep the current heuristic security model identifiable alongside the new layer.
+Do not relabel old rho/NFS/lattice estimates as proved RAM-gate bounds or merge
+their minimum into this envelope. Future heuristic/measured/quantum layers need
+their own cost-model and experiment bindings. The existing correctness claim
+remains a scoped assertion linked to its support; implementation conformance
+and mathematical correctness are separate evidence.
+
+Unknown is not zero or infinity. Show pending, withdrawn, incompatible model,
+unproved premise, insufficient success, absent bound and off-route configuration
+with precise reasons in details. For two supplied bounds the comparison wording
+is 'smaller documented attack budget'; it must not declare a security winner.
+
+Proposal integration
+
+The current bridge already exports an ordinary website v1 proposal reference to
+a commit-pinned dossier. The optional future structured attachment is described
+in PROPOSAL-REPOSITORY.txt. Admission binds the proposal revision to the exact
+construction, configurations, challenge adapter and chosen resource implementation.
+Resource updates then affect the latter; new attack records affect evidence;
+neither silently edits the mathematical proposal. The assumptions view should
+follow the dependency meanings in ASSUMPTIONS-EVIDENCE.txt.
+
+Acceptance checks before deployment
+
+Exercise a valid supplied record, accepted review, changed proof hash, withdrawal,
+wrong protocol/model, altered budget, a conditional premise, an unlisted admitted
+tuple and a construction with no records. Confirm stale imports cannot reactivate
+a withdrawn record, including through a model conversion. Check nonzero RAM reads
+and writes enter the total and require a storage bound. Confirm the historical
+circuit and heuristic graphs remain distinguishable,
+mobile labels remain readable, exact values survive JSON/SQL round trips and
+no uploaded text executes as code. Verify public/author/reviewer permissions
+and immutable provenance before activating any new evidence channel.

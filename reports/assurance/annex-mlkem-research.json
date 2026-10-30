@@ -1,0 +1,1990 @@
+{
+  "bundle": {
+    "assumptions": [],
+    "claims": [
+      {
+        "derivation": {
+          "argument": {
+            "path": "security/proofs/honest-agreement-v1.txt",
+            "sha256": "e30921e63f4bfed8e620fbf6df5b3f21cdcb1f5ee24c5bb61463124870522e25"
+          },
+          "artifacts": [
+            {
+              "path": "crucible_security/correctness.py",
+              "sha256": "34753905f170c6158ddfd9290e8915286a66a8eb4838fc40a5f2005b4e37c586"
+            },
+            {
+              "path": "upstream/crucible/module_compressed_v4_core.py",
+              "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+            }
+          ],
+          "kind": "exact-calculation"
+        },
+        "id": "agreement-v1-e33d78b0483e04037233",
+        "kind": "correctness-bound",
+        "payload": {
+          "details": {
+            "method": "deterministic-coefficient-support",
+            "residual_radius": 442,
+            "strict_decoding_threshold": 832,
+            "sufficient_for_zero_failure": true,
+            "u_rounding_radius": 2,
+            "v_rounding_radius": 104
+          },
+          "experiment": {
+            "abort": "Setup/KeyGen/Encaps abort probability is a separate upper bound, or explicitly unknown.",
+            "conditioning": "Condition only on successful Setup, KeyGen and Encaps; never retry because Decaps fails or disagrees.",
+            "event": "Decaps rejects, fails to return a key, or returns a key unequal to the Encaps key.",
+            "experiment": "Fresh honest Setup, KeyGen and Encaps under the exact pinned protocol, then one Decaps of that ciphertext.",
+            "id": "fresh-honest-kem-agreement-v1",
+            "implementation": "Mathematical protocol only. Functional refinement of a particular executable is separate evidence.",
+            "quantifiers": "Average over all declared honest randomness, including setup and keys; not a per-key or adversarial-ciphertext bound."
+          },
+          "experiment_sha256": "76fa0279095e1693926687beb05dc5684e912df4be5fd658045365d86d56f5b4",
+          "failure_upper_bound": {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          "honest_abort_upper_bound": null
+        },
+        "requires": {
+          "assumptions": [],
+          "claims": []
+        },
+        "statement": "Under the exact stated experiment and every listed premise, honest disagreement is at most the supplied rational. This is a protocol claim; executable conformance, resource aborts and independent review are separate.",
+        "target": {
+          "configuration": "e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a",
+          "parameters": {
+            "compression": "FIPS203 nearest-integer coefficient quantization",
+            "du": 10,
+            "dv": 4,
+            "eta1": 3,
+            "eta2": 2,
+            "flattened_dimension": 16,
+            "generic_message_search_bits": 8,
+            "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+            "message_bits": 8,
+            "message_bytes": 1,
+            "n": 8,
+            "q": "3329",
+            "rank": 2
+          },
+          "protocol_sha256": "71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5",
+          "release": "compressed-research-v4",
+          "scheme": "ml-kem",
+          "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+        }
+      },
+      {
+        "derivation": {
+          "argument": {
+            "path": "security/proofs/circuit-to-ram-v1.txt",
+            "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+          },
+          "artifacts": [
+            {
+              "path": "security/proofs/key-support-v1.txt",
+              "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+            },
+            {
+              "path": "crucible_security/keyspace.py",
+              "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+            },
+            {
+              "path": "crucible_security/sponge.py",
+              "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+            },
+            {
+              "path": "crucible_security/keccak.py",
+              "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+            },
+            {
+              "path": "crucible_security/circuits.py",
+              "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+            },
+            {
+              "path": "upstream/crucible/module_compressed_v4_core.py",
+              "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+            },
+            {
+              "path": "security/proofs/keccak-circuit-v1.txt",
+              "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+            },
+            {
+              "path": "crucible_security/ram.py",
+              "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+            }
+          ],
+          "kind": "supplied-argument"
+        },
+        "id": "attack-ram-key-support-v1-e33d78b0483e04037233",
+        "kind": "attack-bound",
+        "payload": {
+          "bound": {
+            "artifacts": [
+              {
+                "path": "security/proofs/key-support-v1.txt",
+                "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+              },
+              {
+                "path": "crucible_security/keyspace.py",
+                "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+              },
+              {
+                "path": "crucible_security/sponge.py",
+                "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+              },
+              {
+                "path": "crucible_security/keccak.py",
+                "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+              },
+              {
+                "path": "crucible_security/circuits.py",
+                "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+              },
+              {
+                "path": "upstream/crucible/module_compressed_v4_core.py",
+                "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+              },
+              {
+                "path": "security/proofs/keccak-circuit-v1.txt",
+                "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+              },
+              {
+                "path": "crucible_security/ram.py",
+                "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+              }
+            ],
+            "comparison_model_sha256": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
+            "cost": {
+              "constants": {
+                "messages": "256",
+                "per_message": "388994"
+              },
+              "decapsulation_queries": "0",
+              "depth_upper_bound": "99777088",
+              "kind": "finite-cutoff-upper-bound",
+              "live_bits_upper_bound": "99779584",
+              "online_gates": {
+                "mul": [
+                  {
+                    "ref": "messages"
+                  },
+                  {
+                    "ref": "per_message"
+                  }
+                ]
+              },
+              "online_read_bits": "0",
+              "online_write_bits": "0",
+              "preprocessing_gates": "194624",
+              "preprocessing_read_bits": "0",
+              "preprocessing_write_bits": "0"
+            },
+            "dependencies": [
+              {
+                "id": "honest-experiment",
+                "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                "status": "specified"
+              },
+              {
+                "id": "support-cardinality",
+                "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "gate-recipes",
+                "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "machine-embedding",
+                "statement": "The pinned conversion executes the same fixed circuit in the RAM-gate profile, preserving all source premises and adding no addressed-memory operations.",
+                "status": "proved-in-supplied-argument"
+              }
+            ],
+            "derivation": {
+              "rule": "circuit-embedding-v1",
+              "source_record": {
+                "artifacts": [
+                  {
+                    "path": "crucible_security/keyspace.py",
+                    "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+                  },
+                  {
+                    "path": "crucible_security/sponge.py",
+                    "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+                  },
+                  {
+                    "path": "crucible_security/keccak.py",
+                    "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+                  },
+                  {
+                    "path": "crucible_security/circuits.py",
+                    "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+                  },
+                  {
+                    "path": "upstream/crucible/module_compressed_v4_core.py",
+                    "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+                  },
+                  {
+                    "path": "security/proofs/keccak-circuit-v1.txt",
+                    "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+                  }
+                ],
+                "comparison_model_sha256": "14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af",
+                "cost": {
+                  "constants": {
+                    "messages": "256",
+                    "per_message": "388994"
+                  },
+                  "decapsulation_queries": "0",
+                  "depth_upper_bound": "99777088",
+                  "kind": "finite-cutoff-upper-bound",
+                  "live_bits_upper_bound": "99779584",
+                  "online_gates": {
+                    "mul": [
+                      {
+                        "ref": "messages"
+                      },
+                      {
+                        "ref": "per_message"
+                      }
+                    ]
+                  },
+                  "preprocessing_gates": "194624"
+                },
+                "dependencies": [
+                  {
+                    "id": "honest-experiment",
+                    "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                    "status": "specified"
+                  },
+                  {
+                    "id": "support-cardinality",
+                    "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                    "status": "proved-in-supplied-argument"
+                  },
+                  {
+                    "id": "gate-recipes",
+                    "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                    "status": "proved-in-supplied-argument"
+                  }
+                ],
+                "evidence_kind": "proof-supplied",
+                "format": "crucible-known-attack-bound-v1",
+                "id": "key-support-v1-e33d78b0483e04037233",
+                "label": "Exhaustive derived-key membership (loose baseline)",
+                "proof": {
+                  "path": "security/proofs/key-support-v1.txt",
+                  "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+                },
+                "statement": "Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+                "success": {
+                  "kind": "IND-CCA-game-win-probability",
+                  "probability_lower_bound": {
+                    "denominator": "904625697166532776746648320380374280103671755200316906558262375061821325312",
+                    "numerator": "904625697166532776746648320380374280103671755200316906558262375061821325311"
+                  }
+                },
+                "target": {
+                  "configuration": "e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a",
+                  "parameters": {
+                    "compression": "FIPS203 nearest-integer coefficient quantization",
+                    "du": 10,
+                    "dv": 4,
+                    "eta1": 3,
+                    "eta2": 2,
+                    "flattened_dimension": 16,
+                    "generic_message_search_bits": 8,
+                    "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                    "message_bits": 8,
+                    "message_bytes": 1,
+                    "n": 8,
+                    "q": "3329",
+                    "rank": 2
+                  },
+                  "protocol_sha256": "71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5",
+                  "release": "compressed-research-v4",
+                  "scheme": "ml-kem",
+                  "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+                }
+              },
+              "source_record_sha256": "02aea69837b4a1c8c9d23215ab0caf440137e926386afe20f903f97993e8f6af"
+            },
+            "evidence_kind": "proof-supplied",
+            "format": "crucible-known-attack-bound-v2",
+            "id": "ram-key-support-v1-e33d78b0483e04037233",
+            "label": "Exhaustive derived-key membership (loose baseline)",
+            "proof": {
+              "path": "security/proofs/circuit-to-ram-v1.txt",
+              "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+            },
+            "statement": "The source attack, implemented as the same fixed Boolean computation in the RAM-gate model, has the stated full-game success and finite budget. Its addressed RAM transfer counts are zero.",
+            "success": {
+              "kind": "IND-CCA-game-win-probability",
+              "probability_lower_bound": {
+                "denominator": "904625697166532776746648320380374280103671755200316906558262375061821325312",
+                "numerator": "904625697166532776746648320380374280103671755200316906558262375061821325311"
+              }
+            },
+            "target": {
+              "configuration": "e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a",
+              "parameters": {
+                "compression": "FIPS203 nearest-integer coefficient quantization",
+                "du": 10,
+                "dv": 4,
+                "eta1": 3,
+                "eta2": 2,
+                "flattened_dimension": 16,
+                "generic_message_search_bits": 8,
+                "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                "message_bits": 8,
+                "message_bytes": 1,
+                "n": 8,
+                "q": "3329",
+                "rank": 2
+              },
+              "protocol_sha256": "71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5",
+              "release": "compressed-research-v4",
+              "scheme": "ml-kem",
+              "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+            }
+          }
+        },
+        "requires": {
+          "assumptions": [],
+          "claims": []
+        },
+        "statement": "Exhaustive derived-key membership (loose baseline). Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+        "target": {
+          "configuration": "e33d78b0483e0403723338c1cef2927821b1e0947c26c5ddb2a08971bdf1c15a",
+          "parameters": {
+            "compression": "FIPS203 nearest-integer coefficient quantization",
+            "du": 10,
+            "dv": 4,
+            "eta1": 3,
+            "eta2": 2,
+            "flattened_dimension": 16,
+            "generic_message_search_bits": 8,
+            "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+            "message_bits": 8,
+            "message_bytes": 1,
+            "n": 8,
+            "q": "3329",
+            "rank": 2
+          },
+          "protocol_sha256": "71ce88ed06610c6b15716339a2ce7eed4aa881459662a8c218dbd547fc3b05a5",
+          "release": "compressed-research-v4",
+          "scheme": "ml-kem",
+          "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+        }
+      },
+      {
+        "derivation": {
+          "argument": {
+            "path": "security/proofs/honest-agreement-v1.txt",
+            "sha256": "e30921e63f4bfed8e620fbf6df5b3f21cdcb1f5ee24c5bb61463124870522e25"
+          },
+          "artifacts": [
+            {
+              "path": "crucible_security/correctness.py",
+              "sha256": "34753905f170c6158ddfd9290e8915286a66a8eb4838fc40a5f2005b4e37c586"
+            },
+            {
+              "path": "upstream/crucible/module_compressed_v4_core.py",
+              "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+            }
+          ],
+          "kind": "exact-calculation"
+        },
+        "id": "agreement-v1-98a5f36cf7591b6c63f6",
+        "kind": "correctness-bound",
+        "payload": {
+          "details": {
+            "method": "deterministic-coefficient-support",
+            "residual_radius": 778,
+            "strict_decoding_threshold": 832,
+            "sufficient_for_zero_failure": true,
+            "u_rounding_radius": 2,
+            "v_rounding_radius": 104
+          },
+          "experiment": {
+            "abort": "Setup/KeyGen/Encaps abort probability is a separate upper bound, or explicitly unknown.",
+            "conditioning": "Condition only on successful Setup, KeyGen and Encaps; never retry because Decaps fails or disagrees.",
+            "event": "Decaps rejects, fails to return a key, or returns a key unequal to the Encaps key.",
+            "experiment": "Fresh honest Setup, KeyGen and Encaps under the exact pinned protocol, then one Decaps of that ciphertext.",
+            "id": "fresh-honest-kem-agreement-v1",
+            "implementation": "Mathematical protocol only. Functional refinement of a particular executable is separate evidence.",
+            "quantifiers": "Average over all declared honest randomness, including setup and keys; not a per-key or adversarial-ciphertext bound."
+          },
+          "experiment_sha256": "76fa0279095e1693926687beb05dc5684e912df4be5fd658045365d86d56f5b4",
+          "failure_upper_bound": {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          "honest_abort_upper_bound": null
+        },
+        "requires": {
+          "assumptions": [],
+          "claims": []
+        },
+        "statement": "Under the exact stated experiment and every listed premise, honest disagreement is at most the supplied rational. This is a protocol claim; executable conformance, resource aborts and independent review are separate.",
+        "target": {
+          "configuration": "98a5f36cf7591b6c63f6e527d8e9f4ad4f2dacbfb68ab983014c255cc11ebc02",
+          "parameters": {
+            "compression": "FIPS203 nearest-integer coefficient quantization",
+            "du": 10,
+            "dv": 4,
+            "eta1": 3,
+            "eta2": 2,
+            "flattened_dimension": 32,
+            "generic_message_search_bits": 16,
+            "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+            "message_bits": 16,
+            "message_bytes": 2,
+            "n": 16,
+            "q": "3329",
+            "rank": 2
+          },
+          "protocol_sha256": "a0edd2b0d14797cc0f5abfdb040f9af2f0578209f14d850ad1a46723f4f94ba7",
+          "release": "compressed-research-v4",
+          "scheme": "ml-kem",
+          "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+        }
+      },
+      {
+        "derivation": {
+          "argument": {
+            "path": "security/proofs/circuit-to-ram-v1.txt",
+            "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+          },
+          "artifacts": [
+            {
+              "path": "security/proofs/key-support-v1.txt",
+              "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+            },
+            {
+              "path": "crucible_security/keyspace.py",
+              "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+            },
+            {
+              "path": "crucible_security/sponge.py",
+              "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+            },
+            {
+              "path": "crucible_security/keccak.py",
+              "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+            },
+            {
+              "path": "crucible_security/circuits.py",
+              "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+            },
+            {
+              "path": "upstream/crucible/module_compressed_v4_core.py",
+              "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+            },
+            {
+              "path": "security/proofs/keccak-circuit-v1.txt",
+              "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+            },
+            {
+              "path": "crucible_security/ram.py",
+              "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+            }
+          ],
+          "kind": "supplied-argument"
+        },
+        "id": "attack-ram-key-support-v1-98a5f36cf7591b6c63f6",
+        "kind": "attack-bound",
+        "payload": {
+          "bound": {
+            "artifacts": [
+              {
+                "path": "security/proofs/key-support-v1.txt",
+                "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+              },
+              {
+                "path": "crucible_security/keyspace.py",
+                "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+              },
+              {
+                "path": "crucible_security/sponge.py",
+                "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+              },
+              {
+                "path": "crucible_security/keccak.py",
+                "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+              },
+              {
+                "path": "crucible_security/circuits.py",
+                "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+              },
+              {
+                "path": "upstream/crucible/module_compressed_v4_core.py",
+                "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+              },
+              {
+                "path": "security/proofs/keccak-circuit-v1.txt",
+                "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+              },
+              {
+                "path": "crucible_security/ram.py",
+                "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+              }
+            ],
+            "comparison_model_sha256": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
+            "cost": {
+              "constants": {
+                "messages": "65536",
+                "per_message": "388994"
+              },
+              "decapsulation_queries": "0",
+              "depth_upper_bound": "25493305408",
+              "kind": "finite-cutoff-upper-bound",
+              "live_bits_upper_bound": "25493308096",
+              "online_gates": {
+                "mul": [
+                  {
+                    "ref": "messages"
+                  },
+                  {
+                    "ref": "per_message"
+                  }
+                ]
+              },
+              "online_read_bits": "0",
+              "online_write_bits": "0",
+              "preprocessing_gates": "194624",
+              "preprocessing_read_bits": "0",
+              "preprocessing_write_bits": "0"
+            },
+            "dependencies": [
+              {
+                "id": "honest-experiment",
+                "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                "status": "specified"
+              },
+              {
+                "id": "support-cardinality",
+                "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "gate-recipes",
+                "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "machine-embedding",
+                "statement": "The pinned conversion executes the same fixed circuit in the RAM-gate profile, preserving all source premises and adding no addressed-memory operations.",
+                "status": "proved-in-supplied-argument"
+              }
+            ],
+            "derivation": {
+              "rule": "circuit-embedding-v1",
+              "source_record": {
+                "artifacts": [
+                  {
+                    "path": "crucible_security/keyspace.py",
+                    "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+                  },
+                  {
+                    "path": "crucible_security/sponge.py",
+                    "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+                  },
+                  {
+                    "path": "crucible_security/keccak.py",
+                    "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+                  },
+                  {
+                    "path": "crucible_security/circuits.py",
+                    "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+                  },
+                  {
+                    "path": "upstream/crucible/module_compressed_v4_core.py",
+                    "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+                  },
+                  {
+                    "path": "security/proofs/keccak-circuit-v1.txt",
+                    "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+                  }
+                ],
+                "comparison_model_sha256": "14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af",
+                "cost": {
+                  "constants": {
+                    "messages": "65536",
+                    "per_message": "388994"
+                  },
+                  "decapsulation_queries": "0",
+                  "depth_upper_bound": "25493305408",
+                  "kind": "finite-cutoff-upper-bound",
+                  "live_bits_upper_bound": "25493308096",
+                  "online_gates": {
+                    "mul": [
+                      {
+                        "ref": "messages"
+                      },
+                      {
+                        "ref": "per_message"
+                      }
+                    ]
+                  },
+                  "preprocessing_gates": "194624"
+                },
+                "dependencies": [
+                  {
+                    "id": "honest-experiment",
+                    "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                    "status": "specified"
+                  },
+                  {
+                    "id": "support-cardinality",
+                    "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                    "status": "proved-in-supplied-argument"
+                  },
+                  {
+                    "id": "gate-recipes",
+                    "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                    "status": "proved-in-supplied-argument"
+                  }
+                ],
+                "evidence_kind": "proof-supplied",
+                "format": "crucible-known-attack-bound-v1",
+                "id": "key-support-v1-98a5f36cf7591b6c63f6",
+                "label": "Exhaustive derived-key membership (loose baseline)",
+                "proof": {
+                  "path": "security/proofs/key-support-v1.txt",
+                  "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+                },
+                "statement": "Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+                "success": {
+                  "kind": "IND-CCA-game-win-probability",
+                  "probability_lower_bound": {
+                    "denominator": "3533694129556768659166595001485837031654967793751237916243212402585239552",
+                    "numerator": "3533694129556768659166595001485837031654967793751237916243212402585239551"
+                  }
+                },
+                "target": {
+                  "configuration": "98a5f36cf7591b6c63f6e527d8e9f4ad4f2dacbfb68ab983014c255cc11ebc02",
+                  "parameters": {
+                    "compression": "FIPS203 nearest-integer coefficient quantization",
+                    "du": 10,
+                    "dv": 4,
+                    "eta1": 3,
+                    "eta2": 2,
+                    "flattened_dimension": 32,
+                    "generic_message_search_bits": 16,
+                    "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                    "message_bits": 16,
+                    "message_bytes": 2,
+                    "n": 16,
+                    "q": "3329",
+                    "rank": 2
+                  },
+                  "protocol_sha256": "a0edd2b0d14797cc0f5abfdb040f9af2f0578209f14d850ad1a46723f4f94ba7",
+                  "release": "compressed-research-v4",
+                  "scheme": "ml-kem",
+                  "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+                }
+              },
+              "source_record_sha256": "bf63a2058e9e0cc01eae674365d17f9ba6b21a0c720fde3e1c56af3299845cd1"
+            },
+            "evidence_kind": "proof-supplied",
+            "format": "crucible-known-attack-bound-v2",
+            "id": "ram-key-support-v1-98a5f36cf7591b6c63f6",
+            "label": "Exhaustive derived-key membership (loose baseline)",
+            "proof": {
+              "path": "security/proofs/circuit-to-ram-v1.txt",
+              "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+            },
+            "statement": "The source attack, implemented as the same fixed Boolean computation in the RAM-gate model, has the stated full-game success and finite budget. Its addressed RAM transfer counts are zero.",
+            "success": {
+              "kind": "IND-CCA-game-win-probability",
+              "probability_lower_bound": {
+                "denominator": "3533694129556768659166595001485837031654967793751237916243212402585239552",
+                "numerator": "3533694129556768659166595001485837031654967793751237916243212402585239551"
+              }
+            },
+            "target": {
+              "configuration": "98a5f36cf7591b6c63f6e527d8e9f4ad4f2dacbfb68ab983014c255cc11ebc02",
+              "parameters": {
+                "compression": "FIPS203 nearest-integer coefficient quantization",
+                "du": 10,
+                "dv": 4,
+                "eta1": 3,
+                "eta2": 2,
+                "flattened_dimension": 32,
+                "generic_message_search_bits": 16,
+                "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                "message_bits": 16,
+                "message_bytes": 2,
+                "n": 16,
+                "q": "3329",
+                "rank": 2
+              },
+              "protocol_sha256": "a0edd2b0d14797cc0f5abfdb040f9af2f0578209f14d850ad1a46723f4f94ba7",
+              "release": "compressed-research-v4",
+              "scheme": "ml-kem",
+              "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+            }
+          }
+        },
+        "requires": {
+          "assumptions": [],
+          "claims": []
+        },
+        "statement": "Exhaustive derived-key membership (loose baseline). Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+        "target": {
+          "configuration": "98a5f36cf7591b6c63f6e527d8e9f4ad4f2dacbfb68ab983014c255cc11ebc02",
+          "parameters": {
+            "compression": "FIPS203 nearest-integer coefficient quantization",
+            "du": 10,
+            "dv": 4,
+            "eta1": 3,
+            "eta2": 2,
+            "flattened_dimension": 32,
+            "generic_message_search_bits": 16,
+            "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+            "message_bits": 16,
+            "message_bytes": 2,
+            "n": 16,
+            "q": "3329",
+            "rank": 2
+          },
+          "protocol_sha256": "a0edd2b0d14797cc0f5abfdb040f9af2f0578209f14d850ad1a46723f4f94ba7",
+          "release": "compressed-research-v4",
+          "scheme": "ml-kem",
+          "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+        }
+      },
+      {
+        "derivation": {
+          "argument": {
+            "path": "security/proofs/circuit-to-ram-v1.txt",
+            "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+          },
+          "artifacts": [
+            {
+              "path": "security/proofs/key-support-v1.txt",
+              "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+            },
+            {
+              "path": "crucible_security/keyspace.py",
+              "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+            },
+            {
+              "path": "crucible_security/sponge.py",
+              "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+            },
+            {
+              "path": "crucible_security/keccak.py",
+              "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+            },
+            {
+              "path": "crucible_security/circuits.py",
+              "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+            },
+            {
+              "path": "upstream/crucible/module_compressed_v4_core.py",
+              "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+            },
+            {
+              "path": "security/proofs/keccak-circuit-v1.txt",
+              "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+            },
+            {
+              "path": "crucible_security/ram.py",
+              "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+            }
+          ],
+          "kind": "supplied-argument"
+        },
+        "id": "attack-ram-key-support-v1-533aa901c7adca86a133",
+        "kind": "attack-bound",
+        "payload": {
+          "bound": {
+            "artifacts": [
+              {
+                "path": "security/proofs/key-support-v1.txt",
+                "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+              },
+              {
+                "path": "crucible_security/keyspace.py",
+                "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+              },
+              {
+                "path": "crucible_security/sponge.py",
+                "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+              },
+              {
+                "path": "crucible_security/keccak.py",
+                "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+              },
+              {
+                "path": "crucible_security/circuits.py",
+                "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+              },
+              {
+                "path": "upstream/crucible/module_compressed_v4_core.py",
+                "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+              },
+              {
+                "path": "security/proofs/keccak-circuit-v1.txt",
+                "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+              },
+              {
+                "path": "crucible_security/ram.py",
+                "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+              }
+            ],
+            "comparison_model_sha256": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
+            "cost": {
+              "constants": {
+                "messages": "4294967296",
+                "per_message": "388994"
+              },
+              "decapsulation_queries": "0",
+              "depth_upper_bound": "1670716508729472",
+              "kind": "finite-cutoff-upper-bound",
+              "live_bits_upper_bound": "1670716508732544",
+              "online_gates": {
+                "mul": [
+                  {
+                    "ref": "messages"
+                  },
+                  {
+                    "ref": "per_message"
+                  }
+                ]
+              },
+              "online_read_bits": "0",
+              "online_write_bits": "0",
+              "preprocessing_gates": "389248",
+              "preprocessing_read_bits": "0",
+              "preprocessing_write_bits": "0"
+            },
+            "dependencies": [
+              {
+                "id": "honest-experiment",
+                "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                "status": "specified"
+              },
+              {
+                "id": "support-cardinality",
+                "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "gate-recipes",
+                "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "machine-embedding",
+                "statement": "The pinned conversion executes the same fixed circuit in the RAM-gate profile, preserving all source premises and adding no addressed-memory operations.",
+                "status": "proved-in-supplied-argument"
+              }
+            ],
+            "derivation": {
+              "rule": "circuit-embedding-v1",
+              "source_record": {
+                "artifacts": [
+                  {
+                    "path": "crucible_security/keyspace.py",
+                    "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+                  },
+                  {
+                    "path": "crucible_security/sponge.py",
+                    "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+                  },
+                  {
+                    "path": "crucible_security/keccak.py",
+                    "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+                  },
+                  {
+                    "path": "crucible_security/circuits.py",
+                    "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+                  },
+                  {
+                    "path": "upstream/crucible/module_compressed_v4_core.py",
+                    "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+                  },
+                  {
+                    "path": "security/proofs/keccak-circuit-v1.txt",
+                    "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+                  }
+                ],
+                "comparison_model_sha256": "14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af",
+                "cost": {
+                  "constants": {
+                    "messages": "4294967296",
+                    "per_message": "388994"
+                  },
+                  "decapsulation_queries": "0",
+                  "depth_upper_bound": "1670716508729472",
+                  "kind": "finite-cutoff-upper-bound",
+                  "live_bits_upper_bound": "1670716508732544",
+                  "online_gates": {
+                    "mul": [
+                      {
+                        "ref": "messages"
+                      },
+                      {
+                        "ref": "per_message"
+                      }
+                    ]
+                  },
+                  "preprocessing_gates": "389248"
+                },
+                "dependencies": [
+                  {
+                    "id": "honest-experiment",
+                    "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                    "status": "specified"
+                  },
+                  {
+                    "id": "support-cardinality",
+                    "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                    "status": "proved-in-supplied-argument"
+                  },
+                  {
+                    "id": "gate-recipes",
+                    "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                    "status": "proved-in-supplied-argument"
+                  }
+                ],
+                "evidence_kind": "proof-supplied",
+                "format": "crucible-known-attack-bound-v1",
+                "id": "key-support-v1-533aa901c7adca86a133",
+                "label": "Exhaustive derived-key membership (loose baseline)",
+                "proof": {
+                  "path": "security/proofs/key-support-v1.txt",
+                  "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+                },
+                "statement": "Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+                "success": {
+                  "kind": "IND-CCA-game-win-probability",
+                  "probability_lower_bound": {
+                    "denominator": "53919893334301279589334030174039261347274288845081144962207220498432",
+                    "numerator": "53919893334301279589334030174039261347274288845081144962207220498431"
+                  }
+                },
+                "target": {
+                  "configuration": "533aa901c7adca86a1337ec4b1b0e299777606145bf792198794e47f46854b91",
+                  "parameters": {
+                    "compression": "FIPS203 nearest-integer coefficient quantization",
+                    "du": 10,
+                    "dv": 4,
+                    "eta1": 3,
+                    "eta2": 2,
+                    "flattened_dimension": 64,
+                    "generic_message_search_bits": 32,
+                    "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                    "message_bits": 32,
+                    "message_bytes": 4,
+                    "n": 32,
+                    "q": "3329",
+                    "rank": 2
+                  },
+                  "protocol_sha256": "5f3710c532222b440ce44781ea603246611a7d6a1df15d1281f33debf8a3552f",
+                  "release": "compressed-research-v4",
+                  "scheme": "ml-kem",
+                  "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+                }
+              },
+              "source_record_sha256": "bae12f84e9cb4477f1a20ca657a7474d61c48af895a9f6edcbb3740c2594e8e0"
+            },
+            "evidence_kind": "proof-supplied",
+            "format": "crucible-known-attack-bound-v2",
+            "id": "ram-key-support-v1-533aa901c7adca86a133",
+            "label": "Exhaustive derived-key membership (loose baseline)",
+            "proof": {
+              "path": "security/proofs/circuit-to-ram-v1.txt",
+              "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+            },
+            "statement": "The source attack, implemented as the same fixed Boolean computation in the RAM-gate model, has the stated full-game success and finite budget. Its addressed RAM transfer counts are zero.",
+            "success": {
+              "kind": "IND-CCA-game-win-probability",
+              "probability_lower_bound": {
+                "denominator": "53919893334301279589334030174039261347274288845081144962207220498432",
+                "numerator": "53919893334301279589334030174039261347274288845081144962207220498431"
+              }
+            },
+            "target": {
+              "configuration": "533aa901c7adca86a1337ec4b1b0e299777606145bf792198794e47f46854b91",
+              "parameters": {
+                "compression": "FIPS203 nearest-integer coefficient quantization",
+                "du": 10,
+                "dv": 4,
+                "eta1": 3,
+                "eta2": 2,
+                "flattened_dimension": 64,
+                "generic_message_search_bits": 32,
+                "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                "message_bits": 32,
+                "message_bytes": 4,
+                "n": 32,
+                "q": "3329",
+                "rank": 2
+              },
+              "protocol_sha256": "5f3710c532222b440ce44781ea603246611a7d6a1df15d1281f33debf8a3552f",
+              "release": "compressed-research-v4",
+              "scheme": "ml-kem",
+              "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+            }
+          }
+        },
+        "requires": {
+          "assumptions": [],
+          "claims": []
+        },
+        "statement": "Exhaustive derived-key membership (loose baseline). Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+        "target": {
+          "configuration": "533aa901c7adca86a1337ec4b1b0e299777606145bf792198794e47f46854b91",
+          "parameters": {
+            "compression": "FIPS203 nearest-integer coefficient quantization",
+            "du": 10,
+            "dv": 4,
+            "eta1": 3,
+            "eta2": 2,
+            "flattened_dimension": 64,
+            "generic_message_search_bits": 32,
+            "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+            "message_bits": 32,
+            "message_bytes": 4,
+            "n": 32,
+            "q": "3329",
+            "rank": 2
+          },
+          "protocol_sha256": "5f3710c532222b440ce44781ea603246611a7d6a1df15d1281f33debf8a3552f",
+          "release": "compressed-research-v4",
+          "scheme": "ml-kem",
+          "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+        }
+      },
+      {
+        "derivation": {
+          "argument": {
+            "path": "security/proofs/circuit-to-ram-v1.txt",
+            "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+          },
+          "artifacts": [
+            {
+              "path": "security/proofs/key-support-v1.txt",
+              "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+            },
+            {
+              "path": "crucible_security/keyspace.py",
+              "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+            },
+            {
+              "path": "crucible_security/sponge.py",
+              "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+            },
+            {
+              "path": "crucible_security/keccak.py",
+              "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+            },
+            {
+              "path": "crucible_security/circuits.py",
+              "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+            },
+            {
+              "path": "upstream/crucible/module_compressed_v4_core.py",
+              "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+            },
+            {
+              "path": "security/proofs/keccak-circuit-v1.txt",
+              "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+            },
+            {
+              "path": "crucible_security/ram.py",
+              "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+            }
+          ],
+          "kind": "supplied-argument"
+        },
+        "id": "attack-ram-key-support-v1-25265b6eb675058d1836",
+        "kind": "attack-bound",
+        "payload": {
+          "bound": {
+            "artifacts": [
+              {
+                "path": "security/proofs/key-support-v1.txt",
+                "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+              },
+              {
+                "path": "crucible_security/keyspace.py",
+                "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+              },
+              {
+                "path": "crucible_security/sponge.py",
+                "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+              },
+              {
+                "path": "crucible_security/keccak.py",
+                "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+              },
+              {
+                "path": "crucible_security/circuits.py",
+                "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+              },
+              {
+                "path": "upstream/crucible/module_compressed_v4_core.py",
+                "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+              },
+              {
+                "path": "security/proofs/keccak-circuit-v1.txt",
+                "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+              },
+              {
+                "path": "crucible_security/ram.py",
+                "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+              }
+            ],
+            "comparison_model_sha256": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
+            "cost": {
+              "constants": {
+                "messages": "18446744073709551616",
+                "per_message": "388994"
+              },
+              "decapsulation_queries": "0",
+              "depth_upper_bound": "7175672764208573321898176",
+              "kind": "finite-cutoff-upper-bound",
+              "live_bits_upper_bound": "7175672764208573321902016",
+              "online_gates": {
+                "mul": [
+                  {
+                    "ref": "messages"
+                  },
+                  {
+                    "ref": "per_message"
+                  }
+                ]
+              },
+              "online_read_bits": "0",
+              "online_write_bits": "0",
+              "preprocessing_gates": "583872",
+              "preprocessing_read_bits": "0",
+              "preprocessing_write_bits": "0"
+            },
+            "dependencies": [
+              {
+                "id": "honest-experiment",
+                "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                "status": "specified"
+              },
+              {
+                "id": "support-cardinality",
+                "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "gate-recipes",
+                "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "machine-embedding",
+                "statement": "The pinned conversion executes the same fixed circuit in the RAM-gate profile, preserving all source premises and adding no addressed-memory operations.",
+                "status": "proved-in-supplied-argument"
+              }
+            ],
+            "derivation": {
+              "rule": "circuit-embedding-v1",
+              "source_record": {
+                "artifacts": [
+                  {
+                    "path": "crucible_security/keyspace.py",
+                    "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+                  },
+                  {
+                    "path": "crucible_security/sponge.py",
+                    "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+                  },
+                  {
+                    "path": "crucible_security/keccak.py",
+                    "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+                  },
+                  {
+                    "path": "crucible_security/circuits.py",
+                    "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+                  },
+                  {
+                    "path": "upstream/crucible/module_compressed_v4_core.py",
+                    "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+                  },
+                  {
+                    "path": "security/proofs/keccak-circuit-v1.txt",
+                    "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+                  }
+                ],
+                "comparison_model_sha256": "14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af",
+                "cost": {
+                  "constants": {
+                    "messages": "18446744073709551616",
+                    "per_message": "388994"
+                  },
+                  "decapsulation_queries": "0",
+                  "depth_upper_bound": "7175672764208573321898176",
+                  "kind": "finite-cutoff-upper-bound",
+                  "live_bits_upper_bound": "7175672764208573321902016",
+                  "online_gates": {
+                    "mul": [
+                      {
+                        "ref": "messages"
+                      },
+                      {
+                        "ref": "per_message"
+                      }
+                    ]
+                  },
+                  "preprocessing_gates": "583872"
+                },
+                "dependencies": [
+                  {
+                    "id": "honest-experiment",
+                    "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                    "status": "specified"
+                  },
+                  {
+                    "id": "support-cardinality",
+                    "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                    "status": "proved-in-supplied-argument"
+                  },
+                  {
+                    "id": "gate-recipes",
+                    "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                    "status": "proved-in-supplied-argument"
+                  }
+                ],
+                "evidence_kind": "proof-supplied",
+                "format": "crucible-known-attack-bound-v1",
+                "id": "key-support-v1-25265b6eb675058d1836",
+                "label": "Exhaustive derived-key membership (loose baseline)",
+                "proof": {
+                  "path": "security/proofs/key-support-v1.txt",
+                  "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+                },
+                "statement": "Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+                "success": {
+                  "kind": "IND-CCA-game-win-probability",
+                  "probability_lower_bound": {
+                    "denominator": "12554203470773361527671578846415332832204710888928069025792",
+                    "numerator": "12554203470773361527671578846415332832204710888928069025791"
+                  }
+                },
+                "target": {
+                  "configuration": "25265b6eb675058d18366e9a6ecc361d79cdbbe1076e3c1966c7c638e738317d",
+                  "parameters": {
+                    "compression": "FIPS203 nearest-integer coefficient quantization",
+                    "du": 10,
+                    "dv": 4,
+                    "eta1": 3,
+                    "eta2": 2,
+                    "flattened_dimension": 128,
+                    "generic_message_search_bits": 64,
+                    "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                    "message_bits": 64,
+                    "message_bytes": 8,
+                    "n": 64,
+                    "q": "3329",
+                    "rank": 2
+                  },
+                  "protocol_sha256": "6f02083cc6e54fac82f1494242494982fb75c906a1fa499bb1765051ec75d224",
+                  "release": "compressed-research-v4",
+                  "scheme": "ml-kem",
+                  "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+                }
+              },
+              "source_record_sha256": "35e7370a5293cc80ae390be7b4d6732ad4f026749f133db8c78e05033573292e"
+            },
+            "evidence_kind": "proof-supplied",
+            "format": "crucible-known-attack-bound-v2",
+            "id": "ram-key-support-v1-25265b6eb675058d1836",
+            "label": "Exhaustive derived-key membership (loose baseline)",
+            "proof": {
+              "path": "security/proofs/circuit-to-ram-v1.txt",
+              "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+            },
+            "statement": "The source attack, implemented as the same fixed Boolean computation in the RAM-gate model, has the stated full-game success and finite budget. Its addressed RAM transfer counts are zero.",
+            "success": {
+              "kind": "IND-CCA-game-win-probability",
+              "probability_lower_bound": {
+                "denominator": "12554203470773361527671578846415332832204710888928069025792",
+                "numerator": "12554203470773361527671578846415332832204710888928069025791"
+              }
+            },
+            "target": {
+              "configuration": "25265b6eb675058d18366e9a6ecc361d79cdbbe1076e3c1966c7c638e738317d",
+              "parameters": {
+                "compression": "FIPS203 nearest-integer coefficient quantization",
+                "du": 10,
+                "dv": 4,
+                "eta1": 3,
+                "eta2": 2,
+                "flattened_dimension": 128,
+                "generic_message_search_bits": 64,
+                "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                "message_bits": 64,
+                "message_bytes": 8,
+                "n": 64,
+                "q": "3329",
+                "rank": 2
+              },
+              "protocol_sha256": "6f02083cc6e54fac82f1494242494982fb75c906a1fa499bb1765051ec75d224",
+              "release": "compressed-research-v4",
+              "scheme": "ml-kem",
+              "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+            }
+          }
+        },
+        "requires": {
+          "assumptions": [],
+          "claims": []
+        },
+        "statement": "Exhaustive derived-key membership (loose baseline). Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+        "target": {
+          "configuration": "25265b6eb675058d18366e9a6ecc361d79cdbbe1076e3c1966c7c638e738317d",
+          "parameters": {
+            "compression": "FIPS203 nearest-integer coefficient quantization",
+            "du": 10,
+            "dv": 4,
+            "eta1": 3,
+            "eta2": 2,
+            "flattened_dimension": 128,
+            "generic_message_search_bits": 64,
+            "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+            "message_bits": 64,
+            "message_bytes": 8,
+            "n": 64,
+            "q": "3329",
+            "rank": 2
+          },
+          "protocol_sha256": "6f02083cc6e54fac82f1494242494982fb75c906a1fa499bb1765051ec75d224",
+          "release": "compressed-research-v4",
+          "scheme": "ml-kem",
+          "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+        }
+      },
+      {
+        "derivation": {
+          "argument": {
+            "path": "security/proofs/circuit-to-ram-v1.txt",
+            "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+          },
+          "artifacts": [
+            {
+              "path": "security/proofs/key-support-v1.txt",
+              "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+            },
+            {
+              "path": "crucible_security/keyspace.py",
+              "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+            },
+            {
+              "path": "crucible_security/sponge.py",
+              "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+            },
+            {
+              "path": "crucible_security/keccak.py",
+              "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+            },
+            {
+              "path": "crucible_security/circuits.py",
+              "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+            },
+            {
+              "path": "upstream/crucible/module_compressed_v4_core.py",
+              "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+            },
+            {
+              "path": "security/proofs/keccak-circuit-v1.txt",
+              "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+            },
+            {
+              "path": "crucible_security/ram.py",
+              "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+            }
+          ],
+          "kind": "supplied-argument"
+        },
+        "id": "attack-ram-key-support-v1-42a2b78f567bd3a65ee0",
+        "kind": "attack-bound",
+        "payload": {
+          "bound": {
+            "artifacts": [
+              {
+                "path": "security/proofs/key-support-v1.txt",
+                "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+              },
+              {
+                "path": "crucible_security/keyspace.py",
+                "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+              },
+              {
+                "path": "crucible_security/sponge.py",
+                "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+              },
+              {
+                "path": "crucible_security/keccak.py",
+                "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+              },
+              {
+                "path": "crucible_security/circuits.py",
+                "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+              },
+              {
+                "path": "upstream/crucible/module_compressed_v4_core.py",
+                "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+              },
+              {
+                "path": "security/proofs/keccak-circuit-v1.txt",
+                "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+              },
+              {
+                "path": "crucible_security/ram.py",
+                "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+              }
+            ],
+            "comparison_model_sha256": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
+            "cost": {
+              "constants": {
+                "messages": "340282366920938463463374607431768211456",
+                "per_message": "388994"
+              },
+              "decapsulation_queries": "0",
+              "depth_upper_bound": "132367799038043536656471942043313243647893760",
+              "kind": "finite-cutoff-upper-bound",
+              "live_bits_upper_bound": "132367799038043536656471942043313243647899136",
+              "online_gates": {
+                "mul": [
+                  {
+                    "ref": "messages"
+                  },
+                  {
+                    "ref": "per_message"
+                  }
+                ]
+              },
+              "online_read_bits": "0",
+              "online_write_bits": "0",
+              "preprocessing_gates": "778496",
+              "preprocessing_read_bits": "0",
+              "preprocessing_write_bits": "0"
+            },
+            "dependencies": [
+              {
+                "id": "honest-experiment",
+                "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                "status": "specified"
+              },
+              {
+                "id": "support-cardinality",
+                "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "gate-recipes",
+                "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "machine-embedding",
+                "statement": "The pinned conversion executes the same fixed circuit in the RAM-gate profile, preserving all source premises and adding no addressed-memory operations.",
+                "status": "proved-in-supplied-argument"
+              }
+            ],
+            "derivation": {
+              "rule": "circuit-embedding-v1",
+              "source_record": {
+                "artifacts": [
+                  {
+                    "path": "crucible_security/keyspace.py",
+                    "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+                  },
+                  {
+                    "path": "crucible_security/sponge.py",
+                    "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+                  },
+                  {
+                    "path": "crucible_security/keccak.py",
+                    "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+                  },
+                  {
+                    "path": "crucible_security/circuits.py",
+                    "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+                  },
+                  {
+                    "path": "upstream/crucible/module_compressed_v4_core.py",
+                    "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+                  },
+                  {
+                    "path": "security/proofs/keccak-circuit-v1.txt",
+                    "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+                  }
+                ],
+                "comparison_model_sha256": "14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af",
+                "cost": {
+                  "constants": {
+                    "messages": "340282366920938463463374607431768211456",
+                    "per_message": "388994"
+                  },
+                  "decapsulation_queries": "0",
+                  "depth_upper_bound": "132367799038043536656471942043313243647893760",
+                  "kind": "finite-cutoff-upper-bound",
+                  "live_bits_upper_bound": "132367799038043536656471942043313243647899136",
+                  "online_gates": {
+                    "mul": [
+                      {
+                        "ref": "messages"
+                      },
+                      {
+                        "ref": "per_message"
+                      }
+                    ]
+                  },
+                  "preprocessing_gates": "778496"
+                },
+                "dependencies": [
+                  {
+                    "id": "honest-experiment",
+                    "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                    "status": "specified"
+                  },
+                  {
+                    "id": "support-cardinality",
+                    "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                    "status": "proved-in-supplied-argument"
+                  },
+                  {
+                    "id": "gate-recipes",
+                    "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                    "status": "proved-in-supplied-argument"
+                  }
+                ],
+                "evidence_kind": "proof-supplied",
+                "format": "crucible-known-attack-bound-v1",
+                "id": "key-support-v1-42a2b78f567bd3a65ee0",
+                "label": "Exhaustive derived-key membership (loose baseline)",
+                "proof": {
+                  "path": "security/proofs/key-support-v1.txt",
+                  "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+                },
+                "statement": "Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+                "success": {
+                  "kind": "IND-CCA-game-win-probability",
+                  "probability_lower_bound": {
+                    "denominator": "680564733841876926926749214863536422912",
+                    "numerator": "680564733841876926926749214863536422911"
+                  }
+                },
+                "target": {
+                  "configuration": "42a2b78f567bd3a65ee0e3be980802f32babd4321fbc537a51e339d54891c05e",
+                  "parameters": {
+                    "compression": "FIPS203 nearest-integer coefficient quantization",
+                    "du": 10,
+                    "dv": 4,
+                    "eta1": 3,
+                    "eta2": 2,
+                    "flattened_dimension": 256,
+                    "generic_message_search_bits": 128,
+                    "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                    "message_bits": 128,
+                    "message_bytes": 16,
+                    "n": 128,
+                    "q": "3329",
+                    "rank": 2
+                  },
+                  "protocol_sha256": "be904453dd18828db49e58873abdea5eb5aa0b581533e15e5ee470df81355007",
+                  "release": "compressed-research-v4",
+                  "scheme": "ml-kem",
+                  "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+                }
+              },
+              "source_record_sha256": "060755fe9a75f5b1bb0c65e6334fe91f552d65353a2125345745ec65a07a5a58"
+            },
+            "evidence_kind": "proof-supplied",
+            "format": "crucible-known-attack-bound-v2",
+            "id": "ram-key-support-v1-42a2b78f567bd3a65ee0",
+            "label": "Exhaustive derived-key membership (loose baseline)",
+            "proof": {
+              "path": "security/proofs/circuit-to-ram-v1.txt",
+              "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+            },
+            "statement": "The source attack, implemented as the same fixed Boolean computation in the RAM-gate model, has the stated full-game success and finite budget. Its addressed RAM transfer counts are zero.",
+            "success": {
+              "kind": "IND-CCA-game-win-probability",
+              "probability_lower_bound": {
+                "denominator": "680564733841876926926749214863536422912",
+                "numerator": "680564733841876926926749214863536422911"
+              }
+            },
+            "target": {
+              "configuration": "42a2b78f567bd3a65ee0e3be980802f32babd4321fbc537a51e339d54891c05e",
+              "parameters": {
+                "compression": "FIPS203 nearest-integer coefficient quantization",
+                "du": 10,
+                "dv": 4,
+                "eta1": 3,
+                "eta2": 2,
+                "flattened_dimension": 256,
+                "generic_message_search_bits": 128,
+                "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+                "message_bits": 128,
+                "message_bytes": 16,
+                "n": 128,
+                "q": "3329",
+                "rank": 2
+              },
+              "protocol_sha256": "be904453dd18828db49e58873abdea5eb5aa0b581533e15e5ee470df81355007",
+              "release": "compressed-research-v4",
+              "scheme": "ml-kem",
+              "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+            }
+          }
+        },
+        "requires": {
+          "assumptions": [],
+          "claims": []
+        },
+        "statement": "Exhaustive derived-key membership (loose baseline). Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+        "target": {
+          "configuration": "42a2b78f567bd3a65ee0e3be980802f32babd4321fbc537a51e339d54891c05e",
+          "parameters": {
+            "compression": "FIPS203 nearest-integer coefficient quantization",
+            "du": 10,
+            "dv": 4,
+            "eta1": 3,
+            "eta2": 2,
+            "flattened_dimension": 256,
+            "generic_message_search_bits": 128,
+            "hash_domains": "Crucible/module-compressed-v4 purpose and parameter prefix",
+            "message_bits": 128,
+            "message_bytes": 16,
+            "n": 128,
+            "q": "3329",
+            "rank": 2
+          },
+          "protocol_sha256": "be904453dd18828db49e58873abdea5eb5aa0b581533e15e5ee470df81355007",
+          "release": "compressed-research-v4",
+          "scheme": "ml-kem",
+          "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+        }
+      },
+      {
+        "derivation": {
+          "argument": {
+            "path": "security/proofs/circuit-to-ram-v1.txt",
+            "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+          },
+          "artifacts": [
+            {
+              "path": "security/proofs/key-support-v1.txt",
+              "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+            },
+            {
+              "path": "crucible_security/keyspace.py",
+              "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+            },
+            {
+              "path": "crucible_security/sponge.py",
+              "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+            },
+            {
+              "path": "crucible_security/keccak.py",
+              "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+            },
+            {
+              "path": "crucible_security/circuits.py",
+              "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+            },
+            {
+              "path": "upstream/crucible/module_compressed_v4_core.py",
+              "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+            },
+            {
+              "path": "security/proofs/keccak-circuit-v1.txt",
+              "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+            },
+            {
+              "path": "crucible_security/ram.py",
+              "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+            }
+          ],
+          "kind": "supplied-argument"
+        },
+        "id": "attack-ram-key-support-v1-5fa2341b3f9769c79ef5",
+        "kind": "attack-bound",
+        "payload": {
+          "bound": {
+            "artifacts": [
+              {
+                "path": "security/proofs/key-support-v1.txt",
+                "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+              },
+              {
+                "path": "crucible_security/keyspace.py",
+                "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+              },
+              {
+                "path": "crucible_security/sponge.py",
+                "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+              },
+              {
+                "path": "crucible_security/keccak.py",
+                "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+              },
+              {
+                "path": "crucible_security/circuits.py",
+                "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+              },
+              {
+                "path": "upstream/crucible/module_compressed_v4_core.py",
+                "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+              },
+              {
+                "path": "security/proofs/keccak-circuit-v1.txt",
+                "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+              },
+              {
+                "path": "crucible_security/ram.py",
+                "sha256": "e71598c408bc864e4f4475db60d18ccfe7746580245045fe1d22d5094de3c1aa"
+              }
+            ],
+            "comparison_model_sha256": "7952a5f8df57a03699957160e9a4453de0158a598cbd4cc57536c22418663fcd",
+            "cost": {
+              "constants": {
+                "messages": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+                "per_message": "194882"
+              },
+              "decapsulation_queries": "0",
+              "depth_upper_bound": "22565793934746654796536360700463116858260961151609364401137572886630126530491175296",
+              "kind": "finite-cutoff-upper-bound",
+              "live_bits_upper_bound": "22565793934746654796536360700463116858260961151609364401137572886630126530491183744",
+              "online_gates": {
+                "mul": [
+                  {
+                    "ref": "messages"
+                  },
+                  {
+                    "ref": "per_message"
+                  }
+                ]
+              },
+              "online_read_bits": "0",
+              "online_write_bits": "0",
+              "preprocessing_gates": "1167744",
+              "preprocessing_read_bits": "0",
+              "preprocessing_write_bits": "0"
+            },
+            "dependencies": [
+              {
+                "id": "honest-experiment",
+                "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                "status": "specified"
+              },
+              {
+                "id": "support-cardinality",
+                "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "gate-recipes",
+                "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                "status": "proved-in-supplied-argument"
+              },
+              {
+                "id": "machine-embedding",
+                "statement": "The pinned conversion executes the same fixed circuit in the RAM-gate profile, preserving all source premises and adding no addressed-memory operations.",
+                "status": "proved-in-supplied-argument"
+              }
+            ],
+            "derivation": {
+              "rule": "circuit-embedding-v1",
+              "source_record": {
+                "artifacts": [
+                  {
+                    "path": "crucible_security/keyspace.py",
+                    "sha256": "e06a998b1c9e351a1b132b9eb74f44df0b8f669546ca03e2a8e1cd7ee33b1742"
+                  },
+                  {
+                    "path": "crucible_security/sponge.py",
+                    "sha256": "ed54fdcfd7682f7ad12ca21986211d5cc52c29d4f84a40ad438168a95fdeb3c1"
+                  },
+                  {
+                    "path": "crucible_security/keccak.py",
+                    "sha256": "ae2c8ba764eaf56dbd3ea3992ea214d1de229c1f55d816cfd354056d35f75514"
+                  },
+                  {
+                    "path": "crucible_security/circuits.py",
+                    "sha256": "6da1e43b71fe3b706c7d3c308749534b59db6db86baf91194a587caada5a693d"
+                  },
+                  {
+                    "path": "upstream/crucible/module_compressed_v4_core.py",
+                    "sha256": "5dbada3df32060952556c48bd5d1ec6a7ab8862f18de5a7513d2590dcc42d982"
+                  },
+                  {
+                    "path": "security/proofs/keccak-circuit-v1.txt",
+                    "sha256": "ed8edc382f991b16cd12ad106bf56840d11567d05e1cba4b21e6d8090a2e84b9"
+                  }
+                ],
+                "comparison_model_sha256": "14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af",
+                "cost": {
+                  "constants": {
+                    "messages": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+                    "per_message": "194882"
+                  },
+                  "decapsulation_queries": "0",
+                  "depth_upper_bound": "22565793934746654796536360700463116858260961151609364401137572886630126530491175296",
+                  "kind": "finite-cutoff-upper-bound",
+                  "live_bits_upper_bound": "22565793934746654796536360700463116858260961151609364401137572886630126530491183744",
+                  "online_gates": {
+                    "mul": [
+                      {
+                        "ref": "messages"
+                      },
+                      {
+                        "ref": "per_message"
+                      }
+                    ]
+                  },
+                  "preprocessing_gates": "1167744"
+                },
+                "dependencies": [
+                  {
+                    "id": "honest-experiment",
+                    "statement": "The pinned honest encapsulation derives a 256-bit key from its n-bit message and public-key hash.",
+                    "status": "specified"
+                  },
+                  {
+                    "id": "support-cardinality",
+                    "statement": "For each public key there are at most 2^n possible derived keys, even with arbitrary hash collisions.",
+                    "status": "proved-in-supplied-argument"
+                  },
+                  {
+                    "id": "gate-recipes",
+                    "statement": "The explicit SHA3, equality and Boolean OR recipes have the supplied fixed counts.",
+                    "status": "proved-in-supplied-argument"
+                  }
+                ],
+                "evidence_kind": "proof-supplied",
+                "format": "crucible-known-attack-bound-v1",
+                "id": "key-support-v1-5fa2341b3f9769c79ef5",
+                "label": "Exhaustive derived-key membership (loose baseline)",
+                "proof": {
+                  "path": "security/proofs/key-support-v1.txt",
+                  "sha256": "6556506e1f3b46556e2e636d27dc263f237ac1f656157d6d1608991efca40464"
+                },
+                "statement": "Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+                "success": {
+                  "kind": "IND-CCA-game-win-probability",
+                  "probability_lower_bound": {
+                    "denominator": "2",
+                    "numerator": "1"
+                  }
+                },
+                "target": {
+                  "configuration": "5fa2341b3f9769c79ef52304b20872fffd6aeb03e0ee3be283070df1931ec24b",
+                  "parameters": {
+                    "compression": "FIPS203 nearest-integer coefficient quantization",
+                    "du": 10,
+                    "dv": 4,
+                    "eta1": 3,
+                    "eta2": 2,
+                    "flattened_dimension": 512,
+                    "generic_message_search_bits": 256,
+                    "hash_domains": "FIPS203 unmodified",
+                    "message_bits": 256,
+                    "message_bytes": 32,
+                    "n": 256,
+                    "q": "3329",
+                    "rank": 2
+                  },
+                  "protocol_sha256": "eae40faa3579e03a6c053c7e4c6b08abc98478448fac44ac269496f9d7256f0b",
+                  "release": "compressed-research-v4",
+                  "scheme": "ml-kem",
+                  "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+                }
+              },
+              "source_record_sha256": "bce702cfba27cee91c403adc872d4fe73870e1b620099364eb9b08d8ece8db5d"
+            },
+            "evidence_kind": "proof-supplied",
+            "format": "crucible-known-attack-bound-v2",
+            "id": "ram-key-support-v1-5fa2341b3f9769c79ef5",
+            "label": "Exhaustive derived-key membership (loose baseline)",
+            "proof": {
+              "path": "security/proofs/circuit-to-ram-v1.txt",
+              "sha256": "c8aa51336bb43ca2ec7aef2fa1233bec972f16a87de2abd08232015b1c8a2b9a"
+            },
+            "statement": "The source attack, implemented as the same fixed Boolean computation in the RAM-gate model, has the stated full-game success and finite budget. Its addressed RAM transfer counts are zero.",
+            "success": {
+              "kind": "IND-CCA-game-win-probability",
+              "probability_lower_bound": {
+                "denominator": "2",
+                "numerator": "1"
+              }
+            },
+            "target": {
+              "configuration": "5fa2341b3f9769c79ef52304b20872fffd6aeb03e0ee3be283070df1931ec24b",
+              "parameters": {
+                "compression": "FIPS203 nearest-integer coefficient quantization",
+                "du": 10,
+                "dv": 4,
+                "eta1": 3,
+                "eta2": 2,
+                "flattened_dimension": 512,
+                "generic_message_search_bits": 256,
+                "hash_domains": "FIPS203 unmodified",
+                "message_bits": 256,
+                "message_bytes": 32,
+                "n": 256,
+                "q": "3329",
+                "rank": 2
+              },
+              "protocol_sha256": "eae40faa3579e03a6c053c7e4c6b08abc98478448fac44ac269496f9d7256f0b",
+              "release": "compressed-research-v4",
+              "scheme": "ml-kem",
+              "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+            }
+          }
+        },
+        "requires": {
+          "assumptions": [],
+          "claims": []
+        },
+        "statement": "Exhaustive derived-key membership (loose baseline). Enumerate the complete message support and accept a real test key iff it occurs among the derived keys. The supplied argument bounds the game-win probability without any assumption of honest correctness or hash randomness. Independent review pending.",
+        "target": {
+          "configuration": "5fa2341b3f9769c79ef52304b20872fffd6aeb03e0ee3be283070df1931ec24b",
+          "parameters": {
+            "compression": "FIPS203 nearest-integer coefficient quantization",
+            "du": 10,
+            "dv": 4,
+            "eta1": 3,
+            "eta2": 2,
+            "flattened_dimension": 512,
+            "generic_message_search_bits": 256,
+            "hash_domains": "FIPS203 unmodified",
+            "message_bits": 256,
+            "message_bytes": 32,
+            "n": 256,
+            "q": "3329",
+            "rank": 2
+          },
+          "protocol_sha256": "eae40faa3579e03a6c053c7e4c6b08abc98478448fac44ac269496f9d7256f0b",
+          "release": "compressed-research-v4",
+          "scheme": "ml-kem",
+          "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+        }
+      }
+    ],
+    "format": "crucible-assurance-bundle-v1"
+  },
+  "bundle_sha256": "ec208f53a1faf711c57320df860dfa8095410c61ea5a9eec6f7859b70573bd5a",
+  "format": "crucible-assurance-annex-v1",
+  "release": "compressed-research-v4",
+  "scheme": "ml-kem",
+  "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba",
+  "status": "author-evidence; review and publication remain separate"
+}

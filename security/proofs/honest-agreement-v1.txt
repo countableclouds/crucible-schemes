@@ -1,0 +1,89 @@
+Honest agreement and conditional correctness, version 1
+======================================================
+
+The event is Decaps rejection, non-return or disagreement on a fresh honest
+ciphertext, averaged over declared Setup/KeyGen/Encaps randomness. Condition
+only on these three operations successfully producing the required inputs.
+Their abort rate is recorded separately as UNKNOWN here. Never discard a
+trial because Decaps fails. These bounds describe the mathematical protocol;
+they do not prove that a particular C/Python executable refines that protocol.
+An average fresh-key bound is not a worst-key or adversarial failure bound.
+
+DH research construction
+------------------------
+For valid honest exponents a,b, both sides compute g^(ab) modulo p. The
+transcript and fixed-width encodings in the pinned construction agree, so the
+concrete KDF receives the same bytes. This argument needs no hardness or hash
+randomness assumption. See the pinned DH algebra/encoding proof as well.
+
+Reduced ML-KEM research construction
+------------------------------------
+Use q=3329 and the exact pinned incomplete NTT, a representation of
+Z_q[X]/(X^n+1). The roots in the source are powers of a primitive n-th root;
+the quadratic factors X^2-gamma partition X^n+1. The butterflies and their
+inverse have invertible normalizer n/2, hence dot products represent ring
+multiplication. Irreducibility of individual quadratic factors is unnecessary.
+
+After decoding the compressed ciphertext the residual at one coefficient is
+e^T*r - s^T*e1 + e2 + dv_round - s^T*du_round. CBD inputs have absolute value
+at most eta1 for s,e,r and eta2 for e1,e2, regardless of hash correlations.
+Each negacyclic product coefficient is a signed sum of exactly n products.
+Exhausting all q residues verifies du_round<=2 and dv_round<=104.
+The absolute residual is therefore at most
+    rank*n*eta1*(eta1+eta2+2) + eta2 + 104.
+For n=8 this is 442; for n=16 it is 778. Both are strictly below floor(q/4)
+=832. The two encoded message symbols are 0 and1665; the pinned nearest
+integer decoding recovers either symbol throughout that strict radius.
+Consequently every honest message is recovered. Reencryption uses the same
+message and public-key hash, and deterministically reconstructs the honest
+ciphertext and candidate key; implicit rejection is not used.
+
+These two bounds are pointwise over all successful honest keys and all
+encapsulation coins, so they imply the common average experiment with delta0.
+For larger n this support bound is insufficient: no positive estimate is
+invented by this adapter. Independence assumptions are not needed at n=8,16.
+
+Frodo research n=8
+-----------------
+The exact 16-bit finite-CDF sampler always returns a value in [-12,12]; its
+largest index is12. This holds for every input word, without independence.
+In matrices, C-Bprime*S=Encode(mu)+Sprime*E+Edoubleprime-Eprime*S modulo32768.
+Each residual entry has absolute value <=2*n*12^2+12=2316, strictly below
+4096, half the8192 spacing of two-bit encoded symbols. Every symbol recovers.
+The retained salt and recovered message deterministically reproduce all
+ciphertext bytes and the same key. Hash independence is unnecessary. The
+source manifest's broader ideal-XOF assumption can be removed for this
+particular support argument. Larger dimensions receive no bound from it.
+
+HQC research: explicitly conditional calculator
+-----------------------------------------------
+The retained hqc_model_correctness.py computes the exact fixed-support
+one-coordinate marginal, rounds it upward, evaluates the Model1 RM error
+majorant including ties, the RS tail and deterministic-tie coupling term, and
+the bounded-sampler density factor. Fraction arithmetic and its finite
+monotonicity check avoid floating-point admission decisions. The final
+rational majorant is conservatively rounded UP to2^-floor(-log2(bound)).
+
+This is arithmetic inside a surrogate, not a proof that real correlated ring
+products follow independent noise. Two explicit conjectures remain: transfer
+from finite-seed concrete SHAKE to the ideal-expansion experiment, and
+domination of actual ideal-expanded decoder failures by the complete adjusted
+majorant. They have no implicit additive error term. They are deliberately
+visible, potentially strong assumptions to investigate, not verified facts.
+The imported calculator follows the cited HQC2026 Model1 formulas, applied
+here to reduced research tuples and the pinned native decoding conventions.
+Its formula-to-decoder argument remains supplied and independently unreviewed.
+
+Fixed parity gives a useful caution. Evaluation at X=1 is a ring homomorphism
+over F2: parity(x*r2+y*r1+e)=2*w*wr+we=we mod2. A nondegenerate IID Bernoulli
+vector gives both parities positive mass. This exactly disproves an IID
+distribution identity. It DOES NOT disprove a conservative tail bound for
+a particular decoder. The supplied witness keeps those claims separate.
+
+Evidence status
+---------------
+These are supplied arguments and exact computations, not an EasyCrypt/Coq
+proof. Tests challenge arithmetic/encoding and small examples; they cannot
+establish a 2^-128 probability by observing no failures. An external formally
+verified PKE bound can be imported only after matching its experiment, all
+premises and exact version, and proving the complete-KEM conversion.

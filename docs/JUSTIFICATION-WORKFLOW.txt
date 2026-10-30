@@ -1,0 +1,178 @@
+Readable, challengeable justifications — version 1
+==================================================
+
+Purpose
+-------
+Crucible's central research contribution is a claim, its reasoning, the
+assumptions it uses, and the evidence for and against it. An AI can help write
+and challenge this material; humans should be able to inspect the resulting
+argument without reverse-engineering an implementation or trusting its author.
+
+Standardize that framework. Attack programs can be Python, Sage, C, CAT
+circuits, another tool, or precise mathematical pseudocode. There is no
+requirement to port every contribution into CAT, use a common algorithm, or
+provide a machine-checked proof before a useful note can exist. Runnable code
+is helpful evidence; code alone does not supply the justification.
+
+The probability experiment, cost units and scope still need to be precise
+when making numerical comparisons. Flexible implementation languages cannot
+make incompatible notions of success or work comparable. A contribution may
+be valuable while its full-KEM conversion or numerical estimate remains open.
+Keep it available as partial evidence instead of inventing a point to fill a
+graph. The resource-measurement API is a separate contract and is unaffected.
+
+One shared shape, three kinds of conclusion
+------------------------------------------
+ATTACK: This specified adversary, under premises A, attains success at least p
+within work G in experiment E. This may support a security-curve point after
+matching the graph's success threshold, units, scope and acceptance policy.
+
+SCHEME SECURITY: Under premises B and a supplied reduction, all adversaries
+in a specified class/budget have advantage at most epsilon. Alternatively,
+the note may explicitly propose a hardness hypothesis, without pretending
+that stating the hypothesis supplies its proof. An attack against a premise
+does not automatically constitute an attack against the complete scheme:
+that conclusion needs the appropriate reduction direction.
+
+SCHEME CORRECTNESS: Under premises C, the precisely described honest failure
+event has probability at most delta. The note must specify the averaging,
+quantifiers, conditioning and abort handling. This probability is distinct
+from an attack's success probability.
+
+In all three cases, a premise is another statement that can receive evidence.
+"Assumption" describes its role in an argument, not a guarantee that it is
+uncheckable or permanently accepted. Different arguments can share a premise.
+
+Distinguish two kinds of links. A logical dependency says that this argument
+USES a premise. An explanatory or evidential link says that a note is ABOUT
+a claim or assumption: it may explain, support, challenge or reproduce it.
+A critique does not assume that the statement it challenges is true. If that
+statement is later refuted, its dependent conclusions lose their justification,
+but the critique remains available. Evidence-about links must not trigger the
+same invalidation rule as logical dependencies.
+
+The note a person should see
+---------------------------
+1. Claim and scope. State one assessable conclusion, its exact target/version,
+   parameter domain, experiment and quantifiers. State whether it is a bound,
+   estimate, conjecture or observation. Never silently switch between them.
+2. Algorithm or mathematical construction. Explain inputs, outputs and steps
+   sufficiently to understand the argument. For attacks include public/private
+   input boundaries, oracle access, stopping rule and failure behavior. Links
+   to code supplement the description. The attack may still be pseudocode.
+3. Reasoning. Give numbered implications from premises to conclusion. For
+   each step say whether it is a supplied mathematical argument, a verified
+   finite computation, an empirical observation, a heuristic, or an open gap.
+   Mark the particular assumption on which a step depends.
+4. Assumptions. Give each one a stable name and a crisp statement, exact scope,
+   why it seems plausible, evidence against it, and what would challenge it.
+   If it only restates the desired conclusion, say so. Prefer weaker, local
+   premises when they suffice, but do not hide a strong premise to look better.
+5. Evidence. Preserve arguments, references, source/input versions, scripts,
+   outputs and negative results. Clearly separate a proposed test from an
+   executed test, and author execution from independent reproduction/review.
+6. Challenge plan. Identify the most vulnerable steps and concrete objections,
+   counterexample searches or statistical experiments. If a claim cannot yet
+   be tested feasibly, state that limitation and identify useful weaker checks.
+7. Current interpretation. Explain what follows conditionally, what evidence
+   has changed, and what remains useful even if a premise is challenged.
+
+This is a guide to answering research questions, not a required prose layout
+or a new programming language. A short algebraic argument can be one page.
+A complex heuristic analysis may need several linked notes. Do not inflate
+simple reasoning into a large dependency graph solely to fill a template.
+
+What counts as evidence against a claim
+--------------------------------------
+- A universal functional claim can be refuted by one valid counterexample
+  inside its stated scope. First verify the witness and the relevant version.
+- A worst-case operation bound can be refuted by a valid trace exceeding it
+  in that exact model. A slow wall-clock run does not by itself refute a gate
+  count, and one costly run does not refute an expected-cost bound.
+- A success probability of at least75% permits failed trials. A failure is
+  not a logical counterexample. Negative statistical evidence requires the
+  actual sampling distribution, all outcomes, a stated testing/stopping rule
+  and appropriate treatment of repeated tests and instance selection.
+- Failure probability at most delta>0 also permits failures. A valid failure
+  can be extremely strong statistical evidence against a very small delta;
+  it is not the same as a counterexample to delta=0. Zero observed failures
+  does not prove a tiny bound or perfect agreement.
+- Different outputs from independent calculations are a reason to investigate,
+  not an automatic decision about which is right. A formula/code mismatch can
+  invalidate that implementation's evidence without refuting the mathematics.
+- A mismatch on a toy surrogate is scoped evidence. It does not automatically
+  refute a claim about an unrelated cryptographic distribution or size range.
+
+These distinctions matter for AI automation. An AI should try to produce a
+specific objection or witness and explain its logical reach. It must not
+label every failed run a refutation, or every successful run a validation.
+
+Keeping useful results while uncertainty changes
+------------------------------------------------
+Keep the algorithm, formula, conditional statement, old versions and every
+observation. An objection adds evidence to a particular node. It does not
+erase a whole research thread or turn a model computation into worthless data.
+
+If a premise is disputed, its dependent estimate can remain visible under an
+explicit conditional selection, with the dispute attached. If a universal
+premise is actually false, the conditional implication can remain a valid
+piece of mathematics; applying its conclusion to the real target is no longer
+justified by that premise. Preserve the model result and look for a weaker
+replacement premise, a restricted scope, another argument or a revised bound.
+Do not present the old application as an established real-target guarantee.
+
+For example, exact IID noise can be false while a particular decoder's tail
+is still conservatively bounded by an IID-based calculation. The calculation
+and the stronger distribution identity are different objects. A parity
+counterexample to the identity does not alone refute the tail majorant.
+
+Do not collapse "proof supplied", "tested on these instances", "disputed"
+and "independently reviewed" into one confidence score. An AI writing a
+persuasive note is not an additional independent review of its own argument.
+Some assumptions cannot be decisively falsified by any feasible experiment;
+the framework makes such limitations visible rather than solving them.
+
+AI authoring and challenge workflow
+----------------------------------
+Use research/justifications/author-prompt-v1.txt to draft the note from actual
+scheme/attack material. The AI identifies missing information, formulates
+premises, writes the argument, proposes checks and records only work actually
+executed. It can still produce a useful partial note when proof gaps remain.
+
+In a subsequent challenge pass, try to find a false implication, unsupported
+quantifier, missing cost term, incompatible distribution, bad boundary case,
+counterexample or inconsistency with observations. This can be done by a
+person or AI. Preserve the challenge and the author's response; do not
+rewrite history so the original error disappears. Automated bookkeeping can
+check identities and dependencies, but mathematical interpretation still
+requires evidence and review.
+
+This workflow does not require calling an AI API from the website. The prompt
+can be used in an ordinary research session. A later orchestrator can help
+draft and challenge notes, but there is no deployed autonomous AI adjudicator
+or automatic general-purpose proof checker in this change.
+
+How the repository already supports it
+-------------------------------------
+The existing assurance bundle represents claims, premise versions, references
+and derivation artifacts. The new example notes reuse its qualitative-claim
+type and reference the exact attack/correctness/hypothesis they explain. They
+introduce no new attack-language requirement and no extra numerical curves.
+The note's about/relation metadata identifies its subject without making that
+subject a logical premise. A note may separately name any premises its own
+reasoning really needs. "Challenges" is an author's description of evidence,
+not a trusted refutation verdict or an automatically propagated decision.
+
+research/justifications/bundle.json contains three explanatory notes and their
+complete existing claim/premise closure. Its index pins each note and identifies
+the exact referenced statement. The ordinary research audit checks the bundle,
+hashes and links without executing any submitted program. This validates
+bookkeeping, not the argument's truth. The examples are independent-review
+pending, and the security hypothesis example remains illustrative only.
+
+The website should let a reader open this note from a graph point or an
+assumption, then follow links to supporting reasoning, contrary evidence and
+dependent claims. A new attack analysis can improve a curve; a new objection
+can change how it is qualified. The human-readable partial argument is the
+central contribution. Graphs are projections of those arguments under an
+explicit experiment and premise policy.

@@ -1,0 +1,63 @@
+Security hypothesis: expose the goal before a simpler reduction is known
+======================================================================
+
+This note illustrates the framework. It is not an endorsed security
+assessment of ML-KEM, and does not establish a numerical resistance bound.
+
+Claim being explained
+---------------------
+Existing example: example-security-thesis-v1.
+Premise: example-full-kem-hardness-restatement-v1.
+Target: ML-KEM-512 in ml-kem/fips203-oqs016-v1, with the exact protocol and
+configuration identified in this directory's bundle and index.
+Source context: repository commit a231ac96edacf79859203835dae544fc22289ad5.
+
+H: Every classical adversary in the pinned single-target IND-CCA game using
+at most 2^128 RAM-gate equivalents has game-win probability below 3/4 for this
+protocol. The game and cost profile include their exact oracle rules and
+preprocessing convention. Quantum or multiple-target statements are distinct.
+
+What reasoning has been supplied?
+---------------------------------
+Only a precise restatement of the desired hardness conclusion. No argument
+reducing H to a simpler mathematical problem is supplied by this example.
+Assuming H lets one reason conditionally on H, but provides no independent
+evidence for H. The numerical threshold does not become a plotted security
+lower bound merely because the hypothesis is written in a structured file.
+
+This can still be useful partial research content: it states the experiment,
+quantifiers, budget and success threshold a challenge must address. The
+next intellectual task is to replace this broad hypothesis with simpler
+statements and an explicit, quantified reduction.
+
+What evidence would challenge H?
+--------------------------------
+A specified attacker in the same game with a justified finite cost at most
+2^128 and game-win probability at least 3/4 contradicts H. The attacker need
+not be implemented in CAT, or use the same programming language as the KEM.
+Its analysis must still account for the specified inputs, oracle restrictions,
+success event and elementary cost model. Winning one random trial is not a
+proof of the required success probability.
+
+If the attack analysis itself depends on unproved premises A, record the
+conditional implication A => not H and the evidence for and against A. This
+can be useful evidence against H before A is conclusively established. It
+does not justify silently announcing an unconditional break. Conversely,
+an unsuccessful attack search says something about the attempted method;
+it does not quantify over all possible adversaries and prove H.
+
+A future reduction might show that breaking the KEM yields an algorithm for
+a more specific mathematical problem. It must spell out the distributions,
+loss in success, cost overhead, hash/oracle idealizations and correctness
+terms. Do not fill these in with familiar-looking formulas from another
+scheme or version. Refuting a premise of a security proof weakens that
+justification; it does not automatically give a complete KEM attack.
+
+Current interpretation
+-----------------------
+This is an explicit illustrative hypothesis and a challenge target, with
+no new positive security evidence. It is intentionally labelled a restatement.
+An AI can help replace it with more informative claims, identify unjustified
+steps and propose attacks. A human reader can see exactly how little has
+been established until those arguments arrive. The hypothesis and subsequent
+objections should remain part of the history rather than being overwritten.

@@ -1,0 +1,63 @@
+SECURITY CURVE FEASIBILITY AND GENERATION RUN
+
+Question: can proof-supplied finite attack bounds give useful standardized curves
+across the whole current catalogue, or do informative estimates require a distinct
+conditional/heuristic layer?
+
+Result: the proof pipeline works across additional unrelated constructions.
+106 newly covered configurations are generated, bringing supplied coverage to
+206 of 395 configurations and 306 records. Independent proof review remains empty.
+The new EC curves are useful demonstrations of square-root search with explicit
+overhead. The new complete McEliece curves and existing RSA curves illustrate
+how loose a rigorous baseline can be. A proof-only policy would omit important
+cryptanalysis; the common experiment and explicit evidence types remain valuable.
+
+Read docs/SECURITY-FEASIBILITY.txt for the full 14-release audit and source list.
+Read security/proofs/ec-bsgs-v1.txt, x25519-bsgs-v1.txt,
+mceliece-complete-search-v1.txt and keccak-circuit-v1.txt for the new arguments.
+The generic posterior-selection lemma already existed before this investigation.
+It was assessed for remaining families, not invented or instantiated here.
+
+New executable recipes:
+  crucible_security/elliptic.py — complete affine arithmetic and sorted BSGS
+  crucible_security/x25519.py — exact domain/sign/HKDF wrapper
+  crucible_security/decoding.py — two exhaustive syndrome algorithms
+  crucible_security/keccak.py — concrete bit-circuit SHAKE256
+  crucible_security/family_bounds.py — exact target bindings and budgets
+
+Reproduce:
+  python3 -m unittest discover -s tests -p 'test_security*.py' -v
+  python3 -m crucible_security validate
+  python3 -m crucible_security build --output reports/security
+  python3 research/runs/security-curves-v1/render_curves.py
+
+The optional figure renderer requires matplotlib==3.10.7; plot-requirements.txt
+records its complete installed environment. The actual projection
+and proof calculator require no plotting package. reports/security/dashboard.html
+is the interactive per-construction view, including proof details and exact values.
+The static figure uses the stored projection. Neither rendering path executes
+the exponentially large attacks.
+
+Validation includes exhaustive small point-pair tests, sign/infinity cases,
+small-group BSGS with exact counts, all real curve certificates, one ordinary-
+arithmetic public-input recovery on the first actual EC configuration, RFC 7748
+public test values, the separate pinned HKDF wrapper, complete small-code syndrome
+searches, all small combinatorial ranks, SHAKE padding/squeeze boundaries against
+hashlib, and exact record/model identities. The real EC recovery is a binding
+check, not a measured gate-count experiment. Synthetic test private values are
+local test fixtures; no live secrets or external targets are involved.
+
+The full repository suite passes 116 tests. An independent output-directory
+rebuild reproduces bounds.json, dashboard.html and manifest.json byte for byte.
+The interactive preview was checked with supplied-proof and reviewed-only layers;
+the latter correctly has no points. The run manifest pins source and output files.
+
+Duration: not recorded as a continuous timed experiment. Do not infer a number
+of research hours from this run or the number of records. Source base before
+this work: 6cbb17ab24db31c074e1331e6cf84e9761d9a503.
+
+Limits: supplied mathematical arguments are not independently reviewed or
+proof-assistant checked. Stronger attacks are absent from these rigorous
+envelopes, especially factoring and code-based attacks. The other 189
+configurations remain explicit gaps. No hosted website deployment, external
+challenge attack, or research-note submission is performed by this run.

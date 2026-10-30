@@ -1,0 +1,195 @@
+<div id="crucible-assumption-design" aria-label="Crucible assumption reading experience">
+  <style>
+    #crucible-assumption-design {
+      --cr-paper: light-dark(#f6f9fd,#121e2d);
+      --cr-surface: light-dark(#ffffff,#19283b);
+      --cr-ink: light-dark(#003470,#c5dfff);
+      --cr-text: light-dark(#2d4563,#d0dae8);
+      --cr-muted: light-dark(#596d85,#a1b3ca);
+      --cr-link: light-dark(#0066c4,#8cc4ff);
+      --cr-line: light-dark(#d9e3f0,#34485f);
+      --cr-wash: light-dark(#eaf2fc,#20354d);
+      --cr-warn: light-dark(#875020,#efbf8f);
+      font: 14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      color: var(--cr-text); background: var(--cr-paper); border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+    #crucible-assumption-design * { box-sizing: border-box; }
+    #crucible-assumption-design [hidden] { display:none !important; }
+    #crucible-assumption-design .cr-top {
+      display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+      padding:16px 26px; border-bottom:1px solid var(--cr-line);
+    }
+    #crucible-assumption-design .cr-brand { font-family:'DIN Alternate','Arial Narrow',sans-serif; font-size:19px; color:var(--cr-ink); }
+    #crucible-assumption-design .cr-preview { font-size:12px; color:var(--cr-muted); }
+    #crucible-assumption-design .cr-reader { padding:22px 30px 30px; }
+    #crucible-assumption-design h2 { font:600 29px/1.18 'Avenir Next Condensed','Arial Narrow',sans-serif; color:var(--cr-ink); margin:13px 0 10px; }
+    #crucible-assumption-design h3 { font-size:15px; line-height:1.4; font-weight:600; color:var(--cr-ink); margin:0 0 8px; }
+    #crucible-assumption-design p { margin:8px 0; }
+    #crucible-assumption-design button {
+      font:inherit; text-align:left; color:var(--cr-link); background:transparent;
+      border:0; padding:4px 0; border-radius:3px; white-space:normal;
+    }
+    #crucible-assumption-design button:hover { text-decoration:underline; text-underline-offset:3px; }
+    #crucible-assumption-design button:focus-visible, #crucible-assumption-design summary:focus-visible { outline:2px solid var(--cr-link); outline-offset:4px; }
+    #crucible-assumption-design .cr-eyebrow { font-size:12px; text-transform:uppercase; letter-spacing:.09em; color:var(--cr-muted); margin-top:20px; }
+    #crucible-assumption-design .cr-status { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12px; margin:14px 0 18px; }
+    #crucible-assumption-design .cr-unproved { color:var(--cr-warn); }
+    #crucible-assumption-design .cr-statement { background:var(--cr-surface); border:1px solid var(--cr-line); border-radius:8px; padding:18px 20px; }
+    #crucible-assumption-design .cr-statement h3 { font-size:12px; color:var(--cr-muted); text-transform:uppercase; letter-spacing:.06em; }
+    #crucible-assumption-design .cr-statement p { margin:0; color:var(--cr-ink); }
+    #crucible-assumption-design .cr-scope { font-size:12px; color:var(--cr-muted); margin:10px 0; }
+    #crucible-assumption-design details { margin:12px 0; }
+    #crucible-assumption-design summary { color:var(--cr-link); padding:3px 0; }
+    #crucible-assumption-design .cr-tabs { display:flex; flex-wrap:wrap; gap:18px; border-bottom:1px solid var(--cr-line); margin-top:24px; }
+    #crucible-assumption-design .cr-tabs button { padding:9px 0; color:var(--cr-muted); border-radius:0; border-bottom:2px solid transparent; }
+    #crucible-assumption-design .cr-tabs button[aria-pressed=true] { color:var(--cr-ink); border-bottom-color:var(--cr-ink); }
+    #crucible-assumption-design .cr-panel { padding-top:18px; min-height:196px; }
+    #crucible-assumption-design .cr-evidence-row { padding:0 0 14px; margin-bottom:14px; border-bottom:1px solid var(--cr-line); }
+    #crucible-assumption-design .cr-small { font-size:12px; color:var(--cr-muted); }
+    #crucible-assumption-design .cr-premise { display:flex; align-items:start; gap:14px; padding:15px 0; border-bottom:1px solid var(--cr-line); }
+    #crucible-assumption-design .cr-letter { color:var(--cr-ink); padding-top:4px; min-width:14px; }
+    #crucible-assumption-design .cr-premise p { margin:2px 0; }
+    #crucible-assumption-design .cr-result { background:var(--cr-wash); padding:17px 20px; border-radius:8px; margin:20px 0; }
+    #crucible-assumption-design .cr-result-value { color:var(--cr-ink); font-size:24px; font-family:Georgia,serif; }
+    #crucible-assumption-design .cr-footer { border-top:1px solid var(--cr-line); margin-top:20px; padding-top:13px; font-size:12px; color:var(--cr-muted); }
+    #crucible-assumption-design code { font-family:ui-monospace,monospace; font-size:12px; overflow-wrap:anywhere; }
+    #crucible-assumption-design .cr-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    @media(max-width:480px) {
+      #crucible-assumption-design .cr-reader { padding:16px 18px 22px; }
+      #crucible-assumption-design .cr-top { padding:14px 18px; }
+      #crucible-assumption-design h2 { font-size:25px; }
+      #crucible-assumption-design .cr-statement { padding:15px; }
+      #crucible-assumption-design .cr-tabs { gap:15px; }
+    }
+    @media(pointer:coarse) {
+      #crucible-assumption-design button, #crucible-assumption-design summary { min-height:44px; }
+    }
+  </style>
+  <div class="cr-top"><span class="cr-brand">Crucible</span><span>Evidence &amp; assumptions</span><span class="cr-preview">Design preview</span></div>
+  <div class="cr-reader">
+    <section data-screen="statement">
+      <button type="button" class="cursor-interaction" data-open="argument">← HQC correctness argument</button>
+      <p class="cr-eyebrow">Model transfer · Used as a premise</p>
+      <h2 data-field="title"></h2>
+      <p data-field="summary"></p>
+      <div class="cr-status"><span class="cr-unproved">Unproved premise</span><span>Independent review pending</span></div>
+      <section class="cr-statement" aria-label="Exact assumption statement"><h3>Exact statement</h3><p data-field="statement"></p></section>
+      <p class="cr-scope">Scope: HQC research release · 66 pinned configurations · Fresh honest agreement</p>
+      <details><summary class="cursor-interaction">Scope &amp; definitions</summary>
+        <p>For each listed protocol separately, average over fresh honest setup, keys and encapsulation, conditioned on their successful completion. A rejecting, non-returning or disagreeing decapsulation counts as failure. Generation abort rates are separate.</p>
+        <p>The concrete experiment uses finite-seed SHAKE. The comparison experiment uses independent ideal uniform expansion streams with the same bounded samplers. This concerns <code>hqc/modeled-research-v3</code>.</p>
+        <p class="cr-small">The selected example has n = 2309, secret weight 1, encryption/error weights 2, RS dimension 16 and length 18, and one 128-bit RM repetition. The other configurations retain their own exact bindings.</p>
+      </details>
+      <nav class="cr-tabs" aria-label="Statement reading sections">
+        <button type="button" class="cursor-interaction" data-tab="explanation" aria-pressed="true">Explanation</button>
+        <button type="button" class="cursor-interaction" data-tab="evidence" aria-pressed="false">Evidence</button>
+        <button type="button" class="cursor-interaction" data-tab="uses" aria-pressed="false">Used by</button>
+      </nav>
+      <section class="cr-panel" data-panel="explanation">
+        <h3>Why this matters</h3><p data-field="why"></p>
+        <details><summary class="cursor-interaction">What would count against it?</summary><p data-field="challenge"></p></details>
+      </section>
+      <section class="cr-panel" data-panel="evidence" hidden>
+        <div class="cr-evidence-row"><p class="cr-small">Explanatory note · AI-assisted draft</p><button type="button" class="cursor-interaction" data-open="note">A useful calculation with uncertain transfers →</button><p>Explains where this premise enters the argument. It supplies no proof of the transfer.</p></div>
+        <p data-field="evidence"></p>
+        <p class="cr-small">A source link, calculation or successful test does not establish this hypothesis by itself.</p>
+      </section>
+      <section class="cr-panel" data-panel="uses" hidden>
+        <h3>66 conditional correctness results</h3><p>One shared premise, applied to the 66 named configurations in the HQC research release.</p>
+        <button type="button" class="cursor-interaction" data-open="argument">Open selected result: disagreement ≤ 2⁻⁴⁰⁷ →</button>
+        <p class="cr-small">This result also uses the other transfer premise. Losing support for this route would not by itself demonstrate a failure of the KEM.</p>
+      </section>
+      <details class="cr-footer"><summary class="cursor-interaction">Exact source &amp; revision</summary><p>Repository snapshot: <code>de5b8e233faec810d32edddc0d3fe219393a8626</code></p><p>Source: <code>reports/assurance/bundle.json</code></p><p>Statement: <code data-field="id"></code></p><p>The precise statement above is copied from this source. Explanatory text is proposed presentation copy. No publication or review decision is made by this preview.</p></details>
+    </section>
+    <section data-screen="argument" hidden>
+      <p class="cr-eyebrow">HQC · Research release · Selected configuration</p>
+      <h2>Why this correctness value?</h2>
+      <p>The mathematical KEM has a conditional honest-disagreement bound, derived through an idealized calculation.</p>
+      <div class="cr-result"><p class="cr-result-value">Disagreement ≤ 2⁻⁴⁰⁷</p><p>Conditional on X and T · Supplied argument · Review pending</p></div>
+      <h3>What this argument assumes</h3>
+      <div class="cr-premise"><span class="cr-letter">X</span><div><button type="button" class="cursor-interaction" data-premise="x">Concrete randomness does not increase disagreement →</button><p class="cr-small">Transfers the ideal model to finite-seed SHAKE. No additive error term.</p></div></div>
+      <div class="cr-premise"><span class="cr-letter">T</span><div><button type="button" class="cursor-interaction" data-premise="t">The model bounds the decoder’s failure tail →</button><p class="cr-small">Relates correlated noise to the adjusted Model1 majorant.</p></div></div>
+      <p>With both premises, δ<sub>concrete</sub> ≤ δ<sub>ideal</sub> ≤ B ≤ 2⁻⁴⁰⁷.</p>
+      <p>The finite arithmetic producing B is reproducible. Neither transfer premise follows from that calculation.</p>
+      <button type="button" class="cursor-interaction" data-open="note">Read the justification note →</button>
+      <p class="cr-footer">Fresh honest agreement, conditioned on successful setup, key generation and encapsulation. This is a mathematical research claim; implementation conformance and generation abort rates are separate.</p>
+    </section>
+    <section data-screen="note" hidden>
+      <button type="button" class="cursor-interaction" data-open="statement">← Statement &amp; evidence</button>
+      <p class="cr-eyebrow">Research note · Reading excerpt</p><h2>A useful calculation with uncertain transfers</h2>
+      <p class="cr-small">Existing AI-assisted explanation · Independent review pending</p>
+      <h3>The uncertain steps</h3><p>The exact calculation bounds an idealized quantity. Premise X transfers from concrete finite-seed SHAKE to independent ideal expansion; premise T connects the ideal experiment’s decoder failures to the calculated majorant. Both remain unproved.</p>
+      <h3>What the parity witness tells us</h3><p>The exact toy-ring witness shows that fixed-weight noise need not have the same distribution as IID Bernoulli noise. It does not refute the weaker tail-bound premise T for the named research protocols.</p>
+      <h3>What remains useful if the premise changes</h3><p>If a justified replacement for X gives δ<sub>concrete</sub> ≤ δ<sub>ideal</sub> + ε, keep the calculation B and expose the new conditional bound min(1, B + ε). The old mathematical work remains useful.</p>
+      <button type="button" class="cursor-interaction" data-open="argument">See the argument and its two premises →</button>
+      <p class="cr-footer">Summarized from <code>research/justifications/hqc-agreement-v1.txt</code> at the pinned repository snapshot. The proposed page connects this existing note to the exact statements it discusses.</p>
+    </section>
+    <span data-announcement aria-live="polite" class="cr-sr"></span>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('crucible-assumption-design');
+      const data = {
+        x: {
+          id:'hqc-finite-xof-transfer-v1',
+          title:'Concrete randomness does not increase disagreement',
+          summary:'The step that lets an idealized calculation say something about the actual KEM.',
+          statement:'For each named protocol, the average honest disagreement probability with its concrete finite-seed SHAKE expansion is no greater than with independent ideal uniform expansion streams and the same bounded samplers. No additive computational term is included in this conjecture.',
+          why:'The calculator analyzes an ideal experiment. This assumption says its use of ideal expansion is conservative for honest disagreement. It is a strong transfer claim: calling SHAKE a cryptographic hash does not prove it, especially with no additive error term.',
+          challenge:'Compare the exact concrete and ideal experiments, including finite seed lengths. A rigorous reversal of the inequality would refute the claim in its scope. A statistically justified discrepancy can provide contrary evidence. Finding no discrepancy in feasible tests does not establish this tiny-probability transfer.',
+          evidence:'The existing note identifies this gap and proposes further checks. No independent proof of this transfer is supplied in the current bundle.'
+        },
+        t: {
+          id:'hqc-correlated-noise-domination-v1',
+          title:'The model bounds the decoder’s failure tail',
+          summary:'The step that connects the actual correlated noise to a tractable failure calculation.',
+          statement:'For each named protocol in the ideal-expansion experiment, the average honest disagreement probability is bounded above by hqc_model_correctness.model_bound(n,w,wr,we,rs_length,repetitions), including its deterministic-tie correction and sampler-density factor. This is a tail-domination conjecture, not equality of the actual correlated noise distribution with independent Bernoulli noise.',
+          why:'We need an upper bound for this decoder’s failure event. We do not need the entire noise distribution to equal an IID model. That narrower distinction preserves a useful possible argument while making the remaining conjecture explicit.',
+          challenge:'Seek a named configuration with a rigorous lower bound exceeding its majorant, or statistically justified contrary evidence under the exact honest experiment. A single failure does not logically refute a nonzero probability bound. Correlations by themselves do not refute this tail inequality.',
+          evidence:'An existing toy parity witness refutes exact IID distribution equality in its toy setting. Its scope does not refute this weaker decoder-tail conjecture. No independent proof of the conjecture is supplied.'
+        }
+      };
+      const defaults = {screen:'statement',premise:'x',tab:'explanation'};
+      let state = {...defaults};
+      function restore(value) {
+        const saved = value?.privateContent;
+        if (!saved || saved.version !== 1) return;
+        state = {
+          screen:['statement','argument','note'].includes(saved.screen) ? saved.screen : defaults.screen,
+          premise:Object.hasOwn(data,saved.premise) ? saved.premise : defaults.premise,
+          tab:['explanation','evidence','uses'].includes(saved.tab) ? saved.tab : defaults.tab
+        };
+      }
+      function render() {
+        const item = data[state.premise];
+        root.querySelectorAll('[data-field]').forEach(el => { el.textContent = item[el.dataset.field]; });
+        root.querySelectorAll('[data-screen]').forEach(el => { el.hidden = el.dataset.screen !== state.screen; });
+        root.querySelectorAll('[data-panel]').forEach(el => { el.hidden = el.dataset.panel !== state.tab; });
+        root.querySelectorAll('[data-tab]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.tab === state.tab)));
+      }
+      function save() {
+        if (window.openai?.setWidgetState) window.openai.setWidgetState({
+          modelContent:{selected_statement:data[state.premise].id,view:state.screen,section:state.tab},
+          privateContent:{version:1,...state}
+        }).catch(() => {});
+      }
+      root.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button || !root.contains(button)) return;
+        const changedScreen = button.dataset.open || button.dataset.premise;
+        if (button.dataset.open) state.screen = button.dataset.open;
+        if (button.dataset.premise) { state.premise = button.dataset.premise; state.screen = 'statement'; state.tab = 'explanation'; }
+        if (button.dataset.tab) state.tab = button.dataset.tab;
+        render(); save();
+        const label = state.screen === 'statement' ? data[state.premise].title + ' · ' + state.tab : state.screen === 'argument' ? 'Selected correctness argument' : 'Justification note excerpt';
+        root.querySelector('[data-announcement]').textContent = label;
+        if (changedScreen) root.querySelector('[data-screen="'+state.screen+'"] button')?.focus({preventScroll:true});
+      });
+      restore(window.openai?.widgetState); render();
+      window.addEventListener('openai:set_globals', event => {
+        if (event.detail?.globals?.widgetState) { restore(event.detail.globals.widgetState); render(); }
+      });
+    })();
+  </script>
+</div>

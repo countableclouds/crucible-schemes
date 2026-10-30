@@ -1,0 +1,163 @@
+{
+  "format": "crucible-assumptions-experience-design-v1",
+  "status": "Design examples and proposed interactions; no new scientific result or website deployment",
+  "source": {
+    "repository": "countableclouds/crucible-schemes",
+    "commit": "f2c978a",
+    "bundle": "reports/assurance/bundle.json",
+    "bundle_sha256": "c0c9a5d9b57ae91b0a42468f0d6c53ab5f20798263fc85219efe73bd9c4416dc"
+  },
+  "premise_readings": {
+    "hqc-finite-xof-transfer-v1": {
+      "title": "X · Transfer from concrete SHAKE to ideal randomness",
+      "introduction": "We assume that using the concrete expansion does not increase honest disagreement. This is a strong conjecture with no additive error term."
+    },
+    "hqc-correlated-noise-domination-v1": {
+      "title": "T · The calculated model bounds decoder failures",
+      "introduction": "We assume the majorant bounds this decoder's failure tail. Equality of the full noise distribution with an IID model is not required."
+    },
+    "example-full-kem-hardness-restatement-v1": {
+      "title": "H · The desired security target, assumed directly",
+      "introduction": "This repeats the security conclusion instead of reducing it to a simpler problem. It is a precise challenge target but adds no independent support."
+    }
+  },
+  "cases": [
+    {
+      "id": "attack",
+      "label": "Attack-cost point",
+      "record": {"id": "attack-ram-key-support-v1-e33d78b0483e04037233", "sha256": "6c5cee8094ab8b18722a08f3cef0859c4ceaf950da267244223d5013b7642a58"},
+      "expected_kind": "attack-bound",
+      "example_status": "Existing reduced research KEM · Supplied argument · Review pending",
+      "title": "How much work does this particular attack need?",
+      "introduction": "This research KEM derives its shared key from an 8-bit message. The attacker can enumerate the possible derived keys and test whether the challenge key is among them. The argument describes one attack, so it supplies an upper bound on attack cost.",
+      "value": "99,777,088 RAM-gate equivalents",
+      "qualification": "Game-win probability at least 1 − 2⁻²⁴⁹ · About 26.57 log₂ gates",
+      "meaning": "This is not a claim that all cheaper attacks fail. No additional unproved probabilistic premise is used in this supplied argument; the algorithm, scope and cost derivation can still be scrutinized.",
+      "entry": "Security graph → selected point → Why this value?",
+      "chain": [
+        {"title": "Bound the possible keys", "text": "At most 256 derived keys exist for each public key. The real test key is always in that set; a uniform 256-bit key lands there with probability at most 256 / 2²⁵⁶."},
+        {"title": "Charge the whole attack", "text": "Count the public-key hash, all 256 candidate hashes, equality tests and the final decision in the pinned elementary-operation model."},
+        {"title": "Connect cost and success", "text": "The supplied argument meets the fixed 75% game-win threshold within a finite budget, including preprocessing."}
+      ],
+      "steps_to_inspect": [
+        {"title": "Every real key is in the enumerated support", "text": "A lemma in the supplied argument. It must match the exact encapsulation algorithm and its encodings; hash randomness is not assumed."},
+        {"title": "The finite gate count covers the complete adversary", "text": "A claim about the specified circuit and model. A trace, circuit implementation or proof step can be challenged without inventing a new hardness assumption."}
+      ],
+      "author": [
+        {"title": "Claim and target", "text": "Identify the exact KEM configuration, attack algorithm, game, success probability and finite budget. Keep success and cost as separate claims when they have different evidence."},
+        {"title": "Premises and argument", "text": "Explain each inference. Reuse premise references or introduce a new scoped assumption. For a heuristic attack, expose distribution-transfer, amplification and cost assumptions explicitly."},
+        {"title": "Research artifacts", "text": "Link pseudocode, a derivation and optional code, predictor output, test data or a proof artifact. An executable implementation is valuable but not required for every theoretical contribution."},
+        {"title": "Reader introduction", "text": "Explain how the attack works, why this value follows and where uncertainty remains. This explanation cites the same exact claim as the technical record."}
+      ],
+      "cat": "Use CAT when its algorithm model, predictor and simulator help analyze the attack. Preserve its native output, then supply the target-distribution, cost-model and complete-KEM conversions. This particular membership argument does not need CAT.",
+      "challenge": {
+        "title": "Suppose a contributor identifies omitted attack work",
+        "target": "The cost derivation for this exact attacker and configuration",
+        "draft": "Create a challenge note citing the precise cost claim or argument step. Describe the allegedly omitted operation and include a trace or derivation. State whether the issue concerns the mathematical algorithm, a particular implementation, or its cost translation.",
+        "submitted": "The objection is visible beside the derivation. The original result remains attributed and marked with the objection; submitting it does not automatically change the curve.",
+        "reviewed": "If review establishes that the claimed finite bound is not justified, this argument route ceases to qualify under that review policy. The success argument may remain intact. Check whether another valid route still supports the same bound.",
+        "revised": "A new derivation includes the missing work and produces a new cost bound. Preserve the original point, objection and response in history; update the selected curve only from the new eligible record.",
+        "does_not_follow": "An incorrect attack cost does not prove the KEM secure. A mismatching implementation does not necessarily refute the abstract algorithm."
+      }
+    },
+    {
+      "id": "security",
+      "label": "Scheme security",
+      "record": {"id": "example-security-thesis-v1", "sha256": "a87cc3e39fd0464fecc11c4ea9bc24024ef79767b18932a73ce37f434d696058"},
+      "expected_kind": "qualitative-claim",
+      "example_status": "Illustrative hypothesis only · Not an ML-KEM security assessment",
+      "title": "Why should every affordable attacker fail?",
+      "introduction": "A scheme-security claim concerns all attackers allowed by a stated game and budget. A useful justification would reduce such an attack to a better-understood problem, spelling out the assumptions and quantitative losses.",
+      "value": "A security hypothesis, not an attack-cost point",
+      "qualification": "The saved example states a 2¹²⁸-gate / 75%-win target by assuming that target itself",
+      "meaning": "This deliberately weak example shows that a precise hypothesis can be stored before a useful reduction exists. It supplies no independent evidence for the numerical target, and does not enter the attack-cost graph.",
+      "entry": "Scheme → Evidence & assumptions → Security argument",
+      "chain": [
+        {"title": "State the intended guarantee", "text": "Specify the game, adversary class, resource budget, success threshold, oracle access and exact parameters. Quantify over every admissible attacker."},
+        {"title": "Supply a reduction when available", "text": "Explain how a KEM attacker would give an attacker for problem P. Record resource overhead, success loss, model conditions and any correctness term. This is a template for future work, not an existing reduction in this example."},
+        {"title": "Expose the current gap", "text": "The saved example has only a restatement of the desired hardness conclusion. A reader can inspect and challenge it while seeing that the reduction is missing."}
+      ],
+      "steps_to_inspect": [
+        {"title": "The reduction itself is a claim", "text": "Its conclusion, premise versions and quantitative losses need their own justification. Calling a relationship a reduction cannot make it established."},
+        {"title": "Correctness must have the right scope", "text": "If a security theorem needs a failure bound under adversarial queries, a fresh honest average bound cannot silently fill that role."}
+      ],
+      "author": [
+        {"title": "Security goal", "text": "Supply the exact target experiment and quantified claim. Unknown thresholds or missing reductions can remain explicit in a draft."},
+        {"title": "Reusable hardness hypothesis", "text": "Define the underlying problem, distribution, parameter range and attacker budget. Prefer a smaller independently motivated problem when possible. A restatement of scheme security stays explicitly labelled."},
+        {"title": "Reduction or open obligation", "text": "Attach the argument from a KEM break to a problem break, with all transformations and losses. If it is unfinished, record the gap; do not manufacture a numerical guarantee."},
+        {"title": "Reader introduction", "text": "Explain the intended chain of reasoning, what is established and what is assumed. Keep lower-bound hypotheses visually separate from particular attack upper bounds."}
+      ],
+      "cat": "CAT can supply evidence about particular attacks on a premise or the KEM. It does not establish hardness against every attacker or supply a missing scheme-security reduction. Formal proof tools or mathematical notes can support those parts.",
+      "challenge": {
+        "title": "Suppose a contributor challenges the hardness premise",
+        "target": "The exact problem, budget and success threshold in the security hypothesis",
+        "draft": "Propose an attack and justify its success and finite cost under the same game. The attack analysis may have its own assumptions, each linked and open to challenge. A critique of the reduction is also a valid contribution.",
+        "submitted": "The attack note is evidence about the hardness statement, not a logical dependency on that statement. If attack premise A is unproved, record A ⇒ the hardness claim fails, and expose A.",
+        "reviewed": "A valid same-game attack crossing the stated threshold contradicts the claim. Breaking only an underlying premise generally removes that security argument's support; the reduction direction alone does not turn a problem solver into a KEM attack.",
+        "revised": "Add a narrower hypothesis, new parameters or another reduction as a new version or argument route. The old criticism remains readable. An unsuccessful attack search does not prove the universal security statement.",
+        "does_not_follow": "A conditional attack is not an unconditional break. A broken premise of a security proof is not automatically a broken KEM."
+      }
+    },
+    {
+      "id": "correctness",
+      "label": "Honest correctness",
+      "record": {"id": "agreement-v1-6b80839ec2bfc4a630c6", "sha256": "e687209300549cb082f1a29c9c1927a8839ba630c8cf27092ec4a0272d44c33a"},
+      "expected_kind": "correctness-bound",
+      "example_status": "Existing HQC research example · Conditional argument · Review pending",
+      "title": "How often can honest parties disagree?",
+      "introduction": "An exact calculation gives a tiny failure bound in an idealized model. Applying it to the research KEM requires two unproved transfers: from concrete SHAKE to ideal expansion, and from correlated decoder noise to the calculated majorant.",
+      "value": "Honest disagreement ≤ 2⁻⁴⁰⁷, conditional on X and T",
+      "qualification": "Selected research configuration · Fresh honest draws · Mathematical KEM",
+      "meaning": "The arithmetic does not establish the two transfers. The bound is not a measured failure rate, an implementation-conformance certificate, or a worst-key guarantee. Setup, key-generation and encapsulation aborts are separate.",
+      "entry": "Scheme → Honest correctness → Bound and assumptions",
+      "chain": [
+        {"title": "Define the honest experiment", "text": "Average over fresh setup, keys and encapsulation, conditioned only on their successful completion. Rejecting, non-returning or disagreeing decapsulation counts as failure."},
+        {"title": "State both transfers", "text": "X asserts δ_concrete ≤ δ_ideal. T asserts δ_ideal ≤ B for the adjusted Model1 majorant, with decoder ties and bounded-sampler density accounted for."},
+        {"title": "Evaluate and interpret", "text": "The pinned exact calculator yields B ≤ 2⁻⁴⁰⁷ here. Under X and T and the supplied argument, the same upper bound follows for the mathematical protocol."}
+      ],
+      "steps_to_inspect": [
+        {"title": "The numerical calculation", "text": "It can be reproduced independently of whether the transfer premises are accepted. Verified arithmetic alone would not verify the probability model."},
+        {"title": "Implementation conformance", "text": "A specific program needs separate evidence that it implements the protocol. A reproducible program failure may expose a software bug rather than refute the mathematical bound."}
+      ],
+      "author": [
+        {"title": "Event and probability scope", "text": "Specify failure, randomness, conditioning, aborts and parameter coverage. Distinguish an average fresh-key bound from a per-key or adversarial-query bound."},
+        {"title": "Argument and premises", "text": "Supply an algebraic proof, probabilistic calculation or conditional model argument. Name the model-to-protocol bridges, with quantitative error terms when needed."},
+        {"title": "Research artifacts", "text": "Attach the proof note and any exact calculator, verified artifact, exhaustive small-case result or trial log. Keep tests and theoretical guarantees distinguishable."},
+        {"title": "Reader introduction", "text": "Explain what the bound covers, where its uncertainty lies and what remains unknown. Do not imply that sampling established an extremely small failure probability."}
+      ],
+      "cat": "Use the same discipline of specified experiments, predictions and checks. CAT is not required for correctness: exact calculators, proof tools and ordinary mathematical arguments fit through their own evidence adapters.",
+      "challenge": {
+        "title": "Suppose the concrete-to-ideal transfer needs an error term",
+        "target": "Premise X for an explicitly identified protocol scope",
+        "draft": "Write an objection to the assertion δ_concrete ≤ δ_ideal. Supply a rigorous argument or scoped statistical evidence. The existing toy parity witness concerns a different distribution identity and does not settle X or T.",
+        "submitted": "The concern appears beside X and its linked applications. Neither the exact model calculation B nor other unrelated arguments are deleted. Filing a concern is not a refutation decision.",
+        "reviewed": "If the original transfer is refuted in the relevant scope, this application loses its justification under that review policy. The conclusion itself has not necessarily been refuted. Other configurations or argument routes require their own scope assessment.",
+        "revised": "A justified replacement X′ may assert δ_concrete ≤ δ_ideal + ε. Reuse B and T and derive min(1, B + ε). A new numeric point needs an explicit justified value of ε; the formula alone does not authorize one.",
+        "does_not_follow": "One failure refutes perfect correctness, but not a nonzero probability bound by logic alone. A correctly scoped failure can still be very strong statistical evidence against a tiny bound."
+      }
+    }
+  ],
+  "shared": {
+    "reading_fields": ["What it says", "Why it is needed", "Exact statement and scope", "What supports it", "What would count against it"],
+    "stored_objects": [
+      {"name":"Statement", "purpose":"Exact assertion, scope and definition references; individually citable."},
+      {"name":"Argument", "purpose":"A set of jointly needed premise versions, a conclusion, and the reasoning between them."},
+      {"name":"Explanation", "purpose":"Readable account of an exact statement or argument, linked to its sources."},
+      {"name":"Evidence link", "purpose":"An attributed note or artifact explaining, supporting, challenging or reproducing an exact target."},
+      {"name":"Review", "purpose":"A separate, attributed assessment of a specific version and scope."}
+    ],
+    "storage": [
+      {"place":"Website", "contents":"Readable explanations, exact statements, arguments, research notes, reviews, source links and visibility-aware indexes."},
+      {"place":"Scheme repository", "contents":"Versioned KEM/attack code, parameter bindings, machine-readable exports, derivations, reproducibility instructions and immutable receipts."},
+      {"place":"Artifact storage", "contents":"Large trial logs, proof artifacts, datasets or binaries, addressed by hashes and accessed under the source's visibility policy."}
+    ],
+    "new_contribution": [
+      "Write a note about the new idea. State the intended conclusion, and keep missing information explicit.",
+      "Mark its precise statements and supply a short reader introduction. Reuse an existing premise or define a new one with its scope and challenge target.",
+      "Attach the argument and optional artifacts. Ordinary new mathematics does not need a new backend or a new website component.",
+      "Validate references and identity. Publish under the site's publication policy; scientific review and graph eligibility remain separate.",
+      "A comparable graph result additionally supplies the required numeric contract, complete model binding and explicit premise policy. Partial research can remain useful before that point."
+    ],
+    "cat_decision":"Reuse the pinned CAT backend where it fits. Borrow its discipline across the framework. Keep Crucible's evidence relationships, readable explanations and graph-projection rules independent of any one analysis tool."
+  }
+}

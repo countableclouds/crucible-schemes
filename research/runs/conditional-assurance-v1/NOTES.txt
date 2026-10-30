@@ -1,0 +1,77 @@
+Conditional assurance prototype — 2026-10-29
+============================================
+
+Objective: allow explicit, challengeable premises for scheme security,
+honest correctness and attack effectiveness without mixing their experiments
+or converting a heuristic into a verified theorem by changing a label.
+
+The full design and limitations are in docs/CONDITIONAL-ASSURANCE.txt.
+Reproduce the export with python3 -m crucible_security.assurance_report.
+The generated reports/assurance/manifest.json pins both files and producer
+sources. No new third-party estimator/proof toolchain was installed or run.
+Existing pinned CAT prediction/calibration receipts are reused unchanged.
+
+Results
+-------
+The generic dependency contract is not indexed by mathematical family. It
+accepts an exact catalogue target and typed evidence, validates complete
+versioned dependencies, and computes premise-sensitive selections. It is
+not a proof checker or an implementation-conformance certificate.
+
+The export has512 claim records:312 full-KEM attack records (306 existing
+and six new candidate rows),119 correctness bounds,80 native CAT predictions,
+and one explicitly illustrative, tautological security thesis. Seven
+assumptions are registered, with their scopes and ways to challenge them.
+
+Five new reduced-message ML-KEM rows reach the75% game-win contract:
+  n=8:   log2 RAM-gates <=26.57220522903529
+  n=16:  log2 RAM-gates <=34.56939939114574
+  n=32:  log2 RAM-gates <=50.56938837744712
+  n=64:  log2 RAM-gates <=82.569388377111
+  n=128: log2 RAM-gates <=146.56938837711098
+These displayed logs describe conservative finite integer gate counts.
+The n=256 row establishes only1/2 game-win and is excluded, not plotted as
+273 bits of security. The membership attack does not rely on correct
+decapsulation, hash randomness or an assumption about lattice reduction.
+
+Correctness records:50 DH, two reduced ML-KEM, one Frodo,66 HQC. The first
+53 have no extra unproved premises. HQC requires both concrete-XOF and
+correlated-decoder-tail transfer conjectures; its calculator alone proves
+neither. Remaining276 configurations keep an explicit gap in this new
+adapter, while earlier imported correctness claims remain available.
+
+The exact parity witness refutes an IID vector identity in a toy ring
+experiment. It does NOT refute the adjusted HQC decoder-tail majorant.
+This distinction is exercised in the record design and documented alongside
+the witness. Its purpose is defensive cryptographic research on our own
+constructions and assumptions, not access to a deployed target.
+
+Validation
+----------
+139 repository tests passed locally, including15 new tests. New checks cover
+changed identities, missing premises, scope mismatch, transitive withdrawal,
+claim cycles, version-specific external review, distinct correctness games,
+proposal closure and a genuinely new catalogue family. Arithmetic checks
+cover SHA3 padding boundaries against hashlib, an executed complete tiny
+membership circuit and its exact gate count, all basis products for the
+proved NTT dimensions, decoding throughout the claimed support interval,
+every16-bit Frodo sampler input, and a finite parity counterexample.
+
+The browser's exact selection logic is checked independently with Node:
+211 attack points and53 correctness points with no additional premises;
+119 correctness points when all premises are selected; zero points under
+the independently-reviewed-only policy. Native CAT remains excluded even
+with every premise selected. These counts measure coverage, not assurance.
+
+The local interactive preview is inspected for premise toggles, review
+filtering, explicit missing/zero values, a readable graph and native CAT
+separation. CI reproduces the export and compares the entire manifest.
+
+Still open
+----------
+Complete CAT native-to-KEM success/cost conversion, better practical attacks,
+more correctness backends, independently reviewed/machine-checked proofs,
+implementation refinement, statistical stress-test protocols, and the hosted
+review/execution/publication integration. The verified lattice-correctness
+paper is a promising backend source; its proof artifacts were not executed
+or certified by this work. No change to hosted Crucible was deployed.

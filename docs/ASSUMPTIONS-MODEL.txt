@@ -1,0 +1,427 @@
+CRUCIBLE ASSUMPTIONS MODEL: THREE USE CASES, ONE RESEARCH SYSTEM
+29 October 2026 — architecture proposal and source-bound interactive model
+
+The decision
+============
+Use one versioned research record with a deliberate reading layer. It has an
+exact statement, a readable explanation, one or more arguments, explicit
+premises, and linked evidence. Notes are the place people author and discuss
+those records. A statement is independently citable even when it occupies only
+part of a note. The website presents the explanation and lets the reader open
+the precise record and its sources.
+
+There should not be two competing scientific versions, one on the website and
+one in GitHub. There are different views and storage locations for the same
+pinned research. Changing a premise, target, game or quantifier changes the
+mathematical revision. Improving an explanation changes its editorial revision,
+which still points to the exact mathematical version it explains.
+
+The three uses are:
+  Attack upper bound: this particular attacker can win within this cost.
+  Scheme security: every attacker in this class/budget has limited success.
+  Honest correctness: honest execution fails with at most this probability.
+They share the evidence architecture, but differ in quantifiers, experiments,
+what evidence can contradict them, and which graphs can display them.
+
+This proposal includes a working reader/research/challenge-flow prototype,
+generated from three exact existing records. It is not a deployed website,
+new proof, new attack, or newly accepted review. All challenge-flow scenarios
+in the prototype are hypothetical. They concern defensive investigation of
+research cryptography, not attacks against deployed systems.
+
+The common model
+================
+Think of a research contribution as:
+
+  premises P1, P2, ... --[argument R]--> conclusion C
+       ^                       ^              ^
+       |                       |              |
+       +------ notes/evidence about any of these ------+
+
+An argument is itself open to scrutiny. It records why its premises imply its
+conclusion; a prose assertion that the arrow exists is not a proof of the arrow.
+An evidence-about link has no logical implication built into it.
+
+Five concepts suffice initially:
+  Statement revision
+    Exact assertion and scope: definitions, quantifiers, parameters, experiment
+    and model as applicable. Stable identity plus immutable mathematical hash.
+    An assumption is a statement used as an unproved premise in an argument.
+  Argument revision
+    Conclusion, jointly used premise versions, reasoning/source pins, and the
+    exact application to a protocol, configuration or mathematical problem.
+    Different arguments for one conclusion retain separate premise sets.
+  Explanation revision
+    A readable introduction, why the statement matters, what is known, what is
+    uncertain and what could challenge it; linked to exact statements/sources.
+  Evidence link
+    An authored note or artifact explains, supports, challenges or reproduces a
+    particular statement/argument version in an explicit scope.
+  Review
+    A separately attributed assessment of exact evidence, version and scope.
+    Publication permission and inclusion in a default graph are other decisions.
+
+These are concepts, not five new sites or editors. A note can contain a statement,
+an explanation and an argument. Another note can supply an objection. The index
+makes the pieces individually findable. Definition/model references are also
+versioned, but choosing a model is not a proposition that might be refuted.
+
+A small authoring envelope, not a universal proof language
+========================================================
+A contributor should be able to provide ordinary mathematical text and optional
+structured attachments. A schematic envelope is:
+
+  statement: {id, revision, text, scope, definition_refs}
+  reading:   {about_exact_statement, title, meaning, purpose,
+              known_evidence, uncertainty, challenge_target, source_refs}
+  argument:  {conclusion_ref, premise_refs, reasoning_note_ref, application}
+  evidence:  [{source_ref, about_exact_ref, relation, scope}]
+
+This is a conceptual sketch, not a new production schema or an accepted example
+submission. References carry hashes and source locations. Raw predicates and
+new mathematical objects need not be compiled into a language before research
+can enter. Formal games, proof assistants, CAT circuits and calculators are
+optional stronger artifacts. Machine validation checks structure and bindings;
+it does not infer the truth of arbitrary mathematics.
+
+Scopes can describe a reusable family. Each use must supply the exact parameter
+substitution and justify applicability. A shared tag, family name or nearby
+parameter value does not transfer a theorem. Broad or tautological hypotheses
+are permitted and labelled honestly. A genuinely unresolved quantity stays
+unknown; the author must not fill it with a convenient number for the graph.
+
+Use case 1: an attack-cost point
+===============================
+Core assertion:
+  This specified adversary A, on this target distribution in game G,
+  wins with probability at least p within a finite work budget C in model M,
+  under premises H1,...,Hk and the supplied argument.
+
+The current comparison profile asks for classical, single-target IND-CCA game
+win at least 3/4, with its precise oracle restrictions and preprocessing policy.
+A point displays log2(C), with the finite C retained exactly. It is an upper
+bound supplied by that attack, not a proof that cheaper attacks cannot exist.
+The currently implemented ideal RAM-bit and fixed-circuit profiles remain
+explicit and distinct. Neither is an assertion about observed CPU cycles.
+
+The record needs the full attack description, separate cost/success reasoning,
+target and game bindings, cost model, finite stopping policy, preprocessing,
+and any transfer from the attack's native problem to the complete KEM game.
+Expected work, cost/success ratios, median work, and deterministic finite limits
+are different quantities. Amplification needs a justified success calculation;
+correlated attempts or varying per-instance success cannot be ignored.
+
+Real worked example in the prototype:
+  ml-kem/compressed-research-v4, n=8, key-support enumeration.
+  At most 256 derived keys; game-win at least 1-2^-249.
+  Finite count 99,777,088 in the pinned RAM-gate embedding, about 26.57 log2 gates.
+  No extra unproved probabilistic premise; supplied argument pending review.
+The support lemma and circuit-count argument still need scrutiny. The UI must
+not invent assumptions merely because the template has an assumptions section.
+This example is a reduced research construction, not standardized ML-KEM-512.
+
+For a heuristic attack, the same record may contain conjectures about success,
+list distributions, independence, data structures or applicability. The point
+can be considered under a declared conditional-evidence policy. Such premises
+get the same readable pages and challenge mechanisms as a scheme's premises.
+
+On the website:
+  Security graph -> selected point -> Why this value? -> argument/premises.
+  Show the attack, finite cost, win target, model, conditions and review scope.
+  Keep native estimator output separate until its conversion is supplied.
+
+Outside the initial reading view:
+  Algorithm source/pseudocode, operation recipes, exact parameter manifests,
+  predictor receipts, simulation logs and proof details. These remain linked
+  and inspectable rather than being hidden scientific assumptions.
+
+Challenging this record:
+  Target the cost count, success argument, applicability premise or algorithm.
+  An omitted operation can invalidate the cost justification while leaving the
+  success analysis intact. A failed random trial does not refute p>=3/4.
+  A broken implementation need not refute the abstract attacker. A replacement
+  derivation produces a new bound, preserving the previous result and critique.
+
+Use case 2: a scheme-security argument
+=====================================
+Core assertion:
+  Every adversary in a declared class, within budget T in game G,
+  has success below the stated threshold for this exact construction.
+
+A useful argument often reduces a KEM break to a precisely defined mathematical
+problem. Its direction must be stated:
+  KEM attacker A -> reduction R(A) -> attacker for problem P.
+Assumed hardness of P can then support a conditional KEM guarantee, subject to
+the reduction's overhead, probability losses and other premises. The reverse
+direction does not follow: a solver for P is not automatically a KEM attacker.
+
+A schematic quantitative obligation could read:
+  work(R(A)) <= T_P(work(A), queries(A));
+  Adv_KEM(A) <= F(Adv_P(R(A)), correctness_term, queries(A), model_terms).
+These functions are placeholders that the actual reduction must define and
+justify. Here Adv_KEM is 2*Pr[win]-1, with game conventions pinned. A native
+problem advantage must be separately defined. No numerical guarantee follows
+from leaving T_P or F unspecified. The reduction itself has evidence and review.
+
+An honest correctness bound can be a premise of this security argument, but
+only when it matches the theorem's required scope. Fresh-honest average failure
+is not automatically the failure probability for adaptive decryption queries,
+an adversarially selected ciphertext, or a fixed bad key. A transfer between
+those notions requires another argument; do not insert q*delta by analogy.
+
+Current illustrative example in the prototype:
+  A saved ML-KEM-512 hypothesis says no classical attacker within 2^128 RAM-gate
+  equivalents reaches 3/4 game win in the pinned game. Its only premise repeats
+  that target. This is explicitly illustrative, not an assessment of ML-KEM.
+  It is a precise challenge target with no independent positive evidence from
+  the restatement. It produces no attack-curve point or certified lower bound.
+The model also explains how a later, more informative problem/reduction argument
+would fit. It does not pretend that such a reduction has already been supplied.
+
+On the website:
+  Scheme -> Evidence & assumptions -> Security goal, argument, premises, gaps.
+  Present the intended guarantee and reduction direction in readable language.
+  Keep claimed lower-bound/hardness hypotheses distinct from attack upper bounds.
+
+Research record and artifacts:
+  Game definitions, problem distributions, exact theorem/application, reductions,
+  quantitative losses, formal proofs if available, and references to correctness
+  or implementation obligations. Arbitrary families can use the same envelope.
+
+Challenging this record:
+  A complete same-game attack crossing the stated resource/success threshold
+  contradicts the hardness claim. If that attack depends on conjecture H, record
+  H => not C rather than reporting an unconditional break. H is itself a new
+  reusable statement open to challenge. Criticism of a reduction can remove
+  the argument's support without proving the KEM insecure.
+
+Use case 3: honest correctness
+=============================
+Core assertion:
+  Under a precisely described honest experiment, the probability of the
+  defined failure event is at most delta, under the named premises.
+
+Record randomness, conditioning, parameter scope, failures versus aborts,
+and whether the assertion concerns the mathematical protocol or its executable.
+Delta=0 is perfect correctness and remains distinct from a very small nonzero
+probability. Average, per-key and worst-key statements remain distinct.
+
+Real worked example in the prototype:
+  The first hqc/modeled-research-v3 configuration has a supplied conditional
+  bound delta_concrete <= delta_ideal <= B <=2^-407.
+  X conjectures concrete finite-seed SHAKE disagreement <= ideal disagreement.
+  T conjectures ideal decoder failure <= the adjusted Model1 majorant B.
+  The arithmetic is exact; neither transfer is proved by doing the arithmetic.
+  The same X/T premise records are used by 66 configuration-specific results.
+The pages expose the shared statements and each exact application. They do not
+claim to have measured a 2^-407 failure rate or proved the executable correct.
+
+On the website:
+  Correctness summary/bound -> experiment and argument -> X or T -> evidence.
+  Keep event, conditioning and conditional status close to the displayed value.
+  Put long formulas, manifests, verified artifacts and logs behind exact links.
+
+Challenging this record:
+  A valid witness refutes delta=0. One failure is not a logical contradiction
+  to delta>0, though it can be very strong statistical evidence when the sampling
+  and stopping rules justify that interpretation. Exhaustive toy tests have
+  their own scope. For example, the saved parity witness refutes an IID identity
+  in a toy setting, not the weaker named decoder-tail conjecture T.
+
+If X is replaced by delta_concrete <= delta_ideal + epsilon, retain the exact
+calculation B and derive min(1,B+epsilon) under the new premise. A numeric point
+needs an explicit justified epsilon. Scope restriction is also a new statement
+revision/application, not an invisible edit to an old guarantee.
+
+Readable content is a real part of the contribution
+==================================================
+Every featured statement/result needs an authored reader introduction answering:
+  What does it say? Why do we need it? What is the reasoning? Where is the
+  uncertainty? What would challenge it, and what would that change?
+The exact assertion and essential scope remain easy to reach. An explanation
+may be simpler than its sources but must retain every material qualification.
+The full notes can be technical, contain logs, or explore abandoned approaches.
+
+An AI can extract candidate statements and draft an introduction, with links
+to supporting passages and explicit gaps. That draft is an attributed piece of
+content. It is not independent review and must not turn a model calculation
+into a statement about the actual scheme. An editorial change cannot discharge
+a mathematical premise. Feature a clear incomplete explanation if that is the
+honest state of research; polished language must not conceal an open obligation.
+
+Website, repository and workers
+===============================
+Website/database:
+  Notes and their immutable revisions; statement/argument indexes; explanations;
+  visibility-aware evidence links and backlinks; attributed reviews; curated
+  default selections. One useful URL per statement, with exact revision links.
+Repository:
+  Scheme and attack programs; protocol and parameter bindings; derivations;
+  machine-readable evidence exports; build recipes and compact run receipts.
+Artifact storage:
+  Large logs, datasets, proof artifacts and binaries, addressed by hashes.
+Worker layer:
+  Run deliberately approved jobs and produce receipts. Never run submitted
+  attack or proof code inside the website request handler. The current CAT
+  adapter is trusted research tooling, not a hostile-code execution sandbox.
+
+The website may display the full research record too. "Not on the website"
+really means not in the initial reading view, or stored elsewhere and linked;
+it must not mean the scientific conditions are unavailable to the reader.
+An exact source remains authoritative. Imports pin their repository revision
+and source hash; the UI must not silently edit that source under the same ID.
+
+New ideas and objections: a low-friction path
+============================================
+1. Draft a note with the new idea, conclusion and honest gaps.
+2. Mark the relevant statements; reuse or introduce assumptions with their scope.
+3. Attach an argument and a short explanation, plus artifacts when useful.
+4. Validate syntax, links and exact identities. Preserve mathematical unknowns.
+5. Publish according to the ordinary visibility/moderation policy. Appearance
+   as a note is separate from scientific review, scheme admission and graphs.
+6. A graph application additionally meets its target/model/numeric contract and
+   declared premise policy. A useful partial attack can exist before it does.
+
+To object, select an exact statement or argument step and create a note about
+it. State the proposed conclusion, scope, evidence and any assumptions of the
+objection. The target author need not agree for a contribution to exist, subject
+to the site's ordinary publication policy. Responses become additional notes.
+Repeated independent copies of one argument are not independent evidence.
+
+No new website code is required for an ordinary new assumption, mathematical
+field, lemma or argument. A new executable estimator needs an adapter. A new
+comparison game/cost model needs a versioned profile and explicit conversions.
+These are distinct costs. Do not force every contribution into an executable
+challenge or award points for merely adding assumption labels.
+
+How support and objections propagate
+====================================
+An argument uses all its premises together. Alternative arguments are separate
+routes to a conclusion: their premise sets are not merged. An objection is
+evidence about an object; it must survive rejection of that object. Evidence
+links may form a discussion cycle, while a claimed proof dependency must not
+derive its own premise by circular reasoning.
+
+New objection:
+  Attach it and show its stated scope. Do not automatically refute the target
+  or remove graph points merely because someone asserted a problem.
+Scoped review:
+  Interpret the finding under the trusted review policy. A false premise or
+  invalid argument can block an application. Its conclusion is not automatically
+  false. Preserve the conditional theorem and calculations that remain valid.
+New version/argument:
+  Re-evaluate only affected applications. Retain history and earlier review
+  scope. A review of an old version never silently endorses the new one.
+
+A counterexample to an all-parameters assertion refutes that universal assertion.
+It does not demonstrate failure at every parameter. Applications citing that
+universal premise lose that route's support; a justified restricted statement
+or separately supported instance can rescue other configurations. Keep this
+distinction explicit in review scope and impact previews.
+
+Draft, published, reviewed, challenged and graph-eligible are separate facets,
+not one maturity ladder. No truth probability or vote count substitutes for the
+argument. A graph policy must expose which conditional premises and review
+requirements it admits; users should not have to manually tick hundreds of
+premises just to browse. Individual premise inspection stays available.
+
+Scaling beyond the first examples
+================================
+Reuse definition revisions and index exact uses instead of copying assumptions
+into every stage. Group many configuration applications behind one readable
+argument with explicit parameter bindings. Do not infer scope from nearby stages.
+
+Use ordinary indexed tables for statements, argument-premise edges, evidence
+targets and reviews; append-only revisions for scientific history; object storage
+for large artifacts. Page incoming/outgoing uses. Load one result's bounded local
+dependency view, not the global research graph. Cache that view keyed by source
+revisions and policy; cache permission-sensitive results only for the appropriate
+audience. Review changes invalidate affected reverse dependencies, not every
+record on the platform. Batch the update when one premise has many uses.
+
+Start with the current database and background jobs, not a special graph database
+or a mandatory PR per note. The existing bounded JSON bundles remain import/export
+units, not the whole database or a limit on total research. Split large exports
+into manifests with pinned pieces. Stable cursor pagination, idempotent imports
+and deduplication of identical artifacts keep work incremental.
+
+Do not automatically merge mathematically similar assumptions. Offer suggested
+reuse, aliases and explicitly justified equivalence links. An incorrect merge
+can silently change every connected result. Public indexes, titles, excerpts,
+counts and impact previews must respect private source visibility. A private
+link does not grant publication authority. A public result without accessible
+justification must expose that gap under its display policy.
+
+Our decision on CAT
+===================
+Reuse CAT as a concrete optional backend, and adopt its discipline throughout.
+It already provides a useful attack specification/prediction/simulation pipeline.
+The paper explicitly separates model, problem, algorithm, cost prediction and
+success prediction, and checks predictions on small instances. Its motivation
+also allows conjectural attack analyses rather than requiring every claim to
+start as a formal theorem. That fits Crucible's challengeable evidence approach.
+
+We already have a pinned adapter, 80 native predictions and four toy calibration
+cases. Preserve that work. No CAT port is required for every new KEM or argument.
+Correctness and universal hardness need other reasoning/tools; formal artifacts,
+exact calculators, manual derivations and alternative estimators can enter the
+same record through distinct backends. CAT is not the site's evidence database,
+review authority, universal theorem prover, or generator of every scheme's curve.
+
+Do not equate CAT's native gate basis or cost/probability ratio with the current
+Crucible finite-budget 75%-win KEM profile. Native CAT outputs stay native until
+we have four explicit bridges:
+  1. Exact source problem/distribution -> this KEM's relevant distribution.
+  2. Native operation basis and preprocessing -> selected comparison profile.
+  3. Native success/recovery prediction -> complete KEM game success.
+  4. Repetition/halting analysis -> finite cost at the declared win threshold.
+Each bridge can have assumptions, a proof or an unresolved obligation. Checking
+small instances or reading a rounding interval does not prove the bridge.
+
+For an additional pure circuit profile, an unmodified pinned CAT cost convention
+could be useful. Treat it as another named profile with exact semantics, not a
+silent relabeling of existing numbers. We should make that choice when a complete
+conversion case is available; the evidence architecture does not depend on it.
+
+"x bits" should always expand to a profile and quantity. For the current attack
+graph it is log2(C) for a documented finite-cost attacker at the selected game-win
+threshold. This is not automatically a NIST security category. NIST's comparative
+categories use reference primitives and additional considerations. Likewise our
+local correctness admission target is a platform policy, not a universal NIST
+failure-probability cutoff. NIST's FAQ explicitly treats failure in the context
+of security arguments and applications.
+
+Only Crucible adapter code is stored for CAT. The pinned archive had no explicit
+redistribution license identified in the prior review; preserve its separate
+verified download rather than automatically vendoring it. This model performs
+no new CAT build or benchmark, and makes no claim to cover the latest attacks.
+
+Sources and current implementation boundary
+===========================================
+CAT, Bernstein and Chou, 2024 paper, especially sections 1.1 and 1.2:
+https://cat.cr.yp.to/cryptattacktester-20240612.pdf
+Reviewed from the previously downloaded primary-source copy .local/cat-paper.txt;
+the official PDF/software endpoints returned 502 on this refresh.
+Pinned adapter: integrations/cryptattacktester/README.txt and bridge.cpp.
+Archive: https://cat.cr.yp.to/cryptattacktester-20231020.tar.gz
+
+NIST PQC FAQ, evaluation criteria (failure rates, oracle queries, categories):
+https://csrc.nist.gov/projects/post-quantum-cryptography/faqs
+Checked 29 October 2026. This is supporting context, not NIST endorsement.
+
+Existing repo: exact conditional claims, assumptions, reviewed-policy projection,
+source hashes, three justification notes, native CAT evidence and cost profiles.
+Existing website: immutable notes, reference indexes and curated assumptions sheets.
+New in this iteration: three-case design data, generated interactive reading model,
+source-binding checks, and this architectural decision/writeup.
+Still to implement: production statement blocks/editorial revisions, argument
+and application indexes, scoped review/impact workflow, public reading pages,
+repository import integration and graph selection under the website's policy.
+The prototype illustrates these behaviors; it does not perform those actions.
+
+First implementation should deliver one complete vertical path: an imported
+correctness result -> readable explanation -> shared premise -> a new challenge
+note -> scoped review -> visible effect on that exact argument. Then use the
+same contracts for attack results and scheme-security arguments. The hardest
+remaining work is faithful mathematical articulation and review, not storing
+or rendering another type of assumption.

@@ -1,0 +1,86 @@
+{
+  "build": {
+    "archive_sha256": "691e21b9829bd49e715016b4a4e7988a56d4c5ebd46eb252029f5b9e754df812",
+    "binaries": {
+      "circuitcost": "03c2ed873d1a642b455291972be784904cd8c96fb164b4bac60ebb33ca5cf2f4",
+      "crucible_bridge": "6fdd502d0d1e02e75b8f11a4a37c924399fdc15f2f62b0c4223a538761ab52a0",
+      "lib.so": "ac4344923a78438d09679843b8072411bdad828b4a14b0972d8f30ca6bcdafb9",
+      "predictedcp": "43555b2305739595c20af80ceecfa43a4da94fb1981c144428540a49abdfaa46"
+    },
+    "bridge_sha256": "9400f7d2e43f2948b27c85bcad6b8d7247e5dc005b51935b1908e20e8b083cb2",
+    "build_command": [
+      "g++",
+      "-fPIC",
+      "-std=gnu++11",
+      "-O",
+      "-Wall",
+      "-Wextra",
+      "-o",
+      "crucible_bridge",
+      "crucible_bridge.cpp",
+      "lib.so",
+      "-lmpfi",
+      "-lmpfr",
+      "-lgmp",
+      "-lcrypto",
+      "-Wl,-rpath,/tmp/crucible-cat-v1/build/cryptattacktester-20231020"
+    ],
+    "builder_sha256": "633a1a7bdc138317dae4c19535d963aecc43d159ea09f1ec1c35dcec6a963972",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "dependencies": [
+      "libgmp-dev:arm64\t2:6.3.0+dfsg-3",
+      "libmpfi-dev:arm64\t1.5.4+ds-4",
+      "libmpfr-dev:arm64\t4.2.2-1",
+      "libssl-dev:arm64\t3.5.7-1~deb13u3"
+    ],
+    "format": "crucible-cat-build-v1",
+    "machine": "aarch64",
+    "platform": "Linux-6.12.113+deb13-cloud-arm64-aarch64-with-glibc2.41",
+    "version": "20231020"
+  },
+  "format": "crucible-cat-run-v1",
+  "plan_sha256": "cc0441264d47b152b4c4865db422210709bdb94d47d7768325fcc09555a9910d",
+  "results": [
+    {
+      "Q": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        4,
+        1,
+        2,
+        4,
+        1,
+        2,
+        0
+      ],
+      "argv": [
+        "calibrate",
+        "24",
+        "12",
+        "4",
+        "isd2",
+        "4,1,1,1,1,2,1,1,1,1,1,0,4,1,2,4,1,2,0",
+        "4096"
+      ],
+      "case_id": "toy-isd2-stronger",
+      "elapsed_seconds": 1.71,
+      "id": "toy-isd2-stronger",
+      "requested_recovery_probability": null,
+      "returncode": 0,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "predictedcp problem=uniformmatrix N=24,K=12,W=4 attack=isd2 I=4,RE=1,X=1,YX=1,PIJ=1,PI=2,L0=1,L1=1,CP=1,CS=1,D=1,Z=0,QU0=4,QF0=1,WI0=2,QU1=4,QF1=1,WI1=2,FW=0 lgratio [27.2895769,27.2895771] lgratio2 [27.3002674,27.3002676] cost 953707 lgcost [19.8631865,19.8631866] prob [0.00581344704,0.00581344714] lgprob [-7.42639044,-7.4263904] prob2 [0.00577052807,0.00577052818] lgprob2 [-7.43708094,-7.4370809]\ncalibration trials=4096 successes=22 gates=953707 problem_seeds=0..4095 attack_seed=default\n"
+    }
+  ],
+  "runner_sha256": "ad1021ab9d3afe6b12691f89459c9c7e788da0d65d58862d3e4ddec2ffc33f0e"
+}

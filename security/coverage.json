@@ -1,0 +1,89 @@
+{
+  "format": "crucible-security-coverage-v1",
+  "assessments": [
+    {
+      "scheme": "teaching-dh-kem",
+      "release": "7",
+      "path": "Deterministic interval BSGS and exhaustive recovery; exact concrete transcript SHA-256.",
+      "remaining": "Independent review; tighter circuit/storage bounds and additional justified attacks. Existing heuristic NFS/rho curves remain separate."
+    },
+    {
+      "scheme": "rsa-kem",
+      "release": "4",
+      "path": "Deterministic trial division plus exact inverse-exponent construction improves the finite-preimage fallback on all valid generated moduli.",
+      "remaining": "These baselines remain loose. Add stronger proved factoring or inversion algorithms with complete gate costs; do not certify heuristic NFS scaling as a theorem."
+    },
+    {
+      "scheme": "dhkem-x25519",
+      "release": "curve-compressed-v2",
+      "path": "Supplied complete-point deterministic BSGS curve for all 50 configurations, with certified public parameters, decompression and concrete SHA-256.",
+      "remaining": "Independent review; improve field arithmetic/storage and assess additional curve-specific attacks. See docs/SECURITY-FEASIBILITY.txt."
+    },
+    {
+      "scheme": "dhkem-x25519",
+      "release": "1",
+      "path": "Supplied deterministic X25519 subgroup BSGS bound, including clamping/sign handling and exact RFC 9180 labeled HKDF.",
+      "remaining": "Independent review; optimize arithmetic/search and add further attack evidence. This is a conservative classical bound, not a quantum-security assessment."
+    },
+    {
+      "scheme": "ml-kem",
+      "release": "compressed-research-v4",
+      "path": "At reduced message sizes, enumerate encapsulation messages and test candidate ciphertext/key pairs; a set-membership distinguisher can avoid assuming first-match uniqueness.",
+      "remaining": "Bound the concrete SHAKE rejection loops and complete arithmetic circuit. The simple set-size advantage bound weakens at the full 256-bit message endpoint; use an applicable correctness/MAP argument or specialized attack there."
+    },
+    {
+      "scheme": "ml-kem",
+      "release": "fips203-oqs016-v1",
+      "path": "Finite message enumeration with a justified selection rule, or a fully justified specialized lattice attack; include the complete FIPS 203 transform.",
+      "remaining": "Concrete rejection-sampling cutoffs, success and gate accounting; statistical correctness does not justify arbitrary first-match selection. Imported lattice estimators remain heuristic evidence."
+    },
+    {
+      "scheme": "frodokem",
+      "release": "anchor-research-v3",
+      "path": "Public salt permits conditional enumeration of the full message space, with candidate reconstruction and the actual salted KDF.",
+      "remaining": "Prove how matching candidates select the real key despite statistical failure, and cost SHAKE, matrices and CDF sampling at each n. Imported ideal-hash correctness claims are explicit dependencies, not established concrete bounds."
+    },
+    {
+      "scheme": "frodokem",
+      "release": "salted-oqs016-v1",
+      "path": "Separate finite enumeration or specialized proofs for each published parameter set and its salted transform.",
+      "remaining": "Do not transfer a research n-sweep proof or a different Frodo revision automatically. Exact message/output sizes, rejection, correctness premises and hash circuits remain to bind."
+    },
+    {
+      "scheme": "sntrup",
+      "release": "3",
+      "path": "Enumerate the actual fixed-weight signed short polynomials: binomial(p,w)*2^w candidates, with complete ciphertext confirmation and session hashing.",
+      "remaining": "Prove the candidate-selection rule and exact correctness applicability, and charge polynomial arithmetic, mixed-radix encodings and SHA-512. Existing toy solver is source evidence, not a gate certificate."
+    },
+    {
+      "scheme": "sntrup",
+      "release": "1",
+      "path": "The same enumeration proof pattern may apply to sntrup761 after binding its exact sampler, encodings and transform.",
+      "remaining": "Finite preimage multiplicities, full success proof and circuit accounting; a small research parameter run is not a bound for this published construction."
+    },
+    {
+      "scheme": "hqc",
+      "release": "modeled-research-v3",
+      "path": "Generalize retained small-stage recovery only with a proof for the actual support weights; alternatively enumerate messages conditioned on the public salt.",
+      "remaining": "Alternative keys satisfying one public equation need not yield the target KEM secret. Prove full-KEM success and cost; the existing three measured recoveries and conditional decoding analysis do not supply it."
+    },
+    {
+      "scheme": "hqc",
+      "release": "20250822-oqs016-v1",
+      "path": "Use a proof tied to the pinned 2025 native algorithm, including public salt, exact transform and decoder behavior.",
+      "remaining": "Later HQC revisions are different targets. Gate costs, concrete success, sampling and re-encryption/selection remain open in this model."
+    },
+    {
+      "scheme": "classic-mceliece",
+      "release": "length-research-v1",
+      "path": "Supplied complete syndrome-search curve for all 50 lengths, choosing between weight enumeration and systematic-tail enumeration; Goppa distance proves uniqueness and concrete SHAKE256 derives the actual key.",
+      "remaining": "These proved attack ceilings become extremely loose. Add justified ISD and qualified structural-attack evidence; independent review pending. See docs/SECURITY-FEASIBILITY.txt."
+    },
+    {
+      "scheme": "classic-mceliece",
+      "release": "20221023-oqs016-v1",
+      "path": "Supplied complete syndrome-search bounds for all five exact published parameter sets, including the non-byte-aligned syndrome and actual SHAKE256 KDF.",
+      "remaining": "Independent review and stronger ISD/structural attacks. Recent structural cost estimates retain success premises and accounting gaps; they must not silently enter this unconditional curve."
+    }
+  ]
+}

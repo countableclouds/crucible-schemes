@@ -1,0 +1,99 @@
+Correctness justification: a useful calculation with uncertain transfers
+=======================================================================
+
+Claim being explained
+---------------------
+For the exact first hqc/modeled-research-v3 configuration, under the two
+transfer conjectures below, average fresh honest KEM disagreement is at most
+2^-407. This is a conditional claim with a supplied argument and an exact
+calculator; its application to the concrete KEM is not independently proved.
+The tuple has ring length 2309, secret weight 1, encryption/error weights 2,
+RS dimension 16 / length 18 and one repetition of the 128-bit RM code.
+
+Existing record: agreement-v1-6b80839ec2bfc4a630c6.
+Source context: repository commit a231ac96edacf79859203835dae544fc22289ad5.
+The exact configuration, protocol hash, record hash, experiment, premises and
+calculation details are carried in this directory's index/bundle.
+
+The event and conditioning
+--------------------------
+Generate fresh honest setup, recipient keys and an encapsulation according
+to the pinned scheme. Given successful completion of those operations, count
+Decaps rejection, non-return or a different shared key as disagreement.
+Average over the declared honest randomness. Do not discard unsuccessful
+decapsulations, rerun until the keys match, or turn an average claim into a
+guarantee for every fixed key. Setup/KeyGen/Encaps abort rates remain unknown
+separate quantities in this record. Implementation conformance is separate.
+
+The argument and where its uncertainty lives
+--------------------------------------------
+R1. Define a comparison experiment with ideal uniform expansion streams and
+    the same bounded samplers. Let delta_concrete and delta_ideal denote the
+    respective honest disagreement probabilities.
+R2. Premise X claims delta_concrete <= delta_ideal for each named protocol.
+    This is an unproved transfer from finite-seed concrete SHAKE, with no
+    additive error term. It is a strong claim, not implied by successful
+    round trips or by calling SHAKE a cryptographic hash.
+R3. Premise T claims delta_ideal <= B, where B is the complete adjusted
+    Model1 majorant computed for this tuple. B includes the decoder's tie
+    correction and the bounded-sampler density factor.
+R4. The pinned calculator evaluates its formulas with exact Fraction
+    arithmetic, using upward rounding at the documented intermediate steps.
+    Its output B is at most 2^-407. The finite calculation is reproducible.
+    Checking the arithmetic does not establish R2 or R3, nor independently
+    certify that the formula faithfully covers the specified decoder.
+R5. Under X and T and the supplied formula/decoder argument,
+        delta_concrete <= delta_ideal <= B <=2^-407.
+    Thus the conclusion is conditional even if the numerical computation
+    itself has no floating-point error.
+
+The two premise records are:
+  X: hqc-finite-xof-transfer-v1
+  T: hqc-correlated-noise-domination-v1
+Their full scoped statements and hashes are in bundle.json. Neither is
+established merely by this note, its metadata, or an AI agreeing with it.
+
+What we have and what could count against it
+-------------------------------------------
+The arithmetic source is upstream/crucible/hqc_model_correctness.py. The
+preceding run evaluated all 66 research tuples; this note explains one row.
+No experiment has demonstrated a 2^-407 real-scheme failure rate.
+
+We also have an exact toy-ring parity witness: fixed-weight ring-product
+noise has a fixed parity, while a nondegenerate IID Bernoulli vector has
+positive mass on both parities. This refutes equality of those full noise
+distributions. It does NOT refute T, which is a weaker assertion about a
+particular decoder's failure tail. This is existing defensive mathematical
+stress-testing of our research assumptions, not an attack on a live target.
+
+Useful next challenges, NOT new completed tests:
+  - Re-derive the formula-to-decoder implication, including ties, shortening
+    and sampler bias. Identify the first unsupported inequality if one exists.
+  - Analyze concrete versus ideal expansion at the actual finite seed lengths.
+    Determine whether X needs an explicit additive error term instead.
+  - Seek a rigorous lower bound on actual decoder failure exceeding B for
+    an admitted tuple, or design a statistically meaningful contradiction
+    test under that exact honest experiment.
+  - On smaller, explicitly declared surrogates, exhaust the distribution and
+    investigate whether the majorant is conservative. Report what transfers
+    to the target, and what remains only evidence about the surrogate.
+
+A single verified failure contradicts a universal zero-failure claim, but
+our delta is nonzero. Under a fixed plan with at most N honest trials and
+the relevant marginal bound applying to every trial, a union bound gives
+Pr[at least one failure] <= N*delta; this inequality does not require trial
+independence. Applying it to actual observations still requires the exact
+sampling population and trial budget. Repeated or adaptively selected tests
+must be accounted for. An observed failure can be overwhelming statistical
+evidence against the application of a tiny delta without being a logical
+counterexample to the probability inequality.
+
+How partial evidence remains useful
+-----------------------------------
+If X becomes doubtful, retain B and its derivation as a statement inside the
+idealized model. If a proved replacement is delta_concrete <=delta_ideal+e,
+the conditional conclusion becomes B+e, capped at 1, with e explicitly given.
+If T fails at one scope, seek a more restricted T or a revised majorant.
+Keep the old evidence and explain which interpretation changed. Never infer
+that arithmetic proved a distributional premise, or that a disputed premise
+made the arithmetic disappear.

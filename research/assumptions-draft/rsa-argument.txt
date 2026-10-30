@@ -1,0 +1,152 @@
+RSA-KEM v4: a shared algebraic argument and an explicitly idealized reduction
+30 October 2026. Supplied reasoning, independent review pending.
+
+What this establishes
+---------------------
+The same permutation lemma supports perfect honest agreement and a security
+reduction. The former applies to the concrete deterministic KDF. The latter
+applies to a modified protocol with an ideal random oracle. Keeping these two
+conclusions separate is an important test of the research format.
+
+Target: the exact rsa-kem/4 specification and its 50 registered configurations.
+The export pins the specification, source, configuration and protocol hashes.
+This is the repository's structured-prime, custom-KDF teaching construction,
+not an assertion about a standardized RSA-KEM implementation.
+
+1. Algebra and honest correctness
+---------------------------------
+Condition on successful bounded key generation. Its exact checks establish
+distinct primes p,q and e*d = 1 mod (p-1)(q-1), with e=65537. Leaf certificates
+use exhaustive trial division. Recursive certificates provide a prime factor
+of p-1 larger than sqrt(p), a Fermat equality and the Pocklington gcd check.
+This reasoning relies on the specified arithmetic, not a probabilistic primality
+test or an assumption that the factors were uniformly sampled from all primes.
+
+For every z in {0,...,N-1}, including nonunits, z^(ed)=z modulo p: when p divides
+z both sides are zero; otherwise use Fermat and p-1 dividing ed-1. Likewise
+modulo q. CRT gives equality modulo N. Consequently exponentiation by e is a
+permutation of the whole domain with inverse exponentiation by d.
+
+An honest ciphertext has the required width and value range. Decapsulation
+therefore reconstructs exactly z. Both parties feed the same profile,N,e,c,z
+to the same injective length-prefixed transcript encoding and deterministic
+SHA-256. Their keys agree. Collision resistance and random-oracle behavior
+are unnecessary for this statement: delta=0 in fresh-honest-kem-agreement-v1.
+
+Key-generation aborts have unknown probability in this export. The result is
+conditioned on successful generation; it does not claim an implementation never
+times out, exhausts memory or deviates from its mathematical specification.
+
+2. The precise idealized security experiment
+-------------------------------------------
+Keep the actual key distribution, uniform z in Z_N, validation and transcript
+encoding. Replace the entire transcript KDF by a classical random function
+H: byte strings -> {0,1}^256, accessible to the adversary. This is a different
+model/protocol variant, not a hypothesis that public SHA-256 is indistinguishable
+from a random function to an adversary that can itself compute SHA-256.
+
+Use the single-target real-versus-random KEM game. The adversary may query H
+and decapsulation adaptively, before and after the challenge. Decapsulation of
+the challenge ciphertext is forbidden after the challenge. Invalid encodings
+return a public error. Let q_pre count prechallenge decapsulation queries and
+q_H count random-oracle queries, including queries preceding the challenge.
+Let Adv_KEM(A)=2*Pr[win]-1. Oracle calls, query length and local computation
+remain explicit resources; this reduction has no finished elementary-gate cost
+certificate.
+
+The key-generation distribution D is the exact success-conditioned distribution
+of this variant. The monotonic-time cutoff can affect D: an application must pin
+its generation environment/schedule or quantify over all admissible schedules.
+The algebra and reduction hold for any such D. Hardness evidence for one D does
+not transfer to another D, nor from uniformly sampled primes to these primes.
+
+The total decapsulation query budget is at most 2^64, as in the comparison
+profile; q_pre cannot exceed that total.
+
+3. Reduction to inversion, with the prechallenge term retained
+-------------------------------------------------------------
+The inversion experiment samples a successful key from D and uniform z*, gives
+(N,e,c*=z*^e mod N) to the inverter, and accepts precisely the unique z*.
+
+Given A, construct R(A) using public exponentiation and lazy tables. For fixed
+public context define E(c,z) to be the exact framed KDF input. A canonical
+query E(c,z) with c=z^e mod N is indexed by c; return a stable random 256-bit
+value V[c]. All other H inputs have independent stable random values. Because
+RSA is a permutation and the framing is injective, different valid c values
+cannot alias in this table. All malformed/other-context H strings are answered
+from a separate table with the same random-function semantics.
+
+To answer a valid decapsulation query c without knowing its root, return V[c],
+sampling it if absent. A later query for E(c,root(c)) receives that same value.
+This is exactly a lazily sampled random oracle together with ideal decapsulation.
+The simulator checks H queries with public exponentiation; if it encounters a
+canonical root of c*, it records that root for its inversion output.
+
+Give A the challenge ciphertext c* and an independent random test key. Thus the
+simulation is the random-key world. Couple it to the real-key world by setting
+V[c*] to the test key when that value has not already been exposed. The views
+are identical until either (a) A queries the challenge root to H, or (b) A had
+already decapsulated c* before the challenge. The usual identical-until-bad
+argument bounds the distinguishing advantage by the probability of these events
+in the simulated random-key world. Event (a) yields a successful inversion.
+
+Before the challenge, the simulator's answers do not use the hidden c*. Given
+N, that ciphertext is uniform on Z_N by the permutation lemma. Even adaptive
+prechallenge decapsulation guesses therefore hit it with probability at most
+q_pre/N. All registered n-bit moduli satisfy N >= 2^(n-1). Hence
+
+  Adv_KEM(A) <= Pr[R(A) inverts] + min(1, q_pre / 2^(n-1)).
+
+If a separately stated inversion hypothesis caps that inverter's success by
+epsilon, the exact conditional game-win cap is
+
+  min(1, (1 + epsilon + min(1,q_pre/2^(n-1))) / 2).
+
+This is a universal reduction statement, not an estimate of epsilon. At small
+tiers the prechallenge term can make the guarantee vacuous. The implementation
+retains this behavior instead of displaying a fictitious security level.
+
+4. Work ledger and the missing numerical hypothesis
+---------------------------------------------------
+The simulation needs at most q_H public RSA exponentiations for recognized
+canonical hash queries, plus parsing, comparisons, table lookups/storage and
+random-function simulation. Table entries are O(q_H+q_D); their bit lengths and
+all adversary query bytes must be included in a concrete cost analysis. A
+linear-scan implementation suffices for a finite simulation; no constant-time
+or free-RAM claim follows. The original adversary must also be simulated.
+
+Do not set work(R(A))=work(A), or treat one exponentiation as one Boolean gate.
+The draft leaves a complete gate ledger and the inversion cap epsilon open.
+The hardness template explicitly names a solver class, full budget B, epsilon,
+and D. Filling them requires another research contribution, not a compiler
+default. Supplying epsilon for a weaker solver/resource class does not satisfy
+the premise for R(A).
+
+There is also no concrete-SHA-256 security transfer in this package. Accepting
+all listed conjectures cannot create that missing argument. Consequently these
+records add no numerical security-lower-bound point to the common graph.
+
+5. How to scrutinize it
+----------------------
+Check the entire sampling/validation/encoding boundary, nonunit roots, both
+orders of H/Decaps calls, invalid queries, and prechallenge guesses of c*.
+The toy executable in the tests checks table consistency for exhaustively small
+RSA domains. That is a sanity check, not a proof of all adaptive strategies.
+An objection to the random-oracle reduction does not automatically refute the
+concrete algebraic correctness result. An objection to the shared permutation
+lemma would affect both routes.
+
+This is defensive analysis of a research construction intended to improve
+cryptographic evaluation; no deployed systems are targeted.
+
+Primary context
+---------------
+Victor Shoup, A Proposal for an ISO Standard for Public Key Encryption,
+section 20.4: https://eprint.iacr.org/2001/112.pdf
+Editor draft, 15 January 2004, Annex A.17:
+https://shoup.net/iso/std4.pdf
+RFC 9690 (2025), sections 1.1 and 3:
+https://www.rfc-editor.org/rfc/rfc9690.html
+These explain the standard RSA-KEM random-oracle reduction. The framed-KDF and
+exact-distribution application above is supplied local reasoning; citing those
+sources does not independently certify this variant or its implementation.

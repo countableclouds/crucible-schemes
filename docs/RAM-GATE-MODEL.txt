@@ -1,0 +1,125 @@
+CLASSICAL RAM GATE ACCOUNTING — DEFAULT COMPARISON PROFILE
+
+Decision
+
+Keep the agreed single-target IND-CCA experiment and 75% game-win threshold.
+Use elementary bit computation with ideal random-access memory as the default
+cost model. This follows the broad model family described in NIST's Kyber512
+FAQ. NIST does not prescribe the complete instruction/pricing convention below;
+we specify it so independently authored records can be checked and compared.
+
+One elementary accounting unit
+
+  AND of two bits, XOR of two bits, NOT of one bit: one unit each.
+  Conditional branch on one already-computed bit: one unit.
+  Read one addressed RAM bit: one unit.
+  Write one addressed RAM bit: one unit.
+
+Use the record's preprocessing_gates and online_gates fields for the first two
+rows. The four separate *_read_bits and *_write_bits fields charge the last two
+rows. All are finite upper bounds in canonical decimal-string arithmetic. The
+headline quantity is the sum of these six components, then log2 for display.
+The historical names *_gates refer to elementary computation, not the complete
+RAM-inclusive total. The computed output exposes every component explicitly.
+
+Memory prices are independent of capacity, address and physical distance. This
+is an idealized algorithm-comparison baseline, not a prediction for giant real
+memories. Record peak live bits separately, including addressed memory and local
+state. Any nonzero memory-port count requires a positive finite storage bound.
+There is initially no cap on storage or dependency depth. A future constrained
+profile must select attacks under common caps; a missing bound cannot meet a cap.
+
+Operation boundaries
+
+Local combinational datapaths have the usual free fixed wiring and fanout.
+Passing a value along a fixed wire is not an addressed memory read. A software
+implementation that stores it in RAM and later retrieves it must count the
+transfers. Model the algorithm actually supplied, including its storage schedule.
+This avoids charging implicit software loads to a hardwired circuit while also
+preventing a RAM algorithm from calling its input-dependent table reads wires.
+
+Memory addresses are finite bit vectors large enough for the declared capacity.
+Computing an address, counter, comparison or branch condition requires charged
+bit operations. The ideal RAM port consumes that address; its internal decoder
+is included in the fixed access price. No extra exponential lookup circuit is
+required. Fixed permutations, concatenations and zero extension are wires.
+
+Input-independent schedules can be unrolled. For data-dependent execution, charge
+the executed control operations and prove a finite bound over the relevant runs.
+Word arithmetic must be expanded through a stated bit-operation recipe, with
+rounding, carry and overflow behavior. The supplied ripple adder uses 5w units
+for w bits. Other proved recipes are welcome; authors need not use that adder.
+
+A w-bit memory read costs w units, as does a w-bit write. Copying w bits from RAM
+to RAM costs 2w transfers, plus any computed-address work. XORing two w-bit values
+already on local wires costs w. If both operands must be fetched and the result
+stored in RAM, it costs w + 2w + w = 4w, plus computed-address work. A hash or
+group operation is a macro whose bit-level costs must be supplied, not one unit.
+
+Blank RAM initially contains zero. Creating, loading or filling attack-specific
+tables is charged. No input-dependent table is free advice. The exact protocol's
+official public setup and challenge input wires are available as specified;
+copying them into addressed RAM incurs writes. Count all preprocessing for one
+target. Amortization across many users or keys requires a different profile.
+Oracle internals remain outside adversary work; the explicit query cap and the
+attacker's own processing remain part of the unchanged experiment.
+
+Executable reference and record checks
+
+crucible_security.ram.Machine interprets elementary gates, branches and ideal bit
+ports with separate counters. It is a reference for instrumented recipes, not an
+automatic compiler that infers the cost of arbitrary Python code. Host-language
+arithmetic and branching cannot be smuggled into a proof as free attack work.
+The sparse Python dictionary emulates a declared RAM capacity; its actual time
+and allocation are not estimates of the modeled attack's time or memory.
+
+Version-2 bound records must supply all four memory-transfer counters, even when
+zero. Structural validation checks units, bounded arithmetic, identities and file
+pins. The argument and storage/cost derivation still need mathematical review.
+An author can give a new RAM algorithm directly with derivation=null and a pinned
+proof. Tests use synthetic records for validation; those are not graph evidence.
+
+Historical circuit records
+
+The original model and version-1 record format remain valid. Their hash is
+14311bc9a9e22504bbfc6db3a7c54a2be62a3e436ea5fa35f5117165fc9c31af.
+Do not merely rewrite that model ID on an old number.
+
+The explicit circuit-embedding-v1 rule executes the same finite Boolean circuit
+as a local datapath with no addressed-memory transfers. Its gate count, success,
+oracle use and existing storage/depth bounds remain valid. The conversion embeds
+the complete original record and hash, retains its artifact closure and premises,
+and pins security/proofs/circuit-to-ram-v1.txt. It cannot improve the source's
+success, reduce inherited bounds or inherit an independent review. Rejection or
+withdrawal of the source disqualifies the converted record.
+
+The initial 200 records use this conservative embedding. Their numeric budgets
+do not change just because the default model changes. In particular, the DH
+example still executes its explicit sorting network. Replacing that algorithm
+with a RAM dictionary/search method needs a new bound that charges table creation,
+address computation, transfers and storage. The framework now permits such a
+contribution without requiring physical decoder circuits for memory accesses.
+
+Importing literature and extending the model
+
+An estimate labeled 'gates' is not automatically in this profile. Inspect its
+primitive basis/prices, treatment of RAM operands, word widths, preprocessing,
+success probability, expectation-versus-cutoff statement and target distribution.
+Supply an explicit translation or retain it under another model. Asymptotic
+exponents and group-operation counts do not silently become concrete gate counts.
+Heuristic estimates remain a separate evidence kind even after matching units.
+
+Physical memory costs, energy, hardware time, quantum gates and amortized attacks
+are separate profiles. The RAM baseline provides a shared conventional starting
+point and retains the quantities needed for later refinements. It does not claim
+to be the unique correct physical model or confer an AES/NIST strength category.
+
+Primary sources
+
+NIST, FAQ on Kyber512 (December 2023), pages 1 and 3-5: RAM gate-count convention
+and why physical memory-access assumptions can affect cryptanalytic costs.
+https://csrc.nist.gov/csrc/media/Projects/post-quantum-cryptography/documents/faq/Kyber-512-FAQ.pdf
+
+NIST PQC evaluation criteria, sections 4.A.2 and 4.A.5: relevant KEM attack game,
+query guidance and multiple computational-resource metrics.
+https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-%28evaluation-criteria%29
