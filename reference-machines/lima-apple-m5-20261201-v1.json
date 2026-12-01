@@ -1,0 +1,97 @@
+{
+  "cpu": 0,
+  "format": "crucible-reference-machine-v1",
+  "machine": {
+    "compiler_headers_sha256": "f5f6447ea90f6dbb4a4fe935267d8191bde59ac5bb5952ee9c8001fc7304156c",
+    "compiler_macros_sha256": "4a2a53e6eb9df963be1bc5df6d55e965d7a7366c71e73adb3bf19f47abbac54c",
+    "compiler_target": "aarch64-unknown-linux-gnu",
+    "environment": {
+      "architecture": "aarch64",
+      "background_load": "not isolated",
+      "clock": "CLOCK_MONOTONIC_RAW",
+      "cpu": "CPU architecture=8; CPU implementer=0x61; CPU part=0x000",
+      "cpu_affinity": [
+        0
+      ],
+      "frequency_control": "OS managed; not fixed",
+      "hardware": {
+        "CPU architecture": "8",
+        "CPU implementer": "0x61",
+        "CPU part": "0x000"
+      },
+      "identified": true,
+      "memory": "MemTotal:        4016260 kB",
+      "os": "Linux",
+      "os_release": "6.12.113+deb13-cloud-arm64",
+      "rss_method": "linux-proc-status-vmhwm-v1",
+      "threads": 1,
+      "virtualization": "apple"
+    },
+    "libc": "ldd (Debian GLIBC 2.41-12+deb13u4) 2.41\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\nWritten by Roland McGrath and Ulrich Drepper.",
+    "os_release_sha256": "e249e69c32d81350fdd6b05ac5575255f14e380ba14b8454acea14e49f088bfa",
+    "python": {
+      "binary_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+      "version": "3.13.5"
+    },
+    "system_headers_sha256": "f855de08e7e4276989a7d35b3b4eff8a4e2fa0f2190396408b028c460eb41ead",
+    "system_packages_sha256": "ba5453b7a070b8a49dd942b61788d290a8774ce8be5dd6acc2569dc04e85ab44",
+    "tools": {
+      "ar": {
+        "path": "/usr/bin/aarch64-linux-gnu-ar",
+        "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b",
+        "version": "GNU ar (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty."
+      },
+      "cc": {
+        "path": "/usr/lib/llvm-19/bin/clang",
+        "sha256": "8bba5d733f54ada0cc50ba7646a87ddc798d5de73f67e397cdefada07297bb65",
+        "version": "Debian clang version 19.1.7 (3+b1)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-19/bin"
+      },
+      "clang": {
+        "path": "/usr/lib/llvm-19/bin/clang",
+        "sha256": "8bba5d733f54ada0cc50ba7646a87ddc798d5de73f67e397cdefada07297bb65",
+        "version": "Debian clang version 19.1.7 (3+b1)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-19/bin"
+      },
+      "ld": {
+        "path": "/usr/bin/aarch64-linux-gnu-ld.bfd",
+        "sha256": "5a284e435cdf41bc05d93f0683da12b8a42608b93c79e187e7d03fab6a22ddf4",
+        "version": "GNU ld (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty."
+      },
+      "valgrind": {
+        "path": "/usr/bin/valgrind",
+        "sha256": "4652774bd116cb49951ef74115ad4237cad5021b2bd4d80002f09d986ec438b9",
+        "version": "valgrind-3.24.0"
+      }
+    }
+  },
+  "name": "lima-apple-m5-20261201-v1",
+  "physical_host": {
+    "cpu": "Apple M5",
+    "format": "crucible-physical-host-declaration-v1",
+    "guest": {
+      "architecture": "aarch64",
+      "cpus": 2,
+      "disk_bytes": 16106127360,
+      "memory_bytes": 4294967296
+    },
+    "limits": "Physical-host scheduling/frequency and other Mac workloads are not isolated. No bare-metal equivalence claimed.",
+    "logical_cpus": 10,
+    "memory_bytes": 25769803776,
+    "model": "Mac17,2",
+    "physical_cpus": 10,
+    "virtualization": "Apple Virtualization.framework through Lima 2.2.0"
+  },
+  "policy": {
+    "concurrency": 1,
+    "frequency": "OS-managed",
+    "native_profile": "serialized-native-honest-v3",
+    "sampling": {
+      "memory_trials": 5,
+      "trials": 20,
+      "warmups": 3,
+      "workers": 5
+    },
+    "threads": 1
+  },
+  "scope": "Operator-declared reference environment; not attested, fixed-frequency or isolated from physical-host load.",
+  "sha256": "88fe960bd2c232934ecee8a1efc36e4813032044b47d5b8b5213ad2d19bb1b48"
+}

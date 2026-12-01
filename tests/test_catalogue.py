@@ -6,8 +6,19 @@ from crucible_schemes import catalogue as c
 class CatalogueTests(unittest.TestCase):
     def test_all_imported_constructions_validate(self):
         rows = c.validate_all()
-        self.assertEqual(len(rows), 14)
-        self.assertEqual(sum(x["configurations"] for x in rows), 395)
+        self.assertEqual(len(rows), 15)
+        self.assertEqual(sum(x["configurations"] for x in rows), 445)
+
+    def test_rsa_native_candidate_preserves_published_default(self):
+        self.assertEqual(c.construction("rsa-kem")["release"], "4")
+        candidate = c.construction("rsa-kem", "5")
+        self.assertEqual(len(candidate["configurations"]), 50)
+        for configuration in candidate["configurations"]:
+            bits = configuration["parameters"]["modulus_bits"]
+            self.assertEqual(configuration["parameters"]["public_exponent"], 65537)
+            self.assertEqual(configuration["sizes"]["public_key"], (bits + 7) // 8 + 3)
+            self.assertEqual(configuration["sizes"]["ciphertext"], (bits + 7) // 8)
+            self.assertIn("rsa-v5-private-v1", configuration["private_key_representation"])
 
     def test_stage_independent_selection_and_identity(self):
         d = c.construction("ml-kem", "fips203-oqs016-v1")

@@ -44,7 +44,7 @@ def render(resources, output):
     bundle = {"format": "crucible-dashboard-v1", "resource_sha256": hashlib.sha256(resources.read_bytes()).hexdigest(),
               "profiles": profiles, "coverage": data["coverage"], "configurations": rows, "routes": routes,
               "implementations": data["implementations"], "implementation_catalogue": data["implementation_catalogue"]}
-    for key in ("workflow", "link_mode"):
+    for key in ("workflow", "link_mode", "measurement_settings"):
         if key in data:bundle[key]=data[key]
     payload = json.dumps(bundle, separators=(",", ":"), ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     template = (ROOT / "website/resource-dashboard.html").read_text()

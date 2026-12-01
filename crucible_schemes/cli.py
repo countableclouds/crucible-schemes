@@ -25,6 +25,33 @@ def main():
     dependency.add_argument("--dependency",type=Path);dependency.add_argument("--dependency-map",type=Path)
     evaluate.add_argument("--memory",choices=("auto","full","rss"),default="auto")
     evaluate.add_argument("--output",type=Path,required=True)
+    ref=sub.add_parser("reference-init",help="Establish a new explicit Linux reference-machine profile")
+    ref.add_argument("--profile",type=Path,required=True);ref.add_argument("--name",required=True)
+    ref.add_argument("--physical-host",type=Path,required=True);ref.add_argument("--cpu",type=int,default=0)
+    ref=sub.add_parser("reference-check",help="Check the current machine against an unchanged reference profile")
+    ref.add_argument("--profile",type=Path,required=True)
+    ref=sub.add_parser("retain-dependency",help="Retain explicit library/header inputs outside temporary storage")
+    ref.add_argument("artifact",type=Path);ref.add_argument("--store",type=Path,required=True)
+    ref=sub.add_parser("reference-report",help="Re-render retained reference graphs without a measurement worker")
+    ref.add_argument("bundle",type=Path);ref.add_argument("--output",type=Path,required=True)
+    ref=sub.add_parser("reference-evaluate",help="Measure missing tuples and reuse original audited reference observations")
+    ref.add_argument("scheme");ref.add_argument("--release");ref.add_argument("--implementation")
+    ref.add_argument("--profile",type=Path,required=True);ref.add_argument("--store",type=Path,required=True)
+    ref.add_argument("--output",type=Path,required=True);ref.add_argument("--rerun-reason")
+    ref.add_argument("--memory",choices=("rss","full"),default="full")
+    choice=ref.add_mutually_exclusive_group()
+    choice.add_argument("--configuration",action="append");choice.add_argument("--parameters",type=Path,action="append")
+    choice=ref.add_mutually_exclusive_group()
+    choice.add_argument("--dependency",type=Path);choice.add_argument("--dependency-map",type=Path)
+    feasibility=sub.add_parser("check-feasibility",help="Local Linux capped-worker trials; provisional envelope, no admission decision")
+    feasibility.add_argument("scheme");feasibility.add_argument("--release")
+    choice=feasibility.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--configuration");choice.add_argument("--parameters",type=Path)
+    feasibility.add_argument("--implementation");feasibility.add_argument("--dependency",type=Path)
+    feasibility.add_argument("--output",type=Path,required=True)
+    feasibility.add_argument("--trials",type=int,default=3);feasibility.add_argument("--uid",type=int)
+    audited=sub.add_parser("audit-feasibility",help="Read-only consistency audit of capped-worker evidence")
+    audited.add_argument("receipt",type=Path)
     rebuild=sub.add_parser("report-evaluation",help="Audit an evaluation bundle and rebuild its graphs without executing scheme code")
     rebuild.add_argument("bundle",type=Path);rebuild.add_argument("--output",type=Path,required=True)
     protocol=sub.add_parser("evaluate-protocol",help="Build and measure an explicit native flow package, including setup and variable lengths")
@@ -74,6 +101,36 @@ def main():
                 return str(path.relative_to(c.ROOT)) if path.is_absolute() else value
             result=compare(c.read(a.resources,limit=128_000_000),reference(a.left_record),reference(a.right_record),a.metrics or DEFAULT_METRICS,a.assumption)
             result["resource_sha256"]=hashlib.sha256(a.resources.read_bytes()).hexdigest()
+        elif a.command=="audit-feasibility":
+            from .feasibility import audit
+            result=audit(a.receipt)
+        elif a.command in ("reference-init","reference-check","reference-evaluate","reference-report","retain-dependency"):
+            from . import reference
+            if a.command=="reference-init":
+                result=reference.initialize(a.profile,a.name,c.read(a.physical_host),a.cpu)
+            elif a.command=="reference-check":
+                profile=reference.load_profile(a.profile)
+                with reference.pinned(profile["cpu"]): observations=reference.check(profile)
+                result={"status":"matches","profile_sha256":profile["sha256"],"observations":observations}
+            elif a.command=="retain-dependency":
+                result=reference.freeze_dependency(a.artifact,a.store)
+            elif a.command=="reference-report":
+                result=reference.rebuild(a.bundle,a.output)
+            else:
+                result=reference.evaluate(a.scheme,a.output,store=a.store,profile_path=a.profile,
+                    release=a.release,implementation=a.implementation,configurations=a.configuration,
+                    parameters=[c.read(p) for p in a.parameters] if a.parameters else None,
+                    dependency=a.dependency,dependency_map=a.dependency_map,memory_mode=a.memory,rerun_reason=a.rerun_reason)
+                if result["status"]=="incomplete":
+                    print(json.dumps(result,indent=2,sort_keys=True));raise SystemExit(2)
+        elif a.command=="check-feasibility":
+            from .feasibility import evaluate as check_feasibility
+            definition=c.construction(a.scheme,a.release)
+            record=check_feasibility(definition,c.select(definition,configuration=a.configuration,
+                parameters=c.read(a.parameters) if a.parameters else None),a.output,
+                dependency=a.dependency,implementation=a.implementation,trials=a.trials,uid=a.uid)
+            result={"status":record["status"],"receipt":str(a.output.resolve()/"feasibility.json"),
+                    "scope":record["scope"]}
         elif a.command=="evaluate":
             import sys
             from .workflow import evaluate
@@ -127,5 +184,7 @@ def main():
                 with a.output.open("x") as f: json.dump(result, f, indent=2, sort_keys=True); f.write("\n")
                 result = {"output": str(a.output), "configurations": len(result["results"])}
         print(json.dumps(result, indent=2, sort_keys=True))
+        if a.command in ("check-feasibility", "audit-feasibility") and result['status'] not in ('observed-pass','consistent-observed-pass'):
+            raise SystemExit(1)
     except (ValueError, KeyError, TypeError, OSError) as e:
         raise SystemExit("Crucible schemes: " + str(e))

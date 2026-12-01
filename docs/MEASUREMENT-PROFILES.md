@@ -5,6 +5,11 @@ implementation, build, deployment profile and workload. A mathematical scheme
 alone has no machine-independent runtime or RAM requirement. Different optimized
 implementations remain separate observations of the same construction.
 
+The [reference worker](REFERENCE-WORKER.md) now gives these measurements a
+durable named machine profile, checked before/after collection. It retains and
+audits earlier observations without relabeling them as fresh runs. Profiles,
+dependencies and stored evidence live outside temporary directories.
+
 The baseline covers one fresh key generation, one encapsulation to the serialized
 public key, and one decapsulation from the serialized private key and ciphertext.
 Sampling, validation, arithmetic, hashing, temporary allocation, serialization

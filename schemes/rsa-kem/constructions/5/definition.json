@@ -1,0 +1,1715 @@
+{
+  "configurations": [
+    {
+      "alias": "rsa-v5-stage-1",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "57d2d3ff2936ad9e19b5371dab673bada41232c753f77d9f7978eea76ef4dd79",
+      "parameters": {
+        "modulus_bits": 32,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 4,
+        "private_key": 8,
+        "public_key": 7,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-2",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "d7d516bd14edc7c1ad88a103580832be6392770d852d6c86b3d71332e53d0e39",
+      "parameters": {
+        "modulus_bits": 42,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 6,
+        "private_key": 12,
+        "public_key": 9,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-3",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "8c30c9545ee49ed80935334f88094ddf4cec898e12bcc4c12bc4e344d0fbf598",
+      "parameters": {
+        "modulus_bits": 52,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 7,
+        "private_key": 15,
+        "public_key": 10,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-4",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "f26140f2c61537ba5c1b83e6057b1f28d3415178eda0611382985b825b315aca",
+      "parameters": {
+        "modulus_bits": 62,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 8,
+        "private_key": 16,
+        "public_key": 11,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-5",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "ea98bdc107ae752dc28aae8d33cba9856abaf7f618bd864ab0e668461dd9734f",
+      "parameters": {
+        "modulus_bits": 72,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 9,
+        "private_key": 19,
+        "public_key": 12,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-6",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "77c4cb0eef48dd46315fd884e086f1ebde14360e0e631f371b53e025798a1f66",
+      "parameters": {
+        "modulus_bits": 81,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 11,
+        "private_key": 22,
+        "public_key": 14,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-7",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "6951f910f68e9369fbc05b1a07ca1b26b5a94fed27682c92ee20e8f91b2a221b",
+      "parameters": {
+        "modulus_bits": 91,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 12,
+        "private_key": 24,
+        "public_key": 15,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-8",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "1ac9cb32ed43d88ffdbbb74eec6ae741cdedab7c0e09ebd114acf28775bc3fd1",
+      "parameters": {
+        "modulus_bits": 101,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 13,
+        "private_key": 27,
+        "public_key": 16,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-9",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "90aa4453e262b1d534e678c6ce339c8fd575edc5f8ca28394afb8671ec2d19ba",
+      "parameters": {
+        "modulus_bits": 111,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 14,
+        "private_key": 28,
+        "public_key": 17,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-10",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "d7c5accaadb59e9924529b1f4a268cf0b7539671446dfa7f826d83ebac21610f",
+      "parameters": {
+        "modulus_bits": 121,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 16,
+        "private_key": 32,
+        "public_key": 19,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-11",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "4b0dc9fa2779955b1c9a12912dec0ac448bb6b14919aefb01191b90856fe7add",
+      "parameters": {
+        "modulus_bits": 141,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 18,
+        "private_key": 36,
+        "public_key": 21,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-12",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "ddfb4a7e5f228468ac6807d2ff0cd6c341386431441d5a7256156a0b0e62df6f",
+      "parameters": {
+        "modulus_bits": 164,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 21,
+        "private_key": 43,
+        "public_key": 24,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-13",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "6caeb73acc2d67cf48f34633bee25b3658d642189bd4963bd4b4c30dc8302d98",
+      "parameters": {
+        "modulus_bits": 190,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 24,
+        "private_key": 48,
+        "public_key": 27,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-14",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "3bc7866d10a4211197b8674e93e0ab94f28ab6554917c8edd67f53bc0192f6d9",
+      "parameters": {
+        "modulus_bits": 217,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 28,
+        "private_key": 56,
+        "public_key": 31,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-15",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "7fee6917f9407e0a8b5e3a159ed7efbd6aedd74c16b8b096403d29a8b0776da0",
+      "parameters": {
+        "modulus_bits": 247,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 31,
+        "private_key": 63,
+        "public_key": 34,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-16",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "284ef36e2fdec224afc932d4a6185a49f7532c2ab7dffceadab04985dec10c3e",
+      "parameters": {
+        "modulus_bits": 279,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 35,
+        "private_key": 71,
+        "public_key": 38,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-17",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "3e022183d514d6fcfd53dde0744a0faa338e1b8dfe2bc7fd04dd75f5181d6a78",
+      "parameters": {
+        "modulus_bits": 313,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 40,
+        "private_key": 80,
+        "public_key": 43,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-18",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "fae6535ba8cebb0eef450cdcddb49e006acaefd63d742f45a57964aab60b2d84",
+      "parameters": {
+        "modulus_bits": 350,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 44,
+        "private_key": 88,
+        "public_key": 47,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-19",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "9ca2041697fd2dbb6ef4076804659697b7216ff78225187f08db36379fa940c5",
+      "parameters": {
+        "modulus_bits": 389,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 49,
+        "private_key": 99,
+        "public_key": 52,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-20",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "506947194938b84ff494f920b67e642d7021e8caaf31ecb639eee7c5204ad26e",
+      "parameters": {
+        "modulus_bits": 430,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 54,
+        "private_key": 108,
+        "public_key": 57,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-21",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "594b6be2eca6082f44237924ae1a1689f4a688101390a98c9875b68ac10e8baa",
+      "parameters": {
+        "modulus_bits": 474,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 60,
+        "private_key": 120,
+        "public_key": 63,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-22",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "61bc992772255f3e2fb954948b6a429fd0fbaed1f640a969af99f42d2646395a",
+      "parameters": {
+        "modulus_bits": 521,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 66,
+        "private_key": 132,
+        "public_key": 69,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-23",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "7e22c28d08952f4467ab278002813239b6953d2450780abd5fb60a7fd72f18f9",
+      "parameters": {
+        "modulus_bits": 571,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 72,
+        "private_key": 144,
+        "public_key": 75,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-24",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "bbfd26443b6bb3ded60f8a24f3937fbd9a4c2d19f6c7540849356a9b99c73024",
+      "parameters": {
+        "modulus_bits": 623,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 78,
+        "private_key": 156,
+        "public_key": 81,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-25",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "b74fc0b15e8050b10266fb9533b1d9a78edc0a9f452e23cd89f8fa0b27aaa6e1",
+      "parameters": {
+        "modulus_bits": 678,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 85,
+        "private_key": 171,
+        "public_key": 88,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-26",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "6c80a4692edb8d711e3bec6e953b68a15587c73f1b5aeeeadfa77bea7eb3e11d",
+      "parameters": {
+        "modulus_bits": 735,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 92,
+        "private_key": 184,
+        "public_key": 95,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-27",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "b95cfd23f1140f3f9b3ec69fe8ad63cd0b16bca58d95843ab5c9559264fd6f9f",
+      "parameters": {
+        "modulus_bits": 796,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 100,
+        "private_key": 200,
+        "public_key": 103,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-28",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "ae2b77fb517e3d206feba377f66f7acb99780451d5c5f5415db8b4e266813181",
+      "parameters": {
+        "modulus_bits": 859,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 108,
+        "private_key": 216,
+        "public_key": 111,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-29",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "9f9923ec3e527d099b01d0de1ed5b95259f4d5fee5d3d4b356dd2c7971d34ff7",
+      "parameters": {
+        "modulus_bits": 925,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 116,
+        "private_key": 232,
+        "public_key": 119,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-30",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "fe4f89c4b1f6a2425a5513d5434a3fd8d7b8d7d66aebfb98de47ff99349dd14c",
+      "parameters": {
+        "modulus_bits": 994,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 125,
+        "private_key": 251,
+        "public_key": 128,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-31",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "75a075fd8cf650b15368dd0b5e11c150ed02da7e4ed3d92df04060e2ae4109c2",
+      "parameters": {
+        "modulus_bits": 1068,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 134,
+        "private_key": 268,
+        "public_key": 137,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-32",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "5b7ffd70a694db2258be719f7f796aff193d93b726d68b187a2c387520f0be98",
+      "parameters": {
+        "modulus_bits": 1142,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 143,
+        "private_key": 287,
+        "public_key": 146,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-33",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "805b6574a42c0521f4ce5c9337d1d576a98760227dfaec85e45f4d14f06a2d96",
+      "parameters": {
+        "modulus_bits": 1222,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 153,
+        "private_key": 307,
+        "public_key": 156,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-34",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "4dc2673685108dca422d99dfa7362a666495ff5c443d966e470aac9ac2cf4c9a",
+      "parameters": {
+        "modulus_bits": 1302,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 163,
+        "private_key": 327,
+        "public_key": 166,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-35",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "e25225034815d7d714b3851c7bd16f1bc49aa8f4a37cf85c1729a9e4dc9c120b",
+      "parameters": {
+        "modulus_bits": 1388,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 174,
+        "private_key": 348,
+        "public_key": 177,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-36",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "da42e9f55f9bbfddc9bc46343c3a7343e12feff482b300c2d2eccd134ce14437",
+      "parameters": {
+        "modulus_bits": 1476,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 185,
+        "private_key": 371,
+        "public_key": 188,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-37",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "746fc3aa2ee8178f478d8c969c10f8a837e7c65a8acf3d266596fc65d483528f",
+      "parameters": {
+        "modulus_bits": 1566,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 196,
+        "private_key": 392,
+        "public_key": 199,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-38",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "953fdadf7a4a92d57bbfcc7226681ba17dd9875f1f5e3a7f41488279848cfde0",
+      "parameters": {
+        "modulus_bits": 1662,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 208,
+        "private_key": 416,
+        "public_key": 211,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-39",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "ae1dc2c883c08ebf7e2b0d8faeee434039ace9d3fba157ef5a8d70be9d467683",
+      "parameters": {
+        "modulus_bits": 1760,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 220,
+        "private_key": 440,
+        "public_key": 223,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-40",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "7b349e5cdc5bfa273c74e6dc324bc3465be7545605b66c4608a4531aee25b338",
+      "parameters": {
+        "modulus_bits": 1862,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 233,
+        "private_key": 467,
+        "public_key": 236,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-41",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "8e8dae8f1ba101b2fd43cda47f6f48f622eb04a640ebab19a0af42f776438c33",
+      "parameters": {
+        "modulus_bits": 1966,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 246,
+        "private_key": 492,
+        "public_key": 249,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-42",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "25d8175a76d1c3f5e3afdf070810e0e8fc051704d9893673a2a4afc0b0995ab3",
+      "parameters": {
+        "modulus_bits": 2074,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 260,
+        "private_key": 520,
+        "public_key": 263,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-43",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "49a70d2dfab16f1a3f52246078427681c8b33e791e879fdb233e5f9de264ae32",
+      "parameters": {
+        "modulus_bits": 2186,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 274,
+        "private_key": 548,
+        "public_key": 277,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-44",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "53ef29cc9e48fcdc412a8c8a92d2fb248852d039ab88a061a9624b18b84c0760",
+      "parameters": {
+        "modulus_bits": 2302,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 288,
+        "private_key": 576,
+        "public_key": 291,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-45",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "363fc0a4467db067826d1af0edf93702b20a0e3b595a6dc904bea3df5668caa9",
+      "parameters": {
+        "modulus_bits": 2422,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 303,
+        "private_key": 607,
+        "public_key": 306,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-46",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "d38cad05535296a00c006e45c0c71287819580ffb222924bf294b38a29a8366b",
+      "parameters": {
+        "modulus_bits": 2544,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 318,
+        "private_key": 636,
+        "public_key": 321,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-47",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "864c55ea20174d3615d387ed3c3e4e4890fa00984843cdeb2026dc0882363cb2",
+      "parameters": {
+        "modulus_bits": 2670,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 334,
+        "private_key": 668,
+        "public_key": 337,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-48",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "aa3899ac34def292dd835034d46b06815cf6ce5371e494d97227470d93fc13a9",
+      "parameters": {
+        "modulus_bits": 2802,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 351,
+        "private_key": 703,
+        "public_key": 354,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-49",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "428bfa5c68416639fb4f24ceda62386299962014cb15f13dc39cba6c65b4bb95",
+      "parameters": {
+        "modulus_bits": 2936,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 367,
+        "private_key": 735,
+        "public_key": 370,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "rsa-v5-stage-50",
+      "correctness": {
+        "claim": {
+          "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+          "assumptions": "The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure.",
+          "evidence_status": "RFC 9690 Appendix D vector and independent conformance checks; see release review.",
+          "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+          "failure_bound_exponent": 128,
+          "implementation_checks": "tests/test_rsa_v5.py; scripts/check_rsa_v5.py",
+          "kind": "statistical",
+          "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures."
+        },
+        "status": "imported-conditional-claim; native tests do not prove the key-validity premise"
+      },
+      "id": "bfd81129ba3f3e128d8b5fa172e8f948285f9edc88dba8a37777d8e3a53a0000",
+      "parameters": {
+        "modulus_bits": 3072,
+        "public_exponent": 65537
+      },
+      "private_key_representation": "Evaluation codec rsa-v5-private-v1: fixed-width big-endian d || p || q; d uses ceil(L/8), p uses ceil(ceil(L/2)/8), q uses ceil(floor(L/2)/8) bytes. Import checks factor/product lengths, oddness, distinctness, 0<d<N and e*d=1 mod lcm(p-1,q-1); no extra primality gate. This is an evaluation serialization of the internal key, not a protocol wire message.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Fixed e=65537 and selected modulus width; RNG/library initialization in public context, fresh key material inside each measured operation.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "declared-codec-lengths; native receipt cross-check required",
+      "sizes": {
+        "ciphertext": 384,
+        "private_key": 768,
+        "public_key": 387,
+        "shared_secret": 32
+      }
+    }
+  ],
+  "format": "crucible-construction-v1",
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "Exact frozen website candidate configurations; no security or admission claim"
+  },
+  "release": "5",
+  "scheme": "rsa-kem",
+  "specification_method": "file-sha256",
+  "specification_sha256": "f5adf6e3a5e3e3bee79fd84ac0363b8575cf167f14eceb44ad7cc22f475897fd",
+  "specification_source": "candidate-specification.json",
+  "status": "local-native-candidate; scientific review and website publication pending"
+}

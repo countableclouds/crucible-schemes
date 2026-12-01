@@ -6,6 +6,12 @@ the numeric receipts and renders a portable dashboard. There is no scheme-specif
 graph code. The author supplies the algorithms and their byte interface, exact
 parameter/encoding declarations and any required dependency build artifact.
 
+For repeated runs on the same operator-controlled Linux machine, use the
+[durable reference workflow](REFERENCE-WORKER.md). It retains a versioned machine
+profile and dependencies, serializes collection, and reuses matching audited
+observations per configuration. The fresh `evaluate` command below remains
+available; it always starts a new experiment.
+
 ## One command
 
 After following [AUTHORING.md](AUTHORING.md), a self-contained adapter needs:

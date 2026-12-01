@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Audit stored research identities without executing any proposal or solver."""
-import hashlib
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -8,24 +8,22 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "evaluation")]
 from crucible_schemes import catalogue as c
-from crucible_schemes.evidence import audit_package_binding
-from kemkit import contract
-
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
-def inventory(base, entries):
-    seen = set()
-    for entry in entries:
-        file = c.local_file(base, entry["path"])
-        if entry["path"] in seen or sha(file) != entry["sha256"]:
-            raise ValueError("Changed or repeated research artifact: " + str(file))
-        seen.add(entry["path"])
+from crucible_schemes.research import inventory, audit_attack_run
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", help="Repository-relative new run.json to check before catalogue registration")
+    parser.add_argument("--attack", help="Repository-relative attack.json for --run")
+    args = parser.parse_args()
+    if bool(args.run) != bool(args.attack):
+        parser.error("Use --run and --attack together")
+    if args.run:
+        attack_path = c.local_file(ROOT, args.attack)
+        attack = c.read(attack_path)
+        config = c.select(c.construction(attack["scheme"], attack["release"]), configuration=attack["configuration"])
+        print(json.dumps(audit_attack_run(c.local_file(ROOT, args.run), attack_path, config)))
+        return
     inventory(ROOT / "upstream", c.read(ROOT / "upstream/SNAPSHOT.json")["files"])
     proposals = 0
     for item in c.read(ROOT / "research/proposals/index.json")["proposals"]:
@@ -48,42 +46,7 @@ def main():
             attacks += 1
             for run_path in attack.get("runs", []):
                 file = c.local_file(ROOT, run_path)
-                run = c.read(file)
-                for field in ("scheme", "release", "configuration", "game"):
-                    if run[field] != attack[field]:
-                        raise ValueError("Attack run is scoped to a different target")
-                inventory(file.parent, c.read(file.parent / "archive.json")["files"])
-                if run["attack_sha256"] != sha(path.parent / "solve.py"):
-                    raise ValueError("Attack source mismatch")
-                for key, name in (("checker_sha256", "reproduce_hqc_attack.py"),
-                                  ("generator_source_sha256", "public_game_worker.c")):
-                    if run[key] != sha(file.parent / "producer" / name):
-                        raise ValueError("Run producer mismatch")
-                package = contract.load(file.parent / "package")
-                bound = audit_package_binding(package, c.read(file.parent / "package/specification.txt"))
-                if bound["id"] != config["id"]:
-                    raise ValueError("Attack generator uses a different construction")
-                if [x["trial"] for x in run["attempts"]] != list(range(3)):
-                    raise ValueError("This demonstration requires all three planned attempts")
-                for row in run["attempts"]:
-                    if row["status"] not in ("recovered", "failed", "timeout", "generation-error"):
-                        raise ValueError("Unknown attack outcome")
-                    if "public_artifact" in row:
-                        public_path = c.local_file(file.parent, row["public_artifact"])
-                        if sha(public_path) != row["public_sha256"]:
-                            raise ValueError("Public challenge artifact changed")
-                        public = c.read(public_path)
-                        if set(public) != {"scheme_id", "version", "profile_id", "configuration", "parameters", "public_key", "ciphertext"}:
-                            raise ValueError("Unexpected fields in the saved public input")
-                        if (public["configuration"] != config["id"] or public["scheme_id"] != attack["scheme"]
-                                or public["version"] != attack["release"] or c.canonical(public["parameters"]) != c.canonical(config["parameters"])):
-                            raise ValueError("Public challenge scope mismatch")
-                        for kind in ("public_key", "ciphertext"):
-                            if len(bytes.fromhex(public[kind])) != config["sizes"][kind]:
-                                raise ValueError("Public challenge length mismatch")
-                    elif row["status"] != "generation-error":
-                        raise ValueError("Missing public input")
-                    attempts += 1
+                attempts += audit_attack_run(file, path, config)["attempts"]
                 runs += 1
     print(json.dumps({"proposals": proposals, "attack_packages": attacks, "runs": runs, "recorded_attempts": attempts,
                       "verification": "Read-only artifact consistency; no code executed and no undisclosed target checked"}))

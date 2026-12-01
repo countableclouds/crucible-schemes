@@ -1,0 +1,80 @@
+{
+  "algorithms": {
+    "decapsulate": "Check private-key consistency and ciphertext range/width; z=c^d mod N; K=KDF3-SHA256(I2OSP(z,w),32). Invalid input raises ValueError. Internal private keys are keygen outputs; structural validation is not arbitrary-factor primality certification. Python modular powers are variable-time; there is no exposed decapsulation oracle.",
+    "encapsulate": "z uniform in [0,N-1]; c=z^e mod N; ct=I2OSP(c,w); K=KDF3-SHA256(I2OSP(z,w),32), empty otherInfo. Require exact public-key width, odd L-bit N and e=65537; invalid input raises ValueError.",
+    "keygen": "For L<1024: Random-candidate prime sampling with bounded Miller-Rabin checks; d=e^-1 mod lcm(p-1,q-1); pk=I2OSP(N,w)||010001; sk=(p,q,d). For L>=1024: cryptography/OpenSSL generate_private_key(65537,n); pk=I2OSP(N,w)||010001; sk=(p,q,d). Verify exact product/factor lengths, distinctness and inverse relation. The small path has a shared 131072 candidate / 64 pair cap, with a 5-second deadline checked between Python operations. Native keygen is checked after return, not forcibly interrupted.",
+    "setup": "Select the exact stage and modulus length. Fixed e=65537; no shared modulus or secret setup."
+  },
+  "correctness": {
+    "argument": "For valid distinct primes and ed=1 mod lcm(p-1,q-1), Fermat and CRT give (z^e)^d=z for every z in [0,N-1], including nonunits. Identical fixed-width encodings and KDF3 give identical keys. If invalid prime keys occur with conditional probability <=2^-128 among successfully generated keys, honest disagreement is at most that probability.",
+    "evidence": "The output-validity premise is unproved across all generator/runtime configurations. Algebraic failure is zero for valid prime keys. Small-sampler composite acceptance <=2^-175 per bounded invocation; successful-issuance conditioning and native-backend analysis remain explicit. An optional exact primality audit checks the published public test keys only, not future generated keys. See docs/evidence/rsa-v5-20261130.json and the note.",
+    "failure_bound": "<=2^-128 conditional on the explicit generator-output validity premise",
+    "failure_bound_exponent": 128,
+    "justification": {
+      "conditions": "Assume Pr[invalid prime key | successful key generation] <=2^-128 for each profile, faithful RNG/arithmetic/encoding. Never condition on successful agreement. Small-sampler error <=2^-175 per invocation suffices if keygen success probability >=2^-47; native-generator assurance and successful-issuance conditioning need review.",
+      "configuration_coverage": "Every registered rsa-v5-stage-1 through rsa-v5-stage-50; both generator paths and their conditioning are explicit.",
+      "derivation": "For valid prime keys CRT proves agreement for every z. Bound failure on invalid keys by one and apply total probability. This proves the implication, not the generator-validity premise. Native-library naming and sampled roundtrips are not proofs of that premise.",
+      "kind": "model-based-analysis",
+      "statement": "For all profiles, honest agreement failure <=2^-128 conditional on successful key generation and the declared output-validity premise."
+    },
+    "kind": "statistical",
+    "scope": "All configurations, conditional on successful key generation before encapsulation. Exact arithmetic and encoding. Generation aborts are separate from agreement failures. The output-validity premise Pr[invalid prime key | successful keygen] <=2^-128 is not fully established here for every backend/configuration. Tests do not prove it. Exact primality verification is a documented alternative, not the selected procedure."
+  },
+  "encoding": {
+    "ciphertext": "Exactly ceil(L/8) big-endian bytes; reject values outside [0,N-1].",
+    "private_key": "Internal PrivateKey(p,q,d) with Python integers; no participant-upload or serialized private-key format. Private values remain internal to generation and agreement checking.",
+    "public_key": "N || 010001; a research transport, not DER; N has ceil(L/8) bytes. Not DER or CMS.",
+    "shared_secret": "32 bytes: SHA256(00000001 || I2OSP(z,ceil(L/8))); prefix is four binary bytes, otherInfo empty. KDF3 counter starts at one. No transcript/profile fields enter the hash.",
+    "shared_secret_bytes": 32
+  },
+  "format": "crucible-kem-spec-v1",
+  "implementation": {
+    "entrypoint": "keygen(profile_id); encapsulate(profile_id,public_key); decapsulate(profile_id,private_key,ciphertext)",
+    "runtime": "Python standard library; cryptography/OpenSSL for normal-size keygen; variable-time Python modular exponentiation",
+    "sha256": "264b079e27920fe385c0faece71aa1c6aed47ca836bfe6c212e7ccaa07d561a2",
+    "url": "/api/protocol/source?scheme_id=rsa-kem&version=5"
+  },
+  "name": "RSA over an integer modulus",
+  "parameters": {
+    "distribution": "Below 1024 bits: Uniform odd candidates of ceil(n/2) and floor(n/2) bits; exponent compatibility, primality screens, distinct factors and exact modulus length. Exact deterministic screens for factors below 2^32; otherwise 96 independent Miller-Rabin bases. No prescribed large factor of p-1 or q-1. Shared candidate/time limits condition successful output. No additional proved-primality gate is applied. Generator error and successful-issuance conditioning remain explicit in the correctness premise. Encapsulation samples z uniformly in [0,N-1]. No correctness-conditioned retries. At or above 1024: cryptography/OpenSSL RSA key generation at the requested modulus size and e=65537; its library-defined factor distribution, not a uniform-prime claim. No additional proved-primality gate is applied. Generator error and successful-issuance conditioning remain explicit in the correctness premise. Encapsulation samples z uniformly in [0,N-1]. No correctness-conditioned retries.",
+    "mapping": "Stage s uses the s-th modulus length in [32, 42, 52, 62, 72, 81, 91, 101, 111, 121, 141, 164, 190, 217, 247, 279, 313, 350, 389, 430, 474, 521, 571, 623, 678, 735, 796, 859, 925, 994, 1068, 1142, 1222, 1302, 1388, 1476, 1566, 1662, 1760, 1862, 1966, 2074, 2186, 2302, 2422, 2544, 2670, 2802, 2936, 3072]. Stable profile ID rsa-v5-stage-s.",
+    "reuse": "Only the public exponent and profile are shared. Each issued instance uses fresh factors and encapsulation randomness. Retrieving an already issued instance returns that same instance.",
+    "supported_tiers": {
+      "kind": "range",
+      "max": 50,
+      "min": 1,
+      "step": 1
+    },
+    "tier_meaning": "Stage ordinal on this release-specific progression, not security bits."
+  },
+  "references": [
+    {
+      "title": "Exact candidate source",
+      "url": "/api/protocol/source?scheme_id=rsa-kem&version=5"
+    },
+    {
+      "title": "RFC 9690 RSA-KEM, Appendix A; KDF3 in B.1; known-answer example D",
+      "url": "https://www.rfc-editor.org/rfc/rfc9690.html"
+    },
+    {
+      "title": "RSA key generation in cryptography",
+      "url": "https://cryptography.io/en/50.0.0/hazmat/primitives/asymmetric/rsa/"
+    },
+    {
+      "title": "Deterministic 32-bit Miller-Rabin, Theorem 3",
+      "url": "https://ceur-ws.org/Vol-1326/020-Forisek.pdf"
+    },
+    {
+      "title": "Miller-Rabin primality testing, Handbook of Applied Cryptography, Chapter 4",
+      "url": "https://cacr.uwaterloo.ca/hac/about/chap4.pdf"
+    }
+  ],
+  "security": {
+    "assumptions": "RSA inversion under the declared key-generation distribution, and the standard KDF security model; factoring suffices for inversion, but equivalence is not asserted.",
+    "claim": "For valid keys, recovery probability <= epsilon_inv(B_prime)+2^-256+delta under explicit inversion and hash-transfer premises. No numerical lower bound is assigned. The candidate bit-RAM trial-division model gives a separate constructive work/storage upper bound with success one.",
+    "model": "Classical attacker, one target and one output; all setup charged. Ideal-hash inversion reduction and a separately stated concrete SHA-256 transfer premise. No decryption oracle.",
+    "notion": "Single honest public-instance complete shared-key recovery."
+  },
+  "summary": "RFC 9690 RSA-KEM with KDF3/SHA-256; normal-size native RSA keys and reduced research configurations.",
+  "version": "5"
+}

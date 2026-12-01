@@ -14,6 +14,7 @@ from crucible_schemes.memory import audit as audit_memory
 from crucible_schemes.stack import audit as audit_stack
 from crucible_schemes.implementations import archived as archived_implementation,registry
 from crucible_schemes.runners import kit
+from crucible_schemes.reference_memory import usable_ram_bytes, check_reference_memory
 
 
 @lru_cache(maxsize=None)
@@ -41,7 +42,7 @@ def portable(value):
     return value
 
 
-def comparison_environment(environment):
+def comparison_environment(environment, reference_profile=None):
     """A sampled clock speed is an observation, not a different machine policy.
 
     Keep CPU identity, architecture, OS, affinity and frequency-control policy.
@@ -52,6 +53,15 @@ def comparison_environment(environment):
     observed={}
     if "cpu MHz" in profile.get("hardware",{}):
         observed["cpu_mhz_snapshot"]=profile["hardware"].pop("cpu MHz")
+    if reference_profile is not None and "memory" in reference_profile and profile.get("os")=="Linux":
+        if (reference_profile.get("format")!="crucible-reference-machine-v1"
+                or reference_profile.get("sha256")!=c.digest({k:v for k,v in reference_profile.items() if k!="sha256"})
+                or not reference_profile.get("machine",{}).get("memory_topology")):
+            raise ValueError("Reference memory normalization requires a bound memory-topology profile")
+        value=usable_ram_bytes(profile.get("memory"))
+        check_reference_memory(reference_profile,value)
+        observed["usable_ram_bytes"]=value
+        del profile["memory"]
     return profile,observed
 
 
@@ -91,9 +101,9 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
             "implementations":[c.digest(s) for s in snapshots.values()]}
     for path in sorted((evidence_root/"runs").rglob("record.json")):
         check=audit_run(path);record=c.read(path);receipt=json_from(path.parent/"receipt.json")
-        environment,observed= comparison_environment(receipt["environment"])
-        ref=str(path.relative_to(link_root));comparison={"method":receipt["profile"],"environment":environment,"sampling":receipt["sampling"],"compiler":receipt["build"]["compiler"]}
         context=platform_context(path.parent,evidence_root,link_root)
+        environment,observed= comparison_environment(receipt["environment"],(context or {}).get("declaration",{}).get("reference_profile"))
+        ref=str(path.relative_to(link_root));comparison={"method":receipt["profile"],"environment":environment,"sampling":receipt["sampling"],"compiler":receipt["build"]["compiler"]}
         if context is not None:comparison["platform_context"]=context
         contract,native,_=kit(receipt["profile"]["id"])
         implementation=implementation_of(contract.load(path.parent/"package"),c.construction(record["scheme"],record["release"]))
@@ -127,7 +137,7 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
             by_op={op:{"planned":record["trials"],"measured":sum(x["status"]=="measured" for x in rows if x["operation"]==op),
                        "max_observed_bytes":max((x["summary"]["observed_peak_bytes"] for x in rows if x["operation"]==op and x["status"]=="measured"),default=None)} for op in ("keygen","encapsulate","decapsulate")}
             context=platform_context(path.parent,evidence_root,link_root)
-            environment,observed=comparison_environment(record["environment"])
+            environment,observed=comparison_environment(record["environment"],(context or {}).get("declaration",{}).get("reference_profile"))
             comparison={"profile":record["profile"],"environment":environment,"instrument":record["instrument"],"compiler":record["build"]["compiler"],"trials":record["trials"],"platform_context":context}
             memory[config].append({"record":str(path.relative_to(link_root)),"profile":record["profile"],"environment":environment,
                 "instrument":record["instrument"],"comparison_profile":c.digest(comparison),"platform_context":context,
@@ -139,7 +149,7 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
         package=contract.load(path.parent.parent/"package")
         implementation=implementation_of(package,c.construction(package["manifest"]["scheme"]["id"],package["manifest"]["scheme"]["revision"]))
         context=platform_context(path.parent,evidence_root,link_root)
-        environment,observed=comparison_environment(record["environment"])
+        environment,observed=comparison_environment(record["environment"],(context or {}).get("declaration",{}).get("reference_profile"))
         comparison={"profile":record["profile"],"environment":environment,"trials":record["trials"],"compiler":record["build"]["base_build"]["compiler"],"platform_context":context}
         stacks[record["configurations"][0]].append({"record":str(path.relative_to(link_root)),"profile":record["profile"],"environment":environment,
             "comparison_profile":c.digest(comparison),"operations":checked["operations"],"trials":record["trials"],

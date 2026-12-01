@@ -42,6 +42,12 @@ results and produces the resource graphs. Self-contained adapters need no extern
 dependency argument. Explicit setup and variable-length packages can use
 `evaluate-protocol` with the preserved flow interface and its separate profile.
 
+Before requesting numerical hosting, also run the separate
+[reference-worker feasibility check](FEASIBILITY.md) at the exact assessed
+configuration. It tests provisional time/memory/byte limits, records failures
+and keeps resource evidence separate from scientific review. It does not
+require an infinite parameter family or invent stages for a fixed scheme.
+
 Register each implementation with `register-implementation SCHEME --release RELEASE
 --id REVISION --backend BACKEND.json`. Select it using `prepare` or `benchmark`
 with `--implementation REVISION`. Several implementations may coexist under the

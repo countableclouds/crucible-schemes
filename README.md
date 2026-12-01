@@ -32,6 +32,11 @@ selection it follows the stage route. The output includes a portable dashboard,
 audited evidence and explicit collection outcomes. See [WORKFLOW.md](docs/WORKFLOW.md)
 for memory options, GitHub dispatch and explicit protocol-flow packages.
 
+For repeated work on an operator-controlled Linux reference machine,
+[`reference-evaluate`](docs/REFERENCE-WORKER.md) checks a durable machine profile,
+retains dependencies and reuses audited observations for unchanged configurations.
+`reference-report` regenerates its graphs without the measurement worker.
+
 Implementations can now be selected independently of the construction and its
 parameters. The dashboard can pin two configurations or implementations and
 compare their selected resource metrics, showing dominance, tradeoffs or missing

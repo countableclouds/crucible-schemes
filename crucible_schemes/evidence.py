@@ -30,10 +30,13 @@ def compress(path):
     return target
 
 
-def audit_package_binding(package, specification):
+def audit_package_binding(package, specification, *, definition=None):
     """Bind an archived native package to the declared construction and codecs."""
     manifest = package["manifest"]
-    definition = c.construction(manifest["scheme"]["id"], manifest["scheme"]["revision"])
+    if definition is None:
+        definition = c.construction(manifest["scheme"]["id"], manifest["scheme"]["revision"])
+    elif (definition['scheme'], definition['release']) != (manifest['scheme']['id'], manifest['scheme']['revision']):
+        raise ValueError('Archived definition identifies a different construction')
     selected = c.select(definition, parameters=specification["parameters"])
     if (specification["configuration"] != selected["id"]
             or specification["specification_sha256"] != definition["specification_sha256"]

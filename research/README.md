@@ -2,6 +2,8 @@
 
 Store one directory per investigation under `research/runs/<id>/`, with a run
 manifest, notes, commands, source revisions, conclusions and artifact hashes.
+The current [attack/replay contract](../docs/ATTACKS.md) describes original-input
+replay, generic v2 run manifests, incomplete attempts and the read-only auditor.
 An hour of investigation can be one run; its duration is metadata, not a quality
 or evidence score. Keep useful negative results and unanswered questions.
 
